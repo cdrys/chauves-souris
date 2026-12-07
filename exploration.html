@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploration – Nuits fragmentées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E40AF}a:hover{color:#1E3A8A}
+input[type=range]{accent-color:#1E40AF}
+input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template"><div style="height: 100vh; min-height: 560px; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA; flex: none">
+  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px">
+    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
+    <a href="#" aria-current="page" style="padding: 12px 22px; border-radius: 10px; background: #E6EBF2; color: #0B1220; text-decoration: none; font-size: 17px; font-weight: 600">Exploration</a>
+    <a href="interpretation.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Interprétation</a>
+    <a href="donnees.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Données et méthode</a>
+  </nav>
+  <div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+    <button type="button" onClick="{{ toggleCvd }}" aria-pressed="{{ cvd }}" style="display: flex; align-items: center; gap: 8px; border: 1px solid #CDD4DE; background: {{ cvdBg }}; color: {{ cvdFg }}; border-radius: 10px; padding: 11px 14px; font: inherit; font-weight: 500; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      Mode daltonisme
+    </button>
+    <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 0 12px; min-width: 220px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6577" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <label for="q" class="sr">Rechercher une commune</label>
+      <input id="q" type="search" placeholder="Rechercher une commune…" style="background: transparent; border: 0; color: #1A2230; font: inherit; padding: 11px 0; width: 100%; outline: none">
+    </div>
+  </div>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; overflow-y: auto">
+
+  <aside aria-label="Couches et filtres" style="flex: 0 0 250px; max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 16px 18px; border-right: 1px solid #E1E5EB; background: #F7F8FA; display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px">Couches</h2>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+      <section style="display: flex; flex-direction: column; gap: 5px">
+        <h3 style="margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">{{ g.title }}</h3>
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+          <label for="{{ it.id }}" style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #F1F3F6; cursor: pointer; min-height: 30px">
+            <input type="checkbox" id="{{ it.id }}" checked="{{ it.on }}" onChange="{{ it.toggle }}">
+            <span style="width: 12px; height: 12px; border-radius: 3px; background: {{ it.color }}; flex: none"></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25">
+              <span style="font-weight: 500; font-size: 13px">{{ it.label }}</span>
+              <span style="font-size: 11px; color: #5B6577">{{ it.src }}</span>
+            </span>
+          </label>
+        </sc-for>
+      </section>
+    </sc-for>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Pollution lumineuse</span>
+      <div role="group" aria-label="Moment de la nuit" style="display: flex; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 3px">
+        <button type="button" onClick="{{ setCoeur }}" aria-pressed="{{ isCoeur }}" style="flex: 1; border: 0; border-radius: 8px; padding: 9px 8px; font: inherit; font-size: 13px; cursor: pointer; background: {{ coeurBg }}; color: #1A2230">Cœur de nuit</button>
+        <button type="button" onClick="{{ setExtr }}" aria-pressed="{{ isExtr }}" style="flex: 1; border: 0; border-radius: 8px; padding: 9px 8px; font: inherit; font-size: 13px; cursor: pointer; background: {{ extrBg }}; color: #1A2230">Extrémités</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="sp" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Groupe d'espèces</label>
+      <select id="sp" onChange="{{ setSpecies }}" style="background: #FFFFFF; color: #1A2230; border: 1px solid #CDD4DE; border-radius: 10px; padding: 10px; font: inherit">
+        <option value="toutes">Toutes les espèces</option>
+        <option value="rhinolophes">Rhinolophes</option>
+        <option value="murins">Murins</option>
+        <option value="noctules">Noctules</option>
+        <option value="pipistrelles">Pipistrelles</option>
+      </select>
+      <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #3E4A5C; background: #F1F3F6; border-radius: 8px; padding: 10px">{{ speciesNote }}</p>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; max-height: 100%; box-sizing: border-box; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; flex: none">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; flex: 1 1 380px">Où les pressions nocturnes fragmentent-elles les territoires des chauves-souris ?</h1>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" onClick="{{ startTour }}" style="display: flex; align-items: center; gap: 8px; border: 1px solid #CDD4DE; background: transparent; color: #1A2230; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 500; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"></path></svg>
+        Visite guidée
+      </button>
+      <button type="button" onClick="{{ toggleConflict }}" aria-pressed="{{ conflict }}" style="display: flex; align-items: center; gap: 8px; border: 1px solid #B91C1C; background: {{ conflictBg }}; color: {{ conflictFg }}; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg>
+        Zones de conflit potentiel
+      </button>
+      </div>
+    </div>
+
+    <div style="position: relative; flex: 1; min-height: 160px; container-type: size; border-radius: 14px; overflow: hidden; border: 1px solid #E1E5EB; background: #EEF1F5">
+      <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100cqw, calc(100cqh * 1.6129)); aspect-ratio: 1000 / 620">
+      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte schématique du Languedoc-Roussillon avec les couches actives" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E8EBF0" stroke-width="1"></path></pattern>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="{{ c.natura }}" stroke-width="2"></line></pattern>
+          <radialGradient id="glow"><stop offset="0" stop-color="{{ c.lightCore }}" stop-opacity="0.8"></stop><stop offset="0.45" stop-color="{{ c.light }}" stop-opacity="0.4"></stop><stop offset="1" stop-color="{{ c.lightMid }}" stop-opacity="0"></stop></radialGradient>
+        </defs>
+        <rect width="1000" height="620" fill="#EEF1F5"></rect>
+        <path d="M120 180C200 90 380 70 520 110S800 90 880 200S930 420 820 500S560 590 400 560S150 520 110 400S60 260 120 180Z" fill="#FFFFFF" stroke="#AAB3C0" stroke-width="2"></path>
+        <path d="M120 180C200 90 380 70 520 110S800 90 880 200S930 420 820 500S560 590 400 560S150 520 110 400S60 260 120 180Z" fill="url(#grid)"></path>
+        <g opacity="{{ op.natura }}" fill="url(#hatch)" fill-opacity="0.6" stroke="{{ c.natura }}" stroke-width="1.5"><path d="M180 330L250 310L270 380L200 405Z"></path><path d="M560 190L630 180L645 240L575 250Z"></path><path d="M770 410L840 400L850 460L785 470Z"></path></g>
+        <g opacity="{{ op.pna }}" fill="none" stroke="{{ c.pna }}" stroke-width="2" stroke-dasharray="6 4"><ellipse cx="300" cy="260" rx="120" ry="70"></ellipse><ellipse cx="680" cy="330" rx="110" ry="80"></ellipse></g>
+        <g opacity="{{ op.obs }}" fill="{{ c.obs }}"><rect x="240" y="200" width="40" height="40" fill-opacity="0.35"></rect><rect x="280" y="200" width="40" height="40" fill-opacity="0.55"></rect><rect x="280" y="240" width="40" height="40" fill-opacity="0.25"></rect><rect x="400" y="160" width="40" height="40" fill-opacity="0.45"></rect><rect x="440" y="200" width="40" height="40" fill-opacity="0.3"></rect><rect x="600" y="280" width="40" height="40" fill-opacity="0.5"></rect><rect x="640" y="280" width="40" height="40" fill-opacity="0.35"></rect><rect x="640" y="320" width="40" height="40" fill-opacity="0.2"></rect><rect x="720" y="360" width="40" height="40" fill-opacity="0.4"></rect><rect x="360" y="400" width="40" height="40" fill-opacity="0.3"></rect><rect x="320" y="440" width="40" height="40" fill-opacity="0.5"></rect><rect x="520" y="440" width="40" height="40" fill-opacity="0.25"></rect><rect x="760" y="240" width="40" height="40" fill-opacity="0.3"></rect><rect x="200" y="320" width="40" height="40" fill-opacity="0.4"></rect><rect x="480" y="320" width="40" height="40" fill-opacity="0.2"></rect></g>
+        <g opacity="{{ op.tnoire }}" fill="none" stroke="{{ c.tnoire }}" stroke-width="12" stroke-linecap="round" stroke-opacity="0.45"><path d="M200 420C300 380 420 470 560 470"></path><path d="M520 140C560 220 600 260 620 330"></path></g>
+        <g opacity="{{ op.tvb }}" fill="none" stroke="{{ c.tvb }}" stroke-width="4" stroke-linecap="round"><path d="M150 300C260 280 330 330 430 300S600 260 700 330"></path><path d="M300 150C320 250 380 350 360 500"></path><path d="M640 160C660 260 720 300 820 420"></path><path d="M430 300C480 380 560 430 640 520"></path></g>
+        <g opacity="{{ op.routes }}" fill="none" stroke="{{ c.routes }}" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="30" stroke-opacity="0.16"><path d="M100 260L420 330L900 280"></path><path d="M420 330L520 560"></path><path d="M420 330L600 120"></path></g><g stroke-width="12" stroke-opacity="0.32"><path d="M100 260L420 330L900 280"></path><path d="M420 330L520 560"></path><path d="M420 330L600 120"></path></g></g>
+        <g opacity="{{ lightOp }}"><circle cx="430" cy="330" r="110" fill="url(#glow)"></circle><circle cx="720" cy="450" r="80" fill="url(#glow)"></circle><circle cx="260" cy="250" r="50" fill="url(#glow)"></circle><circle cx="600" cy="180" r="45" fill="url(#glow)"></circle><circle cx="820" cy="330" r="55" fill="url(#glow)"></circle><circle cx="520" cy="520" r="40" fill="url(#glow)"></circle></g>
+        <g opacity="{{ op.gites }}" fill="{{ c.gites }}" stroke="#FFFFFF" stroke-width="2"><rect x="-7" y="-7" width="14" height="14" transform="translate(300 280) rotate(45)"></rect><rect x="-7" y="-7" width="14" height="14" transform="translate(770 430) rotate(45)"></rect></g>
+        <g fill="none" stroke="#1A2230" stroke-width="2" stroke-linecap="round">
+          <path opacity="{{ tw.t0 }}" transform="translate(330 200)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t1 }}" transform="translate(360 190)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t2 }}" transform="translate(700 230)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t3 }}" transform="translate(740 250)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t4 }}" transform="translate(560 400)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t5 }}" transform="translate(590 420)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t6 }}" transform="translate(880 360)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t7 }}" transform="translate(860 390)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t8 }}" transform="translate(250 450)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t9 }}" transform="translate(280 470)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t10 }}" transform="translate(660 470)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+          <path opacity="{{ tw.t11 }}" transform="translate(480 200)" d="M0 0v14M0 0V-9M0 0l7 4M0 0l-7 4"></path>
+        </g>
+        <rect opacity="{{ popOp }}" x="400" y="160" width="40" height="40" fill="none" stroke="#0B1220" stroke-width="2.5"></rect>
+        <g opacity="{{ conflictOp }}">
+          <rect x="268" y="160" width="112" height="80" rx="10" fill="{{ c.conflict }}" fill-opacity="0.08" stroke="{{ c.conflict }}" stroke-width="2" stroke-dasharray="6 4"></rect>
+          <rect x="370" y="275" width="130" height="92" rx="10" fill="{{ c.conflict }}" fill-opacity="0.08" stroke="{{ c.conflict }}" stroke-width="2" stroke-dasharray="6 4"></rect>
+        </g>
+      </svg>
+      <sc-if value="{{ showPopup }}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; left: 45.2%; top: calc(29% - 29px); width: 206px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; line-height: 1.35; box-shadow: 0 8px 24px rgba(15,23,42,0.18)">
+          <span aria-hidden="true" style="position: absolute; left: -7px; top: 22px; width: 12px; height: 12px; background: #FFFFFF; border-left: 1px solid #CDD4DE; border-bottom: 1px solid #CDD4DE; transform: rotate(45deg)"></span>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <strong style="font-size: 13px; color: #1A2230">Maille</strong>
+            <button type="button" onClick="{{ closePopup }}" aria-label="Fermer" style="border: 0; background: transparent; color: #5B6577; font-size: 18px; cursor: pointer; width: 28px; height: 28px">×</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #5B6577">Présence</span>
+            <span style="color: #1A2230">[N] espèces, [N] sensibles à la lumière, [N] au bruit et [N] aux éoliennes</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #5B6577">Pressions dans la maille</span>
+            <div style="display: flex; justify-content: space-between"><span style="color: #3E4A5C">Zone éclairée</span><strong>[Oui / Non]</strong></div>
+            <div style="display: flex; justify-content: space-between"><span style="color: #3E4A5C">Éolienne &lt; [X] km</span><strong>[N]</strong></div>
+            <div style="display: flex; justify-content: space-between"><span style="color: #3E4A5C">Bruit nocturne &gt; [X] dB</span><strong>[Oui / Non]</strong></div>
+          </div>
+          <span style="background: #FEE2E2; color: #991B1B; border-radius: 6px; padding: 5px 7px; font-weight: 600">Conflit potentiel · [N] pressions</span>
+        </div>
+      </sc-if>
+      </div>
+      <sc-if value="{{ tour1 }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Visite guidée, étape 1 sur 4" style="position: absolute; left: 14px; top: 52px; width: 280px; z-index: 20; background: #FFFFFF; border: 1.5px solid #1E40AF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.18)">
+          <span aria-hidden="true" style="position: absolute; left: -7px; top: 26px; border-left: 1.5px solid #1E40AF; border-bottom: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 1 / 4</span>
+          <strong style="font-size: 15px">Choisissez les couches</strong>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Cochez à gauche les informations à superposer : présence des chauves-souris, pressions nocturnes, continuités. Filtrez aussi par groupe d'espèces.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
+            <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
+            <div style="display: flex; gap: 6px">
+              
+              <button type="button" onClick="{{ nextTour }}" style="border: 0; background: #1E40AF; color: #FFFFFF; border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tour2 }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Visite guidée, étape 2 sur 4" style="position: absolute; left: calc(50% - 140px); top: 30%; width: 280px; z-index: 20; background: #FFFFFF; border: 1.5px solid #1E40AF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.18)">
+          <span aria-hidden="true" style="position: absolute; left: calc(50% - 6px); top: -7px; border-left: 1.5px solid #1E40AF; border-top: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 2 / 4</span>
+          <strong style="font-size: 15px">Cliquez sur la carte</strong>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Une maille de 10 km indique les espèces présentes et les pressions qui s'y exercent. Une commune ouvre sa fiche dans le panneau de droite.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
+            <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
+            <div style="display: flex; gap: 6px">
+              <button type="button" onClick="{{ prevTour }}" style="border: 1px solid #CDD4DE; background: transparent; color: #1A2230; border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer">Précédent</button>
+              <button type="button" onClick="{{ nextTour }}" style="border: 0; background: #1E40AF; color: #FFFFFF; border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tour4 }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Visite guidée, étape 4 sur 4" style="position: absolute; right: 14px; top: 30%; width: 280px; z-index: 20; background: #FFFFFF; border: 1.5px solid #1E40AF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.18)">
+          <span aria-hidden="true" style="position: absolute; right: -7px; top: 26px; border-right: 1.5px solid #1E40AF; border-top: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 4 / 4</span>
+          <strong style="font-size: 15px">Lisez la fiche et les indicateurs</strong>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">La fiche résume espèces, pressions et continuités de la commune, et s'exporte en PDF. Sous la carte, les indicateurs passent du Languedoc-Roussillon à la commune.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
+            <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
+            <div style="display: flex; gap: 6px">
+              <button type="button" onClick="{{ prevTour }}" style="border: 1px solid #CDD4DE; background: transparent; color: #1A2230; border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer">Précédent</button>
+              <button type="button" onClick="{{ endTour }}" style="border: 0; background: #1E40AF; color: #FFFFFF; border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Terminer</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <div style="position: absolute; left: 12px; top: 12px; font-size: 11px; color: #5B6577; background: rgba(255,255,255,0.92); padding: 6px 8px; border-radius: 6px">Fond de carte</div>
+      <div style="position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px">
+        <button type="button" aria-label="Zoomer" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #CDD4DE; background: #FFFFFF; color: #1A2230; font-size: 20px; cursor: pointer">+</button>
+        <button type="button" aria-label="Dézoomer" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #CDD4DE; background: #FFFFFF; color: #1A2230; font-size: 20px; cursor: pointer">−</button>
+      </div>
+      <div style="position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: #3E4A5C; background: rgba(255,255,255,0.92); padding: 6px 10px; border-radius: 6px">
+        <span style="display: inline-block; width: 60px; height: 4px; background: #3E4A5C"></span> [échelle] km
+      </div>
+      <div style="position: absolute; right: 12px; bottom: 12px; width: 220px; display: flex; flex-direction: column; gap: 6px">
+      <sc-if value="{{ lightOn }}" hint-placeholder-val="{{ true }}">
+        <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Pollution lumineuse · radiance (nW/cm²/sr)</span>
+          <span style="height: 8px; border-radius: 99px; background: linear-gradient(90deg, #FFFFFF, {{ c.lightMid }}, {{ c.light }}, {{ c.lightCore }}); border: 1px solid #CDD4DE"></span>
+          <span style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>0</span><span>≥ 50</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noiseOn }}" hint-placeholder-val="{{ true }}">
+        <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Bruit nocturne · Lnight</span>
+          <span style="height: 8px; border-radius: 99px; background: linear-gradient(90deg, #F1F5F9, {{ c.routes }}); border: 1px solid #CDD4DE"></span>
+          <span style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>50 dB</span><span>70 dB et +</span></span>
+        </div>
+      </sc-if>
+      </div>
+    </div>
+
+    <section aria-label="Curseur temporel" style="position: relative; z-index: 5; flex: none; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+      <sc-if value="{{ tour3 }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Visite guidée, étape 3 sur 4" style="position: absolute; left: 70px; bottom: calc(100% + 14px); width: 280px; z-index: 20; background: #FFFFFF; border: 1.5px solid #1E40AF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.18)">
+          <span aria-hidden="true" style="position: absolute; left: 30px; bottom: -7px; border-right: 1.5px solid #1E40AF; border-bottom: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 3 / 4</span>
+          <strong style="font-size: 15px">Remontez le temps</strong>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Faites glisser le curseur de 2006 à 2025 : les éoliennes apparaissent à leur date de mise en service et les indicateurs se mettent à jour.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
+            <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
+            <div style="display: flex; gap: 6px">
+              <button type="button" onClick="{{ prevTour }}" style="border: 1px solid #CDD4DE; background: transparent; color: #1A2230; border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer">Précédent</button>
+              <button type="button" onClick="{{ nextTour }}" style="border: 0; background: #1E40AF; color: #FFFFFF; border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <button type="button" onClick="{{ step }}" aria-label="Avancer de 5 ans" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1E40AF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+      </button>
+      <div style="display: flex; flex-direction: column; flex: none">
+        <label for="yr" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Année</label>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">{{ year }}</span>
+      </div>
+      <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 2px">
+        <input id="yr" type="range" min="2006" max="2025" step="1" value="{{ year }}" onChange="{{ setYear }}" style="width: 100%">
+        <div style="position: relative; height: 14px; font-size: 11px; color: #5B6577"><sc-for list="{{ ticks }}" as="tk" hint-placeholder-count="5"><span style="position: absolute; left: {{ tk.left }}; transform: translateX({{ tk.tx }})">{{ tk.y }}</span></sc-for></div>
+      </div>
+    </section>
+
+    <section aria-label="Indicateurs" style="flex: none; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+        <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px">Indicateurs</h2>
+        </div>
+        <div role="group" aria-label="Échelle des indicateurs" style="display: flex; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 3px">
+          <button type="button" onClick="{{ setTerr }}" aria-pressed="{{ isTerr }}" style="border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; background: {{ terrBg }}; color: #1A2230">Languedoc-Roussillon</button>
+          <button type="button" onClick="{{ setComm }}" aria-pressed="{{ isComm }}" style="border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; background: {{ commBg }}; color: #1A2230">Commune sélectionnée</button>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+
+        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+          <h3 style="margin: 0; font-size: 14px">Éoliennes en service</h3>
+          <span style="font-size: 12px; color: #5B6577">{{ scopeLabel }} · [N] éoliennes en {{ year }}</span>
+          <svg viewBox="0 0 240 92" width="100%" height="74" preserveAspectRatio="none" role="img" aria-label="Courbe du nombre cumulé d'éoliennes de 2000 à 2025">
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
+            <polyline points="{{ linePts }}" fill="none" stroke="#1A2230" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+            <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>Source : PICTO</span><span>2025</span></div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+          <h3 style="margin: 0; font-size: 14px">Mailles exposées, par pression</h3>
+          <span style="font-size: 12px; color: #5B6577">{{ scopeLabel }} · {{ speciesLabel }} · {{ year }}</span>
+          <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 2px">
+            <sc-for list="{{ press }}" as="p" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 128px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 12px">
+                <span style="color: #3E4A5C">{{ p.label }}</span>
+                <span style="height: 10px; background: #FFFFFF; border-radius: 99px; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{ p.w }}; background: {{ p.color }}; border-radius: 99px"></span></span>
+                <span style="color: #5B6577; text-align: right">[%]</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+          <h3 style="margin: 0; font-size: 14px">Corridors éclairés</h3>
+          <span style="font-size: 12px; color: #5B6577">{{ scopeLabel }} · part de la longueur des corridors en zone éclairée</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+            <div style="display: grid; grid-template-columns: 118px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 12px; opacity: {{ extrOp }}">
+              <span style="color: #3E4A5C">Extrémités de nuit</span>
+              <span style="height: 12px; background: #F1F3F6; border-radius: 99px; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 46%; background: {{ c.light }}; border-radius: 99px"></span></span>
+              <span style="color: #5B6577; text-align: right">[%]</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 118px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 12px; opacity: {{ coeurOp }}">
+              <span style="color: #3E4A5C">Cœur de nuit</span>
+              <span style="height: 12px; background: #F1F3F6; border-radius: 99px; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 29%; background: {{ c.light }}; border-radius: 99px"></span></span>
+              <span style="color: #5B6577; text-align: right">[%]</span>
+            </div>
+          </div>
+          <span style="font-size: 11px; color: #5B6577">L'écart montre l'effet de l'extinction de l'éclairage public.</span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <aside aria-label="Fiche de la commune" style="flex: 0 1 300px; max-width: 320px; max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 12px 18px; border-left: 1px solid #E1E5EB; background: #F7F8FA; display: flex; flex-direction: column; gap: 10px">
+    <div>
+      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Commune sélectionnée</span>
+      <h2 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">[Nom de la commune]</h2>
+      <p style="margin: 2px 0 0; color: #5B6577; font-size: 12px">[Département] · [EPCI]</p>
+    </div>
+    <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h3 style="margin: 0; font-size: 13px; color: #5B3FB8; white-space: nowrap">Chauves-souris observées</h3>
+        <span style="font-size: 12px; color: #5B6577; white-space: nowrap">[N] esp.</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="color: #3E4A5C">Plan national d'actions</span><strong>[Oui / Non]</strong></div>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px">
+        <sc-for list="{{ spList }}" as="sp" hint-placeholder-count="4">
+          <li style="background: #F7F8FA; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 3px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+              <a href="interpretation.html" style="color: #1A2230; font-weight: 600; text-decoration: none">{{ sp.name }}</a>
+              <span title="Liste rouge France : {{ sp.lrLabel }}" style="font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: {{ sp.lrBg }}; color: #0B1220">{{ sp.lr }}</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px">
+              <sc-if value="{{ sp.light }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; padding: 2px 5px; border-radius: 99px; background: #FEF3C7; color: #92400E">Sensible à la lumière</span></sc-if>
+              <sc-if value="{{ sp.wind }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 2px 5px; border-radius: 99px; background: #E6EBF2; color: #1A2230">Exposée aux éoliennes</span></sc-if><sc-if value="{{ sp.noise }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 1px 5px; border-radius: 99px; border: 1px solid #475569; color: #475569">Sensible au bruit</span></sc-if>
+            </div>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+    <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
+      <h3 style="margin: 0; font-size: 13px; color: #B45309">Pressions nocturnes</h3>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Pollution lumineuse</span><strong style="text-align: right">[valeur]</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Bruit &gt; [X] dB</span><strong style="text-align: right">[N] % surface</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Éoliennes</span><strong style="text-align: right">[N]</strong></div>
+    </div>
+    <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
+      <h3 style="margin: 0; font-size: 13px; color: #15803D">Continuités et protection</h3>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Corridors en zone éclairée</span><strong style="text-align: right">[N] %</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Trame noire</span><strong style="text-align: right">[Oui / Non]</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Site Natura 2000</span><strong style="text-align: right">[nom du site]</strong></div>
+    </div>
+    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3E4A5C; border: 1px solid #CDD4DE; border-radius: 10px; padding: 8px 10px">Une superposition signale un <strong>conflit potentiel</strong>, pas un impact mesuré.</p>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" style="border: 0; border-radius: 10px; padding: 10px; background: #1E40AF; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Exporter la fiche (PDF)</button>
+      <button type="button" style="border: 1px solid #CDD4DE; border-radius: 10px; padding: 10px; background: transparent; color: #1A2230; font: inherit; font-weight: 500; cursor: pointer">Comparer avec une autre commune</button>
+    </div>
+  </aside>
+</div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      layers: { pna: true, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: true, tnoire: true, natura: true },
+      year: 2025, mode: 'coeur', species: 'toutes', conflict: true, scope: 'territoire', popup: true, tour: 0, cvd: false
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = s.layers;
+    const PAL = {
+      normal: { pna: '#6D28D9', obs: '#A78BFA', gites: '#111827', light: '#F59E0B', lightMid: '#FDE68A', lightCore: '#B91C1C', wind: '#1F2937', routes: '#64748B', routeDash: 'none', tvb: '#15803D', tnoire: '#1E3A8A', natura: '#65A30D', conflict: '#DC2626', multi: '#B91C1C', n1: '#E5E7EB', n2: '#FDE68A', n3: '#F59E0B', n4: '#B91C1C' },
+      cvd: { pna: '#CC79A7', obs: '#CC79A7', gites: '#882255', light: '#E69F00', lightMid: '#F0E442', lightCore: '#D55E00', wind: '#000000', routes: '#8A8A8A', routeDash: '9 5', tvb: '#009E73', tnoire: '#0072B2', natura: '#56B4E9', conflict: '#D55E00', multi: '#D55E00', n1: '#E5E7EB', n2: '#F0E442', n3: '#E69F00', n4: '#D55E00' }
+    };
+    const C = s.cvd ? PAL.cvd : PAL.normal;
+    const defs = [
+      { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO', C.pna], ['obs', 'Observations', 'GBIF', C.obs], ['gites', 'Gîtes', 'GCLR', C.gites]] },
+      { title: 'Pressions nocturnes', items: [['lumiere', 'Pollution lumineuse', 'PICTO', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO', C.wind], ['routes', 'Bruit nocturne', 'PICTO', C.routes]] },
+      { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'PICTO', C.tnoire]] },
+      { title: 'Contexte', items: [['natura', 'Sites Natura 2000', 'PICTO', C.natura]] }
+    ];
+    const toggle = (k) => () => this.setState({ layers: Object.assign({}, this.state.layers, { [k]: !this.state.layers[k] }) });
+    const groups = defs.map((g) => ({
+      title: g.title,
+      items: g.items.map(([k, label, src, color]) => {
+        return { id: 'l-' + k, label, src, color, on: !!L[k], toggle: toggle(k) };
+      })
+    }));
+    const op = {};
+    Object.keys(L).forEach((k) => { op[k] = L[k] ? 1 : 0; });
+    const Y = [2007, 2009, 2006, 2011, 2013, 2016, 2019, 2022, 2010, 2018, 2024, 2021];
+    const tw = {};
+    Y.forEach((y, i) => { tw['t' + i] = L.eoliennes && y <= s.year ? 1 : 0; });
+    const builtShare = Y.filter((y) => y <= s.year).length / Y.length;
+    const px = (y) => 10 + (y - 2006) * (220 / 19);
+    const pts = [];
+    for (let y = 2006; y <= 2025; y++) {
+      const c = Y.filter((v) => v <= y).length;
+      pts.push(px(y).toFixed(1) + ',' + (80 - c / Y.length * 70).toFixed(1));
+    }
+    const press = [
+      { label: 'Éoliennes (< [X] km)', w: Math.round(builtShare * 55) + '%', color: C.wind },
+      { label: 'Pollution lumineuse', w: s.mode === 'coeur' ? '38%' : '52%', color: C.light },
+      { label: 'Bruit (> [X] dB)', w: '30%', color: C.routes },
+      { label: 'Au moins 2 pressions', w: Math.round(10 + builtShare * 14) + '%', color: C.multi }
+    ];
+    const notes = {
+      toutes: 'Choisissez un groupe pour adapter la lecture des pressions.',
+      rhinolophes: 'Lucifuges : ils évitent les zones éclairées. Très sensibles à la pollution lumineuse.',
+      murins: 'Majoritairement lucifuges ; certaines espèces glaneuses sont aussi sensibles au bruit routier.',
+      noctules: 'Vol en altitude : fortement exposées aux collisions avec les éoliennes.',
+      pipistrelles: 'Opportunistes : chassent autour des lampadaires, mais restent exposées aux éoliennes.'
+    };
+    const spLabels = { toutes: 'Toutes les espèces', rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules', pipistrelles: 'Pipistrelles' };
+    const SP = [
+      { name: 'Grand rhinolophe', lr: 'LC', lrLabel: 'Préoccupation mineure', lrBg: '#60C659', g: 'rhinolophes', light: true, wind: false },
+      { name: 'Grand murin', lr: 'LC', lrLabel: 'Préoccupation mineure', lrBg: '#60C659', g: 'murins', light: true, wind: false, noise: true },
+      { name: 'Murin de Capaccini', lr: 'NT', lrLabel: 'Quasi menacée', lrBg: '#CCE226', g: 'murins', light: true, wind: false },
+      { name: 'Noctule de Leisler', lr: 'NT', lrLabel: 'Quasi menacée', lrBg: '#CCE226', g: 'noctules', light: false, wind: true },
+      { name: 'Pipistrelle commune', lr: 'NT', lrLabel: 'Quasi menacée', lrBg: '#CCE226', g: 'pipistrelles', light: false, wind: true }
+    ];
+    const comm = s.scope === 'commune';
+    const showPopup = !!(L.obs && s.popup && !s.tour);
+    return {
+      groups, op, tw, press,
+      extrOp: s.mode === 'coeur' ? 0.5 : 1, coeurOp: s.mode === 'coeur' ? 1 : 0.5,
+      c: C, cvd: !!s.cvd,
+      cvdBg: s.cvd ? '#0B1220' : 'transparent', cvdFg: s.cvd ? '#FFFFFF' : '#1A2230',
+      toggleCvd: () => this.setState({ cvd: !this.state.cvd }),
+      tour1: s.tour === 1, tour2: s.tour === 2, tour3: s.tour === 3, tour4: s.tour === 4,
+      startTour: () => this.setState({ tour: 1 }),
+      nextTour: () => this.setState({ tour: Math.min(4, this.state.tour + 1) }),
+      prevTour: () => this.setState({ tour: Math.max(1, this.state.tour - 1) }),
+      endTour: () => this.setState({ tour: 0 }),
+      lightOn: !!L.lumiere, noiseOn: !!L.routes,
+      ticks: [2006, 2010, 2015, 2020, 2025].map((y, i, a) => ({ y, left: ((y - 2006) / 19 * 100) + '%', tx: i === 0 ? '0' : (i === a.length - 1 ? '-100%' : '-50%') })),
+      spList: s.species === 'toutes' ? SP : SP.filter((x) => x.g === s.species),
+      showPopup, popOp: showPopup ? 1 : 0,
+      closePopup: () => this.setState({ popup: false }),
+      linePts: pts.join(' '), markX: px(s.year),
+      speciesLabel: spLabels[s.species],
+      modeLabel: s.mode === 'coeur' ? 'Cœur de nuit' : 'Extrémités de nuit',
+      scopeLabel: comm ? '[Nom de la commune]' : 'Languedoc-Roussillon',
+      isTerr: !comm, isComm: comm,
+      terrBg: comm ? 'transparent' : '#DDE3EC',
+      commBg: comm ? '#DDE3EC' : 'transparent',
+      setTerr: () => this.setState({ scope: 'territoire' }),
+      setComm: () => this.setState({ scope: 'commune' }),
+      lightOp: L.lumiere ? (s.mode === 'coeur' ? 0.7 : 1) : 0,
+      isCoeur: s.mode === 'coeur', isExtr: s.mode !== 'coeur',
+      coeurBg: s.mode === 'coeur' ? '#DDE3EC' : 'transparent',
+      extrBg: s.mode !== 'coeur' ? '#DDE3EC' : 'transparent',
+      setCoeur: () => this.setState({ mode: 'coeur' }),
+      setExtr: () => this.setState({ mode: 'extr' }),
+      speciesNote: notes[s.species],
+      setSpecies: (e) => this.setState({ species: e.target.value }),
+      conflict: s.conflict, conflictOp: s.conflict ? 1 : 0,
+      conflictBg: s.conflict ? '#B91C1C' : 'transparent',
+      conflictFg: s.conflict ? '#FFFFFF' : '#B91C1C',
+      toggleConflict: () => this.setState({ conflict: !this.state.conflict }),
+      year: s.year,
+      setYear: (e) => this.setState({ year: +e.target.value }),
+      step: () => this.setState({ year: this.state.year >= 2025 ? 2006 : Math.min(2025, this.state.year + 5) })
+    };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>

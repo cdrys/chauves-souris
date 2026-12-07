@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données et méthode – Nuits fragmentées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E40AF}a:hover{color:#1E3A8A}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical-align:top}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA">
+  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px">
+    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
+    <a href="exploration.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Exploration</a>
+    <a href="interpretation.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Interprétation</a>
+    <a href="#" aria-current="page" style="padding: 12px 22px; border-radius: 10px; background: #E6EBF2; color: #0B1220; text-decoration: none; font-size: 17px; font-weight: 600">Données et méthode</a>
+  </nav>
+</header>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Données et méthode</h1>
+    <p style="margin: 0; color: #3E4A5C; font-size: 16px; line-height: 1.6; max-width: 760px">Les sources mobilisées, leurs traitements et leurs limites, pour lire la carte en connaissance de cause.</p>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Sources</h2>
+    <div style="overflow-x: auto; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
+      <table style="width: 100%; border-collapse: collapse; min-width: 860px">
+        <thead><tr style="color: #5B6577; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px"><th>Thème</th><th>Donnée</th><th>Producteur</th><th>Limites</th><th>Accès</th></tr></thead>
+        <tbody>
+          <tr><td style="color: #5B21B6; font-weight: 600">Chauves-souris</td><td>Fiches espèces</td><td>INPN, biodiv-occitanie</td><td style="color: #3E4A5C">Droits des photos à vérifier</td><td><a href="https://inpn.mnhn.fr">INPN ↗</a></td></tr>
+          <tr><td></td><td>Observations (regroupées par maille)</td><td>GBIF</td><td style="color: #3E4A5C">Précision de localisation variable, biais d'observation</td><td><a href="https://www.gbif.org">GBIF ↗</a></td></tr>
+          <tr><td></td><td>Gîtes (centroïdes)</td><td>GCLR</td><td style="color: #3E4A5C">Localisation volontairement imprécise</td><td style="color: #3E4A5C">Sur demande</td></tr>
+          <tr><td></td><td>Plan national d'actions (PNA)</td><td>PICTO</td><td style="color: #3E4A5C">Contenu exact à confirmer</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td style="color: #B45309; font-weight: 600">Pressions</td><td>Pollution lumineuse</td><td>PICTO</td><td style="color: #3E4A5C">Une seule date (image satellite)</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td></td><td>Parcs éoliens</td><td>PICTO</td><td style="color: #3E4A5C">Mortalité réelle non disponible</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td></td><td>Bruit nocturne (Lnight)</td><td>PICTO (cartes de bruit stratégiques)</td><td style="color: #3E4A5C">Grands axes et agglomérations de plus de 100 000 hab. seulement ; une seule échéance</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td style="color: #15803D; font-weight: 600">Continuités</td><td>Réservoirs et corridors</td><td>SRCE Languedoc-Roussillon</td><td style="color: #3E4A5C">Données de 2014, non spécifiques aux chauves-souris</td><td><a href="https://www.data.gouv.fr">data.gouv.fr ↗</a></td></tr>
+          <tr><td></td><td>Trame noire</td><td>PICTO</td><td style="color: #3E4A5C">Modélisation au 1/100 000</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td style="color: #4D7C0F; font-weight: 600">Contexte</td><td>Sites Natura 2000</td><td>PICTO</td><td style="color: #3E4A5C">—</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
+          <tr><td style="color: #5B6577; font-weight: 600">Fond</td><td>Limites communales</td><td>IGN, Admin Express</td><td style="color: #3E4A5C">—</td><td><a href="https://geoservices.ign.fr">IGN ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Télécharger les indicateurs</h2>
+      <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les indicateurs calculés par l'application, agrégés par commune : part de surface bruyante, part des corridors en zone éclairée, nombre d'espèces et d'éoliennes. Les couches sources se téléchargent auprès de leurs producteurs (colonne « Accès »).</p>
+      <span style="font-size: 12px; color: #3E4A5C">Licence : [à préciser] · À citer : [nom du projet], [année]</span>
+    </div>
+    <a href="#" style="padding: 13px 18px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; font-weight: 600; text-decoration: none; flex: none">Indicateurs par commune (CSV)</a>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Traitements</h2>
+      <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+        <li>Agrégation des indicateurs par commune pour la fiche communale</li>
+        <li>Croisement présence × pressions × corridors pour signaler les conflits potentiels</li>
+        <li>Découpage temporel : dates de mise en service des éoliennes, périodes d'observation</li>
+        <li>[Autres traitements à préciser]</li>
+      </ul>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #1E40AF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Précautions de lecture</h2>
+      <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+        <li>Une superposition indique un conflit potentiel, pas un impact mesuré</li>
+        <li>L'absence d'observation ne signifie pas l'absence d'espèce</li>
+        <li>Les observations sont agrégées à la maille de 10 km, sans localisation précise</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Projet UE Webmapping — M2 OTG, Université de Strasbourg · [Noms du binôme] · 2026</footer>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>

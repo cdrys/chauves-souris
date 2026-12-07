@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interprétation – Nuits fragmentées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E40AF}a:hover{color:#1E3A8A}
+tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA">
+  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px">
+    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
+    <a href="exploration.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Exploration</a>
+    <a href="#" aria-current="page" style="padding: 12px 22px; border-radius: 10px; background: #E6EBF2; color: #0B1220; text-decoration: none; font-size: 17px; font-weight: 600">Interprétation</a>
+    <a href="donnees.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Données et méthode</a>
+  </nav>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Interprétation</h1>
+    <p style="margin: 0; color: #3E4A5C; max-width: 720px; line-height: 1.55">Comment lire la carte et les indicateurs, et pourquoi chaque espèce ne réagit pas de la même façon aux pressions nocturnes.</p>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Clés de lecture</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 16px">Un conflit potentiel n'est pas un impact mesuré</h3>
+        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Une zone signalée croise une présence de chauves-souris et une ou plusieurs pressions. Elle indique où regarder de plus près, pas un effet démontré sur les populations.</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 16px">Lire une maille</h3>
+        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les observations (GBIF) sont regroupées par maille de 10 km : cela lisse les imprécisions de localisation et protège les espèces sensibles. L'absence d'observation ne signifie pas l'absence d'espèce : elle peut refléter un manque de prospection.</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 16px">Cœur de nuit ou extrémités</h3>
+        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">En extrémités de nuit, l'éclairage public est généralement allumé ; en cœur de nuit, les communes qui éteignent apparaissent plus sombres. L'écart montre l'effet de l'extinction.</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 16px">Lire les indicateurs</h3>
+        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Seule la pression éolienne a un historique (dates de mise en service) : c'est elle qui évolue avec le curseur. Lumière et bruit sont connus à une seule date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Sensibilité des groupes aux pressions</h2>
+    <div style="overflow-x: auto; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
+      <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+        <thead><tr style="color: #5B6577; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px"><th style="text-align: left; padding: 12px 16px">Groupe</th><th style="text-align: left; padding: 12px 16px">Pollution lumineuse</th><th style="text-align: left; padding: 12px 16px">Éoliennes</th><th style="text-align: left; padding: 12px 16px">Bruit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight: 600">Rhinolophes</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Modérée</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Murins</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Noctules</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Pipistrelles</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Attirées</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #5B6577">Synthèse indicative, à confirmer avec le PNA Chiroptères et la bibliographie (Schaub et al. 2008 et Siemers &amp; Schaub 2011 pour le bruit). « Attirées » : chassent autour des lampadaires, ce qui les expose à d'autres risques.</p>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Fiches espèces</h2>
+    <div role="group" aria-label="Filtrer par groupe" style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="border: 1px solid #CDD4DE; border-radius: 99px; padding: 9px 14px; font: inherit; font-size: 13px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <ul aria-label="Liste des espèces" style="list-style: none; margin: 0; padding: 0; flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ list }}" as="sp" hint-placeholder-count="5">
+        <li>
+          <button type="button" onClick="{{ sp.pick }}" aria-pressed="{{ sp.on }}" style="width: 100%; text-align: left; border: 1px solid {{ sp.border }}; border-radius: 12px; background: #FFFFFF; color: #1A2230; padding: 12px 14px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px">
+            <strong style="font-size: 15px">{{ sp.name }}</strong>
+            <span style="font-size: 12px; color: #5B6577; font-style: italic">{{ sp.latin }}</span>
+            <span style="font-size: 12px; color: #3E4A5C">{{ sp.groupLabel }}</span>
+          </button>
+        </li>
+      </sc-for>
+      <li style="font-size: 12px; color: #5B6577; padding: 6px 4px">[Autres espèces présentes à ajouter]</li>
+    </ul>
+
+    <article style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px">
+        <div style="flex: 0 0 240px; height: 170px; border-radius: 12px; background: #FFFFFF; border: 1px dashed #CDD4DE; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px; text-align: center; padding: 12px; box-sizing: border-box">[Photo de l'espèce — droits à vérifier]</div>
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #5B21B6; font-weight: 600">{{ cur.groupLabel }}</span>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{ cur.name }}</h2>
+          <span style="color: #5B6577; font-style: italic">{{ cur.latin }}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+            <sc-if value="{{ cur.light }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 4px 10px; border-radius: 99px; background: #FEF3C7; color: #92400E">Sensible à la lumière</span></sc-if>
+            <sc-if value="{{ cur.wind }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; padding: 4px 10px; border-radius: 99px; background: #E6EBF2; color: #1A2230">Exposée aux éoliennes</span></sc-if><sc-if value="{{ cur.noise }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid #475569; color: #475569">Sensible au bruit</span></sc-if>
+          </div>
+          <p style="margin: 4px 0 0; color: #3E4A5C; line-height: 1.55">{{ cur.note }}</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Liste rouge nationale</span><strong>{{ cur.lrText }}</strong></div>
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Liste rouge régionale</span><strong>[statut]</strong></div>
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Directive Habitats</span><strong>[annexe]</strong></div>
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Espèce prioritaire du PNA</span><strong>[Oui / Non]</strong></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 15px">Écologie</h3>
+          <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+            <li>Gîtes d'été : [à compléter]</li>
+            <li>Gîtes d'hiver : [à compléter]</li>
+            <li>Terrains de chasse : [à compléter]</li>
+          </ul>
+        </div>
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 15px">Répartition en Languedoc-Roussillon</h3>
+          <div style="height: 150px; border-radius: 10px; background: #FFFFFF; border: 1px dashed #CDD4DE; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px">[Mini-carte des mailles de présence]</div>
+          <span style="font-size: 12px; color: #5B6577">[N] mailles avec observation · Source : GBIF</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E1E5EB; padding-top: 16px">
+        <a href="exploration.html" style="padding: 12px 16px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; font-weight: 600; text-decoration: none">Afficher l'espèce sur la carte</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 10px; border: 1px solid #CDD4DE; color: #1A2230; text-decoration: none">Fiche complète sur l'INPN</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Sources : INPN, biodiv-occitanie, GBIF · Projet UE Webmapping — M2 OTG, Université de Strasbourg</footer>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { group: 'toutes', sel: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const GL = { rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules', pipistrelles: 'Pipistrelles' };
+    const SP = [
+      { name: 'Grand rhinolophe', lrText: 'LC · Préoccupation mineure', latin: 'Rhinolophus ferrumequinum', g: 'rhinolophes', light: true, wind: false, note: 'Espèce lucifuge : elle évite les secteurs éclairés et suit les haies et lisières pour se déplacer.' },
+      { name: 'Grand murin', lrText: 'LC · Préoccupation mineure', latin: 'Myotis myotis', g: 'murins', light: true, wind: false, noise: true, note: 'Glaneur : il repère au sol les insectes au bruit de leurs pas. Le bruit du trafic masque ces sons et l\u2019éclairage le fait fuir : il cumule deux pressions.' },
+      { name: 'Murin de Capaccini', lrText: 'NT · Quasi menacée', latin: 'Myotis capaccinii', g: 'murins', light: true, wind: false, note: 'Chasse au-dessus de l’eau : liée aux cours d’eau et sensible à l’éclairage des berges.' },
+      { name: 'Noctule de Leisler', lrText: 'NT · Quasi menacée', latin: 'Nyctalus leisleri', g: 'noctules', light: false, wind: true, note: 'Vol rapide en altitude : parmi les espèces les plus exposées aux collisions avec les éoliennes.' },
+      { name: 'Pipistrelle commune', lrText: 'NT · Quasi menacée', latin: 'Pipistrellus pipistrellus', g: 'pipistrelles', light: false, wind: true, note: 'Opportuniste, elle chasse autour des lampadaires, mais reste très exposée aux éoliennes.' }
+    ];
+    const idx = SP.map((x, i) => i).filter((i) => s.group === 'toutes' || SP[i].g === s.group);
+    const sel = idx.indexOf(s.sel) >= 0 ? s.sel : idx[0];
+    const chips = [['toutes', 'Toutes'], ['rhinolophes', 'Rhinolophes'], ['murins', 'Murins'], ['noctules', 'Noctules'], ['pipistrelles', 'Pipistrelles']].map(([k, label]) => ({
+      label, on: s.group === k, bg: s.group === k ? '#1E40AF' : 'transparent', fg: s.group === k ? '#FFFFFF' : '#1A2230',
+      pick: () => this.setState({ group: k })
+    }));
+    const list = idx.map((i) => Object.assign({}, SP[i], {
+      groupLabel: GL[SP[i].g], on: i === sel, border: i === sel ? '#1E40AF' : '#E1E5EB',
+      pick: () => this.setState({ sel: i })
+    }));
+    const cur = Object.assign({}, SP[sel], { groupLabel: GL[SP[sel].g] });
+    return { chips, list, cur };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>
