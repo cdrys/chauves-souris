@@ -31,8 +31,14 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
   .ex-main{max-height:none !important;overflow:visible !important}
   .ex-map{flex:none !important;height:65vh;min-height:360px !important}
 }
-@media (max-height: 760px) and (min-width: 901px){
-  .ex-map{min-height:340px !important}
+@media (max-height: 880px) and (min-width: 901px){
+  .ex-ind svg{height:46px !important}
+  .ex-ind h3 + span, .ex-note{display:none !important}
+  .ex-ind > div > div{padding-top:7px !important;padding-bottom:7px !important}
+  .ex-main{padding-top:8px !important;padding-bottom:8px !important;gap:8px !important}
+}
+@media (max-height: 720px) and (min-width: 901px){
+  .ex-ind > div:last-child svg{display:none !important}
 }
 </style>
 </head>
@@ -114,7 +120,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       </div>
     </div>
 
-    <div class="ex-map" style="position: relative; flex: 1 0 auto; min-height: 380px; container-type: size; border-radius: 14px; overflow: hidden; border: 1px solid #E1E5EB; background: #EEF1F5">
+    <div class="ex-map" style="position: relative; flex: 1 1 auto; min-height: 240px; container-type: size; border-radius: 14px; overflow: hidden; border: 1px solid #E1E5EB; background: #EEF1F5">
       <div id="map-slot" style="position: absolute; inset: 0; z-index: 0"></div>
       <sc-if value="{{ dataErr }}" hint-placeholder-val="{{ false }}">
         <div role="alert" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 360px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(15,23,42,0.15)"><strong>Données non chargées.</strong> {{ dataErrMsg }}</div>
@@ -216,7 +222,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       </div>
     </section>
 
-    <section aria-label="Indicateurs" style="flex: none; display: flex; flex-direction: column; gap: 8px">
+    <section class="ex-ind" aria-label="Indicateurs" style="flex: none; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
         <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
           <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px">Indicateurs</h2>
@@ -264,7 +270,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
             <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
           </svg>
           <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><strong style="color: #1A2230">{{ corTxt }}</strong><span>2025</span></div>
-          <span style="font-size: 11px; color: #5B6577">Mesure vers 1 h 30 (cœur de nuit), disponible depuis 2012.</span>
+          <span class="ex-note" style="font-size: 11px; color: #5B6577">Mesure vers 1 h 30 (cœur de nuit), disponible depuis 2012.</span>
         </div>
 
       </div>
@@ -280,14 +286,16 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
     <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <h3 style="margin: 0; font-size: 13px; color: #5B3FB8; white-space: nowrap">Chauves-souris observées</h3>
-        <span style="font-size: 12px; color: #5B6577; white-space: nowrap">[N] esp.</span>
+        <span style="font-size: 12px; color: #5B6577; white-space: nowrap">{{ nEsp }}</span>
       </div>
       <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="color: #3E4A5C">Plan national d'actions</span><strong>{{ fc.pna }}</strong></div>
+      <sc-if value="{{ spInvite }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 12px; color: #5B6577">Les espèces observées autour de la commune s'affichent ici.</p></sc-if>
+      <sc-if value="{{ spVide }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 12px; color: #5B6577">Aucune observation dans les mailles qui touchent cette commune (ce qui peut refléter un manque de prospection).</p></sc-if>
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px">
         <sc-for list="{{ spList }}" as="sp" hint-placeholder-count="4">
           <li style="background: #F7F8FA; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 3px">
             <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
-              <a href="interpretation.html" style="color: #1A2230; font-weight: 600; text-decoration: none">{{ sp.name }}</a>
+              <a href="interpretation.html" title="{{ sp.sci }}" style="color: #1A2230; font-weight: 600; text-decoration: none">{{ sp.name }}</a>
               <span title="Liste rouge France : {{ sp.lrLabel }}" style="font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: {{ sp.lrBg }}; color: #0B1220">{{ sp.lr }}</span>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 4px">
@@ -371,10 +379,11 @@ class Component extends DCLogic {
     try {
       const rep = await Promise.all(noms.map((n) => fetch('data/' + n).then((r) => { if (!r.ok) throw new Error(n + ' introuvable (' + r.status + ')'); return r.json(); })));
       const [man, dep, com, nat, cor, eol, mai] = rep;
+      const esp = await fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
       this.forceUpdate();
@@ -545,6 +554,15 @@ class Component extends DCLogic {
       { name: 'Pipistrelle commune', lr: 'NT', lrLabel: 'Quasi menacée', lrBg: '#CCE226', g: 'pipistrelles', light: false, wind: true }
     ];
     const comm = s.scope === 'commune';
+    // Espèces observées dans les mailles qui touchent la commune choisie
+    const LRC = { CR: ['#D81E05', 'En danger critique'], EN: ['#FC7F3F', 'En danger'], VU: ['#F9E814', 'Vulnérable'], NT: ['#CCE226', 'Quasi menacée'],
+      LC: ['#60C659', 'Préoccupation mineure'], DD: ['#D1D1C6', 'Données insuffisantes'], NE: ['#FFFFFF', 'Non évaluée'] };
+    const E = this.data && this.data.esp;
+    const ordreLR = { CR: 0, EN: 1, VU: 2, NT: 3, LC: 4, DD: 5, NE: 6 };
+    const spCom = (E && s.commune ? (E.communes[s.commune.c_insee] || []) : []).map((i) => {
+      const e = E.especes[i], lr = e.lr || 'NE';
+      return { name: e.fr, sci: e.sci, lr, lrLabel: (LRC[lr] || LRC.NE)[1], lrBg: (LRC[lr] || LRC.NE)[0], g: e.groupe, light: e.lumiere, wind: e.eolien, noise: e.bruit };
+    }).sort((a, b) => (ordreLR[a.lr] - ordreLR[b.lr]) || a.name.localeCompare(b.name, 'fr'));
     const showPopup = !!(L.obs && s.popup && !s.tour);
     return {
       groups, op, press, fc, lumLeg, bruitLeg,
@@ -565,7 +583,8 @@ class Component extends DCLogic {
       endTour: () => this.setState({ tour: 0 }),
       lightOn: !!L.lumiere, noiseOn: !!L.routes,
       ticks: [2006, 2010, 2015, 2020, 2025].map((y, i, a) => ({ y, left: ((y - 2006) / 19 * 100) + '%', tx: i === 0 ? '0' : (i === a.length - 1 ? '-100%' : '-50%') })),
-      spList: s.species === 'toutes' ? SP : SP.filter((x) => x.g === s.species),
+      spList: spCom.filter((x) => s.species === 'toutes' || x.g === s.species),
+      nEsp: s.commune ? spCom.length + ' esp.' : '', spVide: !!(s.commune && spCom.length === 0), spInvite: !s.commune,
       closePopup: () => this.setState({ popup: false }),
       linePts: pts.join(' '), markX: px(s.year),
       speciesLabel: spLabels[s.species],
