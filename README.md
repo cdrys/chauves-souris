@@ -43,3 +43,21 @@ GBIF (observations), GCLR (gîtes), PICTO-Occitanie (Plan national d'actions, po
 ## Outils
 
 Maquette conçue avec l'aide d'un outil d'IA (Claude, Anthropic), puis relue et ajustée par les auteurs.
+
+
+## Données de la carte (dossier `data`)
+
+La carte de la page Exploration lit ses données dans un dossier `data/` placé à la racine du dépôt,
+à côté des fichiers `.html`. Ce dossier se remplit avec le contenu de `donnees_propres/site_data/`
+produit par la cellule 15 du notebook de nettoyage :
+
+- `manifeste.json` : limites des images, légendes et séries des graphiques ;
+- `departements.geojson`, `communes.geojson`, `natura2000.geojson`, `corridors.geojson`,
+  `parcs_eoliens.geojson`, `mailles.geojson` ;
+- `lumiere_<année>_normal.png` et `lumiere_<année>_cvd.png` (2012–2025), `bruit_lnight.png`.
+
+La carte ne fonctionne qu'en ligne (GitHub Pages) ou via un petit serveur local
+(`python3 -m http.server` dans le dossier du site, puis http://localhost:8000) :
+un fichier ouvert directement depuis l'ordinateur ne peut pas lire le dossier `data`.
+
+Fond de carte : © OpenStreetMap, © CARTO. Bibliothèque de carte : Leaflet 1.9.4.

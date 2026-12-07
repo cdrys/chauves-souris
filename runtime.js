@@ -4,7 +4,8 @@
  * (<script type="text/x-dc" id="dc-logic">, une classe Component).
  * Ce script affiche le modèle, remplit les {{ valeurs }}, répète les <sc-for>,
  * affiche ou masque les <sc-if>, branche les événements (onClick, onChange)
- * et réaffiche la page à chaque changement d'état.
+ * et réaffiche la page à chaque changement d'état. Si la logique définit
+ * afterRender(), elle est appelée après chaque affichage (utilisé pour la carte).
  */
 (function () {
   'use strict';
@@ -110,6 +111,8 @@
     app.replaceChildren(frag);
     Object.entries(kept).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
     if (focusId) { const el = document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
+    // Laisse la page faire son travail après l'affichage (ex. replacer la carte Leaflet)
+    if (typeof comp.afterRender === 'function') comp.afterRender();
   }
 
   let queued = false;
