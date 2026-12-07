@@ -1,1475 +1,1475 @@
-﻿c_insee,nom,dep,enjeu_pna,parcs_eoliens,natura2000,pct_bruit_Ln50,radiance_moy,pct_eclaire,pct_corridors_eclaires
-11001,Aigues-Vives,11,Modéré,0,,0.0,0.439,17.1,0.0
-11002,Airoux,11,Modéré,0,,0.0,0.0,0.0,
-11003,Ajac,11,Fort,0,,0.0,0.181,0.0,
-11004,Alaigne,11,Fort,0,,0.0,0.108,3.6,
-11005,Alairac,11,Fort,0,Massif de la Malepère,0.0,0.054,0.0,
-11006,Albas,11,Modéré,0,,0.0,0.0,0.0,
-11007,Albières,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.005,0.0,
-11008,Alet-les-Bains,11,Fort,0,,3.73,0.16,7.3,5.6
-11009,Alzonne,11,Modéré,0,Vallée du Lampy,3.42,0.391,14.9,17.9
-11010,Antugnac,11,Fort,0,,0.0,0.121,2.6,0.0
-11011,Aragon,11,Fort,0,,0.0,0.061,2.4,
-11012,Argeliers,11,Fort,0,,0.0,1.153,34.8,21.1
-11013,Argens-Minervois,11,Fort,0,,0.0,0.0,0.0,0.0
-11014,Armissan,11,Fort,0,Massif de la Clape,0.0,1.587,69.4,77.3
-11015,Arques,11,Fort,0,,0.0,0.159,5.3,
-11016,Arquettes-en-Val,11,Fort,0,,0.0,0.079,0.0,
-11017,Artigues,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.139,0.0,
-11018,Arzens,11,Fort,0,Massif de la Malepère,3.14,0.414,10.3,
-11019,Aunat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,
-11020,Auriac,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11021,Axat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.2,0.0,
-11022,Azille,11,Fort,0,,0.0,0.07,0.0,0.0
-11023,Badens,11,Modéré,0,,0.0,0.22,0.0,
-11024,Bages,11,Fort,0,Complexe lagunaire de Bages-Sigean,4.08,0.842,24.1,10.0
-11025,Bagnoles,11,Fort,0,,0.57,0.546,17.4,
-11026,Baraigne,11,Modéré,0,,0.0,0.03,0.0,
-11027,Barbaira,11,Modéré,0,,5.04,0.796,28.6,50.0
-11028,Belcaire,11,Modéré,0,,0.0,0.0,0.0,
-11029,Belcastel-et-Buc,11,Modéré,0,,0.0,0.0,0.0,
-11030,Belflou,11,Modéré,0,,0.0,0.016,0.0,
-11031,Belfort-sur-Rebenty,11,Fort,0,Bassin du Rebenty,0.0,0.032,0.0,
-11032,Bellegarde-du-Razès,11,Fort,0,,0.0,0.0,0.0,
-11034,Belvèze-du-Razès,11,Fort,0,,0.0,0.107,0.0,
-11035,Belvianes-et-Cavirac,11,Fort,0,,0.0,0.0,0.0,
-11036,Belvis,11,Fort,0,Bassin du Rebenty,0.0,0.04,0.0,
-11037,Berriac,11,Fort,0,,0.05,4.313,100.0,
-11038,Bessède-de-Sault,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.079,1.7,
-11039,La Bezole,11,Fort,0,,0.0,0.0,0.0,
-11040,Bizanet,11,Fort,0,,0.0,0.483,12.8,0.0
-11041,Bize-Minervois,11,Fort,0,Les Causses du Minervois,0.15,0.063,0.0,0.0
-11042,Blomac,11,Modéré,0,,0.0,0.009,0.0,0.0
-11043,Bouilhonnac,11,Fort,0,,0.0,0.819,8.3,
-11044,Bouisse,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.007,0.0,
-11045,Bouriège,11,Fort,1,,0.0,0.0,0.0,0.0
-11046,Bourigeole,11,Fort,0,,0.0,0.0,0.0,
-11047,Le Bousquet,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.007,0.0,
-11048,Boutenac,11,Fort,0,,0.0,0.1,0.0,0.0
-11049,Bram,11,Modéré,0,,1.22,0.921,30.6,28.9
-11052,Brousses-et-Villaret,11,Très fort,0,,0.0,0.14,0.0,
-11053,Brugairolles,11,Fort,0,Massif de la Malepère,0.0,0.244,9.1,
-11054,Les Brunels,11,Modéré,0,,0.0,0.109,0.0,
-11055,Bugarach,11,Fort,0,,0.0,0.01,0.0,
-11056,Cabrespine,11,Fort,0,Gorges de la Clamoux,0.0,0.0,0.0,
-11058,Cailhau,11,Fort,0,Massif de la Malepère,0.0,0.04,0.0,
-11059,Cailhavel,11,Fort,0,Massif de la Malepère,0.0,0.0,0.0,
-11060,Cailla,11,Fort,0,Bassin du Rebenty,0.0,0.02,0.0,
-11061,Cambieure,11,Fort,0,,0.0,0.685,25.0,
-11062,Campagna-de-Sault,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,
-11063,Campagne-sur-Aude,11,Fort,0,,0.0,0.027,0.0,0.0
-11064,Camplong-d'Aude,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,0.0
-11065,Camps-sur-l'Agly,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11066,Camurac,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,
-11067,Canet,11,Fort,1,,2.92,0.338,7.1,14.3
-11068,Capendu,11,Modéré,0,,4.72,1.208,28.8,0.0
-11069,Carcassonne,11,Fort,0,,11.5,4.662,65.4,12.5
-11070,Carlipa,11,Fort,0,Vallée du Lampy,0.0,0.0,0.0,
-11071,Cascastel-des-Corbières,11,Modéré,0,,0.0,0.103,3.2,
-11073,Cassaignes,11,Modéré,0,,0.0,0.0,0.0,0.0
-11074,Les Cassés,11,Modéré,0,,0.0,0.0,0.0,
-11075,Castans,11,Modéré,0,,0.0,0.037,0.0,
-11076,Castelnaudary,11,Fort,0,,3.5,2.503,38.9,0.0
-11077,Castelnau-d'Aude,11,Fort,0,,0.0,1.538,41.4,37.5
-11078,Castelreng,11,Fort,0,,0.0,0.162,4.5,
-11079,Caudebronde,11,Très fort,1,,0.0,0.196,4.0,
-11080,Val de Lambronne,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.065,2.0,
-11081,Caunes-Minervois,11,Fort,0,Gorges de la Clamoux ; Les Causses du Minervois,0.0,0.031,0.0,0.0
-11082,Caunette-sur-Lauquet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11083,Caunettes-en-Val,11,Fort,0,,0.0,0.019,0.0,
-11084,Caux-et-Sauzens,11,Fort,0,,3.3,0.141,0.0,
-11085,Cavanac,11,Fort,0,,0.0,0.303,0.0,0.0
-11086,Caves,11,Fort,0,,1.27,0.509,21.6,22.2
-11088,Cazilhac,11,Modéré,0,,0.0,1.282,50.0,
-11089,Cenne-Monestiés,11,Fort,0,Vallée du Lampy,0.0,0.058,0.0,
-11090,Cépie,11,Modéré,0,Massif de la Malepère,9.31,0.094,0.0,0.0
-11092,Citou,11,Fort,0,Les Causses du Minervois,0.0,0.049,0.0,
-11093,Le Clat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.14,2.4,
-11094,Clermont-sur-Lauquet,11,Fort,0,,0.0,0.0,0.0,
-11095,Comigne,11,Modéré,0,,0.0,0.085,0.0,
-11096,Comus,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,
-11097,,11,Fort,1,,0.0,0.0,0.0,0.0
-11098,Conilhac-Corbières,11,Fort,1,,5.56,0.356,8.3,0.0
-11099,Conques-sur-Orbiel,11,Fort,0,,0.49,0.361,7.4,0.0
-11100,Corbières,11,Modéré,0,,0.0,0.0,0.0,
-11101,Coudons,11,Fort,0,,0.0,0.0,0.0,
-11102,Couffoulens,11,Fort,0,Massif de la Malepère,6.02,0.059,0.0,0.0
-11103,Couiza,11,Fort,0,,2.03,1.481,42.9,66.7
-11104,Counozouls,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,
-11105,Cournanel,11,Fort,0,,5.43,1.539,19.2,
-11106,Coursan,11,Fort,0,Cours inférieur de l'Aude,11.86,0.875,22.2,21.4
-11108,La Courtète,11,Fort,0,,0.0,0.0,0.0,
-11109,Coustaussa,11,Modéré,0,,0.0,0.303,5.3,0.0
-11110,Coustouge,11,Modéré,0,,0.0,0.085,0.0,
-11111,Cruscades,11,Fort,3,Haute vallée de l'Orbieu,5.06,1.086,30.8,57.1
-11112,Cubières-sur-Cinoble,11,Fort,0,,0.0,0.0,0.0,
-11113,Cucugnan,11,Fort,0,,0.0,0.0,0.0,
-11114,Cumiès,11,Fort,0,,0.0,0.0,0.0,
-11115,Cuxac-Cabardès,11,Très fort,2,,0.0,0.156,5.8,
-11116,Cuxac-d'Aude,11,Fort,2,Cours inférieur de l'Aude,0.89,1.608,55.3,66.7
-11117,Davejean,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11118,Dernacueillette,11,Modéré,0,Haute vallée de l'Orbieu ; Vallée du Torgan,0.0,0.0,0.0,
-11119,La Digne-d'Amont,11,Fort,0,,0.0,0.0,0.0,
-11120,La Digne-d'Aval,11,Fort,0,,0.0,0.174,7.1,
-11121,Donazac,11,Fort,0,,0.0,0.0,0.0,
-11122,Douzens,11,Modéré,0,,6.44,0.015,0.0,
-11123,Duilhac-sous-Peyrepertuse,11,Fort,0,,0.0,0.0,0.0,
-11124,Durban-Corbières,11,Fort,0,,0.0,0.156,4.9,
-11125,Embres-et-Castelmaure,11,Fort,0,,0.0,0.0,0.0,0.0
-11126,Escales,11,Fort,1,,0.0,0.501,7.0,15.4
-11127,Escouloubre,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.001,0.0,
-11128,Escueillens-et-Saint-Just-de-Bélengard,11,Fort,0,,0.0,0.0,0.0,
-11129,Espéraza,11,Fort,0,,0.0,0.129,2.4,6.7
-11130,Espezel,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11131,Val-du-Faby,11,Fort,0,,0.0,0.0,0.0,0.0
-11132,Fabrezan,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.018,0.0,0.0
-11133,Fajac-en-Val,11,Fort,0,,0.0,0.0,0.0,
-11134,Fajac-la-Relenque,11,Modéré,0,,0.0,0.0,0.0,
-11135,La Fajolle,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,
-11137,Félines-Termenès,11,Modéré,0,,0.0,0.0,0.0,
-11138,Fendeille,11,Fort,0,,0.0,1.27,30.0,40.0
-11140,Ferrals-les-Corbières,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.135,0.0,0.0
-11141,Ferran,11,Fort,0,,0.0,0.0,0.0,
-11142,Festes-et-Saint-André,11,Fort,0,,0.0,0.0,0.0,
-11143,Feuilla,11,Fort,0,,0.0,0.043,1.0,0.0
-11144,Fitou,11,Fort,2,Complexe lagunaire de Salses,7.79,0.902,18.9,20.5
-11145,Fleury,11,Modéré,0,Basse plaine de l'Aude ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,0.0,2.417,26.9,25.9
-11146,Floure,11,Modéré,0,,8.15,0.203,0.0,0.0
-11147,Fontanès-de-Sault,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,
-11148,Fontcouverte,11,Fort,0,,2.29,0.449,13.2,7.7
-11149,Fonters-du-Razès,11,Fort,0,,0.0,0.013,0.0,
-11150,Fontiers-Cabardès,11,Très fort,0,,0.0,0.256,10.8,
-11151,Fontiès-d'Aude,11,Modéré,0,,7.02,0.74,12.5,
-11152,Fontjoncouse,11,Modéré,0,,0.0,0.0,0.0,0.0
-11154,Fournes-Cabardès,11,Fort,0,Gorges de la Clamoux,0.0,0.041,0.0,
-11155,Fourtou,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.035,0.0,
-11156,Fraisse-Cabardès,11,Fort,0,,0.0,0.023,0.0,
-11157,Fraissé-des-Corbières,11,Fort,0,,0.0,0.269,9.2,
-11158,Gaja-et-Villedieu,11,Modéré,0,,0.0,0.069,0.0,
-11160,Galinagues,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11161,Gardie,11,Modéré,0,,0.0,0.082,0.0,
-11162,Generville,11,Modéré,0,,0.0,0.0,0.0,
-11163,Gincla,11,Modéré,0,,0.0,0.037,0.0,
-11164,Ginestas,11,Fort,0,,4.69,0.325,12.8,
-11165,Ginoles,11,Fort,0,,0.0,0.05,3.6,0.0
-11166,Gourvieille,11,Modéré,0,,0.0,0.0,0.0,
-11167,Gramazie,11,Fort,0,,0.0,0.295,0.0,
-11168,Granès,11,Fort,0,,0.0,0.0,0.0,
-11169,Greffeil,11,Modéré,0,,0.0,0.0,0.0,
-11170,Gruissan,11,Fort,0,Complexe lagunaire de Bages-Sigean ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,1.64,1.624,21.5,16.4
-11172,Homps,11,Fort,0,,0.0,0.72,15.4,0.0
-11174,Les Ilhes,11,Fort,0,,0.0,0.0,0.0,
-11175,Issel,11,Fort,0,,0.0,0.154,5.4,0.0
-11176,Jonquières,11,Modéré,0,,0.0,0.0,0.0,
-11177,Joucou,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11178,Labastide-d'Anjou,11,Modéré,0,,0.0,0.791,14.3,50.0
-11179,Labastide-en-Val,11,Fort,0,,0.0,0.029,0.0,
-11180,Labastide-Esparbairenque,11,Modéré,0,,0.0,0.01,0.0,
-11181,Labécède-Lauragais,11,Fort,0,,0.0,0.0,0.0,
-11182,Lacombe,11,Très fort,2,,0.0,0.011,0.0,
-11183,Ladern-sur-Lauquet,11,Modéré,0,,0.0,0.0,0.0,0.0
-11185,Lagrasse,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.187,6.0,0.0
-11186,Lairière,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11187,Lanet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.069,0.0,
-11188,La Palme,11,Fort,0,Complexe lagunaire de Lapalme,10.42,1.682,23.7,30.8
-11189,Laprade,11,Très fort,0,,0.0,0.116,0.0,
-11190,La Redorte,11,Modéré,0,,0.0,0.097,0.0,0.0
-11191,Laroque-de-Fa,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.036,0.0,
-11192,Lasbordes,11,Modéré,0,,5.6,0.838,20.6,36.4
-11194,Lastours,11,Fort,0,,0.0,0.781,27.3,
-11195,Laurabuc,11,Fort,0,,0.0,0.128,0.0,0.0
-11196,Laurac,11,Fort,0,,0.0,0.0,0.0,0.0
-11197,Lauraguel,11,Fort,0,,0.0,0.012,0.0,
-11198,Laure-Minervois,11,Fort,0,,0.0,0.027,0.0,0.0
-11199,Lavalette,11,Fort,0,,0.0,0.597,14.8,
-11200,Lespinassière,11,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-11201,Leuc,11,Modéré,0,,0.0,0.102,0.0,0.0
-11202,Leucate,11,Fort,0,Complexe lagunaire de Lapalme ; Complexe lagunaire de Salses ; Côtes sableuses de l'infralittoral Languedocien ; Plateau de Leucate ; Prolongement en mer des cap et étang de Leucate,13.91,2.703,37.6,52.9
-11203,Lézignan-Corbières,11,Fort,0,Haute vallée de l'Orbieu,2.72,3.749,51.7,54.5
-11205,Limousis,11,Fort,0,Gorges de la Clamoux,0.0,0.169,0.0,
-11206,Limoux,11,Fort,0,,1.94,2.473,53.1,38.1
-11207,Loupia,11,Fort,0,,0.0,0.004,0.0,
-11209,Luc-sur-Aude,11,Fort,0,,2.72,0.0,0.0,0.0
-11210,Luc-sur-Orbieu,11,Fort,3,Haute vallée de l'Orbieu,0.0,0.902,25.6,23.1
-11211,Magrie,11,Fort,0,,0.0,0.323,10.0,0.0
-11212,Mailhac,11,Fort,0,,0.0,0.035,0.0,0.0
-11213,Maisons,11,Modéré,0,,0.0,0.0,0.0,
-11214,Malras,11,Fort,0,,0.0,0.146,0.0,
-11215,Malves-en-Minervois,11,Fort,0,,0.0,0.277,0.0,
-11217,Marcorignan,11,Fort,0,Cours inférieur de l'Aude ; Haute vallée de l'Orbieu,2.72,1.362,42.9,44.4
-11218,Marquein,11,Modéré,0,,0.0,0.017,0.0,
-11219,Marsa,11,Fort,0,Bassin du Rebenty,0.0,0.015,0.0,
-11220,Marseillette,11,Modéré,0,,0.0,0.588,17.8,8.0
-11221,Les Martys,11,Très fort,1,,0.0,0.106,3.9,
-11222,Mas-Cabardès,11,Très fort,0,,0.0,0.0,0.0,
-11224,Massac,11,Fort,0,Haute vallée de l'Orbieu ; Vallée du Torgan,0.0,0.0,0.0,
-11225,Mas-Saintes-Puelles,11,Fort,0,,0.0,0.079,0.9,0.0
-11226,Mayreville,11,Fort,0,,0.0,0.0,0.0,
-11227,Mayronnes,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11228,Mazerolles-du-Razès,11,Fort,0,,0.0,0.0,0.0,
-11229,Mazuby,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11230,Mérial,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,
-11232,Miraval-Cabardès,11,Fort,0,,0.0,0.0,0.0,
-11233,Mirepeisset,11,Fort,0,,3.42,0.505,10.0,0.0
-11234,Mireval-Lauragais,11,Fort,0,,0.0,0.231,2.4,0.0
-11235,Missègre,11,Fort,0,,0.0,0.0,0.0,
-11236,Molandier,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.035,0.0,
-11238,Molleville,11,Fort,0,,0.0,0.0,0.0,
-11239,Montauriol,11,Fort,0,,0.0,0.0,0.0,
-11240,Montazels,11,Fort,0,,1.32,0.808,22.2,25.0
-11241,Montbrun-des-Corbières,11,Fort,0,,0.0,0.062,0.0,0.0
-11242,Montclar,11,Fort,0,Massif de la Malepère,0.0,0.0,0.0,
-11243,Montferrand,11,Modéré,0,,0.0,0.322,5.7,33.3
-11244,Montfort-sur-Boulzane,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,
-11245,Montgaillard,11,Modéré,0,Vallée du Torgan,0.0,0.0,0.0,
-11246,Montgradail,11,Fort,0,,0.0,0.0,0.0,
-11247,Monthaut,11,Fort,0,,0.0,0.0,0.0,
-11248,Montirat,11,Modéré,0,,0.0,0.198,0.0,
-11249,Montjardin,11,Modéré,0,,0.0,0.043,0.0,
-11250,Montjoi,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11251,Val-de-Dagne,11,Fort,0,,0.0,0.008,0.0,
-11252,Montmaur,11,Modéré,0,,0.0,0.037,0.0,
-11253,Montolieu,11,Fort,0,Vallée du Lampy,0.0,0.0,0.0,
-11254,Montréal,11,Modéré,0,Massif de la Malepère,1.76,0.091,1.3,16.7
-11255,Montredon-des-Corbières,11,Fort,0,Grotte de la Ratapanade,7.67,3.551,54.3,44.4
-11256,Montséret,11,Fort,0,,0.0,0.019,0.0,0.0
-11257,Monze,11,Modéré,0,,0.0,0.006,0.0,
-11258,Moussan,11,Fort,0,Cours inférieur de l'Aude,1.81,0.814,10.0,10.0
-11259,Moussoulens,11,Modéré,0,Vallée du Lampy,0.81,0.039,0.0,0.0
-11260,Mouthoumet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11261,Moux,11,Modéré,0,,4.16,0.012,0.0,0.0
-11262,Narbonne,11,Fort,0,Complexe lagunaire de Bages-Sigean ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,9.91,6.705,47.6,39.5
-11263,Nébias,11,Fort,0,,0.0,0.006,0.0,
-11264,Névian,11,Fort,3,Haute vallée de l'Orbieu,7.16,1.425,37.5,11.1
-11265,Niort-de-Sault,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11266,Port-la-Nouvelle,11,Fort,1,Complexe lagunaire de Bages-Sigean ; Complexe lagunaire de Lapalme ; Côtes sableuses de l'infralittoral Languedocien,14.99,5.616,33.8,45.8
-11267,Ornaisons,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.575,2.2,0.0
-11269,Ouveillan,11,Fort,0,,0.0,0.224,5.6,14.6
-11270,Padern,11,Fort,0,Vallée du Torgan,0.0,0.0,0.0,
-11271,Palairac,11,Modéré,0,,0.0,0.0,0.0,
-11272,Palaja,11,Modéré,0,,0.0,0.361,3.4,
-11273,Paraza,11,Modéré,0,,0.0,0.277,10.3,0.0
-11274,Pauligne,11,Fort,0,,0.0,0.0,0.0,
-11275,Payra-sur-l'Hers,11,Fort,0,,0.0,0.0,0.0,
-11276,Paziols,11,Fort,0,,0.0,0.305,4.5,
-11279,Pennautier,11,Modéré,0,,4.41,0.577,13.5,0.0
-11280,Pépieux,11,Fort,0,,0.0,0.03,0.0,0.0
-11281,Pexiora,11,Modéré,0,,0.0,0.159,1.7,0.0
-11283,Peyrefitte-sur-l'Hers,11,Fort,0,,0.0,0.0,0.0,
-11284,Peyrens,11,Fort,0,,0.0,0.04,0.0,0.0
-11285,Peyriac-de-Mer,11,Fort,0,Complexe lagunaire de Bages-Sigean,3.47,0.102,0.0,0.0
-11286,Peyriac-Minervois,11,Fort,0,,0.0,0.213,5.0,0.0
-11287,Peyrolles,11,Fort,0,,0.0,0.005,0.0,
-11288,Pezens,11,Modéré,0,,6.84,0.676,18.6,0.0
-11289,Pieusse,11,Fort,0,,2.27,0.341,11.3,0.0
-11291,Plavilla,11,Modéré,0,,0.0,0.062,0.0,
-11292,La Pomarède,11,Modéré,0,,0.0,0.012,0.0,
-11293,Pomas,11,Modéré,0,Massif de la Malepère,3.2,0.009,0.0,0.0
-11294,Pomy,11,Fort,0,,0.0,0.0,0.0,
-11295,Portel-des-Corbières,11,Fort,2,,0.28,0.493,12.4,17.2
-11296,Pouzols-Minervois,11,Fort,1,,0.0,0.254,4.7,0.0
-11297,Pradelles-Cabardès,11,Fort,1,,0.0,0.0,0.0,
-11298,,11,Modéré,0,,0.0,0.085,3.0,
-11299,Preixan,11,Fort,0,Massif de la Malepère,6.51,0.028,0.0,0.0
-11300,Puginier,11,Modéré,0,,0.0,0.13,0.0,
-11301,Puichéric,11,Modéré,0,,0.0,0.767,16.4,21.4
-11302,Puilaurens,11,Fort,0,,0.0,0.112,3.6,
-11303,Puivert,11,Modéré,0,,0.0,0.0,0.0,
-11304,Quillan,11,Fort,0,,0.0,0.197,4.8,2.8
-11305,Quintillan,11,Modéré,0,,0.0,0.029,0.0,
-11306,Quirbajou,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11307,Raissac-d'Aude,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.571,14.8,0.0
-11308,Raissac-sur-Lampy,11,Modéré,0,Vallée du Lampy,0.0,0.0,0.0,0.0
-11309,Rennes-le-Château,11,Fort,0,,0.0,0.032,0.0,
-11310,Rennes-les-Bains,11,Fort,0,,0.0,0.0,0.0,0.0
-11311,Ribaute,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.474,15.8,12.5
-11313,Ricaud,11,Modéré,0,,0.0,0.397,17.4,
-11314,Rieux-en-Val,11,Fort,0,,0.0,0.088,0.0,
-11315,Rieux-Minervois,11,Modéré,0,,0.0,1.36,21.3,0.0
-11316,Rivel,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,
-11317,Rodome,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,
-11318,Roquecourbe-Minervois,11,Modéré,0,,0.0,0.392,0.0,0.0
-11319,Roquefère,11,Modéré,1,,0.0,0.029,0.0,
-11320,Roquefeuil,11,Modéré,0,,0.0,0.0,0.0,
-11321,Roquefort-de-Sault,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.064,0.0,
-11322,Roquefort-des-Corbières,11,Fort,2,,1.11,0.306,8.8,2.7
-11323,Roquetaillade-et-Conilhac,11,Fort,0,,0.0,0.0,0.0,0.0
-11324,Roubia,11,Modéré,0,,0.0,0.0,0.0,0.0
-11325,Rouffiac-d'Aude,11,Modéré,0,Massif de la Malepère,10.33,0.494,26.1,42.9
-11326,Rouffiac-des-Corbières,11,Fort,0,,0.0,0.0,0.0,
-11327,Roullens,11,Fort,0,Massif de la Malepère,0.0,0.052,0.0,0.0
-11328,Routier,11,Fort,0,,0.0,0.021,0.0,
-11329,,11,Fort,0,,0.0,0.0,0.0,
-11330,Rustiques,11,Modéré,0,,0.0,0.896,25.9,
-11331,Saint-Amans,11,Fort,0,,0.0,0.0,0.0,
-11332,Saint-André-de-Roquelongue,11,Fort,0,,0.0,0.457,12.4,9.4
-11333,Saint-Benoît,11,Modéré,0,,0.0,0.0,0.0,
-11334,Sainte-Camelle,11,Fort,0,,0.0,0.07,0.0,
-11335,Sainte-Colombe-sur-Guette,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.053,0.0,
-11336,Sainte-Colombe-sur-l'Hers,11,Fort,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,
-11337,Saint-Couat-d'Aude,11,Modéré,0,,0.0,0.504,20.8,100.0
-11338,Saint-Couat-du-Razès,11,Fort,0,,0.0,0.0,0.0,
-11339,Saint-Denis,11,Très fort,0,,0.0,0.001,0.0,
-11341,Saint-Ferriol,11,Fort,0,,0.0,0.0,0.0,0.0
-11342,Saint-Frichoux,11,Modéré,0,,0.0,0.435,12.0,0.0
-11344,Saint-Hilaire,11,Modéré,0,,0.0,0.0,0.0,0.0
-11345,Saint-Jean-de-Barrou,11,Fort,0,,0.0,0.006,0.0,
-11346,Saint-Jean-de-Paracol,11,Fort,0,,0.0,0.0,0.0,
-11347,Saint-Julia-de-Bec,11,Fort,0,,0.0,0.0,0.0,
-11350,Saint-Just-et-le-Bézu,11,Fort,0,,0.0,0.0,0.0,
-11351,Saint-Laurent-de-la-Cabrerisse,11,Modéré,0,,0.0,0.108,1.9,0.0
-11352,Saint-Louis-et-Parahou,11,Fort,0,,0.0,0.0,0.0,
-11353,Saint-Marcel-sur-Aude,11,Fort,0,Cours inférieur de l'Aude,3.73,0.914,20.0,25.0
-11354,Saint-Martin-des-Puits,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11355,Saint-Martin-de-Villereglan,11,Modéré,0,Massif de la Malepère,0.08,0.546,20.5,
-11356,Saint-Martin-Lalande,11,Modéré,0,,4.74,0.586,3.9,0.0
-11357,Saint-Martin-le-Vieil,11,Fort,0,Vallée du Lampy,0.0,0.066,0.0,0.0
-11358,Saint-Martin-Lys,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.023,0.0,
-11359,Saint-Michel-de-Lanès,11,Modéré,0,,0.0,0.252,8.9,
-11360,Saint-Nazaire-d'Aude,11,Fort,0,Cours inférieur de l'Aude,2.64,0.631,11.4,0.0
-11361,Saint-Papoul,11,Fort,0,,0.0,0.091,2.7,0.0
-11362,Saint-Paulet,11,Modéré,0,,0.0,0.0,0.0,
-11363,Saint-Pierre-des-Champs,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11364,Saint-Polycarpe,11,Modéré,0,,0.0,0.151,0.0,0.0
-11366,Sainte-Valière,11,Modéré,1,,0.0,0.0,0.0,
-11367,Saissac,11,Fort,0,Vallée du Lampy,0.0,0.011,0.4,
-11368,Sallèles-Cabardès,11,Fort,0,Gorges de la Clamoux,0.0,0.021,0.0,
-11369,Sallèles-d'Aude,11,Fort,0,Cours inférieur de l'Aude,0.0,1.662,46.9,30.8
-11370,Salles-d'Aude,11,Fort,0,Basse plaine de l'Aude ; Cours inférieur de l'Aude ; Massif de la Clape,0.0,2.933,42.3,14.3
-11371,Salles-sur-l'Hers,11,Fort,0,,0.0,0.112,3.7,
-11372,Salsigne,11,Fort,0,,0.0,0.387,10.6,
-11373,Salvezines,11,Fort,0,,0.0,0.0,0.0,
-11374,Salza,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11376,La Serpent,11,Fort,0,,0.0,0.0,0.0,0.0
-11377,Serres,11,Fort,0,,0.0,0.0,0.0,
-11378,Serviès-en-Val,11,Fort,0,,0.0,0.005,0.0,
-11379,Sigean,11,Fort,1,Complexe lagunaire de Bages-Sigean,6.65,1.453,22.7,27.5
-11380,Sonnac-sur-l'Hers,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.035,0.0,
-11381,Sougraigne,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11382,Souilhanels,11,Modéré,0,,0.0,0.0,0.0,
-11383,Souilhe,11,Modéré,0,,0.0,0.0,0.0,
-11384,Soulatgé,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.042,0.0,
-11385,Soupex,11,Modéré,0,,0.0,0.0,0.0,
-11386,Talairan,11,Modéré,0,,0.0,0.018,0.0,
-11387,Taurize,11,Fort,0,,0.0,0.04,0.0,
-11388,Termes,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11389,Terroles,11,Fort,0,,0.0,0.023,0.0,
-11390,Thézan-des-Corbières,11,Modéré,0,,0.0,0.017,0.0,0.0
-11391,La Tourette-Cabardès,11,Très fort,0,,0.0,0.03,0.0,
-11392,Tournissan,11,Fort,0,,0.0,0.037,0.0,
-11393,Tourouzelle,11,Fort,0,,0.0,0.002,0.0,0.0
-11394,Tourreilles,11,Fort,0,,0.0,0.29,11.5,
-11395,Trassanel,11,Fort,0,Gorges de la Clamoux,0.0,0.0,0.0,
-11396,Trausse,11,Fort,0,Les Causses du Minervois,0.0,0.025,0.0,0.0
-11397,Trèbes,11,Fort,0,,3.9,5.431,60.0,0.0
-11398,Treilles,11,Fort,1,,0.0,0.691,16.3,42.9
-11399,Tréville,11,Fort,0,,0.0,0.015,0.0,
-11400,Tréziers,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,
-11401,Tuchan,11,Fort,3,,0.0,0.2,3.8,
-11402,Valmigère,11,Fort,0,,0.0,0.06,0.0,
-11404,Ventenac-Cabardès,11,Fort,0,,0.44,0.224,4.5,22.2
-11405,Ventenac-en-Minervois,11,Modéré,0,,0.0,0.33,8.0,0.0
-11406,Véraza,11,Fort,0,Grotte de la Valette,0.0,0.0,0.0,0.0
-11407,Verdun-en-Lauragais,11,Modéré,0,,0.0,0.016,0.0,
-11408,Verzeille,11,Modéré,0,,0.0,0.067,0.0,0.0
-11409,Vignevieille,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,
-11410,Villalier,11,Fort,0,,4.53,0.624,6.5,
-11411,Villanière,11,Fort,0,,0.0,0.055,0.0,
-11412,Villardebelle,11,Fort,0,,0.0,0.037,0.0,
-11413,Villardonnel,11,Fort,0,,0.0,0.005,0.0,
-11414,Villar-en-Val,11,Fort,0,,0.0,0.0,0.0,
-11415,Villar-Saint-Anselme,11,Modéré,0,,0.0,0.0,0.0,
-11416,Villarzel-Cabardès,11,Fort,0,,0.0,0.245,3.7,
-11417,Villarzel-du-Razès,11,Modéré,0,Massif de la Malepère,0.0,0.0,0.0,
-11418,Villasavary,11,Modéré,0,,0.0,0.031,0.0,0.0
-11420,Villebazy,11,Modéré,0,,0.0,0.0,0.0,
-11421,Villedaigne,11,Fort,1,Haute vallée de l'Orbieu,9.8,2.704,81.8,
-11422,Villedubert,11,Fort,0,,0.0,0.729,15.4,
-11423,Villefloure,11,Modéré,0,,0.0,0.0,0.0,0.0
-11424,Villefort,11,Modéré,0,,0.0,0.0,0.0,
-11425,Villegailhenc,11,Modéré,0,,0.0,3.184,52.6,33.3
-11426,Villegly,11,Fort,0,,2.62,1.029,33.3,0.0
-11427,Villelongue-d'Aude,11,Fort,0,,0.0,0.103,1.9,
-11428,Villemagne,11,Fort,0,Vallée du Lampy,0.0,0.502,17.5,
-11429,Villemoustaussou,11,Fort,0,,3.43,1.042,42.9,
-11430,Villeneuve-la-Comptal,11,Fort,0,,0.0,0.345,4.9,0.0
-11431,Villeneuve-les-Corbières,11,Modéré,0,,0.0,0.152,5.1,
-11433,Villeneuve-Minervois,11,Fort,0,Gorges de la Clamoux,0.0,0.042,0.0,0.0
-11434,Villepinte,11,Modéré,0,,3.96,0.227,5.1,9.1
-11435,Villerouge-Termenès,11,Modéré,0,,0.0,0.0,0.0,
-11436,Villesèque-des-Corbières,11,Fort,5,,0.0,0.118,3.9,0.0
-11439,Villespy,11,Fort,0,,0.0,0.0,0.0,
-11440,Villetritouls,11,Fort,0,,0.0,0.001,0.0,
-11441,Vinassan,11,Fort,0,Massif de la Clape,0.0,3.787,62.2,66.7
-30001,Aigaliers,30,Fort,0,,0.0,0.025,0.0,
-30002,Aigremont,30,Fort,0,,0.0,0.233,5.9,
-30003,Aigues-Mortes,30,Fort,0,Petite Camargue ; Étang de Mauguio,9.59,2.329,28.8,
-30004,Aigues-Vives,30,Fort,0,,6.15,2.402,60.9,50.0
-30005,Aiguèze,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.08,3.9,14.3
-30006,Aimargues,30,Fort,0,Le Vidourle ; Petite Camargue,12.12,4.253,68.0,71.4
-30007,Alès,30,Modéré,0,,19.25,8.187,94.8,
-30008,Allègre-les-Fumades,30,Modéré,0,La Cèze et ses gorges,0.0,0.382,12.9,22.2
-30009,Alzon,30,Fort,0,Causse de Blandas ; Causse de Campestre et Luc ; Gorges de la Vis et de la Virenque ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-30010,Anduze,30,Fort,0,Falaises d'Anduze,3.63,0.769,24.2,
-30011,Les Angles,30,Fort,0,Le Rhône aval,19.59,2.754,52.2,33.3
-30012,Aramon,30,Fort,0,Le Rhône aval,4.76,2.094,33.6,27.5
-30013,Argilliers,30,Fort,0,,7.38,0.144,0.0,
-30014,Arpaillargues-et-Aureillac,30,Fort,0,,0.0,0.163,0.0,
-30015,Arphy,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-30016,Arre,30,Modéré,0,Causse de Blandas,0.0,0.05,0.0,
-30017,Arrigas,30,Fort,0,Causse de Blandas ; Massif de l'Aigoual et du Lingas,0.0,0.004,0.0,
-30018,Aspères,30,Modéré,0,,0.0,0.248,12.5,5.0
-30019,Aubais,30,Fort,0,Le Vidourle,0.0,0.871,31.1,27.3
-30020,Aubord,30,Fort,0,,6.96,1.444,55.3,50.0
-30021,Aubussargues,30,Fort,0,,0.0,0.429,16.1,0.0
-30022,Aujac,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,
-30023,Aujargues,30,Fort,0,,0.0,0.329,0.0,0.0
-30024,Aulas,30,Fort,0,,0.0,0.164,0.0,
-30025,Aumessas,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-30026,Avèze,30,Fort,0,,0.0,1.087,50.0,
-30027,Bagard,30,Fort,0,Falaises d'Anduze,3.8,0.664,23.3,0.0
-30028,Bagnols-sur-Cèze,30,Fort,0,La Cèze et ses gorges,5.16,4.526,60.2,54.5
-30029,Barjac,30,Fort,0,,0.0,0.201,4.8,0.0
-30030,Baron,30,Fort,0,,0.0,0.037,0.0,
-30031,La Bastide-d'Engras,30,Modéré,0,Le Valat de Solan,0.0,0.396,17.9,0.0
-30032,Beaucaire,30,Fort,1,Le Rhône aval,3.51,2.307,25.2,24.2
-30033,Beauvoisin,30,Fort,0,Petite Camargue,0.0,0.809,24.1,23.3
-30034,Bellegarde,30,Fort,0,,7.46,1.675,38.7,31.7
-30035,Belvézet,30,Modéré,0,,0.0,0.007,0.0,
-30037,Bessèges,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,2.5,65.0,
-30038,Bez-et-Esparon,30,Fort,0,,0.0,0.071,0.0,
-30039,Bezouce,30,Fort,0,,3.43,1.417,28.8,20.0
-30040,Blandas,30,Modéré,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-30041,Blauzac,30,Fort,0,Le Gardon et ses gorges,0.0,0.845,22.2,40.0
-30042,Boisset-et-Gaujac,30,Fort,0,Falaises d'Anduze,2.54,0.777,25.4,23.1
-30043,Boissières,30,Fort,0,,0.0,1.262,42.9,50.0
-30044,Bonnevaux,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,
-30045,Bordezac,30,Fort,0,Forêt de pins de Salzmann de bessèges ; Hautes vallées de la Cèze et du Luech,0.0,0.288,8.8,
-30046,Boucoiran-et-Nozières,30,Modéré,0,,14.12,0.529,16.4,16.7
-30047,Bouillargues,30,Fort,0,,11.05,2.469,79.4,66.7
-30048,Bouquet,30,Fort,0,,0.0,0.006,0.0,
-30049,Bourdic,30,Fort,0,,0.0,0.709,20.0,0.0
-30050,Bragassargues,30,Très fort,0,,0.0,0.005,0.0,0.0
-30051,Branoux-les-Taillades,30,Fort,0,Vallée du Galeizon,0.0,0.297,16.9,
-30052,Bréau-Mars,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.042,0.0,
-30053,Brignon,30,Modéré,0,,0.3,1.07,44.4,42.9
-30054,Brouzet-lès-Quissac,30,Modéré,0,,0.0,0.001,0.0,
-30055,Brouzet-lès-Alès,30,Fort,0,,0.0,0.0,0.0,0.0
-30056,La Bruguière,30,Modéré,0,,0.0,0.01,0.0,
-30057,Cabrières,30,Fort,0,Le Gardon et ses gorges,0.0,0.311,1.7,5.9
-30058,La Cadière-et-Cambo,30,Fort,0,Gorges de l'Hérault,0.0,0.16,4.3,13.3
-30059,Le Cailar,30,Fort,0,Petite Camargue,1.42,0.929,30.4,31.6
-30060,Caissargues,30,Fort,0,,12.41,2.886,94.3,100.0
-30061,La Calmette,30,Fort,0,,18.79,0.482,20.0,10.0
-30062,Calvisson,30,Fort,0,,5.19,0.728,21.6,21.4
-30064,Campestre-et-Luc,30,Fort,0,Causse de Campestre et Luc ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-30065,Canaules-et-Argentières,30,Très fort,0,,0.0,0.108,0.0,
-30066,Cannes-et-Clairan,30,Très fort,0,,0.0,0.082,0.0,0.0
-30067,La Capelle-et-Masmolène,30,Fort,0,Étang et mares de la Capelle,0.0,0.009,0.0,
-30068,Cardet,30,Modéré,0,,0.0,0.496,5.7,10.0
-30069,Carnas,30,Modéré,0,,0.0,0.019,0.0,0.0
-30070,Carsan,30,Fort,0,Forêt de Valbonne,0.0,0.008,0.0,
-30071,Cassagnoles,30,Modéré,0,,0.0,0.916,40.0,33.3
-30072,Castelnau-Valence,30,Modéré,0,,0.0,0.193,0.0,0.0
-30073,Castillon-du-Gard,30,Fort,0,Le Gardon et ses gorges,1.51,0.392,15.3,100.0
-30074,Causse-Bégon,30,Fort,0,Gorges de Trévezel,0.0,0.0,0.0,
-30075,Caveirac,30,Fort,0,,8.81,2.788,45.0,46.2
-30076,Cavillargues,30,Modéré,0,Le Valat de Solan,0.0,0.123,2.4,0.0
-30077,Cendras,30,Fort,0,Vallée du Galeizon,0.67,0.226,5.9,
-30079,Chambon,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.006,0.0,
-30080,Chamborigaud,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.011,0.0,
-30081,Chusclan,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,0.0,5.777,64.8,59.1
-30082,Clarensac,30,Modéré,0,,1.82,0.31,1.7,0.0
-30083,Codognan,30,Fort,0,,6.5,2.862,100.0,100.0
-30084,Codolet,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,0.0,9.169,78.3,44.4
-30085,Collias,30,Fort,0,Le Gardon et ses gorges,0.16,0.265,9.4,5.9
-30086,Collorgues,30,Fort,0,,0.0,0.255,5.6,0.0
-30087,Colognac,30,Fort,0,,0.0,0.007,0.0,
-30088,Combas,30,Fort,0,,0.0,0.332,10.6,7.7
-30089,Comps,30,Fort,0,Le Rhône aval,0.82,1.262,45.7,58.3
-30090,Concoules,30,Fort,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.0,0.0,
-30091,Congénies,30,Fort,0,,3.0,0.686,10.8,8.3
-30092,Connaux,30,Fort,0,,1.91,0.272,0.0,
-30093,Conqueyrac,30,Fort,0,,0.0,0.033,0.0,0.0
-30094,Corbès,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.017,0.0,
-30095,Corconne,30,Fort,0,,0.0,0.094,0.0,0.0
-30096,Cornillon,30,Modéré,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.445,9.8,
-30097,Courry,30,Fort,0,,0.0,0.022,0.0,
-30098,Crespian,30,Fort,0,,0.0,0.487,12.5,0.0
-30099,Cros,30,Fort,0,,0.0,0.0,0.0,
-30100,Cruviers-Lascours,30,Modéré,0,,0.0,1.018,25.0,0.0
-30101,Deaux,30,Fort,0,,0.0,0.355,8.7,
-30102,Dions,30,Fort,0,Le Gardon et ses gorges,0.01,0.131,2.1,0.0
-30103,Domazan,30,Fort,0,,5.34,1.238,31.2,0.0
-30104,Domessargues,30,Fort,0,,0.0,0.946,27.6,16.7
-30105,Dourbies,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.004,0.0,
-30106,Durfort-et-Saint-Martin-de-Sossenac,30,Fort,0,,0.0,0.005,0.0,0.0
-30107,Estézargues,30,Fort,0,,4.69,0.764,27.7,0.0
-30108,L'Estréchure,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.012,0.0,
-30109,Euzet,30,Fort,0,,0.0,0.28,7.1,
-30110,Flaux,30,Fort,0,,0.0,0.011,0.0,
-30111,Foissac,30,Fort,0,,0.0,0.776,35.7,0.0
-30112,Fons,30,Fort,0,,0.0,0.496,18.4,0.0
-30113,Fons-sur-Lussan,30,Fort,0,,0.0,0.0,0.0,
-30114,Fontanès,30,Modéré,0,,0.0,0.58,12.3,0.0
-30115,Fontarèches,30,Modéré,0,,0.0,0.049,1.9,
-30116,Fournès,30,Fort,0,,4.44,1.292,30.4,10.0
-30117,Fourques,30,Fort,0,Le Rhône aval ; Le petit Rhône,7.02,0.899,14.1,30.0
-30119,Fressac,30,Fort,0,,0.0,0.0,0.0,
-30120,Gagnières,30,Fort,0,Forêt de pins de Salzmann de bessèges,0.0,0.028,0.0,
-30121,Gailhan,30,Modéré,0,,0.0,0.289,12.5,25.0
-30122,Gajan,30,Fort,0,,0.0,0.212,0.0,
-30123,Gallargues-le-Montueux,30,Fort,0,Le Vidourle,15.16,6.618,88.6,75.0
-30124,Le Garn,30,Fort,0,Basse Ardèche urgonienne,0.0,0.094,0.0,
-30125,Garons,30,Fort,0,,7.53,5.853,88.2,86.7
-30126,Garrigues-Sainte-Eulalie,30,Fort,0,,0.0,0.858,34.2,16.7
-30127,Gaujac,30,Fort,0,,0.0,0.181,2.4,
-30128,Générac,30,Fort,0,,0.0,1.462,32.6,12.5
-30129,Générargues,30,Fort,0,Falaises d'Anduze ; Vallée du Gardon de Mialet,0.0,0.047,0.0,
-30130,Génolhac,30,Fort,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.047,0.0,
-30131,Goudargues,30,Fort,0,La Cèze et ses gorges,0.0,0.234,8.2,
-30132,La Grand-Combe,30,Fort,0,,0.32,1.634,35.3,
-30133,Le Grau-du-Roi,30,Modéré,0,Bancs sableux de l'Espiguette ; Petite Camargue,8.49,3.631,42.2,
-30134,Issirac,30,Fort,0,Forêt de Valbonne,0.0,0.0,0.0,
-30135,Jonquières-Saint-Vincent,30,Fort,0,,3.86,1.671,34.5,36.7
-30136,Junas,30,Fort,0,Le Vidourle,0.0,0.641,0.0,0.0
-30137,Lamelouze,30,Fort,0,Vallée du Galeizon,0.0,0.0,0.0,
-30138,Langlade,30,Modéré,0,,5.55,2.945,86.1,100.0
-30139,Lanuéjols,30,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de Trévezel ; Massif de l'Aigoual et du Lingas,0.0,0.018,0.0,
-30140,Lasalle,30,Fort,0,,0.0,0.118,0.0,
-30141,Laudun-l'Ardoise,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,4.35,2.406,33.6,0.0
-30142,Laval-Pradel,30,Fort,0,,0.03,0.27,3.0,
-30143,Laval-Saint-Roman,30,Fort,0,Forêt de Valbonne,0.0,0.045,0.0,0.0
-30144,Lecques,30,Modéré,0,,0.0,0.0,0.0,0.0
-30145,Lédenon,30,Fort,0,Le Gardon et ses gorges,3.08,1.054,27.3,19.4
-30146,Lédignan,30,Modéré,0,,0.0,1.766,51.9,
-30147,Lézan,30,Modéré,0,,0.0,0.346,10.3,0.0
-30148,Liouc,30,Fort,0,,0.0,0.194,5.4,0.0
-30149,Lirac,30,Fort,0,,0.0,0.243,5.1,
-30150,Logrian-Florian,30,Très fort,0,,0.0,0.108,0.0,0.0
-30151,Lussan,30,Fort,0,,0.0,0.021,0.5,
-30152,Les Mages,30,Modéré,0,,4.94,0.475,16.7,33.3
-30153,Malons-et-Elze,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.004,0.0,
-30154,Mandagout,30,Fort,0,,0.0,0.009,0.0,
-30155,Manduel,30,Fort,0,,4.14,2.146,46.2,30.3
-30156,Marguerittes,30,Modéré,0,,9.53,2.725,62.0,47.4
-30157,,30,Fort,0,,0.0,0.0,0.0,
-30158,Martignargues,30,Fort,0,,0.0,0.52,15.8,0.0
-30159,Le Martinet,30,Fort,0,,0.0,0.001,0.0,
-30160,Maruéjols-lès-Gardon,30,Modéré,0,,0.08,0.379,0.0,0.0
-30161,Massanes,30,Modéré,0,,0.0,0.728,33.3,20.0
-30162,Massillargues-Attuech,30,Fort,0,,0.0,0.0,0.0,0.0
-30163,Mauressargues,30,Fort,0,,0.0,0.206,0.0,0.0
-30164,Méjannes-le-Clap,30,Fort,0,La Cèze et ses gorges,0.0,0.084,1.3,
-30165,Méjannes-lès-Alès,30,Fort,0,,3.26,1.022,60.0,
-30166,Meynes,30,Fort,0,,0.0,0.604,9.4,5.9
-30167,Meyrannes,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.578,17.2,
-30168,Mialet,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30169,Milhaud,30,Fort,0,,10.96,3.7,65.8,53.8
-30170,Molières-Cavaillac,30,Fort,0,Causse de Blandas,0.0,0.451,22.6,
-30171,Molières-sur-Cèze,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.284,11.1,
-30172,Monoblet,30,Fort,0,,0.0,0.0,0.0,
-30173,Mons,30,Fort,0,,0.0,0.694,17.2,
-30174,Montaren-et-Saint-Médiers,30,Modéré,0,,0.81,0.37,13.9,
-30175,Montclus,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.025,0.0,
-30176,Montdardier,30,Fort,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.021,0.0,
-30177,Monteils,30,Fort,0,,0.0,0.327,0.0,
-30179,Montfrin,30,Fort,0,,0.0,1.14,26.9,12.5
-30180,Montignargues,30,Fort,0,,0.0,1.261,37.5,
-30181,Montmirat,30,Fort,0,,0.0,0.014,0.0,0.0
-30182,Montpezat,30,Modéré,0,,0.0,0.325,13.3,0.0
-30183,Moulézan,30,Fort,0,,0.0,0.0,0.0,
-30184,Moussac,30,Fort,0,,0.29,1.69,63.3,57.1
-30185,Mus,30,Fort,0,,9.63,1.955,91.7,
-30186,Nages-et-Solorgues,30,Modéré,0,,0.01,0.763,8.3,0.0
-30187,Navacelles,30,Modéré,0,,0.0,0.523,21.7,44.4
-30188,Ners,30,Modéré,0,,7.77,0.544,10.0,0.0
-30189,Nîmes,30,Fort,0,,12.75,7.886,61.4,29.6
-30190,,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.012,0.0,
-30191,Orsan,30,Fort,0,La Cèze et ses gorges,11.79,0.958,37.0,25.0
-30192,Orthoux-Sérignac-Quilhan,30,Fort,0,,0.0,0.153,0.0,0.0
-30193,Parignargues,30,Modéré,0,,0.46,0.02,0.0,
-30194,Peyremale,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.023,0.0,
-30195,Peyrolles,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30196,Le Pin,30,Fort,0,,0.0,0.0,0.0,
-30197,Les Plans,30,Fort,0,,0.0,0.02,0.0,0.0
-30198,Les Plantiers,30,Modéré,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30199,Pommiers,30,Fort,0,Causse de Blandas,0.0,0.0,0.0,
-30200,Pompignan,30,Fort,0,,0.0,0.079,2.4,
-30201,Ponteils-et-Brésis,30,Modéré,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.022,0.0,
-30202,Pont-Saint-Esprit,30,Fort,0,Basse Ardèche urgonienne ; Le Rhône aval,4.76,3.26,50.0,38.5
-30203,Portes,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.057,1.8,
-30204,Potelières,30,Modéré,0,La Cèze et ses gorges,0.0,0.172,3.8,0.0
-30205,Pougnadoresse,30,Modéré,0,Le Valat de Solan,0.0,0.02,0.0,
-30206,Poulx,30,Fort,0,Le Gardon et ses gorges,0.0,1.375,40.0,20.0
-30207,Pouzilhac,30,Fort,0,Étang et mares de la Capelle,0.0,0.995,24.2,
-30208,Puechredon,30,Très fort,0,,0.0,0.002,0.0,
-30209,Pujaut,30,Fort,0,,6.25,1.72,61.7,38.1
-30210,Quissac,30,Fort,0,,1.7,0.736,23.2,26.3
-30211,Redessan,30,Fort,0,,3.33,1.529,40.3,40.7
-30212,Remoulins,30,Fort,0,Le Gardon et ses gorges,12.29,3.943,81.2,84.6
-30213,Revens,30,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de Trévezel ; Gorges de la dourbie,0.0,0.0,0.0,
-30214,Ribaute-les-Tavernes,30,Fort,0,,0.0,0.19,1.9,0.0
-30215,Rivières,30,Fort,0,La Cèze et ses gorges,0.0,0.0,0.0,0.0
-30216,Robiac-Rochessadoule,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.379,14.3,
-30217,Rochefort-du-Gard,30,Fort,0,,2.71,1.178,33.1,33.3
-30218,Rochegude,30,Fort,0,La Cèze et ses gorges,0.0,0.012,0.0,0.0
-30219,Rogues,30,Modéré,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-30220,Roquedur,30,Fort,0,,0.0,0.029,0.0,
-30221,Roquemaure,30,Fort,0,Le Rhône aval,8.22,1.63,34.3,37.5
-30222,La Roque-sur-Cèze,30,Modéré,0,La Cèze et ses gorges,0.0,0.345,11.8,
-30223,Rousson,30,Modéré,0,,3.12,0.839,18.0,
-30224,La Rouvière,30,Fort,0,,2.18,0.64,22.6,
-30225,Sabran,30,Fort,0,La Cèze et ses gorges,0.0,0.311,8.4,0.0
-30226,Saint-Alexandre,30,Fort,0,Forêt de Valbonne ; Le Rhône aval,7.35,0.307,7.4,11.1
-30227,Saint-Ambroix,30,Modéré,0,Hautes vallées de la Cèze et du Luech ; La Cèze et ses gorges,3.0,2.325,59.6,50.0
-30228,Sainte-Anastasie,30,Fort,0,Le Gardon et ses gorges,0.16,0.166,3.4,1.5
-30229,Saint-André-de-Majencoules,30,Fort,0,,0.0,0.051,0.0,
-30230,Saint-André-de-Roquepertuis,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.002,0.0,
-30231,Saint-André-de-Valborgne,30,Fort,0,Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30232,Saint-André-d'Olérargues,30,Modéré,0,,0.0,0.003,0.0,
-30233,Saint-Bauzély,30,Fort,0,,0.0,1.5,42.9,0.0
-30234,Saint-Bénézet,30,Modéré,0,,0.0,0.451,7.1,0.0
-30235,Saint-Bonnet-du-Gard,30,Fort,0,Le Gardon et ses gorges,8.93,1.158,37.0,25.0
-30236,Saint-Bonnet-de-Salendrinque,30,Fort,0,,0.0,0.065,0.0,
-30237,Saint-Brès,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.03,0.559,20.5,0.0
-30238,Saint-Bresson,30,Fort,0,,0.0,0.046,0.0,
-30239,Sainte-Cécile-d'Andorge,30,Fort,0,,0.0,0.053,0.0,
-30240,Saint-Césaire-de-Gauzignan,30,Modéré,0,,0.0,0.148,0.0,
-30241,Saint-Chaptes,30,Fort,0,,0.0,1.12,24.5,0.0
-30242,Saint-Christol-de-Rodières,30,Fort,0,Forêt de Valbonne,0.0,0.0,0.0,0.0
-30243,Saint-Christol-lez-Alès,30,Fort,0,,3.24,1.161,40.0,10.0
-30244,Saint-Clément,30,Modéré,0,,0.0,0.043,0.0,0.0
-30245,Saint-Côme-et-Maruéjols,30,Modéré,0,,0.0,0.08,0.0,0.0
-30246,Sainte-Croix-de-Caderle,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30247,Saint-Denis,30,Modéré,0,La Cèze et ses gorges,0.0,0.243,0.0,0.0
-30248,Saint-Dézéry,30,Fort,0,,0.0,0.353,3.8,0.0
-30249,Saint-Dionisy,30,Modéré,0,,15.03,0.998,35.7,0.0
-30250,Saint-Étienne-de-l'Olm,30,Fort,0,,0.0,0.0,0.0,
-30251,Saint-Étienne-des-Sorts,30,Fort,0,Le Rhône aval,3.75,0.698,21.1,21.1
-30252,Saint-Félix-de-Pallières,30,Fort,0,,0.0,0.0,0.0,
-30253,Saint-Florent-sur-Auzonnet,30,Fort,0,,0.0,0.336,14.3,
-30254,Saint-Geniès-de-Comolas,30,Modéré,0,Le Rhône aval,3.53,1.938,61.8,60.0
-30255,Saint-Geniès-de-Malgoirès,30,Fort,0,,3.46,1.36,37.5,0.0
-30256,Saint-Gervais,30,Fort,0,La Cèze et ses gorges,0.0,0.616,17.4,0.0
-30257,Saint-Gervasy,30,Modéré,0,,5.96,2.314,67.9,66.7
-30258,Saint-Gilles,30,Très fort,0,Le petit Rhône ; Petite Camargue,0.91,1.477,15.7,12.3
-30259,Saint-Hilaire-de-Brethmas,30,Fort,0,,8.73,1.308,49.2,37.5
-30260,Saint-Hilaire-d'Ozilhan,30,Fort,0,,0.0,0.127,0.0,
-30261,Saint-Hippolyte-de-Caton,30,Fort,0,,0.0,0.057,0.0,
-30262,Saint-Hippolyte-de-Montaigu,30,Fort,0,Étang et mares de la Capelle,0.0,0.238,0.0,
-30263,Saint-Hippolyte-du-Fort,30,Fort,0,,0.0,0.349,12.8,7.1
-30265,Saint-Jean-de-Crieulon,30,Fort,0,,0.0,0.0,0.0,0.0
-30266,Saint-Jean-de-Maruéjols-et-Avéjan,30,Fort,0,La Cèze et ses gorges,0.0,0.276,7.0,5.9
-30267,Saint-Jean-de-Serres,30,Modéré,0,,0.0,0.224,5.9,
-30268,Saint-Jean-de-Valériscle,30,Modéré,0,,0.31,0.39,8.6,
-30269,Saint-Jean-du-Gard,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.161,6.1,
-30270,Saint-Jean-du-Pin,30,Fort,0,Vallée du Galeizon,0.0,0.107,0.0,
-30271,Saint-Julien-de-Cassagnas,30,Modéré,0,,0.0,0.418,5.9,
-30272,Saint-Julien-de-la-Nef,30,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.065,2.9,0.0
-30273,Saint-Julien-de-Peyrolas,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.444,12.0,10.0
-30274,Saint-Julien-les-Rosiers,30,Fort,0,,1.93,0.683,29.8,
-30275,Saint-Just-et-Vacquières,30,Fort,0,,0.0,0.034,0.0,0.0
-30276,Saint-Laurent-d'Aigouze,30,Fort,0,Le Vidourle ; Petite Camargue,1.93,0.445,6.7,7.1
-30277,Saint-Laurent-de-Carnols,30,Fort,0,Forêt de Valbonne,0.0,0.327,15.0,
-30278,Saint-Laurent-des-Arbres,30,Fort,0,,5.2,2.127,40.9,
-30279,Saint-Laurent-la-Vernède,30,Modéré,0,,0.0,0.506,20.0,
-30280,Saint-Laurent-le-Minier,30,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-30281,Saint-Mamert-du-Gard,30,Fort,0,,0.0,0.251,8.8,0.0
-30282,Saint-Marcel-de-Careiret,30,Modéré,0,,0.0,0.364,14.6,
-30283,Saint-Martial,30,Fort,0,,0.0,0.031,0.0,
-30284,Saint-Martin-de-Valgalgues,30,Fort,0,,6.93,1.306,47.3,
-30285,Saint-Maurice-de-Cazevieille,30,Fort,0,,0.0,0.365,7.7,
-30286,Saint-Maximin,30,Fort,0,,5.36,0.44,4.9,
-30287,Saint-Michel-d'Euzet,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.501,15.9,
-30288,Saint-Nazaire,30,Fort,0,,10.28,0.875,34.6,
-30289,Saint-Nazaire-des-Gardies,30,Fort,0,,0.0,0.0,0.0,0.0
-30290,Saint-Paulet-de-Caisson,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.347,11.6,0.0
-30291,Saint-Paul-la-Coste,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,
-30292,Saint-Pons-la-Calm,30,Fort,0,,0.0,0.0,0.0,
-30293,Saint-Privat-de-Champclos,30,Fort,0,La Cèze et ses gorges,0.0,0.083,2.2,0.0
-30294,Saint-Privat-des-Vieux,30,Modéré,0,,3.39,1.869,66.7,
-30295,Saint-Quentin-la-Poterie,30,Modéré,0,,0.0,0.411,12.9,
-30296,Saint-Roman-de-Codières,30,Fort,0,,0.0,0.0,0.0,
-30297,Saint-Sauveur-Camprieu,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-30298,Saint-Sébastien-d'Aigrefeuille,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,
-30299,Saint-Siffret,30,Fort,0,,0.0,0.36,0.0,
-30300,Saint-Théodorit,30,Très fort,0,,0.0,0.218,0.0,
-30301,Saint-Victor-des-Oules,30,Fort,0,Étang et mares de la Capelle,0.0,0.977,35.0,
-30302,Saint-Victor-la-Coste,30,Modéré,0,,0.0,0.171,4.6,
-30303,Saint-Victor-de-Malcap,30,Modéré,0,La Cèze et ses gorges,0.0,0.643,19.6,16.7
-30304,Salazac,30,Fort,0,Forêt de Valbonne,0.0,0.006,0.0,
-30305,Salindres,30,Modéré,0,,1.84,6.699,84.1,
-30306,Salinelles,30,Fort,0,,0.0,0.39,16.2,15.8
-30307,Les Salles-du-Gardon,30,Fort,0,Vallée du Galeizon,4.0,0.518,15.3,
-30308,Sanilhac-Sagriès,30,Fort,0,Le Gardon et ses gorges,0.0,0.244,5.6,0.0
-30309,Sardan,30,Modéré,0,,0.0,0.224,3.8,0.0
-30310,Saumane,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.014,0.0,
-30311,Sauve,30,Fort,0,,1.45,0.106,2.3,0.0
-30312,Sauveterre,30,Fort,0,Le Rhône aval,0.0,1.803,66.0,60.0
-30313,Sauzet,30,Fort,0,,10.8,0.813,24.1,0.0
-30314,Savignargues,30,Très fort,0,,0.0,0.165,0.0,
-30315,Saze,30,Fort,0,,8.86,1.135,38.8,26.3
-30316,Sénéchas,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,
-30317,Sernhac,30,Fort,0,,0.0,1.195,35.3,23.5
-30318,Servas,30,Modéré,0,,0.0,0.604,7.0,
-30319,Serviers-et-Labaume,30,Fort,0,,0.0,0.171,6.0,0.0
-30320,Seynes,30,Fort,0,,0.0,0.0,0.0,
-30321,Sommières,30,Fort,0,Le Vidourle,4.62,3.969,73.8,47.1
-30322,Soudorgues,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30323,Soustelle,30,Fort,0,Vallée du Galeizon,0.0,0.0,0.0,
-30324,Souvignargues,30,Fort,0,,0.0,0.035,0.0,
-30325,Sumène,30,Fort,0,,0.0,0.043,0.7,0.0
-30326,Tavel,30,Fort,0,,2.69,0.757,17.7,
-30327,Tharaux,30,Fort,0,La Cèze et ses gorges,0.0,0.006,0.0,
-30328,Théziers,30,Fort,0,,0.0,1.151,28.3,17.6
-30329,Thoiras,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-30330,Tornac,30,Fort,0,,0.31,0.037,0.0,0.0
-30331,Tresques,30,Fort,0,,3.26,0.759,20.5,
-30332,Trèves,30,Fort,0,Causse Noir ; Gorges de Trévezel ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-30333,Uchaud,30,Modéré,0,,12.31,5.33,68.6,66.7
-30334,Uzès,30,Modéré,0,,4.12,3.401,57.1,
-30335,Vabres,30,Fort,0,,0.0,0.0,0.0,
-30336,Vallabrègues,30,Fort,0,Le Rhône aval,0.22,1.053,27.8,0.0
-30337,Vallabrix,30,Fort,0,,0.0,0.179,3.0,
-30338,Vallérargues,30,Fort,0,,0.0,0.0,0.0,
-30339,Val-d'Aigoual,30,Fort,0,Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Saint-Jean,0.0,0.02,0.3,
-30340,Valliguières,30,Modéré,0,Étang de Valliguières,0.0,0.2,5.1,
-30341,Vauvert,30,Fort,0,Le petit Rhône ; Petite Camargue,1.2,1.431,20.0,60.4
-30342,Vénéjan,30,Fort,0,Le Rhône aval,2.18,0.479,13.9,9.4
-30343,Verfeuil,30,Modéré,0,La Cèze et ses gorges,0.0,0.102,2.9,
-30344,Vergèze,30,Fort,0,,10.28,7.139,95.0,100.0
-30345,La Vernarède,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.114,0.0,
-30346,Vers-Pont-du-Gard,30,Fort,0,Le Gardon et ses gorges,3.59,0.352,6.6,22.2
-30347,Vestric-et-Candiac,30,Fort,0,,13.98,3.062,84.8,100.0
-30348,Vézénobres,30,Fort,0,,7.37,0.567,12.9,0.0
-30349,Vic-le-Fesq,30,Modéré,0,,0.0,0.423,13.2,13.3
-30350,Le Vigan,30,Fort,0,,0.0,0.761,21.7,
-30351,Villeneuve-lès-Avignon,30,Fort,0,Le Rhône aval,2.26,5.125,94.7,80.0
-30352,Villevieille,30,Fort,0,,3.36,1.147,42.4,33.3
-30353,Vissec,30,Modéré,0,Causse de Blandas ; Causse de Campestre et Luc ; Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-30354,Montagnac,30,Fort,0,,0.0,0.195,2.9,0.0
-30355,Saint-Paul-les-Fonts,30,Fort,0,,0.0,0.128,0.0,
-30356,Rodilhan,30,Fort,0,,14.26,3.59,100.0,100.0
-34001,Abeilhan,34,Modéré,0,,0.0,0.206,0.0,
-34002,Adissan,34,Fort,0,,0.0,1.37,43.8,
-34003,Agde,34,Fort,0,Carrières de Notre-Dame de l'Agenouillade ; Cours inférieur de l'Hérault ; Côtes sableuses de l'infralittoral Languedocien ; Herbiers de l'étang de Thau ; Posidonies du Cap d'Agde ; Étang du Bagnas,12.26,6.824,69.5,66.7
-34004,Agel,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34005,Agonès,34,Fort,0,Gorges de l'Hérault,0.06,0.564,17.6,
-34006,Aigne,34,Fort,0,Les Causses du Minervois,0.0,0.16,6.5,
-34007,Aigues-Vives,34,Fort,0,Les Causses du Minervois,0.0,0.168,5.8,
-34008,Les Aires,34,Fort,0,,0.0,0.261,12.0,0.0
-34009,Alignan-du-Vent,34,Modéré,0,Aqueduc de Pézenas,0.0,0.057,0.0,
-34010,Aniane,34,Fort,0,Gorges de l'Hérault,1.31,0.065,0.0,0.0
-34011,Arboras,34,Fort,0,Gorges de l'Hérault ; Les contreforts du Larzac,0.0,0.0,0.0,0.0
-34012,Argelliers,34,Fort,0,Gorges de l'Hérault,0.0,0.002,0.0,
-34013,Aspiran,34,Fort,0,,20.01,0.286,9.0,0.0
-34014,Assas,34,Fort,0,,2.29,0.369,2.5,0.0
-34015,Assignan,34,Fort,0,Les Causses du Minervois,0.0,0.013,0.0,
-34016,Aumelas,34,Fort,3,Montagne de la Moure et Causse d'Aumelas,0.91,0.005,0.0,0.0
-34017,Aumes,34,Fort,0,,6.12,0.23,3.2,
-34018,Autignac,34,Modéré,0,,0.0,0.248,8.3,
-34019,Avène,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.02,0.8,
-34020,Azillanet,34,Fort,0,Les Causses du Minervois,0.0,0.068,0.0,
-34021,Babeau-Bouldoux,34,Fort,0,,0.0,0.029,0.0,
-34022,Baillargues,34,Fort,0,,21.61,14.73,100.0,100.0
-34023,Balaruc-les-Bains,34,Fort,0,Herbiers de l'étang de Thau,11.94,2.443,87.9,
-34024,Balaruc-le-Vieux,34,Fort,0,Herbiers de l'étang de Thau,7.82,2.041,51.9,28.6
-34025,Bassan,34,Modéré,0,,0.0,0.71,23.1,
-34026,Beaufort,34,Fort,0,,0.0,0.034,0.0,
-34027,Beaulieu,34,Fort,0,,0.0,0.68,17.2,0.0
-34028,Bédarieux,34,Fort,0,,2.93,0.909,25.0,0.0
-34029,Bélarga,34,Fort,0,,0.0,0.088,0.0,0.0
-34030,Berlou,34,Très fort,0,,0.0,0.0,0.0,
-34031,Bessan,34,Fort,0,Cours inférieur de l'Hérault,5.94,1.179,25.7,15.0
-34032,Béziers,34,Fort,0,Collines d'Ensérune,13.45,6.6,70.1,6.2
-34033,Boisseron,34,Fort,0,Le Vidourle,11.37,0.884,25.8,16.7
-34034,Boisset,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34035,La Boissière,34,Fort,0,,3.96,0.0,0.0,0.0
-34036,Le Bosc,34,Modéré,0,,16.4,0.08,1.8,2.7
-34037,Boujan-sur-Libron,34,Fort,0,,0.03,1.054,22.6,
-34038,Le Bousquet-d'Orb,34,Fort,0,,0.0,0.275,10.4,0.0
-34039,Bouzigues,34,Fort,0,Herbiers de l'étang de Thau,8.29,4.832,59.3,100.0
-34040,Brenas,34,Fort,0,,0.0,0.0,0.0,0.0
-34041,Brignac,34,Fort,0,,15.35,1.662,42.1,12.5
-34042,Brissac,34,Fort,0,Gorges de l'Hérault,0.67,0.023,0.6,
-34043,Buzignargues,34,Fort,0,,0.0,0.056,0.0,0.0
-34044,Cabrerolles,34,Modéré,0,,0.0,0.0,0.0,
-34045,Cabrières,34,Modéré,0,Mines de Villeneuvette,0.0,0.0,0.0,0.0
-34046,Cambon-et-Salvergues,34,Très fort,5,Le Caroux et l'Espinouse,0.0,0.021,0.0,0.0
-34047,Campagnan,34,Modéré,0,,0.0,0.139,0.0,0.0
-34048,Campagne,34,Fort,0,,0.0,0.0,0.0,0.0
-34049,Camplong,34,Fort,1,,0.0,0.03,0.0,
-34050,Candillargues,34,Fort,0,Étang de Mauguio,0.44,0.675,0.0,0.0
-34051,Canet,34,Fort,0,Gorges de l'Hérault,10.67,1.486,46.4,44.4
-34052,Capestang,34,Fort,0,,0.93,0.636,13.5,0.0
-34053,Carlencas-et-Levas,34,Fort,0,,0.0,0.008,0.0,
-34054,Cassagnoles,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34055,Castanet-le-Haut,34,Fort,3,Crêtes du Mont Marcou et des Monts de Mare ; Le Caroux et l'Espinouse,0.0,0.0,0.0,
-34056,Castelnau-de-Guers,34,Fort,0,,0.0,0.252,1.1,
-34057,Castelnau-le-Lez,34,Fort,0,Le Lez,16.86,20.284,100.0,100.0
-34058,Castries,34,Fort,0,,5.41,2.365,37.9,36.6
-34059,La Caunette,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34060,Causse-de-la-Selle,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,
-34061,Causses-et-Veyran,34,Fort,0,,0.0,0.001,0.0,
-34062,Caussiniojouls,34,Modéré,0,,0.0,0.0,0.0,
-34063,Caux,34,Fort,0,,0.0,0.092,2.0,0.0
-34064,Le Caylar,34,Fort,0,Causse du Larzac,10.27,0.204,6.7,
-34065,Cazedarnes,34,Fort,0,,0.0,0.037,0.0,
-34066,Cazevieille,34,Fort,0,Pic Saint-Loup,0.24,0.041,0.0,0.0
-34067,Cazilhac,34,Fort,0,Gorges de l'Hérault ; Gorges de la Vis et de la Virenque,0.0,0.977,31.9,10.0
-34068,Cazouls-d'Hérault,34,Fort,0,,6.07,0.021,0.0,0.0
-34069,Cazouls-lès-Béziers,34,Fort,0,,1.6,0.612,11.0,13.3
-34070,Cébazan,34,Modéré,0,,4.95,0.0,0.0,
-34071,Ceilhes-et-Rocozels,34,Fort,1,,0.0,0.084,2.7,
-34072,Celles,34,Modéré,0,,4.45,0.011,0.0,0.0
-34073,Cers,34,Très fort,0,,11.71,1.613,68.8,66.7
-34074,Cessenon-sur-Orb,34,Fort,0,,0.0,0.055,0.7,
-34075,Cesseras,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,0.0
-34076,Ceyras,34,Fort,0,,32.54,0.394,10.7,20.0
-34077,Clapiers,34,Fort,0,Le Lez,8.28,4.874,100.0,100.0
-34078,Claret,34,Fort,0,,0.0,0.011,0.0,0.0
-34079,Clermont-l'Hérault,34,Fort,0,Mines de Villeneuvette,11.85,2.131,34.1,15.0
-34080,Colombières-sur-Orb,34,Fort,0,,4.13,0.0,0.0,0.0
-34081,Colombiers,34,Fort,0,,16.16,1.492,45.2,0.0
-34082,Combaillaux,34,Fort,0,,0.0,0.518,2.6,10.0
-34083,Combes,34,Fort,0,,0.0,0.015,0.0,
-34084,Corneilhan,34,Fort,0,,1.33,0.568,16.4,
-34085,Coulobres,34,Modéré,0,,0.0,0.125,0.0,
-34086,Courniou,34,Très fort,0,Grotte de la Rivière Morte,0.0,0.005,0.0,0.0
-34087,Cournonsec,34,Fort,0,,5.03,1.683,51.9,30.0
-34088,Cournonterral,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,2.08,1.095,32.8,20.8
-34089,Creissan,34,Modéré,0,,0.98,0.19,8.8,16.7
-34090,Le Crès,34,Fort,0,,16.82,15.401,100.0,100.0
-34091,Le Cros,34,Modéré,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.022,0.0,
-34092,Cruzy,34,Fort,0,Les Causses du Minervois,0.0,0.07,1.9,0.0
-34093,Dio-et-Valquières,34,Fort,1,,0.0,0.0,0.0,
-34094,Espondeilhan,34,Modéré,0,,0.0,0.147,0.0,
-34095,Fabrègues,34,Fort,0,,6.7,3.679,61.7,65.1
-34096,Faugères,34,Fort,0,,0.0,0.084,2.0,
-34097,Félines-Minervois,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34098,Ferrals-les-Montagnes,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34099,Ferrières-les-Verreries,34,Fort,0,,0.0,0.0,0.0,
-34100,Ferrières-Poussarou,34,Très fort,0,,0.0,0.0,0.0,
-34101,Florensac,34,Fort,0,Cours inférieur de l'Hérault,0.0,2.72,30.3,21.4
-34102,Fontanès,34,Fort,0,,0.0,0.025,0.0,0.0
-34103,Fontès,34,Fort,0,,0.0,0.176,5.6,3.1
-34104,Fos,34,Modéré,0,,0.0,0.0,0.0,
-34105,Fouzilhon,34,Modéré,0,,0.0,0.0,0.0,
-34106,Fozières,34,Très fort,0,Les contreforts du Larzac,1.46,0.077,0.0,0.0
-34107,Fraisse-sur-Agout,34,Fort,2,Vallée de l'Arn,0.0,0.001,0.0,0.0
-34108,Frontignan,34,Fort,0,Herbiers de l'étang de Thau ; Posidonies de la côte Palavasienne ; Étangs Palavasiens,18.62,3.061,58.8,42.4
-34109,Gabian,34,Modéré,0,,0.0,0.011,0.0,
-34110,Galargues,34,Fort,0,,0.0,0.287,9.1,0.0
-34111,Ganges,34,Fort,0,,0.23,3.723,50.0,44.4
-34112,Garrigues,34,Modéré,0,,0.0,0.0,0.0,0.0
-34113,Gigean,34,Fort,0,,6.03,5.619,60.6,50.0
-34114,Gignac,34,Fort,0,Gorges de l'Hérault,10.77,2.545,34.2,41.7
-34115,Gorniès,34,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-34116,Grabels,34,Fort,0,,4.22,4.83,51.5,44.4
-34117,Graissessac,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.157,7.9,
-34118,Guzargues,34,Fort,0,,3.61,0.143,4.2,2.9
-34119,Hérépian,34,Fort,0,Grotte du Trésor,2.61,0.096,0.0,0.0
-34120,Jacou,34,Fort,0,,8.15,6.876,100.0,100.0
-34121,Joncels,34,Fort,4,,0.0,0.023,0.0,
-34122,Jonquières,34,Fort,0,,0.0,0.068,0.0,0.0
-34123,Juvignac,34,Fort,0,,17.68,10.563,79.5,100.0
-34124,Lacoste,34,Modéré,0,,7.79,0.108,3.3,4.8
-34125,Lagamas,34,Fort,0,Gorges de l'Hérault,0.0,0.161,0.0,0.0
-34126,Lamalou-les-Bains,34,Fort,0,Grotte du Trésor,6.44,0.675,32.0,0.0
-34127,Lansargues,34,Fort,0,Étang de Mauguio,4.12,0.861,28.8,13.3
-34128,Laroque,34,Fort,0,Gorges de l'Hérault,4.59,1.982,55.6,55.6
-34129,Lattes,34,Fort,0,Étangs Palavasiens,16.77,7.501,90.4,85.7
-34130,Laurens,34,Modéré,0,,0.0,0.088,0.0,
-34131,Lauret,34,Fort,0,,0.0,0.09,0.0,0.0
-34132,Lauroux,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.121,2.8,5.3
-34133,Lavalette,34,Fort,0,,0.0,0.0,0.0,
-34134,Lavérune,34,Fort,0,,5.09,3.01,100.0,100.0
-34135,Lespignan,34,Fort,0,Basse plaine de l'Aude ; Collines d'Ensérune ; Cours inférieur de l'Aude,0.71,0.756,18.5,0.0
-34136,Lézignan-la-Cèbe,34,Fort,0,,23.38,0.481,11.5,0.0
-34137,Liausson,34,Fort,0,,0.0,0.0,0.0,0.0
-34138,Lieuran-Cabrières,34,Fort,0,Mines de Villeneuvette,0.0,0.0,0.0,0.0
-34139,Lieuran-lès-Béziers,34,Modéré,0,,5.55,0.617,17.1,
-34140,Lignan-sur-Orb,34,Fort,0,,10.14,1.279,53.8,
-34141,La Livinière,34,Fort,0,Les Causses du Minervois,0.0,0.016,0.0,
-34142,Lodève,34,Modéré,0,,9.58,0.369,15.1,5.6
-34143,Loupian,34,Fort,0,Herbiers de l'étang de Thau,2.04,0.637,16.3,7.4
-34144,Lunas,34,Fort,1,,0.0,0.011,0.0,0.0
-34145,Lunel,34,Fort,0,Le Vidourle ; Étang de Mauguio,19.26,5.493,87.5,85.7
-34146,Lunel-Viel,34,Fort,0,,10.26,1.721,47.9,
-34147,Magalas,34,Modéré,0,,1.06,1.085,20.7,
-34148,Maraussan,34,Fort,0,,5.31,0.822,23.5,33.3
-34149,Margon,34,Modéré,0,,0.0,0.299,0.0,
-34150,Marseillan,34,Fort,0,Herbiers de l'étang de Thau ; Étang du Bagnas,5.63,2.183,36.6,41.0
-34151,Marsillargues,34,Fort,0,Le Vidourle ; Petite Camargue ; Étang de Mauguio,7.12,1.863,19.2,11.5
-34152,Mas-de-Londres,34,Fort,0,Pic Saint-Loup,0.51,0.064,0.0,
-34153,Les Matelles,34,Fort,0,Le Lez ; Pic Saint-Loup,6.63,0.087,0.0,0.0
-34154,Mauguio,34,Fort,0,Étang de Mauguio ; Étangs Palavasiens,9.79,2.983,56.8,40.9
-34155,Maureilhan,34,Modéré,0,,3.08,1.293,19.0,
-34156,Mérifons,34,Fort,0,,0.0,0.008,0.0,0.0
-34157,Mèze,34,Fort,0,Herbiers de l'étang de Thau,2.6,0.636,18.0,30.0
-34158,Minerve,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34159,Mireval,34,Fort,0,Étangs Palavasiens,21.84,1.375,34.1,42.9
-34160,Mons,34,Fort,0,Le Caroux et l'Espinouse,0.56,0.008,0.0,0.0
-34161,Montady,34,Fort,0,,8.08,1.423,41.0,0.0
-34162,Montagnac,34,Fort,0,,2.98,0.725,12.2,0.0
-34163,Montarnaud,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,7.12,0.422,10.2,12.5
-34164,Montaud,34,Fort,0,,0.38,0.078,0.0,0.0
-34165,Montbazin,34,Fort,1,Montagne de la Moure et Causse d'Aumelas,1.05,0.317,6.0,7.1
-34166,Montblanc,34,Fort,0,,2.98,1.136,26.9,22.2
-34167,Montels,34,Fort,0,,0.0,0.066,0.0,0.0
-34168,Montesquieu,34,Modéré,0,,0.0,0.0,0.0,
-34169,Montferrier-sur-Lez,34,Fort,0,Le Lez,6.96,4.373,100.0,100.0
-34170,Montouliers,34,Fort,0,Les Causses du Minervois,0.0,0.022,0.0,0.0
-34171,Montoulieu,34,Fort,0,Gorges de l'Hérault,0.0,0.052,0.0,0.0
-34172,Montpellier,34,Fort,0,Le Lez,16.31,33.356,100.0,100.0
-34173,Montpeyroux,34,Fort,0,Gorges de l'Hérault,0.0,0.018,0.0,0.0
-34174,Moulès-et-Baucels,34,Fort,0,Gorges de l'Hérault,0.0,0.298,9.9,3.0
-34175,Mourèze,34,Fort,0,Mines de Villeneuvette,0.0,0.038,0.0,0.0
-34176,Mudaison,34,Fort,0,,5.11,2.84,86.7,
-34177,Murles,34,Fort,0,,0.19,0.016,0.0,
-34178,Murviel-lès-Béziers,34,Modéré,0,,0.49,0.26,7.0,
-34179,Murviel-lès-Montpellier,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.533,2.5,0.0
-34180,Nébian,34,Fort,0,Mines de Villeneuvette,9.73,0.236,2.5,10.0
-34181,Neffiès,34,Modéré,0,,0.0,0.008,0.0,
-34182,Nézignan-l'Évêque,34,Fort,0,,5.02,0.842,31.6,0.0
-34183,Nissan-lez-Enserune,34,Fort,0,Basse plaine de l'Aude ; Collines d'Ensérune,13.18,0.399,15.6,8.3
-34184,Nizas,34,Fort,0,,7.9,0.044,0.0,0.0
-34185,Notre-Dame-de-Londres,34,Fort,0,Gorges de l'Hérault ; Pic Saint-Loup,1.79,0.0,0.0,
-34186,Octon,34,Fort,0,,0.0,0.0,0.0,0.0
-34187,Olargues,34,Fort,0,,0.0,0.0,0.0,0.0
-34188,Olmet-et-Villecun,34,Modéré,0,,0.49,0.004,0.0,0.0
-34189,Olonzac,34,Fort,0,,0.0,0.695,21.3,0.0
-34190,Oupia,34,Fort,1,,0.0,0.702,17.6,
-34191,Pailhès,34,Fort,0,,0.0,0.279,0.0,
-34192,Palavas-les-Flots,34,Fort,0,Posidonies de la côte Palavasienne ; Étangs Palavasiens,43.8,9.806,91.4,100.0
-34193,Pardailhan,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34194,Paulhan,34,Fort,0,,22.38,0.903,34.0,
-34195,Pégairolles-de-Buèges,34,Fort,0,Causse du Larzac ; Gorges de l'Hérault,0.0,0.0,0.0,
-34196,Pégairolles-de-l'Escalette,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,5.22,0.037,1.6,6.5
-34197,Péret,34,Fort,0,,0.0,0.0,0.0,0.0
-34198,Pérols,34,Fort,0,Étang de Mauguio ; Étangs Palavasiens,31.04,18.918,94.3,100.0
-34199,Pézenas,34,Fort,0,Aqueduc de Pézenas,11.7,1.186,30.2,7.7
-34200,Pézènes-les-Mines,34,Fort,0,,0.0,0.0,0.0,
-34201,Pierrerue,34,Modéré,0,,1.04,0.0,0.0,
-34202,Pignan,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,5.06,2.818,56.2,61.9
-34203,Pinet,34,Fort,0,,0.0,3.065,56.8,
-34204,Plaissan,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.251,0.0,0.0
-34205,Les Plans,34,Modéré,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0
-34206,Poilhes,34,Fort,0,,0.0,0.032,0.0,
-34207,Pomérols,34,Fort,0,Herbiers de l'étang de Thau,0.0,2.418,55.8,
-34208,Popian,34,Fort,0,,1.79,0.346,8.0,
-34209,Portiragnes,34,Très fort,0,La Grande Maire ; Plateau de Roquehaute,9.9,2.772,56.8,52.4
-34210,Le Pouget,34,Fort,0,,2.05,0.613,25.5,53.8
-34211,Le Poujol-sur-Orb,34,Fort,0,,10.84,0.055,5.3,0.0
-34212,Poujols,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,0.52,0.343,10.0,0.0
-34213,Poussan,34,Fort,1,Herbiers de l'étang de Thau ; Montagne de la Moure et Causse d'Aumelas,3.5,0.968,27.5,22.9
-34214,Pouzolles,34,Modéré,0,,0.0,0.667,15.8,
-34215,Pouzols,34,Fort,0,Gorges de l'Hérault,8.11,0.387,0.0,0.0
-34216,Le Pradal,34,Fort,0,,0.0,0.01,0.0,
-34217,Prades-le-Lez,34,Fort,0,Le Lez,9.99,0.935,51.4,40.0
-34218,Prades-sur-Vernazobre,34,Fort,0,,0.0,0.0,0.0,
-34219,Prémian,34,Fort,0,,0.0,0.017,0.0,0.0
-34220,Le Puech,34,Fort,0,,2.63,0.035,0.0,0.0
-34221,Puéchabon,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,0.0
-34222,Puilacher,34,Fort,0,,0.0,0.314,0.0,
-34223,Puimisson,34,Fort,0,,6.25,0.38,12.0,
-34224,Puissalicon,34,Modéré,0,,0.57,0.439,7.4,
-34225,Puisserguier,34,Modéré,0,,5.25,0.111,4.5,0.0
-34226,Quarante,34,Modéré,0,,0.0,0.676,10.7,20.8
-34227,Restinclières,34,Fort,0,,8.87,1.155,42.3,50.0
-34228,Rieussec,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34229,Riols,34,Fort,1,Vallée de l'Arn,0.0,0.018,0.0,0.0
-34230,Les Rives,34,Fort,0,Causse du Larzac ; Plateau et corniches du Guilhaumard,0.0,0.024,0.0,
-34231,Romiguières,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,
-34232,Roquebrun,34,Modéré,0,,0.0,0.002,0.0,
-34233,Roqueredonde,34,Fort,0,Causse du Larzac,0.0,0.023,0.0,
-34234,Roquessels,34,Modéré,0,,0.0,0.0,0.0,
-34235,Rosis,34,Très fort,0,Le Caroux et l'Espinouse,0.0,0.003,0.0,
-34236,Rouet,34,Fort,0,Pic Saint-Loup,0.0,0.0,0.0,0.0
-34237,Roujan,34,Modéré,0,,0.0,0.159,5.9,
-34238,Saint-André-de-Buèges,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,
-34239,Saint-André-de-Sangonis,34,Fort,0,Gorges de l'Hérault,11.82,1.093,29.9,35.0
-34240,Saint-Aunès,34,Fort,0,,15.87,4.859,100.0,
-34241,Saint-Bauzille-de-la-Sylve,34,Fort,0,,0.0,0.441,17.1,0.0
-34242,Saint-Bauzille-de-Montmel,34,Fort,0,,0.0,0.017,0.0,0.0
-34243,Saint-Bauzille-de-Putois,34,Fort,0,Gorges de l'Hérault,2.24,0.439,9.5,
-34244,Saint-Brès,34,Fort,0,,14.18,5.995,95.0,
-34245,Saint-Chinian,34,Modéré,0,,0.4,0.159,6.4,
-34246,Entre-Vignes,34,Fort,0,,0.07,0.513,8.9,6.2
-34247,Saint-Clément-de-Rivière,34,Fort,0,Le Lez,4.87,2.857,78.0,60.0
-34248,Sainte-Croix-de-Quintillargues,34,Fort,0,,0.0,0.066,0.0,0.0
-34249,Saint-Drézéry,34,Fort,0,,0.5,1.616,39.5,26.7
-34250,Saint-Étienne-d'Albagnan,34,Très fort,0,,0.0,0.0,0.0,0.0
-34251,Saint-Étienne-de-Gourgas,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.027,0.0,0.0
-34252,Saint-Étienne-Estréchoux,34,Fort,0,,0.0,0.716,21.4,
-34253,Saint-Félix-de-l'Héras,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,8.93,0.027,0.0,0.0
-34254,Saint-Félix-de-Lodez,34,Fort,0,,20.48,0.973,33.3,
-34255,Saint-Gély-du-Fesc,34,Fort,0,,8.41,1.27,46.9,0.0
-34256,Saint-Geniès-des-Mourgues,34,Fort,0,,2.42,1.702,45.5,66.7
-34257,Saint-Geniès-de-Varensal,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.045,0.0,
-34258,Saint-Geniès-de-Fontedit,34,Modéré,0,,0.0,0.914,25.6,
-34259,Saint-Georges-d'Orques,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,8.41,5.458,81.1,66.7
-34260,Saint-Gervais-sur-Mare,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.004,0.0,
-34261,Saint-Guilhem-le-Désert,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,0.0
-34262,Saint-Guiraud,34,Fort,0,,0.0,0.0,0.0,0.0
-34263,Saint-Hilaire-de-Beauvoir,34,Modéré,0,,0.0,0.027,0.0,0.0
-34264,Saint-Jean-de-Buèges,34,Fort,0,Causse du Larzac ; Gorges de l'Hérault,0.0,0.029,0.0,
-34265,Saint-Jean-de-Cornies,34,Modéré,0,,0.0,0.196,0.0,0.0
-34266,Saint-Jean-de-Cuculles,34,Fort,0,Pic Saint-Loup,0.0,0.0,0.0,0.0
-34267,Saint-Jean-de-Fos,34,Fort,0,Gorges de l'Hérault,0.0,0.029,1.8,5.0
-34268,Saint-Jean-de-la-Blaquière,34,Fort,0,Les contreforts du Larzac,0.0,0.006,0.0,0.0
-34269,Saint-Jean-de-Minervois,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34270,Saint-Jean-de-Védas,34,Fort,0,,17.39,13.784,100.0,100.0
-34271,Saint-Julien,34,Fort,0,Le Caroux et l'Espinouse,0.0,0.0,0.0,0.0
-34272,Saint-Just,34,Fort,0,Étang de Mauguio,5.33,1.7,52.0,0.0
-34273,Saint-Martin-de-l'Arçon,34,Fort,0,Le Caroux et l'Espinouse,4.79,0.0,0.0,0.0
-34274,Saint-Martin-de-Londres,34,Fort,0,Gorges de l'Hérault ; Pic Saint-Loup,1.82,0.139,4.5,
-34276,Saint-Mathieu-de-Tréviers,34,Fort,0,Pic Saint-Loup,1.49,0.436,14.6,2.6
-34277,Saint-Maurice-Navacelles,34,Fort,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-34278,Saint-Michel,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,
-34279,Saint-Nazaire-de-Ladarez,34,Modéré,0,,0.0,0.055,1.7,
-34280,Saint-Nazaire-de-Pézan,34,Fort,0,Étang de Mauguio,6.79,0.582,4.8,0.0
-34281,Saint-Pargoire,34,Modéré,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.107,0.0,0.0
-34282,Saint-Paul-et-Valmalle,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,3.63,0.15,3.9,0.0
-34283,Saint-Pierre-de-la-Fage,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0
-34284,Saint-Pons-de-Thomières,34,Fort,0,Grotte de la Rivière Morte ; Grotte de la source du Jaur,0.0,0.312,9.2,25.0
-34285,Saint-Pons-de-Mauchiens,34,Fort,0,,0.0,0.428,13.2,12.0
-34286,Saint-Privat,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0
-34287,Saint-Saturnin-de-Lucian,34,Fort,0,Les contreforts du Larzac,0.0,0.091,0.0,0.0
-34288,Saint-Sériès,34,Fort,0,Le Vidourle,8.88,1.168,47.1,20.0
-34289,Saint-Thibéry,34,Fort,0,Cours inférieur de l'Hérault,3.01,1.574,36.4,16.7
-34290,Saint-Vincent-de-Barbeyrargues,34,Fort,0,,3.14,0.797,33.3,66.7
-34291,Saint-Vincent-d'Olargues,34,Fort,0,Grotte de Julio,0.0,0.0,0.0,0.0
-34292,Salasc,34,Fort,0,,0.0,0.003,0.0,0.0
-34293,La Salvetat-sur-Agout,34,Fort,0,Vallée de l'Arn,0.0,0.277,4.2,
-34294,Saturargues,34,Fort,0,,11.13,2.572,80.0,
-34295,Saussan,34,Fort,0,,5.3,4.136,100.0,100.0
-34296,Saussines,34,Fort,0,,1.48,0.265,0.0,0.0
-34297,Sauteyrargues,34,Fort,0,,0.0,0.134,2.0,0.0
-34298,Sauvian,34,Fort,0,Mare du plateau de Vendres,0.0,1.356,56.0,33.3
-34299,Sérignan,34,Modéré,0,Côtes sableuses de l'infralittoral Languedocien ; La Grande Maire ; Les Orpellières,4.45,2.907,60.2,80.0
-34300,Servian,34,Modéré,0,,5.76,0.492,15.8,29.4
-34301,Sète,34,Fort,0,Corniche de Sète ; Herbiers de l'étang de Thau,21.12,11.651,51.6,0.0
-34302,Siran,34,Fort,0,Les Causses du Minervois,0.0,0.182,4.8,0.0
-34303,Sorbs,34,Modéré,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,
-34304,Soubès,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,4.01,0.836,25.0,28.6
-34305,Le Soulié,34,Fort,0,Vallée de l'Arn,0.0,0.013,0.0,
-34306,Soumont,34,Modéré,0,Les contreforts du Larzac,0.93,0.043,0.0,0.0
-34307,Sussargues,34,Fort,0,,0.03,0.696,19.2,0.0
-34308,Taussac-la-Billière,34,Fort,0,,0.0,0.05,0.0,
-34309,Teyran,34,Fort,0,,2.41,1.048,39.5,10.0
-34310,Thézan-lès-Béziers,34,Fort,0,,4.17,0.51,9.3,0.0
-34311,Tourbes,34,Fort,0,Aqueduc de Pézenas,7.94,0.827,23.8,19.0
-34312,La Tour-sur-Orb,34,Fort,0,,0.0,0.013,0.0,0.0
-34313,Tressan,34,Fort,0,,0.0,0.23,0.0,0.0
-34314,Le Triadou,34,Fort,0,,7.76,0.118,0.0,0.0
-34315,Usclas-d'Hérault,34,Fort,0,,0.0,0.225,0.0,
-34316,Usclas-du-Bosc,34,Fort,0,Les contreforts du Larzac,0.0,0.0,0.0,0.0
-34317,La Vacquerie-et-Saint-Martin-de-Castries,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,
-34318,Vacquières,34,Modéré,0,,0.0,0.053,1.6,0.0
-34319,Vailhan,34,Modéré,0,,0.0,0.0,0.0,
-34320,Vailhauquès,34,Fort,0,,0.0,0.248,6.3,
-34321,Valergues,34,Fort,0,,17.13,1.622,77.3,
-34322,Valflaunès,34,Fort,0,Pic Saint-Loup,0.0,0.025,0.0,0.0
-34323,Valmascle,34,Modéré,0,,0.0,0.0,0.0,
-34324,Valras-Plage,34,Modéré,0,Côtes sableuses de l'infralittoral Languedocien ; Les Orpellières,0.0,13.335,100.0,100.0
-34325,Valros,34,Fort,0,,10.05,0.276,0.0,0.0
-34326,Vélieux,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,
-34327,Vendargues,34,Fort,0,,22.23,16.276,94.4,75.0
-34328,Vendémian,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.043,0.0,0.0
-34329,Vendres,34,Modéré,0,Basse plaine de l'Aude ; Collines d'Ensérune ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Mare du plateau de Vendres,2.36,1.336,26.8,37.8
-34330,,34,Fort,0,,0.04,0.432,0.0,0.0
-34331,Verreries-de-Moussans,34,Très fort,0,,0.0,0.0,0.0,
-34332,Vias,34,Fort,0,Côtes sableuses de l'infralittoral Languedocien ; Plateau de Roquehaute,15.14,3.482,53.8,23.1
-34333,Vic-la-Gardiole,34,Fort,0,Étangs Palavasiens,11.62,1.651,32.0,44.4
-34334,Vieussan,34,Fort,0,,0.0,0.007,0.0,
-34335,Villemagne-l'Argentière,34,Fort,0,,2.19,0.04,3.2,0.0
-34336,Villeneuve-lès-Béziers,34,Très fort,0,,15.34,4.954,57.7,22.2
-34337,Villeneuve-lès-Maguelone,34,Fort,0,Étangs Palavasiens,13.12,1.745,45.5,59.3
-34338,Villeneuvette,34,Fort,0,Mines de Villeneuvette,0.0,0.293,7.7,0.0
-34339,Villespassans,34,Fort,0,Les Causses du Minervois,0.0,0.155,7.0,
-34340,Villetelle,34,Fort,0,Le Vidourle,0.0,4.51,95.5,80.0
-34341,Villeveyrac,34,Fort,2,Montagne de la Moure et Causse d'Aumelas,0.0,0.167,4.6,1.3
-34342,Viols-en-Laval,34,Fort,0,Pic Saint-Loup,1.53,0.007,0.0,
-34343,Viols-le-Fort,34,Fort,0,Gorges de l'Hérault,0.0,0.046,0.0,
-34344,La Grande-Motte,34,Fort,0,Petite Camargue ; Étang de Mauguio,15.99,9.1,72.4,
-48001,Albaret-le-Comtal,48,Modéré,0,,0.0,0.0,0.0,
-48003,Allenc,48,Très fort,0,,0.0,0.019,0.0,
-48004,Altier,48,Fort,0,Mont Lozère,0.0,0.021,0.0,
-48005,Antrenas,48,Très fort,0,Plateau de l'Aubrac,10.12,0.045,0.0,
-48007,Arzenc-d'Apcher,48,Modéré,0,,0.0,0.0,0.0,
-48008,Arzenc-de-Randon,48,Fort,1,Plateau de Charpal,0.0,0.042,0.7,
-48009,Peyre en Aubrac,48,Modéré,0,Plateau de l'Aubrac,2.26,0.027,0.5,
-48010,Auroux,48,Modéré,0,,0.0,0.005,0.0,
-48012,Les Monts-Verts,48,Modéré,0,,1.32,0.052,2.5,
-48013,Badaroux,48,Très fort,0,,0.0,0.372,12.3,22.2
-48015,Pied-de-Borne,48,Fort,0,,0.0,0.07,0.9,
-48016,Balsièges,48,Très fort,0,Falaises de Barjac ; Valdonnez,1.79,0.0,0.0,0.0
-48017,Banassac-Canilhac,48,Très fort,0,"Haute vallée du Lot entre Espalion et Saint-Laurent-d'Olt et gorges de la Truyère, basse vallée du Lot et le Goul ; Vallon de l'Urugne",7.48,0.26,8.2,0.0
-48018,Barjac,48,Fort,0,Falaises de Barjac,0.0,0.002,0.0,0.0
-48019,Barre-des-Cévennes,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.003,0.0,
-48020,Bassurels,48,Fort,0,"Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Saint-Jean ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48021,La Bastide-Puylaurent,48,Modéré,0,,0.0,0.218,5.2,
-48025,Les Bessons,48,Modéré,0,,0.93,0.003,0.0,
-48027,Mont Lozère et Goulet,48,Très fort,1,Mont Lozère,0.0,0.002,0.0,0.0
-48028,Les Bondons,48,Fort,0,"Combe des Cades ; Mont Lozère ; Valdonnez ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.026,0.5,
-48029,Le Born,48,Très fort,1,Plateau de Charpal,0.0,0.0,0.0,
-48030,Brenoux,48,Très fort,0,Valdonnez,0.0,0.015,0.0,0.0
-48031,Brion,48,Modéré,0,Plateau de l'Aubrac,0.0,0.048,0.0,
-48032,Le Buisson,48,Très fort,0,Plateau de l'Aubrac,5.97,0.065,1.1,
-48034,La Canourgue,48,Très fort,0,Vallon de l'Urugne,0.95,0.056,1.9,2.3
-48036,Cassagnas,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.019,0.0,
-48037,Chadenet,48,Très fort,0,Mont Lozère ; Valdonnez,0.0,0.0,0.0,0.0
-48038,Bel-Air-Val-d'Ance,48,Très fort,0,,0.0,0.0,0.0,
-48039,Chanac,48,Fort,0,Falaises de Barjac,0.0,0.019,0.0,0.0
-48041,Chastanier,48,Modéré,0,,0.0,0.013,0.0,
-48042,Chastel-Nouvel,48,Fort,0,,0.0,0.011,0.0,
-48043,Châteauneuf-de-Randon,48,Fort,0,,0.0,0.298,8.2,
-48044,Chauchailles,48,Modéré,0,,0.0,0.037,0.0,
-48045,Chaudeyrac,48,Fort,1,,0.0,0.086,2.3,
-48048,Cheylard-l'Évêque,48,Fort,0,,0.0,0.016,0.0,
-48050,Bédouès-Cocurès,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.001,0.0,
-48051,Le Collet-de-Dèze,48,Fort,0,Vallée du Galeizon,0.0,0.017,0.0,
-48053,Cubières,48,Fort,0,Mont Lozère,0.0,0.001,0.0,
-48054,Cubiérettes,48,Fort,0,Mont Lozère,0.0,0.05,0.0,
-48055,Cultures,48,Très fort,0,Falaises de Barjac,0.0,0.248,0.0,0.0
-48056,Esclanèdes,48,Fort,0,Falaises de Barjac,0.0,0.058,0.0,0.0
-48057,,48,Fort,0,Plateau de Charpal,0.0,0.0,0.0,
-48058,La Fage-Montivernoux,48,Modéré,1,Plateau de l'Aubrac,0.0,0.029,0.0,
-48059,La Fage-Saint-Julien,48,Modéré,0,,0.0,0.092,1.4,
-48061,Florac Trois Rivières,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.044,0.5,
-48063,Fontans,48,Modéré,0,,0.0,0.095,1.5,
-48064,Fournels,48,Modéré,0,,0.0,0.0,0.0,
-48065,Fraissinet-de-Fourques,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48067,Gabriac,48,Modéré,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-48068,Gabrias,48,Fort,0,Falaises de Barjac,0.0,0.0,0.0,0.0
-48069,Gatuzières,48,Fort,0,,0.0,0.0,0.0,
-48070,Grandrieu,48,Modéré,0,,0.0,0.113,3.2,
-48071,Grandvals,48,Modéré,0,Plateau de l'Aubrac,0.0,0.048,0.0,
-48072,Grèzes,48,Fort,0,Falaises de Barjac,0.0,0.009,0.0,0.0
-48073,Les Hermaux,48,Très fort,0,Plateau de l'Aubrac,0.0,0.001,0.0,
-48074,Hures-la-Parade,48,Très fort,0,Causse Méjean ; Gorges de la Jonte,0.0,0.0,0.0,
-48075,Ispagnac,48,Très fort,0,"Combe des Cades ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.026,0.5,
-48077,Julianges,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,
-48078,,48,Fort,0,,0.0,0.0,0.0,
-48079,Lajo,48,Modéré,0,Montagne de la Margeride,0.0,0.076,0.0,
-48080,Langogne,48,Modéré,0,,0.0,1.136,22.1,
-48081,Lanuéjols,48,Très fort,0,Mont Lozère ; Valdonnez,0.0,0.021,0.0,0.0
-48082,Laubert,48,Très fort,0,,0.0,0.121,1.7,
-48083,Les Laubies,48,Fort,0,,0.0,0.012,0.0,
-48085,Laval-du-Tarn,48,Très fort,0,,0.0,0.016,0.0,
-48086,Luc,48,Fort,0,,0.0,0.1,3.4,
-48087,Prinsuéjols-Malbouzon,48,Modéré,0,Plateau de l'Aubrac,0.0,0.001,0.0,
-48088,La Malène,48,Très fort,0,Gorges du Tarn,0.0,0.0,0.0,
-48089,Le Malzieu-Forain,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,
-48090,Le Malzieu-Ville,48,Modéré,0,,0.0,0.094,0.0,
-48091,Marchastel,48,Fort,0,Plateau de l'Aubrac,0.0,0.028,0.0,
-48092,Marvejols,48,Très fort,0,,1.47,2.375,46.9,
-48094,Massegros Causses Gorges,48,Très fort,0,Gorges du Tarn,0.0,0.136,3.2,
-48095,Mende,48,Fort,0,,2.64,1.471,35.8,0.0
-48096,Meyrueis,48,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de la Jonte ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,
-48097,Moissac-Vallée-Française,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-48098,Molezon,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48099,Bourgs sur Colagne,48,Très fort,0,Plateau de l'Aubrac,5.94,0.032,0.0,
-48100,Montbel,48,Fort,0,,0.0,0.061,0.0,
-48103,Montrodat,48,Fort,0,Falaises de Barjac,0.0,0.258,7.1,0.0
-48104,Nasbinals,48,Fort,0,Plateau central de l'Aubrac aveyronnais ; Plateau de l'Aubrac,0.0,0.1,2.8,
-48105,Naussac-Fontanes,48,Modéré,0,,0.0,0.014,1.0,
-48106,Noalhac,48,Modéré,0,,0.0,0.041,0.0,
-48107,Palhers,48,Fort,0,Falaises de Barjac,0.0,0.211,8.6,15.4
-48108,La Panouse,48,Fort,0,,0.0,0.002,0.0,
-48110,Paulhac-en-Margeride,48,Modéré,0,Montagne de la Margeride,0.0,0.029,0.0,
-48111,Pelouse,48,Très fort,0,Plateau de Charpal,0.0,0.012,0.8,0.0
-48112,Pierrefiche,48,Fort,0,,0.0,0.1,3.1,
-48115,Le Pompidou,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.022,0.0,
-48116,Pont de Montvert - Sud Mont Lozère,48,Fort,0,"Hautes vallées de la Cèze et du Luech ; Mont Lozère ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.002,0.0,
-48117,Pourcharesses,48,Fort,0,Mont Lozère,0.0,0.0,0.0,
-48119,Prévenchères,48,Fort,0,,0.0,0.0,0.0,
-48121,Prunières,48,Modéré,0,,0.0,0.0,0.0,
-48123,Recoules-d'Aubrac,48,Modéré,0,Plateau de l'Aubrac,0.0,0.014,0.0,
-48124,Recoules-de-Fumas,48,Fort,0,,0.0,0.0,0.0,
-48126,Lachamp-Ribennes,48,Fort,0,,0.0,0.0,0.0,
-48127,Monts-de-Randon,48,Fort,1,Plateau de Charpal,0.0,0.0,0.0,
-48128,Rimeize,48,Modéré,0,,4.74,0.031,0.0,
-48129,Rocles,48,Fort,0,,0.0,0.0,0.0,
-48130,Rousses,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.004,0.0,
-48131,Le Rozier,48,Très fort,0,Gorges de la Jonte ; Gorges du Tarn,0.0,0.0,0.0,
-48132,Saint-Alban-sur-Limagnole,48,Modéré,0,Montagne de la Margeride,0.0,0.401,9.3,
-48133,,48,Fort,0,,0.0,0.001,0.0,
-48135,Saint-André-Capcèze,48,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.001,0.0,
-48136,Saint-André-de-Lancize,48,Fort,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,
-48137,Saint-Bauzile,48,Très fort,0,Valdonnez,0.0,0.001,0.0,0.0
-48138,Saint-Bonnet-de-Chirac,48,Très fort,0,,0.0,0.089,0.0,0.0
-48139,Saint Bonnet-Laval,48,Modéré,0,,0.0,0.061,0.8,
-48140,Saint-Chély-d'Apcher,48,Modéré,0,,5.76,0.349,11.8,
-48141,Mas-Saint-Chély,48,Très fort,0,,0.0,0.0,0.0,
-48144,Sainte-Croix-Vallée-Française,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-48145,Saint-Denis-en-Margeride,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,
-48146,Gorges du Tarn Causses,48,Très fort,0,"Causse Méjean ; Gorges du Tarn ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.001,0.0,
-48147,Saint-Étienne-du-Valdonnez,48,Très fort,0,Combe des Cades ; Mont Lozère ; Valdonnez,0.0,0.0,0.0,0.0
-48148,Saint-Étienne-Vallée-Française,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,
-48149,Sainte-Eulalie,48,Modéré,0,Montagne de la Margeride,0.0,0.058,1.2,
-48150,Saint-Flour-de-Mercoire,48,Fort,0,,0.0,0.056,0.0,
-48151,Saint-Frézal-d'Albuges,48,Fort,0,,0.0,0.0,0.0,
-48152,Ventalon en Cévennes,48,Modéré,0,,0.0,0.0,0.0,
-48153,Saint-Gal,48,Fort,0,,0.0,0.007,0.0,
-48155,Saint-Germain-de-Calberte,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,
-48156,Saint-Germain-du-Teil,48,Très fort,0,,2.18,0.038,0.0,0.0
-48157,Sainte-Hélène,48,Très fort,0,Valdonnez,0.0,0.0,0.0,0.0
-48158,Saint-Hilaire-de-Lavit,48,Modéré,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,
-48160,Saint-Jean-la-Fouillouse,48,Fort,0,,0.0,0.04,0.0,
-48161,Saint-Juéry,48,Modéré,0,,0.0,0.301,0.0,
-48163,Saint-Julien-des-Points,48,Fort,0,,0.0,0.001,0.0,
-48165,Saint-Laurent-de-Muret,48,Très fort,0,Plateau de l'Aubrac,0.0,0.007,0.0,
-48166,Cans et Cévennes,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48167,Saint-Laurent-de-Veyrès,48,Modéré,0,Plateau de l'Aubrac,0.0,0.02,0.0,
-48168,Saint-Léger-de-Peyre,48,Fort,0,,0.04,0.013,0.0,
-48169,Saint-Léger-du-Malzieu,48,Modéré,0,,0.0,0.005,0.0,
-48170,Saint-Martin-de-Boubaux,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,
-48171,Saint-Martin-de-Lansuscle,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48173,Saint-Michel-de-Dèze,48,Modéré,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.011,0.0,
-48174,Saint-Paul-le-Froid,48,Modéré,0,Montagne de la Margeride,0.0,0.03,0.0,
-48175,Saint-Pierre-de-Nogaret,48,Très fort,0,"Haute vallée du Lot entre Espalion et Saint-Laurent-d'Olt et gorges de la Truyère, basse vallée du Lot et le Goul",0.0,0.082,0.0,0.0
-48176,Saint-Pierre-des-Tripiers,48,Très fort,0,Causse Méjean ; Gorges de la Jonte ; Gorges du Tarn,0.0,0.002,0.0,
-48178,Saint-Privat-de-Vallongue,48,Modéré,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,
-48179,Saint-Privat-du-Fau,48,Modéré,0,Montagne de la Margeride,0.0,0.068,0.0,
-48181,Saint-Saturnin,48,Très fort,0,Vallon de l'Urugne,0.36,0.057,0.0,0.0
-48182,Saint-Sauveur-de-Ginestoux,48,Fort,1,,0.0,0.0,0.0,
-48184,,48,Très fort,0,,0.0,0.0,0.0,
-48185,Les Salelles,48,Très fort,0,,0.0,0.123,2.4,0.0
-48187,Les Salces,48,Très fort,0,Plateau de l'Aubrac,0.0,0.0,0.0,
-48188,Serverette,48,Fort,0,,0.0,0.002,0.0,
-48189,,48,Fort,0,,0.0,0.0,0.0,
-48190,Termes,48,Modéré,0,,0.0,0.061,0.0,
-48191,La Tieule,48,Très fort,0,Vallon de l'Urugne,4.54,0.044,1.1,
-48192,Trélans,48,Très fort,0,Plateau de l'Aubrac,0.0,0.0,0.0,
-48193,Vebron,48,Fort,0,"Causse Méjean ; Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48194,Vialas,48,Fort,0,"Hautes vallées de la Cèze et du Luech ; Mont Lozère ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,
-48197,,48,Fort,0,,0.0,0.0,0.0,
-48198,Villefort,48,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.039,0.0,
-66001,L'Albère,66,Modéré,0,,0.0,0.071,0.0,
-66002,Alénya,66,Fort,0,Complexe lagunaire de Canet,0.0,1.249,77.3,0.0
-66003,Amélie-les-Bains-Palalda,66,Modéré,0,Le Tech,0.64,0.195,6.0,
-66004,Les Angles,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.66,15.0,
-66005,Angoustrine-Villeneuve-des-Escaldes,66,Modéré,0,"Capcir, Carlit et Campcardos ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.015,0.0,0.0
-66006,Ansignan,66,Fort,0,,0.0,0.004,0.0,
-66007,Arboussols,66,Fort,0,,0.0,0.0,0.0,0.0
-66008,Argelès-sur-Mer,66,Fort,0,Côte rocheuse des Albères ; Embouchure du Tech et Grau de la Massane ; Le Tech ; Massif des Albères ; Posidonies de la côte des Albères,6.58,2.79,42.1,65.7
-66009,Arles-sur-Tech,66,Modéré,0,Le Tech,0.0,0.425,16.8,
-66010,Ayguatébia-Talau,66,Fort,0,Massif de Madres-Coronat,0.0,0.014,0.0,0.0
-66011,Bages,66,Fort,0,,0.27,1.345,44.9,0.0
-66012,Baho,66,Fort,0,,8.21,2.96,84.4,100.0
-66013,Baillestavy,66,Fort,0,Massif du Canigou,0.0,0.0,0.0,
-66014,Baixas,66,Fort,0,,0.0,1.245,36.7,46.2
-66015,Banyuls-dels-Aspres,66,Fort,0,Le Tech,7.74,1.378,33.3,0.0
-66016,Banyuls-sur-Mer,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,0.0,0.753,14.3,20.0
-66017,Le Barcarès,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,17.47,10.368,84.5,100.0
-66018,La Bastide,66,Modéré,0,,0.0,0.019,0.0,
-66019,Bélesta,66,Fort,0,,0.0,0.079,3.7,
-66020,Bolquère,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.186,1.4,0.0
-66021,Bompas,66,Modéré,0,,1.37,3.109,100.0,
-66022,Boule-d'Amont,66,Modéré,0,,0.0,0.002,0.0,
-66023,Bouleternère,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,6.06,0.17,0.0,0.0
-66024,Le Boulou,66,Fort,0,Le Tech,12.87,4.696,65.5,100.0
-66025,Bourg-Madame,66,Modéré,0,,0.0,1.225,42.9,83.3
-66026,Brouilla,66,Fort,0,Le Tech,0.0,0.837,15.6,20.0
-66027,La Cabanasse,66,Fort,0,,0.0,0.45,16.7,33.3
-66028,Cabestany,66,Modéré,0,,4.28,5.523,100.0,100.0
-66029,Caixas,66,Fort,0,,0.0,0.0,0.0,
-66030,Calce,66,Fort,0,,0.0,0.596,8.4,33.3
-66032,Calmeilles,66,Fort,0,,0.0,0.0,0.0,
-66033,Camélas,66,Modéré,0,,0.0,0.542,7.3,
-66034,Campôme,66,Fort,0,,0.0,0.029,0.0,
-66035,Campoussy,66,Fort,0,,0.0,0.005,0.0,
-66036,Canaveilles,66,Fort,0,Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.044,0.0,0.0
-66037,Canet-en-Roussillon,66,Modéré,0,Complexe lagunaire de Canet,13.21,8.691,71.1,95.2
-66038,Canohès,66,Fort,0,,7.31,6.591,97.1,
-66039,Caramany,66,Fort,0,,0.0,0.0,0.0,
-66040,Casefabre,66,Fort,0,,0.0,0.0,0.0,
-66041,Cases-de-Pène,66,Fort,0,,0.18,0.674,18.5,22.7
-66042,Cassagnes,66,Modéré,0,,0.0,0.168,4.9,
-66043,Casteil,66,Fort,0,Conque de la Preste ; Massif du Canigou,0.0,0.0,0.0,
-66044,Castelnou,66,Modéré,0,,0.0,0.247,4.1,
-66045,Catllar,66,Fort,0,,0.0,0.147,6.1,0.0
-66046,Caudiès-de-Fenouillèdes,66,Modéré,0,,0.0,0.103,2.6,
-66047,Caudiès-de-Conflent,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,0.0
-66048,Cerbère,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,0.0,2.821,34.5,21.4
-66049,Céret,66,Modéré,0,Le Tech,1.53,0.597,17.5,29.6
-66050,Claira,66,Modéré,0,,4.91,2.505,92.5,
-66051,Clara-Villerach,66,Fort,0,Massif du Canigou,0.0,0.004,0.0,0.0
-66052,Codalet,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,1.58,0.547,23.1,14.3
-66053,Collioure,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,4.73,3.881,47.8,58.3
-66054,Conat,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,
-66055,Corbère,66,Modéré,0,,0.0,0.33,0.0,
-66056,Corbère-les-Cabanes,66,Modéré,0,,0.0,0.48,0.0,
-66057,Corneilla-de-Conflent,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,2.47,0.033,0.0,0.0
-66058,Corneilla-la-Rivière,66,Modéré,0,,0.98,0.324,0.0,0.0
-66059,Corneilla-del-Vercol,66,Fort,0,,19.32,1.155,76.2,66.7
-66060,Corsavy,66,Modéré,0,Massif du Canigou,0.0,0.028,0.5,
-66061,Coustouges,66,Modéré,0,,0.0,0.0,0.0,
-66062,Dorres,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.072,2.0,0.0
-66063,Les Cluses,66,Modéré,0,,4.67,0.508,11.8,
-66064,Égat,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,2.014,56.2,0.0
-66065,Elne,66,Fort,0,Embouchure du Tech et Grau de la Massane ; Le Tech,6.73,1.78,50.6,39.3
-66066,Enveitg,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.296,9.8,37.5
-66067,Err,66,Fort,0,Massif du Puigmal,0.0,0.139,4.7,57.1
-66068,Escaro,66,Fort,0,Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.021,1.7,7.1
-66069,Espira-de-l'Agly,66,Fort,0,,3.19,1.604,31.8,16.7
-66070,Espira-de-Conflent,66,Fort,0,,0.0,0.358,7.7,6.2
-66071,Estagel,66,Fort,0,,0.0,0.953,21.7,61.1
-66073,Estoher,66,Fort,0,Massif du Canigou,0.0,0.04,0.0,0.0
-66074,Eus,66,Fort,0,,2.35,0.032,1.2,10.0
-66075,Eyne,66,Fort,0,Massif du Puigmal,0.0,0.0,0.0,0.0
-66076,Feilluns,66,Fort,0,,0.0,0.0,0.0,
-66077,Fenouillet,66,Modéré,0,,0.0,0.0,0.0,
-66078,Fillols,66,Fort,0,Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,0.0
-66079,Finestret,66,Fort,0,,0.0,0.052,0.0,0.0
-66080,Fontpédrouse,66,Fort,0,Massif du Canigou ; Massif du Puigmal,0.0,0.004,0.0,0.0
-66081,Fontrabiouse,66,Fort,0,"Capcir, Carlit et Campcardos ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.11,1.7,
-66082,Formiguères,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.066,2.1,
-66083,Fosse,66,Modéré,0,,0.0,0.0,0.0,
-66084,Fourques,66,Fort,0,,0.0,0.092,0.0,
-66085,Fuilla,66,Fort,0,Massif de Madres-Coronat ; Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,3.27,0.023,0.0,0.0
-66086,Glorianes,66,Modéré,0,,0.0,0.0,0.0,0.0
-66088,Ille-sur-Têt,66,Fort,0,Fenouillèdes,3.23,0.645,17.5,20.8
-66089,Joch,66,Fort,0,,0.0,0.153,6.2,33.3
-66090,Jujols,66,Fort,0,Massif de Madres-Coronat,0.6,0.07,5.1,100.0
-66091,Lamanère,66,Modéré,0,,0.0,0.012,0.0,
-66092,Lansac,66,Fort,0,,0.0,0.251,5.0,
-66093,Laroque-des-Albères,66,Fort,0,,1.49,0.552,20.9,0.0
-66094,Latour-Bas-Elne,66,Fort,0,,7.11,1.614,71.4,
-66095,Latour-de-Carol,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.16,2.0,33.3
-66096,Latour-de-France,66,Modéré,0,,0.0,0.629,19.6,44.4
-66097,Lesquerde,66,Fort,1,,0.0,0.209,6.2,
-66098,La Llagonne,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat",0.0,0.031,1.1,0.0
-66099,Llauro,66,Fort,0,,0.0,0.02,0.0,
-66100,Llo,66,Fort,0,Massif du Puigmal,0.0,0.006,0.0,0.0
-66101,Llupia,66,Fort,0,,0.0,1.426,46.7,33.3
-66102,Mantet,66,Fort,0,Conque de la Preste ; Massif du Canigou ; Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,
-66103,Marquixanes,66,Fort,0,,7.09,0.519,22.2,25.0
-66104,Los Masos,66,Fort,0,,0.0,0.168,0.0,0.0
-66105,Matemale,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat",0.0,0.122,0.0,0.0
-66106,Maureillas-las-Illas,66,Modéré,0,Le Tech,0.74,0.238,5.5,0.0
-66107,Maury,66,Fort,0,,0.0,0.246,6.5,0.0
-66108,Millas,66,Modéré,0,,4.1,0.412,15.6,22.2
-66109,Molitg-les-Bains,66,Modéré,0,,0.0,0.02,0.0,
-66111,Montalba-le-Château,66,Fort,0,Fenouillèdes ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.061,0.0,
-66112,Montauriol,66,Fort,0,,0.0,0.111,2.2,
-66113,Montbolo,66,Modéré,0,Le Tech,0.0,0.039,1.1,
-66114,Montescot,66,Fort,0,,0.0,0.929,26.9,25.0
-66115,Montesquieu-des-Albères,66,Modéré,0,Le Tech,3.85,1.293,54.3,42.9
-66116,Montferrer,66,Modéré,0,Le Tech,0.0,0.005,0.0,
-66117,Mont-Louis,66,Fort,0,,0.0,2.734,100.0,100.0
-66118,Montner,66,Modéré,0,,0.0,0.021,0.0,
-66119,Mosset,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,
-66120,Nahuja,66,Modéré,0,,0.0,0.699,8.7,0.0
-66121,Néfiach,66,Modéré,0,,4.98,0.637,25.7,35.7
-66122,Nohèdes,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,
-66123,Nyer,66,Fort,0,Massif du Canigou ; Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.124,2.7,0.0
-66124,Font-Romeu-Odeillo-Via,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,1.208,24.4,40.0
-66125,Olette,66,Fort,0,Massif de Madres-Coronat ; Sites à chiroptères des Pyrénées-Orientales,0.02,0.02,0.0,0.0
-66126,Oms,66,Fort,0,,0.0,0.109,2.8,
-66127,Opoul-Périllos,66,Fort,1,,0.0,0.003,0.0,0.0
-66128,Oreilla,66,Modéré,0,Massif de Madres-Coronat,0.0,0.002,0.0,0.0
-66129,Ortaffa,66,Fort,0,Le Tech,0.0,0.733,6.5,10.0
-66130,Osséja,66,Modéré,0,Massif du Puigmal,0.0,0.412,14.5,0.0
-66132,Palau-de-Cerdagne,66,Modéré,0,,0.0,0.364,18.6,0.0
-66133,Palau-del-Vidre,66,Fort,0,Le Tech,3.86,3.245,44.2,35.3
-66134,Passa,66,Fort,0,,0.0,0.272,1.9,
-66136,Perpignan,66,Modéré,0,Friches humides de Torremilla,29.59,28.466,100.0,100.0
-66137,Le Perthus,66,Modéré,0,,5.66,2.622,50.0,
-66138,Peyrestortes,66,Fort,0,Friches humides de Torremilla,0.84,3.186,96.9,100.0
-66139,Pézilla-de-Conflent,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.038,0.0,
-66140,Pézilla-la-Rivière,66,Fort,1,,1.07,1.923,39.4,53.8
-66141,Pia,66,Fort,0,,14.77,13.859,100.0,
-66142,Planès,66,Fort,0,Massif du Puigmal,0.0,0.044,0.0,0.0
-66143,Planèzes,66,Modéré,0,,0.0,0.229,8.3,
-66144,Pollestres,66,Modéré,0,,9.28,8.15,94.1,100.0
-66145,Ponteilla,66,Fort,0,,0.49,1.053,29.6,50.0
-66146,Porta,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.349,7.5,
-66147,Porté-Puymorens,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.179,4.5,
-66148,Port-Vendres,66,Fort,0,Côte rocheuse des Albères ; Posidonies de la côte des Albères,1.53,3.739,41.9,34.3
-66149,Prades,66,Fort,0,,8.66,1.554,47.7,13.3
-66150,Prats-de-Mollo-la-Preste,66,Fort,0,Conque de la Preste ; Le Tech ; Massif du Canigou,0.0,0.108,2.6,
-66151,Prats-de-Sournia,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.001,0.0,
-66152,Prugnanes,66,Fort,1,,0.0,0.019,0.0,
-66153,Prunet-et-Belpuig,66,Fort,0,,0.0,0.0,0.0,
-66154,Puyvalador,66,Fort,0,"Capcir, Carlit et Campcardos ; Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.02,0.0,
-66155,Py,66,Fort,0,Conque de la Preste ; Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,
-66156,Rabouillet,66,Modéré,0,,0.0,0.0,0.0,
-66157,Railleu,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,
-66158,Rasiguères,66,Modéré,0,,0.0,0.057,1.7,
-66159,Réal,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,
-66160,Reynès,66,Modéré,0,Le Tech,1.22,0.072,0.0,0.0
-66161,Ria-Sirach,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,3.7,0.385,15.4,22.2
-66162,Rigarda,66,Fort,0,,0.0,0.973,46.2,42.9
-66164,Rivesaltes,66,Fort,2,,18.86,8.027,87.3,
-66165,Rodès,66,Fort,0,Fenouillèdes ; Sites à chiroptères des Pyrénées-Orientales,2.41,0.215,7.9,10.5
-66166,Sahorre,66,Fort,0,Massif du Canigou ; Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.001,0.0,0.0
-66167,Saillagouse,66,Fort,0,,0.0,0.517,17.4,8.3
-66168,Saint-André,66,Fort,0,,7.68,1.093,51.2,66.7
-66169,Saint-Arnac,66,Fort,1,,0.0,0.32,6.9,
-66170,Sainte-Colombe-de-la-Commanderie,66,Fort,0,,0.0,0.829,28.6,
-66171,Saint-Cyprien,66,Fort,0,Complexe lagunaire de Canet,4.03,4.06,87.3,54.5
-66172,Saint-Estève,66,Fort,0,Friches humides de Torremilla,16.62,17.407,100.0,100.0
-66173,Saint-Féliu-d'Amont,66,Modéré,0,,7.6,1.004,41.7,57.1
-66174,Saint-Féliu-d'Avall,66,Modéré,0,,12.09,3.084,55.8,60.0
-66175,Saint-Génis-des-Fontaines,66,Fort,0,Le Tech,5.06,1.093,42.9,11.1
-66176,Saint-Hippolyte,66,Fort,0,Complexe lagunaire de Salses,2.78,2.528,26.9,22.2
-66177,Saint-Jean-Lasseille,66,Fort,0,,0.06,1.079,53.8,
-66178,Saint-Jean-Pla-de-Corts,66,Modéré,0,Le Tech,8.02,1.846,65.1,77.8
-66179,Saint-Laurent-de-Cerdans,66,Modéré,0,Le Tech,0.0,0.054,1.7,
-66180,Saint-Laurent-de-la-Salanque,66,Modéré,0,Complexe lagunaire de Salses,9.15,7.982,70.4,100.0
-66181,Sainte-Léocadie,66,Modéré,0,,0.0,1.231,45.7,64.7
-66182,Sainte-Marie-la-Mer,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,10.0,2.289,95.0,90.9
-66183,Saint-Marsal,66,Modéré,0,,0.0,0.007,0.0,
-66184,Saint-Martin-de-Fenouillet,66,Fort,0,,0.0,0.042,0.0,
-66185,Saint-Michel-de-Llotes,66,Fort,0,,0.0,0.173,2.8,
-66186,Saint-Nazaire,66,Modéré,0,Complexe lagunaire de Canet,0.78,2.436,83.7,90.0
-66187,Saint-Paul-de-Fenouillet,66,Fort,0,,0.0,0.527,9.6,
-66188,Saint-Pierre-dels-Forcats,66,Fort,0,Massif du Puigmal,0.0,0.012,0.0,0.0
-66189,Saleilles,66,Modéré,0,,1.13,5.683,100.0,100.0
-66190,Salses-le-Château,66,Fort,0,Château de Salses ; Complexe lagunaire de Salses,6.16,0.902,18.8,16.9
-66191,Sansa,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.032,1.0,
-66192,Sauto,66,Fort,0,,0.0,0.075,0.0,0.0
-66193,Serdinya,66,Fort,0,Massif de Madres-Coronat ; Pins de Salzmann du Conflent,2.67,0.139,2.8,6.7
-66194,Serralongue,66,Modéré,0,Le Tech,0.0,0.0,0.0,
-66195,Le Soler,66,Fort,0,,16.53,3.771,85.7,91.7
-66196,Sorède,66,Fort,0,Massif des Albères,0.0,0.142,0.0,
-66197,Souanyas,66,Fort,0,Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.363,5.6,20.0
-66198,Sournia,66,Modéré,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.007,0.0,
-66199,Taillet,66,Fort,0,,0.0,0.046,0.0,
-66201,Tarerach,66,Fort,0,Fenouillèdes,0.0,0.105,3.2,
-66202,Targasonne,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.064,0.0,0.0
-66203,Taulis,66,Modéré,0,,0.0,0.078,0.0,
-66204,Taurinya,66,Fort,0,Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,
-66205,Tautavel,66,Fort,0,,0.0,0.012,0.0,0.0
-66206,Le Tech,66,Modéré,0,Le Tech ; Massif du Canigou,0.0,0.0,0.0,
-66207,Terrats,66,Fort,0,,0.0,0.392,10.0,
-66208,Théza,66,Modéré,0,,13.86,2.982,100.0,100.0
-66209,Thuès-Entre-Valls,66,Fort,0,Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.022,0.0,0.0
-66210,Thuir,66,Fort,0,,4.24,1.939,40.3,44.4
-66211,Tordères,66,Fort,0,,0.0,0.01,0.0,
-66212,Torreilles,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,4.4,3.117,82.1,72.7
-66213,Toulouges,66,Fort,0,,9.85,8.648,96.9,
-66214,Tresserre,66,Fort,0,Le Tech,3.54,0.729,13.0,22.2
-66215,Trévillach,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.07,4.3,
-66216,Trilla,66,Fort,0,,0.0,0.037,0.0,
-66217,Trouillas,66,Fort,0,,0.26,0.713,17.4,
-66218,Ur,66,Fort,0,,0.0,0.64,30.8,25.0
-66219,Urbanya,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,
-66220,Valcebollère,66,Modéré,0,Massif du Puigmal,0.0,0.011,0.0,
-66221,Valmanya,66,Fort,0,Massif du Canigou,0.0,0.0,0.0,
-66222,Vernet-les-Bains,66,Fort,0,Massif du Canigou,0.0,0.171,9.4,0.0
-66223,Villefranche-de-Conflent,66,Fort,0,Massif de Madres-Coronat,2.86,0.0,0.0,0.0
-66224,Villelongue-de-la-Salanque,66,Modéré,0,,0.0,1.515,100.0,100.0
-66225,Villelongue-dels-Monts,66,Fort,0,Le Tech,2.18,0.995,38.6,33.3
-66226,Villemolaque,66,Fort,0,,19.03,2.743,64.0,
-66227,Villeneuve-de-la-Raho,66,Modéré,0,,4.39,2.371,100.0,100.0
-66228,Villeneuve-la-Rivière,66,Fort,0,,0.13,1.163,44.4,100.0
-66230,Vinça,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,11.89,0.273,3.0,5.9
-66231,Vingrau,66,Fort,0,,0.0,0.245,7.0,0.0
-66232,Vira,66,Modéré,0,,0.0,0.029,0.0,
-66233,Vivès,66,Modéré,0,,0.0,0.192,2.2,
-66234,Le Vivier,66,Modéré,0,,0.0,0.106,4.1,
+﻿c_insee,nom,dep,enjeu_pna,parcs_eoliens,natura2000,pct_bruit_Ln50,radiance_moy,pct_eclaire,pct_corridors_eclaires,pct_trame_noire
+11001,Aigues-Vives,11,Modéré,0,,0.0,0.439,17.1,0.0,100.0
+11002,Airoux,11,Modéré,0,,0.0,0.0,0.0,,
+11003,Ajac,11,Fort,0,,0.0,0.181,0.0,,
+11004,Alaigne,11,Fort,0,,0.0,0.108,3.6,,
+11005,Alairac,11,Fort,0,Massif de la Malepère,0.0,0.054,0.0,,
+11006,Albas,11,Modéré,0,,0.0,0.0,0.0,,
+11007,Albières,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.005,0.0,,
+11008,Alet-les-Bains,11,Fort,0,,3.73,0.16,7.3,5.6,94.4
+11009,Alzonne,11,Modéré,0,Vallée du Lampy,3.42,0.391,14.9,17.9,82.1
+11010,Antugnac,11,Fort,0,,0.0,0.121,2.6,0.0,100.0
+11011,Aragon,11,Fort,0,,0.0,0.061,2.4,,
+11012,Argeliers,11,Fort,0,,0.0,1.153,34.8,21.1,78.9
+11013,Argens-Minervois,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11014,Armissan,11,Fort,0,Massif de la Clape,0.0,1.587,69.4,77.3,22.7
+11015,Arques,11,Fort,0,,0.0,0.159,5.3,,
+11016,Arquettes-en-Val,11,Fort,0,,0.0,0.079,0.0,,
+11017,Artigues,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.139,0.0,,
+11018,Arzens,11,Fort,0,Massif de la Malepère,3.14,0.414,10.3,,
+11019,Aunat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,,
+11020,Auriac,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11021,Axat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.2,0.0,,
+11022,Azille,11,Fort,0,,0.0,0.07,0.0,0.0,100.0
+11023,Badens,11,Modéré,0,,0.0,0.22,0.0,,
+11024,Bages,11,Fort,0,Complexe lagunaire de Bages-Sigean,4.08,0.842,24.1,10.0,90.0
+11025,Bagnoles,11,Fort,0,,0.57,0.546,17.4,,
+11026,Baraigne,11,Modéré,0,,0.0,0.03,0.0,,
+11027,Barbaira,11,Modéré,0,,5.04,0.796,28.6,50.0,50.0
+11028,Belcaire,11,Modéré,0,,0.0,0.0,0.0,,
+11029,Belcastel-et-Buc,11,Modéré,0,,0.0,0.0,0.0,,
+11030,Belflou,11,Modéré,0,,0.0,0.016,0.0,,
+11031,Belfort-sur-Rebenty,11,Fort,0,Bassin du Rebenty,0.0,0.032,0.0,,
+11032,Bellegarde-du-Razès,11,Fort,0,,0.0,0.0,0.0,,
+11034,Belvèze-du-Razès,11,Fort,0,,0.0,0.107,0.0,,
+11035,Belvianes-et-Cavirac,11,Fort,0,,0.0,0.0,0.0,,
+11036,Belvis,11,Fort,0,Bassin du Rebenty,0.0,0.04,0.0,,
+11037,Berriac,11,Fort,0,,0.05,4.313,100.0,,
+11038,Bessède-de-Sault,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.079,1.7,,
+11039,La Bezole,11,Fort,0,,0.0,0.0,0.0,,
+11040,Bizanet,11,Fort,0,,0.0,0.483,12.8,0.0,100.0
+11041,Bize-Minervois,11,Fort,0,Les Causses du Minervois,0.15,0.063,0.0,0.0,100.0
+11042,Blomac,11,Modéré,0,,0.0,0.009,0.0,0.0,100.0
+11043,Bouilhonnac,11,Fort,0,,0.0,0.819,8.3,,
+11044,Bouisse,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.007,0.0,,
+11045,Bouriège,11,Fort,1,,0.0,0.0,0.0,0.0,100.0
+11046,Bourigeole,11,Fort,0,,0.0,0.0,0.0,,
+11047,Le Bousquet,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.007,0.0,,
+11048,Boutenac,11,Fort,0,,0.0,0.1,0.0,0.0,100.0
+11049,Bram,11,Modéré,0,,1.22,0.921,30.6,28.9,71.1
+11052,Brousses-et-Villaret,11,Très fort,0,,0.0,0.14,0.0,,
+11053,Brugairolles,11,Fort,0,Massif de la Malepère,0.0,0.244,9.1,,
+11054,Les Brunels,11,Modéré,0,,0.0,0.109,0.0,,
+11055,Bugarach,11,Fort,0,,0.0,0.01,0.0,,
+11056,Cabrespine,11,Fort,0,Gorges de la Clamoux,0.0,0.0,0.0,,
+11058,Cailhau,11,Fort,0,Massif de la Malepère,0.0,0.04,0.0,,
+11059,Cailhavel,11,Fort,0,Massif de la Malepère,0.0,0.0,0.0,,
+11060,Cailla,11,Fort,0,Bassin du Rebenty,0.0,0.02,0.0,,
+11061,Cambieure,11,Fort,0,,0.0,0.685,25.0,,
+11062,Campagna-de-Sault,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,,
+11063,Campagne-sur-Aude,11,Fort,0,,0.0,0.027,0.0,0.0,100.0
+11064,Camplong-d'Aude,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,0.0,100.0
+11065,Camps-sur-l'Agly,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11066,Camurac,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11067,Canet,11,Fort,1,,2.92,0.338,7.1,14.3,85.7
+11068,Capendu,11,Modéré,0,,4.72,1.208,28.8,0.0,100.0
+11069,Carcassonne,11,Fort,0,,11.5,4.662,65.4,12.5,87.5
+11070,Carlipa,11,Fort,0,Vallée du Lampy,0.0,0.0,0.0,,
+11071,Cascastel-des-Corbières,11,Modéré,0,,0.0,0.103,3.2,,
+11073,Cassaignes,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11074,Les Cassés,11,Modéré,0,,0.0,0.0,0.0,,
+11075,Castans,11,Modéré,0,,0.0,0.037,0.0,,
+11076,Castelnaudary,11,Fort,0,,3.5,2.503,38.9,0.0,100.0
+11077,Castelnau-d'Aude,11,Fort,0,,0.0,1.538,41.4,37.5,62.5
+11078,Castelreng,11,Fort,0,,0.0,0.162,4.5,,
+11079,Caudebronde,11,Très fort,1,,0.0,0.196,4.0,,
+11080,Val de Lambronne,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.065,2.0,,
+11081,Caunes-Minervois,11,Fort,0,Gorges de la Clamoux ; Les Causses du Minervois,0.0,0.031,0.0,0.0,100.0
+11082,Caunette-sur-Lauquet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11083,Caunettes-en-Val,11,Fort,0,,0.0,0.019,0.0,,
+11084,Caux-et-Sauzens,11,Fort,0,,3.3,0.141,0.0,,
+11085,Cavanac,11,Fort,0,,0.0,0.303,0.0,0.0,100.0
+11086,Caves,11,Fort,0,,1.27,0.509,21.6,22.2,77.8
+11088,Cazilhac,11,Modéré,0,,0.0,1.282,50.0,,
+11089,Cenne-Monestiés,11,Fort,0,Vallée du Lampy,0.0,0.058,0.0,,
+11090,Cépie,11,Modéré,0,Massif de la Malepère,9.31,0.094,0.0,0.0,100.0
+11092,Citou,11,Fort,0,Les Causses du Minervois,0.0,0.049,0.0,,
+11093,Le Clat,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.14,2.4,,
+11094,Clermont-sur-Lauquet,11,Fort,0,,0.0,0.0,0.0,,
+11095,Comigne,11,Modéré,0,,0.0,0.085,0.0,,
+11096,Comus,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,,
+11097,,11,Fort,1,,0.0,0.0,0.0,0.0,100.0
+11098,Conilhac-Corbières,11,Fort,1,,5.56,0.356,8.3,0.0,100.0
+11099,Conques-sur-Orbiel,11,Fort,0,,0.49,0.361,7.4,0.0,100.0
+11100,Corbières,11,Modéré,0,,0.0,0.0,0.0,,
+11101,Coudons,11,Fort,0,,0.0,0.0,0.0,,
+11102,Couffoulens,11,Fort,0,Massif de la Malepère,6.02,0.059,0.0,0.0,100.0
+11103,Couiza,11,Fort,0,,2.03,1.481,42.9,66.7,33.3
+11104,Counozouls,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,,
+11105,Cournanel,11,Fort,0,,5.43,1.539,19.2,,
+11106,Coursan,11,Fort,0,Cours inférieur de l'Aude,11.86,0.875,22.2,21.4,78.6
+11108,La Courtète,11,Fort,0,,0.0,0.0,0.0,,
+11109,Coustaussa,11,Modéré,0,,0.0,0.303,5.3,0.0,100.0
+11110,Coustouge,11,Modéré,0,,0.0,0.085,0.0,,
+11111,Cruscades,11,Fort,3,Haute vallée de l'Orbieu,5.06,1.086,30.8,57.1,42.9
+11112,Cubières-sur-Cinoble,11,Fort,0,,0.0,0.0,0.0,,
+11113,Cucugnan,11,Fort,0,,0.0,0.0,0.0,,
+11114,Cumiès,11,Fort,0,,0.0,0.0,0.0,,
+11115,Cuxac-Cabardès,11,Très fort,2,,0.0,0.156,5.8,,
+11116,Cuxac-d'Aude,11,Fort,2,Cours inférieur de l'Aude,0.89,1.608,55.3,66.7,33.3
+11117,Davejean,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11118,Dernacueillette,11,Modéré,0,Haute vallée de l'Orbieu ; Vallée du Torgan,0.0,0.0,0.0,,
+11119,La Digne-d'Amont,11,Fort,0,,0.0,0.0,0.0,,
+11120,La Digne-d'Aval,11,Fort,0,,0.0,0.174,7.1,,
+11121,Donazac,11,Fort,0,,0.0,0.0,0.0,,
+11122,Douzens,11,Modéré,0,,6.44,0.015,0.0,,
+11123,Duilhac-sous-Peyrepertuse,11,Fort,0,,0.0,0.0,0.0,,
+11124,Durban-Corbières,11,Fort,0,,0.0,0.156,4.9,,
+11125,Embres-et-Castelmaure,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11126,Escales,11,Fort,1,,0.0,0.501,7.0,15.4,84.6
+11127,Escouloubre,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.001,0.0,,
+11128,Escueillens-et-Saint-Just-de-Bélengard,11,Fort,0,,0.0,0.0,0.0,,
+11129,Espéraza,11,Fort,0,,0.0,0.129,2.4,6.7,93.3
+11130,Espezel,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11131,Val-du-Faby,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11132,Fabrezan,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.018,0.0,0.0,100.0
+11133,Fajac-en-Val,11,Fort,0,,0.0,0.0,0.0,,
+11134,Fajac-la-Relenque,11,Modéré,0,,0.0,0.0,0.0,,
+11135,La Fajolle,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11137,Félines-Termenès,11,Modéré,0,,0.0,0.0,0.0,,
+11138,Fendeille,11,Fort,0,,0.0,1.27,30.0,40.0,60.0
+11140,Ferrals-les-Corbières,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.135,0.0,0.0,100.0
+11141,Ferran,11,Fort,0,,0.0,0.0,0.0,,
+11142,Festes-et-Saint-André,11,Fort,0,,0.0,0.0,0.0,,
+11143,Feuilla,11,Fort,0,,0.0,0.043,1.0,0.0,100.0
+11144,Fitou,11,Fort,2,Complexe lagunaire de Salses,7.79,0.902,18.9,20.5,79.5
+11145,Fleury,11,Modéré,0,Basse plaine de l'Aude ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,0.0,2.417,26.9,25.9,74.1
+11146,Floure,11,Modéré,0,,8.15,0.203,0.0,0.0,100.0
+11147,Fontanès-de-Sault,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.0,0.0,,
+11148,Fontcouverte,11,Fort,0,,2.29,0.449,13.2,7.7,92.3
+11149,Fonters-du-Razès,11,Fort,0,,0.0,0.013,0.0,,
+11150,Fontiers-Cabardès,11,Très fort,0,,0.0,0.256,10.8,,
+11151,Fontiès-d'Aude,11,Modéré,0,,7.02,0.74,12.5,,
+11152,Fontjoncouse,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11154,Fournes-Cabardès,11,Fort,0,Gorges de la Clamoux,0.0,0.041,0.0,,
+11155,Fourtou,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.035,0.0,,
+11156,Fraisse-Cabardès,11,Fort,0,,0.0,0.023,0.0,,
+11157,Fraissé-des-Corbières,11,Fort,0,,0.0,0.269,9.2,,
+11158,Gaja-et-Villedieu,11,Modéré,0,,0.0,0.069,0.0,,
+11160,Galinagues,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11161,Gardie,11,Modéré,0,,0.0,0.082,0.0,,
+11162,Generville,11,Modéré,0,,0.0,0.0,0.0,,
+11163,Gincla,11,Modéré,0,,0.0,0.037,0.0,,
+11164,Ginestas,11,Fort,0,,4.69,0.325,12.8,,
+11165,Ginoles,11,Fort,0,,0.0,0.05,3.6,0.0,100.0
+11166,Gourvieille,11,Modéré,0,,0.0,0.0,0.0,,
+11167,Gramazie,11,Fort,0,,0.0,0.295,0.0,,
+11168,Granès,11,Fort,0,,0.0,0.0,0.0,,
+11169,Greffeil,11,Modéré,0,,0.0,0.0,0.0,,
+11170,Gruissan,11,Fort,0,Complexe lagunaire de Bages-Sigean ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,1.64,1.624,21.5,16.4,83.6
+11172,Homps,11,Fort,0,,0.0,0.72,15.4,0.0,100.0
+11174,Les Ilhes,11,Fort,0,,0.0,0.0,0.0,,
+11175,Issel,11,Fort,0,,0.0,0.154,5.4,0.0,100.0
+11176,Jonquières,11,Modéré,0,,0.0,0.0,0.0,,
+11177,Joucou,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11178,Labastide-d'Anjou,11,Modéré,0,,0.0,0.791,14.3,50.0,50.0
+11179,Labastide-en-Val,11,Fort,0,,0.0,0.029,0.0,,
+11180,Labastide-Esparbairenque,11,Modéré,0,,0.0,0.01,0.0,,
+11181,Labécède-Lauragais,11,Fort,0,,0.0,0.0,0.0,,
+11182,Lacombe,11,Très fort,2,,0.0,0.011,0.0,,
+11183,Ladern-sur-Lauquet,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11185,Lagrasse,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.187,6.0,0.0,100.0
+11186,Lairière,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11187,Lanet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.069,0.0,,
+11188,La Palme,11,Fort,0,Complexe lagunaire de Lapalme,10.42,1.682,23.7,30.8,69.2
+11189,Laprade,11,Très fort,0,,0.0,0.116,0.0,,
+11190,La Redorte,11,Modéré,0,,0.0,0.097,0.0,0.0,100.0
+11191,Laroque-de-Fa,11,Modéré,0,Haute vallée de l'Orbieu,0.0,0.036,0.0,,
+11192,Lasbordes,11,Modéré,0,,5.6,0.838,20.6,36.4,63.6
+11194,Lastours,11,Fort,0,,0.0,0.781,27.3,,
+11195,Laurabuc,11,Fort,0,,0.0,0.128,0.0,0.0,100.0
+11196,Laurac,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11197,Lauraguel,11,Fort,0,,0.0,0.012,0.0,,
+11198,Laure-Minervois,11,Fort,0,,0.0,0.027,0.0,0.0,100.0
+11199,Lavalette,11,Fort,0,,0.0,0.597,14.8,,
+11200,Lespinassière,11,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+11201,Leuc,11,Modéré,0,,0.0,0.102,0.0,0.0,100.0
+11202,Leucate,11,Fort,0,Complexe lagunaire de Lapalme ; Complexe lagunaire de Salses ; Côtes sableuses de l'infralittoral Languedocien ; Plateau de Leucate ; Prolongement en mer des cap et étang de Leucate,13.91,2.703,37.6,52.9,47.1
+11203,Lézignan-Corbières,11,Fort,0,Haute vallée de l'Orbieu,2.72,3.749,51.7,54.5,45.5
+11205,Limousis,11,Fort,0,Gorges de la Clamoux,0.0,0.169,0.0,,
+11206,Limoux,11,Fort,0,,1.94,2.473,53.1,38.1,61.9
+11207,Loupia,11,Fort,0,,0.0,0.004,0.0,,
+11209,Luc-sur-Aude,11,Fort,0,,2.72,0.0,0.0,0.0,100.0
+11210,Luc-sur-Orbieu,11,Fort,3,Haute vallée de l'Orbieu,0.0,0.902,25.6,23.1,76.9
+11211,Magrie,11,Fort,0,,0.0,0.323,10.0,0.0,100.0
+11212,Mailhac,11,Fort,0,,0.0,0.035,0.0,0.0,100.0
+11213,Maisons,11,Modéré,0,,0.0,0.0,0.0,,
+11214,Malras,11,Fort,0,,0.0,0.146,0.0,,
+11215,Malves-en-Minervois,11,Fort,0,,0.0,0.277,0.0,,
+11217,Marcorignan,11,Fort,0,Cours inférieur de l'Aude ; Haute vallée de l'Orbieu,2.72,1.362,42.9,44.4,55.6
+11218,Marquein,11,Modéré,0,,0.0,0.017,0.0,,
+11219,Marsa,11,Fort,0,Bassin du Rebenty,0.0,0.015,0.0,,
+11220,Marseillette,11,Modéré,0,,0.0,0.588,17.8,8.0,92.0
+11221,Les Martys,11,Très fort,1,,0.0,0.106,3.9,,
+11222,Mas-Cabardès,11,Très fort,0,,0.0,0.0,0.0,,
+11224,Massac,11,Fort,0,Haute vallée de l'Orbieu ; Vallée du Torgan,0.0,0.0,0.0,,
+11225,Mas-Saintes-Puelles,11,Fort,0,,0.0,0.079,0.9,0.0,100.0
+11226,Mayreville,11,Fort,0,,0.0,0.0,0.0,,
+11227,Mayronnes,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11228,Mazerolles-du-Razès,11,Fort,0,,0.0,0.0,0.0,,
+11229,Mazuby,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11230,Mérial,11,Modéré,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11232,Miraval-Cabardès,11,Fort,0,,0.0,0.0,0.0,,
+11233,Mirepeisset,11,Fort,0,,3.42,0.505,10.0,0.0,100.0
+11234,Mireval-Lauragais,11,Fort,0,,0.0,0.231,2.4,0.0,100.0
+11235,Missègre,11,Fort,0,,0.0,0.0,0.0,,
+11236,Molandier,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.035,0.0,,
+11238,Molleville,11,Fort,0,,0.0,0.0,0.0,,
+11239,Montauriol,11,Fort,0,,0.0,0.0,0.0,,
+11240,Montazels,11,Fort,0,,1.32,0.808,22.2,25.0,75.0
+11241,Montbrun-des-Corbières,11,Fort,0,,0.0,0.062,0.0,0.0,100.0
+11242,Montclar,11,Fort,0,Massif de la Malepère,0.0,0.0,0.0,,
+11243,Montferrand,11,Modéré,0,,0.0,0.322,5.7,33.3,66.7
+11244,Montfort-sur-Boulzane,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,,
+11245,Montgaillard,11,Modéré,0,Vallée du Torgan,0.0,0.0,0.0,,
+11246,Montgradail,11,Fort,0,,0.0,0.0,0.0,,
+11247,Monthaut,11,Fort,0,,0.0,0.0,0.0,,
+11248,Montirat,11,Modéré,0,,0.0,0.198,0.0,,
+11249,Montjardin,11,Modéré,0,,0.0,0.043,0.0,,
+11250,Montjoi,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11251,Val-de-Dagne,11,Fort,0,,0.0,0.008,0.0,,
+11252,Montmaur,11,Modéré,0,,0.0,0.037,0.0,,
+11253,Montolieu,11,Fort,0,Vallée du Lampy,0.0,0.0,0.0,,
+11254,Montréal,11,Modéré,0,Massif de la Malepère,1.76,0.091,1.3,16.7,83.3
+11255,Montredon-des-Corbières,11,Fort,0,Grotte de la Ratapanade,7.67,3.551,54.3,44.4,55.6
+11256,Montséret,11,Fort,0,,0.0,0.019,0.0,0.0,100.0
+11257,Monze,11,Modéré,0,,0.0,0.006,0.0,,
+11258,Moussan,11,Fort,0,Cours inférieur de l'Aude,1.81,0.814,10.0,10.0,90.0
+11259,Moussoulens,11,Modéré,0,Vallée du Lampy,0.81,0.039,0.0,0.0,100.0
+11260,Mouthoumet,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11261,Moux,11,Modéré,0,,4.16,0.012,0.0,0.0,100.0
+11262,Narbonne,11,Fort,0,Complexe lagunaire de Bages-Sigean ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Massif de la Clape,9.91,6.705,47.6,39.5,60.5
+11263,Nébias,11,Fort,0,,0.0,0.006,0.0,,
+11264,Névian,11,Fort,3,Haute vallée de l'Orbieu,7.16,1.425,37.5,11.1,88.9
+11265,Niort-de-Sault,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11266,Port-la-Nouvelle,11,Fort,1,Complexe lagunaire de Bages-Sigean ; Complexe lagunaire de Lapalme ; Côtes sableuses de l'infralittoral Languedocien,14.99,5.616,33.8,45.8,54.2
+11267,Ornaisons,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.575,2.2,0.0,100.0
+11269,Ouveillan,11,Fort,0,,0.0,0.224,5.6,14.6,85.4
+11270,Padern,11,Fort,0,Vallée du Torgan,0.0,0.0,0.0,,
+11271,Palairac,11,Modéré,0,,0.0,0.0,0.0,,
+11272,Palaja,11,Modéré,0,,0.0,0.361,3.4,,
+11273,Paraza,11,Modéré,0,,0.0,0.277,10.3,0.0,100.0
+11274,Pauligne,11,Fort,0,,0.0,0.0,0.0,,
+11275,Payra-sur-l'Hers,11,Fort,0,,0.0,0.0,0.0,,
+11276,Paziols,11,Fort,0,,0.0,0.305,4.5,,
+11279,Pennautier,11,Modéré,0,,4.41,0.577,13.5,0.0,100.0
+11280,Pépieux,11,Fort,0,,0.0,0.03,0.0,0.0,100.0
+11281,Pexiora,11,Modéré,0,,0.0,0.159,1.7,0.0,100.0
+11283,Peyrefitte-sur-l'Hers,11,Fort,0,,0.0,0.0,0.0,,
+11284,Peyrens,11,Fort,0,,0.0,0.04,0.0,0.0,100.0
+11285,Peyriac-de-Mer,11,Fort,0,Complexe lagunaire de Bages-Sigean,3.47,0.102,0.0,0.0,100.0
+11286,Peyriac-Minervois,11,Fort,0,,0.0,0.213,5.0,0.0,100.0
+11287,Peyrolles,11,Fort,0,,0.0,0.005,0.0,,
+11288,Pezens,11,Modéré,0,,6.84,0.676,18.6,0.0,100.0
+11289,Pieusse,11,Fort,0,,2.27,0.341,11.3,0.0,100.0
+11291,Plavilla,11,Modéré,0,,0.0,0.062,0.0,,
+11292,La Pomarède,11,Modéré,0,,0.0,0.012,0.0,,
+11293,Pomas,11,Modéré,0,Massif de la Malepère,3.2,0.009,0.0,0.0,100.0
+11294,Pomy,11,Fort,0,,0.0,0.0,0.0,,
+11295,Portel-des-Corbières,11,Fort,2,,0.28,0.493,12.4,17.2,82.8
+11296,Pouzols-Minervois,11,Fort,1,,0.0,0.254,4.7,0.0,100.0
+11297,Pradelles-Cabardès,11,Fort,1,,0.0,0.0,0.0,,
+11298,,11,Modéré,0,,0.0,0.085,3.0,,
+11299,Preixan,11,Fort,0,Massif de la Malepère,6.51,0.028,0.0,0.0,100.0
+11300,Puginier,11,Modéré,0,,0.0,0.13,0.0,,
+11301,Puichéric,11,Modéré,0,,0.0,0.767,16.4,21.4,78.6
+11302,Puilaurens,11,Fort,0,,0.0,0.112,3.6,,
+11303,Puivert,11,Modéré,0,,0.0,0.0,0.0,,
+11304,Quillan,11,Fort,0,,0.0,0.197,4.8,2.8,97.2
+11305,Quintillan,11,Modéré,0,,0.0,0.029,0.0,,
+11306,Quirbajou,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11307,Raissac-d'Aude,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.571,14.8,0.0,100.0
+11308,Raissac-sur-Lampy,11,Modéré,0,Vallée du Lampy,0.0,0.0,0.0,0.0,100.0
+11309,Rennes-le-Château,11,Fort,0,,0.0,0.032,0.0,,
+11310,Rennes-les-Bains,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11311,Ribaute,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.474,15.8,12.5,87.5
+11313,Ricaud,11,Modéré,0,,0.0,0.397,17.4,,
+11314,Rieux-en-Val,11,Fort,0,,0.0,0.088,0.0,,
+11315,Rieux-Minervois,11,Modéré,0,,0.0,1.36,21.3,0.0,100.0
+11316,Rivel,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,,
+11317,Rodome,11,Fort,0,Bassin du Rebenty,0.0,0.0,0.0,,
+11318,Roquecourbe-Minervois,11,Modéré,0,,0.0,0.392,0.0,0.0,100.0
+11319,Roquefère,11,Modéré,1,,0.0,0.029,0.0,,
+11320,Roquefeuil,11,Modéré,0,,0.0,0.0,0.0,,
+11321,Roquefort-de-Sault,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.064,0.0,,
+11322,Roquefort-des-Corbières,11,Fort,2,,1.11,0.306,8.8,2.7,97.3
+11323,Roquetaillade-et-Conilhac,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11324,Roubia,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11325,Rouffiac-d'Aude,11,Modéré,0,Massif de la Malepère,10.33,0.494,26.1,42.9,57.1
+11326,Rouffiac-des-Corbières,11,Fort,0,,0.0,0.0,0.0,,
+11327,Roullens,11,Fort,0,Massif de la Malepère,0.0,0.052,0.0,0.0,100.0
+11328,Routier,11,Fort,0,,0.0,0.021,0.0,,
+11329,,11,Fort,0,,0.0,0.0,0.0,,
+11330,Rustiques,11,Modéré,0,,0.0,0.896,25.9,,
+11331,Saint-Amans,11,Fort,0,,0.0,0.0,0.0,,
+11332,Saint-André-de-Roquelongue,11,Fort,0,,0.0,0.457,12.4,9.4,90.6
+11333,Saint-Benoît,11,Modéré,0,,0.0,0.0,0.0,,
+11334,Sainte-Camelle,11,Fort,0,,0.0,0.07,0.0,,
+11335,Sainte-Colombe-sur-Guette,11,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.053,0.0,,
+11336,Sainte-Colombe-sur-l'Hers,11,Fort,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,,
+11337,Saint-Couat-d'Aude,11,Modéré,0,,0.0,0.504,20.8,100.0,0.0
+11338,Saint-Couat-du-Razès,11,Fort,0,,0.0,0.0,0.0,,
+11339,Saint-Denis,11,Très fort,0,,0.0,0.001,0.0,,
+11341,Saint-Ferriol,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11342,Saint-Frichoux,11,Modéré,0,,0.0,0.435,12.0,0.0,100.0
+11344,Saint-Hilaire,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11345,Saint-Jean-de-Barrou,11,Fort,0,,0.0,0.006,0.0,,
+11346,Saint-Jean-de-Paracol,11,Fort,0,,0.0,0.0,0.0,,
+11347,Saint-Julia-de-Bec,11,Fort,0,,0.0,0.0,0.0,,
+11350,Saint-Just-et-le-Bézu,11,Fort,0,,0.0,0.0,0.0,,
+11351,Saint-Laurent-de-la-Cabrerisse,11,Modéré,0,,0.0,0.108,1.9,0.0,100.0
+11352,Saint-Louis-et-Parahou,11,Fort,0,,0.0,0.0,0.0,,
+11353,Saint-Marcel-sur-Aude,11,Fort,0,Cours inférieur de l'Aude,3.73,0.914,20.0,25.0,75.0
+11354,Saint-Martin-des-Puits,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11355,Saint-Martin-de-Villereglan,11,Modéré,0,Massif de la Malepère,0.08,0.546,20.5,,
+11356,Saint-Martin-Lalande,11,Modéré,0,,4.74,0.586,3.9,0.0,100.0
+11357,Saint-Martin-le-Vieil,11,Fort,0,Vallée du Lampy,0.0,0.066,0.0,0.0,100.0
+11358,Saint-Martin-Lys,11,Fort,0,Bassin du Rebenty ; Haute vallée de l'Aude et bassin de l'Aiguette,0.0,0.023,0.0,,
+11359,Saint-Michel-de-Lanès,11,Modéré,0,,0.0,0.252,8.9,,
+11360,Saint-Nazaire-d'Aude,11,Fort,0,Cours inférieur de l'Aude,2.64,0.631,11.4,0.0,100.0
+11361,Saint-Papoul,11,Fort,0,,0.0,0.091,2.7,0.0,100.0
+11362,Saint-Paulet,11,Modéré,0,,0.0,0.0,0.0,,
+11363,Saint-Pierre-des-Champs,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11364,Saint-Polycarpe,11,Modéré,0,,0.0,0.151,0.0,0.0,100.0
+11366,Sainte-Valière,11,Modéré,1,,0.0,0.0,0.0,,
+11367,Saissac,11,Fort,0,Vallée du Lampy,0.0,0.011,0.4,,
+11368,Sallèles-Cabardès,11,Fort,0,Gorges de la Clamoux,0.0,0.021,0.0,,
+11369,Sallèles-d'Aude,11,Fort,0,Cours inférieur de l'Aude,0.0,1.662,46.9,30.8,69.2
+11370,Salles-d'Aude,11,Fort,0,Basse plaine de l'Aude ; Cours inférieur de l'Aude ; Massif de la Clape,0.0,2.933,42.3,14.3,85.7
+11371,Salles-sur-l'Hers,11,Fort,0,,0.0,0.112,3.7,,
+11372,Salsigne,11,Fort,0,,0.0,0.387,10.6,,
+11373,Salvezines,11,Fort,0,,0.0,0.0,0.0,,
+11374,Salza,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11376,La Serpent,11,Fort,0,,0.0,0.0,0.0,0.0,100.0
+11377,Serres,11,Fort,0,,0.0,0.0,0.0,,
+11378,Serviès-en-Val,11,Fort,0,,0.0,0.005,0.0,,
+11379,Sigean,11,Fort,1,Complexe lagunaire de Bages-Sigean,6.65,1.453,22.7,27.5,72.5
+11380,Sonnac-sur-l'Hers,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.035,0.0,,
+11381,Sougraigne,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11382,Souilhanels,11,Modéré,0,,0.0,0.0,0.0,,
+11383,Souilhe,11,Modéré,0,,0.0,0.0,0.0,,
+11384,Soulatgé,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.042,0.0,,
+11385,Soupex,11,Modéré,0,,0.0,0.0,0.0,,
+11386,Talairan,11,Modéré,0,,0.0,0.018,0.0,,
+11387,Taurize,11,Fort,0,,0.0,0.04,0.0,,
+11388,Termes,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11389,Terroles,11,Fort,0,,0.0,0.023,0.0,,
+11390,Thézan-des-Corbières,11,Modéré,0,,0.0,0.017,0.0,0.0,100.0
+11391,La Tourette-Cabardès,11,Très fort,0,,0.0,0.03,0.0,,
+11392,Tournissan,11,Fort,0,,0.0,0.037,0.0,,
+11393,Tourouzelle,11,Fort,0,,0.0,0.002,0.0,0.0,100.0
+11394,Tourreilles,11,Fort,0,,0.0,0.29,11.5,,
+11395,Trassanel,11,Fort,0,Gorges de la Clamoux,0.0,0.0,0.0,,
+11396,Trausse,11,Fort,0,Les Causses du Minervois,0.0,0.025,0.0,0.0,100.0
+11397,Trèbes,11,Fort,0,,3.9,5.431,60.0,0.0,100.0
+11398,Treilles,11,Fort,1,,0.0,0.691,16.3,42.9,57.1
+11399,Tréville,11,Fort,0,,0.0,0.015,0.0,,
+11400,Tréziers,11,Modéré,0,"Garonne, Ariège, Hers, Salat, Pique et Neste",0.0,0.0,0.0,,
+11401,Tuchan,11,Fort,3,,0.0,0.2,3.8,,
+11402,Valmigère,11,Fort,0,,0.0,0.06,0.0,,
+11404,Ventenac-Cabardès,11,Fort,0,,0.44,0.224,4.5,22.2,77.8
+11405,Ventenac-en-Minervois,11,Modéré,0,,0.0,0.33,8.0,0.0,100.0
+11406,Véraza,11,Fort,0,Grotte de la Valette,0.0,0.0,0.0,0.0,100.0
+11407,Verdun-en-Lauragais,11,Modéré,0,,0.0,0.016,0.0,,
+11408,Verzeille,11,Modéré,0,,0.0,0.067,0.0,0.0,100.0
+11409,Vignevieille,11,Fort,0,Haute vallée de l'Orbieu,0.0,0.0,0.0,,
+11410,Villalier,11,Fort,0,,4.53,0.624,6.5,,
+11411,Villanière,11,Fort,0,,0.0,0.055,0.0,,
+11412,Villardebelle,11,Fort,0,,0.0,0.037,0.0,,
+11413,Villardonnel,11,Fort,0,,0.0,0.005,0.0,,
+11414,Villar-en-Val,11,Fort,0,,0.0,0.0,0.0,,
+11415,Villar-Saint-Anselme,11,Modéré,0,,0.0,0.0,0.0,,
+11416,Villarzel-Cabardès,11,Fort,0,,0.0,0.245,3.7,,
+11417,Villarzel-du-Razès,11,Modéré,0,Massif de la Malepère,0.0,0.0,0.0,,
+11418,Villasavary,11,Modéré,0,,0.0,0.031,0.0,0.0,100.0
+11420,Villebazy,11,Modéré,0,,0.0,0.0,0.0,,
+11421,Villedaigne,11,Fort,1,Haute vallée de l'Orbieu,9.8,2.704,81.8,,
+11422,Villedubert,11,Fort,0,,0.0,0.729,15.4,,
+11423,Villefloure,11,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+11424,Villefort,11,Modéré,0,,0.0,0.0,0.0,,
+11425,Villegailhenc,11,Modéré,0,,0.0,3.184,52.6,33.3,66.7
+11426,Villegly,11,Fort,0,,2.62,1.029,33.3,0.0,100.0
+11427,Villelongue-d'Aude,11,Fort,0,,0.0,0.103,1.9,,
+11428,Villemagne,11,Fort,0,Vallée du Lampy,0.0,0.502,17.5,,
+11429,Villemoustaussou,11,Fort,0,,3.43,1.042,42.9,,
+11430,Villeneuve-la-Comptal,11,Fort,0,,0.0,0.345,4.9,0.0,100.0
+11431,Villeneuve-les-Corbières,11,Modéré,0,,0.0,0.152,5.1,,
+11433,Villeneuve-Minervois,11,Fort,0,Gorges de la Clamoux,0.0,0.042,0.0,0.0,100.0
+11434,Villepinte,11,Modéré,0,,3.96,0.227,5.1,9.1,90.9
+11435,Villerouge-Termenès,11,Modéré,0,,0.0,0.0,0.0,,
+11436,Villesèque-des-Corbières,11,Fort,5,,0.0,0.118,3.9,0.0,100.0
+11439,Villespy,11,Fort,0,,0.0,0.0,0.0,,
+11440,Villetritouls,11,Fort,0,,0.0,0.001,0.0,,
+11441,Vinassan,11,Fort,0,Massif de la Clape,0.0,3.787,62.2,66.7,33.3
+30001,Aigaliers,30,Fort,0,,0.0,0.025,0.0,,
+30002,Aigremont,30,Fort,0,,0.0,0.233,5.9,,
+30003,Aigues-Mortes,30,Fort,0,Petite Camargue ; Étang de Mauguio,9.59,2.329,28.8,,
+30004,Aigues-Vives,30,Fort,0,,6.15,2.402,60.9,50.0,50.0
+30005,Aiguèze,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.08,3.9,14.3,85.7
+30006,Aimargues,30,Fort,0,Le Vidourle ; Petite Camargue,12.12,4.253,68.0,71.4,28.6
+30007,Alès,30,Modéré,0,,19.25,8.187,94.8,,
+30008,Allègre-les-Fumades,30,Modéré,0,La Cèze et ses gorges,0.0,0.382,12.9,22.2,77.8
+30009,Alzon,30,Fort,0,Causse de Blandas ; Causse de Campestre et Luc ; Gorges de la Vis et de la Virenque ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+30010,Anduze,30,Fort,0,Falaises d'Anduze,3.63,0.769,24.2,,
+30011,Les Angles,30,Fort,0,Le Rhône aval,19.59,2.754,52.2,33.3,66.7
+30012,Aramon,30,Fort,0,Le Rhône aval,4.76,2.094,33.6,27.5,72.5
+30013,Argilliers,30,Fort,0,,7.38,0.144,0.0,,
+30014,Arpaillargues-et-Aureillac,30,Fort,0,,0.0,0.163,0.0,,
+30015,Arphy,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+30016,Arre,30,Modéré,0,Causse de Blandas,0.0,0.05,0.0,,
+30017,Arrigas,30,Fort,0,Causse de Blandas ; Massif de l'Aigoual et du Lingas,0.0,0.004,0.0,,
+30018,Aspères,30,Modéré,0,,0.0,0.248,12.5,5.0,95.0
+30019,Aubais,30,Fort,0,Le Vidourle,0.0,0.871,31.1,27.3,72.7
+30020,Aubord,30,Fort,0,,6.96,1.444,55.3,50.0,50.0
+30021,Aubussargues,30,Fort,0,,0.0,0.429,16.1,0.0,100.0
+30022,Aujac,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,,
+30023,Aujargues,30,Fort,0,,0.0,0.329,0.0,0.0,100.0
+30024,Aulas,30,Fort,0,,0.0,0.164,0.0,,
+30025,Aumessas,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+30026,Avèze,30,Fort,0,,0.0,1.087,50.0,,
+30027,Bagard,30,Fort,0,Falaises d'Anduze,3.8,0.664,23.3,0.0,100.0
+30028,Bagnols-sur-Cèze,30,Fort,0,La Cèze et ses gorges,5.16,4.526,60.2,54.5,45.5
+30029,Barjac,30,Fort,0,,0.0,0.201,4.8,0.0,100.0
+30030,Baron,30,Fort,0,,0.0,0.037,0.0,,
+30031,La Bastide-d'Engras,30,Modéré,0,Le Valat de Solan,0.0,0.396,17.9,0.0,100.0
+30032,Beaucaire,30,Fort,1,Le Rhône aval,3.51,2.307,25.2,24.2,75.8
+30033,Beauvoisin,30,Fort,0,Petite Camargue,0.0,0.809,24.1,23.3,76.7
+30034,Bellegarde,30,Fort,0,,7.46,1.675,38.7,31.7,68.3
+30035,Belvézet,30,Modéré,0,,0.0,0.007,0.0,,
+30037,Bessèges,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,2.5,65.0,,
+30038,Bez-et-Esparon,30,Fort,0,,0.0,0.071,0.0,,
+30039,Bezouce,30,Fort,0,,3.43,1.417,28.8,20.0,80.0
+30040,Blandas,30,Modéré,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+30041,Blauzac,30,Fort,0,Le Gardon et ses gorges,0.0,0.845,22.2,40.0,60.0
+30042,Boisset-et-Gaujac,30,Fort,0,Falaises d'Anduze,2.54,0.777,25.4,23.1,76.9
+30043,Boissières,30,Fort,0,,0.0,1.262,42.9,50.0,50.0
+30044,Bonnevaux,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,,
+30045,Bordezac,30,Fort,0,Forêt de pins de Salzmann de bessèges ; Hautes vallées de la Cèze et du Luech,0.0,0.288,8.8,,
+30046,Boucoiran-et-Nozières,30,Modéré,0,,14.12,0.529,16.4,16.7,83.3
+30047,Bouillargues,30,Fort,0,,11.05,2.469,79.4,66.7,33.3
+30048,Bouquet,30,Fort,0,,0.0,0.006,0.0,,
+30049,Bourdic,30,Fort,0,,0.0,0.709,20.0,0.0,100.0
+30050,Bragassargues,30,Très fort,0,,0.0,0.005,0.0,0.0,100.0
+30051,Branoux-les-Taillades,30,Fort,0,Vallée du Galeizon,0.0,0.297,16.9,,
+30052,Bréau-Mars,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.042,0.0,,
+30053,Brignon,30,Modéré,0,,0.3,1.07,44.4,42.9,57.1
+30054,Brouzet-lès-Quissac,30,Modéré,0,,0.0,0.001,0.0,,
+30055,Brouzet-lès-Alès,30,Fort,0,,0.0,0.0,0.0,0.0,100.0
+30056,La Bruguière,30,Modéré,0,,0.0,0.01,0.0,,
+30057,Cabrières,30,Fort,0,Le Gardon et ses gorges,0.0,0.311,1.7,5.9,94.1
+30058,La Cadière-et-Cambo,30,Fort,0,Gorges de l'Hérault,0.0,0.16,4.3,13.3,86.7
+30059,Le Cailar,30,Fort,0,Petite Camargue,1.42,0.929,30.4,31.6,68.4
+30060,Caissargues,30,Fort,0,,12.41,2.886,94.3,100.0,0.0
+30061,La Calmette,30,Fort,0,,18.79,0.482,20.0,10.0,90.0
+30062,Calvisson,30,Fort,0,,5.19,0.728,21.6,21.4,78.6
+30064,Campestre-et-Luc,30,Fort,0,Causse de Campestre et Luc ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+30065,Canaules-et-Argentières,30,Très fort,0,,0.0,0.108,0.0,,
+30066,Cannes-et-Clairan,30,Très fort,0,,0.0,0.082,0.0,0.0,100.0
+30067,La Capelle-et-Masmolène,30,Fort,0,Étang et mares de la Capelle,0.0,0.009,0.0,,
+30068,Cardet,30,Modéré,0,,0.0,0.496,5.7,10.0,90.0
+30069,Carnas,30,Modéré,0,,0.0,0.019,0.0,0.0,100.0
+30070,Carsan,30,Fort,0,Forêt de Valbonne,0.0,0.008,0.0,,
+30071,Cassagnoles,30,Modéré,0,,0.0,0.916,40.0,33.3,66.7
+30072,Castelnau-Valence,30,Modéré,0,,0.0,0.193,0.0,0.0,100.0
+30073,Castillon-du-Gard,30,Fort,0,Le Gardon et ses gorges,1.51,0.392,15.3,100.0,0.0
+30074,Causse-Bégon,30,Fort,0,Gorges de Trévezel,0.0,0.0,0.0,,
+30075,Caveirac,30,Fort,0,,8.81,2.788,45.0,46.2,53.8
+30076,Cavillargues,30,Modéré,0,Le Valat de Solan,0.0,0.123,2.4,0.0,100.0
+30077,Cendras,30,Fort,0,Vallée du Galeizon,0.67,0.226,5.9,,
+30079,Chambon,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.006,0.0,,
+30080,Chamborigaud,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.011,0.0,,
+30081,Chusclan,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,0.0,5.777,64.8,59.1,40.9
+30082,Clarensac,30,Modéré,0,,1.82,0.31,1.7,0.0,100.0
+30083,Codognan,30,Fort,0,,6.5,2.862,100.0,100.0,0.0
+30084,Codolet,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,0.0,9.169,78.3,44.4,55.6
+30085,Collias,30,Fort,0,Le Gardon et ses gorges,0.16,0.265,9.4,5.9,94.1
+30086,Collorgues,30,Fort,0,,0.0,0.255,5.6,0.0,100.0
+30087,Colognac,30,Fort,0,,0.0,0.007,0.0,,
+30088,Combas,30,Fort,0,,0.0,0.332,10.6,7.7,92.3
+30089,Comps,30,Fort,0,Le Rhône aval,0.82,1.262,45.7,58.3,41.7
+30090,Concoules,30,Fort,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.0,0.0,,
+30091,Congénies,30,Fort,0,,3.0,0.686,10.8,8.3,91.7
+30092,Connaux,30,Fort,0,,1.91,0.272,0.0,,
+30093,Conqueyrac,30,Fort,0,,0.0,0.033,0.0,0.0,100.0
+30094,Corbès,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.017,0.0,,
+30095,Corconne,30,Fort,0,,0.0,0.094,0.0,0.0,100.0
+30096,Cornillon,30,Modéré,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.445,9.8,,
+30097,Courry,30,Fort,0,,0.0,0.022,0.0,,
+30098,Crespian,30,Fort,0,,0.0,0.487,12.5,0.0,100.0
+30099,Cros,30,Fort,0,,0.0,0.0,0.0,,
+30100,Cruviers-Lascours,30,Modéré,0,,0.0,1.018,25.0,0.0,100.0
+30101,Deaux,30,Fort,0,,0.0,0.355,8.7,,
+30102,Dions,30,Fort,0,Le Gardon et ses gorges,0.01,0.131,2.1,0.0,100.0
+30103,Domazan,30,Fort,0,,5.34,1.238,31.2,0.0,100.0
+30104,Domessargues,30,Fort,0,,0.0,0.946,27.6,16.7,83.3
+30105,Dourbies,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.004,0.0,,
+30106,Durfort-et-Saint-Martin-de-Sossenac,30,Fort,0,,0.0,0.005,0.0,0.0,100.0
+30107,Estézargues,30,Fort,0,,4.69,0.764,27.7,0.0,100.0
+30108,L'Estréchure,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.012,0.0,,
+30109,Euzet,30,Fort,0,,0.0,0.28,7.1,,
+30110,Flaux,30,Fort,0,,0.0,0.011,0.0,,
+30111,Foissac,30,Fort,0,,0.0,0.776,35.7,0.0,100.0
+30112,Fons,30,Fort,0,,0.0,0.496,18.4,0.0,100.0
+30113,Fons-sur-Lussan,30,Fort,0,,0.0,0.0,0.0,,
+30114,Fontanès,30,Modéré,0,,0.0,0.58,12.3,0.0,100.0
+30115,Fontarèches,30,Modéré,0,,0.0,0.049,1.9,,
+30116,Fournès,30,Fort,0,,4.44,1.292,30.4,10.0,90.0
+30117,Fourques,30,Fort,0,Le Rhône aval ; Le petit Rhône,7.02,0.899,14.1,30.0,70.0
+30119,Fressac,30,Fort,0,,0.0,0.0,0.0,,
+30120,Gagnières,30,Fort,0,Forêt de pins de Salzmann de bessèges,0.0,0.028,0.0,,
+30121,Gailhan,30,Modéré,0,,0.0,0.289,12.5,25.0,75.0
+30122,Gajan,30,Fort,0,,0.0,0.212,0.0,,
+30123,Gallargues-le-Montueux,30,Fort,0,Le Vidourle,15.16,6.618,88.6,75.0,25.0
+30124,Le Garn,30,Fort,0,Basse Ardèche urgonienne,0.0,0.094,0.0,,
+30125,Garons,30,Fort,0,,7.53,5.853,88.2,86.7,13.3
+30126,Garrigues-Sainte-Eulalie,30,Fort,0,,0.0,0.858,34.2,16.7,83.3
+30127,Gaujac,30,Fort,0,,0.0,0.181,2.4,,
+30128,Générac,30,Fort,0,,0.0,1.462,32.6,12.5,87.5
+30129,Générargues,30,Fort,0,Falaises d'Anduze ; Vallée du Gardon de Mialet,0.0,0.047,0.0,,
+30130,Génolhac,30,Fort,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.047,0.0,,
+30131,Goudargues,30,Fort,0,La Cèze et ses gorges,0.0,0.234,8.2,,
+30132,La Grand-Combe,30,Fort,0,,0.32,1.634,35.3,,
+30133,Le Grau-du-Roi,30,Modéré,0,Bancs sableux de l'Espiguette ; Petite Camargue,8.49,3.631,42.2,,
+30134,Issirac,30,Fort,0,Forêt de Valbonne,0.0,0.0,0.0,,
+30135,Jonquières-Saint-Vincent,30,Fort,0,,3.86,1.671,34.5,36.7,63.3
+30136,Junas,30,Fort,0,Le Vidourle,0.0,0.641,0.0,0.0,100.0
+30137,Lamelouze,30,Fort,0,Vallée du Galeizon,0.0,0.0,0.0,,
+30138,Langlade,30,Modéré,0,,5.55,2.945,86.1,100.0,0.0
+30139,Lanuéjols,30,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de Trévezel ; Massif de l'Aigoual et du Lingas,0.0,0.018,0.0,,
+30140,Lasalle,30,Fort,0,,0.0,0.118,0.0,,
+30141,Laudun-l'Ardoise,30,Fort,0,La Cèze et ses gorges ; Le Rhône aval,4.35,2.406,33.6,0.0,100.0
+30142,Laval-Pradel,30,Fort,0,,0.03,0.27,3.0,,
+30143,Laval-Saint-Roman,30,Fort,0,Forêt de Valbonne,0.0,0.045,0.0,0.0,100.0
+30144,Lecques,30,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+30145,Lédenon,30,Fort,0,Le Gardon et ses gorges,3.08,1.054,27.3,19.4,80.6
+30146,Lédignan,30,Modéré,0,,0.0,1.766,51.9,,
+30147,Lézan,30,Modéré,0,,0.0,0.346,10.3,0.0,100.0
+30148,Liouc,30,Fort,0,,0.0,0.194,5.4,0.0,100.0
+30149,Lirac,30,Fort,0,,0.0,0.243,5.1,,
+30150,Logrian-Florian,30,Très fort,0,,0.0,0.108,0.0,0.0,100.0
+30151,Lussan,30,Fort,0,,0.0,0.021,0.5,,
+30152,Les Mages,30,Modéré,0,,4.94,0.475,16.7,33.3,66.7
+30153,Malons-et-Elze,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.004,0.0,,
+30154,Mandagout,30,Fort,0,,0.0,0.009,0.0,,
+30155,Manduel,30,Fort,0,,4.14,2.146,46.2,30.3,69.7
+30156,Marguerittes,30,Modéré,0,,9.53,2.725,62.0,47.4,52.6
+30157,,30,Fort,0,,0.0,0.0,0.0,,
+30158,Martignargues,30,Fort,0,,0.0,0.52,15.8,0.0,100.0
+30159,Le Martinet,30,Fort,0,,0.0,0.001,0.0,,
+30160,Maruéjols-lès-Gardon,30,Modéré,0,,0.08,0.379,0.0,0.0,100.0
+30161,Massanes,30,Modéré,0,,0.0,0.728,33.3,20.0,80.0
+30162,Massillargues-Attuech,30,Fort,0,,0.0,0.0,0.0,0.0,100.0
+30163,Mauressargues,30,Fort,0,,0.0,0.206,0.0,0.0,100.0
+30164,Méjannes-le-Clap,30,Fort,0,La Cèze et ses gorges,0.0,0.084,1.3,,
+30165,Méjannes-lès-Alès,30,Fort,0,,3.26,1.022,60.0,,
+30166,Meynes,30,Fort,0,,0.0,0.604,9.4,5.9,94.1
+30167,Meyrannes,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.578,17.2,,
+30168,Mialet,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30169,Milhaud,30,Fort,0,,10.96,3.7,65.8,53.8,46.2
+30170,Molières-Cavaillac,30,Fort,0,Causse de Blandas,0.0,0.451,22.6,,
+30171,Molières-sur-Cèze,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.284,11.1,,
+30172,Monoblet,30,Fort,0,,0.0,0.0,0.0,,
+30173,Mons,30,Fort,0,,0.0,0.694,17.2,,
+30174,Montaren-et-Saint-Médiers,30,Modéré,0,,0.81,0.37,13.9,,
+30175,Montclus,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.025,0.0,,
+30176,Montdardier,30,Fort,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.021,0.0,,
+30177,Monteils,30,Fort,0,,0.0,0.327,0.0,,
+30179,Montfrin,30,Fort,0,,0.0,1.14,26.9,12.5,87.5
+30180,Montignargues,30,Fort,0,,0.0,1.261,37.5,,
+30181,Montmirat,30,Fort,0,,0.0,0.014,0.0,0.0,100.0
+30182,Montpezat,30,Modéré,0,,0.0,0.325,13.3,0.0,100.0
+30183,Moulézan,30,Fort,0,,0.0,0.0,0.0,,
+30184,Moussac,30,Fort,0,,0.29,1.69,63.3,57.1,42.9
+30185,Mus,30,Fort,0,,9.63,1.955,91.7,,
+30186,Nages-et-Solorgues,30,Modéré,0,,0.01,0.763,8.3,0.0,100.0
+30187,Navacelles,30,Modéré,0,,0.0,0.523,21.7,44.4,55.6
+30188,Ners,30,Modéré,0,,7.77,0.544,10.0,0.0,100.0
+30189,Nîmes,30,Fort,0,,12.75,7.886,61.4,29.6,70.4
+30190,,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.012,0.0,,
+30191,Orsan,30,Fort,0,La Cèze et ses gorges,11.79,0.958,37.0,25.0,75.0
+30192,Orthoux-Sérignac-Quilhan,30,Fort,0,,0.0,0.153,0.0,0.0,100.0
+30193,Parignargues,30,Modéré,0,,0.46,0.02,0.0,,
+30194,Peyremale,30,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.023,0.0,,
+30195,Peyrolles,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30196,Le Pin,30,Fort,0,,0.0,0.0,0.0,,
+30197,Les Plans,30,Fort,0,,0.0,0.02,0.0,0.0,100.0
+30198,Les Plantiers,30,Modéré,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30199,Pommiers,30,Fort,0,Causse de Blandas,0.0,0.0,0.0,,
+30200,Pompignan,30,Fort,0,,0.0,0.079,2.4,,
+30201,Ponteils-et-Brésis,30,Modéré,0,Hautes vallées de la Cèze et du Luech ; Mont Lozère,0.0,0.022,0.0,,
+30202,Pont-Saint-Esprit,30,Fort,0,Basse Ardèche urgonienne ; Le Rhône aval,4.76,3.26,50.0,38.5,61.5
+30203,Portes,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.057,1.8,,
+30204,Potelières,30,Modéré,0,La Cèze et ses gorges,0.0,0.172,3.8,0.0,100.0
+30205,Pougnadoresse,30,Modéré,0,Le Valat de Solan,0.0,0.02,0.0,,
+30206,Poulx,30,Fort,0,Le Gardon et ses gorges,0.0,1.375,40.0,20.0,80.0
+30207,Pouzilhac,30,Fort,0,Étang et mares de la Capelle,0.0,0.995,24.2,,
+30208,Puechredon,30,Très fort,0,,0.0,0.002,0.0,,
+30209,Pujaut,30,Fort,0,,6.25,1.72,61.7,38.1,61.9
+30210,Quissac,30,Fort,0,,1.7,0.736,23.2,26.3,73.7
+30211,Redessan,30,Fort,0,,3.33,1.529,40.3,40.7,59.3
+30212,Remoulins,30,Fort,0,Le Gardon et ses gorges,12.29,3.943,81.2,84.6,15.4
+30213,Revens,30,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de Trévezel ; Gorges de la dourbie,0.0,0.0,0.0,,
+30214,Ribaute-les-Tavernes,30,Fort,0,,0.0,0.19,1.9,0.0,100.0
+30215,Rivières,30,Fort,0,La Cèze et ses gorges,0.0,0.0,0.0,0.0,100.0
+30216,Robiac-Rochessadoule,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.379,14.3,,
+30217,Rochefort-du-Gard,30,Fort,0,,2.71,1.178,33.1,33.3,66.7
+30218,Rochegude,30,Fort,0,La Cèze et ses gorges,0.0,0.012,0.0,0.0,100.0
+30219,Rogues,30,Modéré,0,Causse de Blandas ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+30220,Roquedur,30,Fort,0,,0.0,0.029,0.0,,
+30221,Roquemaure,30,Fort,0,Le Rhône aval,8.22,1.63,34.3,37.5,62.5
+30222,La Roque-sur-Cèze,30,Modéré,0,La Cèze et ses gorges,0.0,0.345,11.8,,
+30223,Rousson,30,Modéré,0,,3.12,0.839,18.0,,
+30224,La Rouvière,30,Fort,0,,2.18,0.64,22.6,,
+30225,Sabran,30,Fort,0,La Cèze et ses gorges,0.0,0.311,8.4,0.0,100.0
+30226,Saint-Alexandre,30,Fort,0,Forêt de Valbonne ; Le Rhône aval,7.35,0.307,7.4,11.1,88.9
+30227,Saint-Ambroix,30,Modéré,0,Hautes vallées de la Cèze et du Luech ; La Cèze et ses gorges,3.0,2.325,59.6,50.0,50.0
+30228,Sainte-Anastasie,30,Fort,0,Le Gardon et ses gorges,0.16,0.166,3.4,1.5,98.5
+30229,Saint-André-de-Majencoules,30,Fort,0,,0.0,0.051,0.0,,
+30230,Saint-André-de-Roquepertuis,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.002,0.0,,
+30231,Saint-André-de-Valborgne,30,Fort,0,Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30232,Saint-André-d'Olérargues,30,Modéré,0,,0.0,0.003,0.0,,
+30233,Saint-Bauzély,30,Fort,0,,0.0,1.5,42.9,0.0,100.0
+30234,Saint-Bénézet,30,Modéré,0,,0.0,0.451,7.1,0.0,100.0
+30235,Saint-Bonnet-du-Gard,30,Fort,0,Le Gardon et ses gorges,8.93,1.158,37.0,25.0,75.0
+30236,Saint-Bonnet-de-Salendrinque,30,Fort,0,,0.0,0.065,0.0,,
+30237,Saint-Brès,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.03,0.559,20.5,0.0,100.0
+30238,Saint-Bresson,30,Fort,0,,0.0,0.046,0.0,,
+30239,Sainte-Cécile-d'Andorge,30,Fort,0,,0.0,0.053,0.0,,
+30240,Saint-Césaire-de-Gauzignan,30,Modéré,0,,0.0,0.148,0.0,,
+30241,Saint-Chaptes,30,Fort,0,,0.0,1.12,24.5,0.0,100.0
+30242,Saint-Christol-de-Rodières,30,Fort,0,Forêt de Valbonne,0.0,0.0,0.0,0.0,100.0
+30243,Saint-Christol-lez-Alès,30,Fort,0,,3.24,1.161,40.0,10.0,90.0
+30244,Saint-Clément,30,Modéré,0,,0.0,0.043,0.0,0.0,100.0
+30245,Saint-Côme-et-Maruéjols,30,Modéré,0,,0.0,0.08,0.0,0.0,100.0
+30246,Sainte-Croix-de-Caderle,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30247,Saint-Denis,30,Modéré,0,La Cèze et ses gorges,0.0,0.243,0.0,0.0,100.0
+30248,Saint-Dézéry,30,Fort,0,,0.0,0.353,3.8,0.0,100.0
+30249,Saint-Dionisy,30,Modéré,0,,15.03,0.998,35.7,0.0,100.0
+30250,Saint-Étienne-de-l'Olm,30,Fort,0,,0.0,0.0,0.0,,
+30251,Saint-Étienne-des-Sorts,30,Fort,0,Le Rhône aval,3.75,0.698,21.1,21.1,78.9
+30252,Saint-Félix-de-Pallières,30,Fort,0,,0.0,0.0,0.0,,
+30253,Saint-Florent-sur-Auzonnet,30,Fort,0,,0.0,0.336,14.3,,
+30254,Saint-Geniès-de-Comolas,30,Modéré,0,Le Rhône aval,3.53,1.938,61.8,60.0,40.0
+30255,Saint-Geniès-de-Malgoirès,30,Fort,0,,3.46,1.36,37.5,0.0,100.0
+30256,Saint-Gervais,30,Fort,0,La Cèze et ses gorges,0.0,0.616,17.4,0.0,100.0
+30257,Saint-Gervasy,30,Modéré,0,,5.96,2.314,67.9,66.7,33.3
+30258,Saint-Gilles,30,Très fort,0,Le petit Rhône ; Petite Camargue,0.91,1.477,15.7,12.3,87.7
+30259,Saint-Hilaire-de-Brethmas,30,Fort,0,,8.73,1.308,49.2,37.5,62.5
+30260,Saint-Hilaire-d'Ozilhan,30,Fort,0,,0.0,0.127,0.0,,
+30261,Saint-Hippolyte-de-Caton,30,Fort,0,,0.0,0.057,0.0,,
+30262,Saint-Hippolyte-de-Montaigu,30,Fort,0,Étang et mares de la Capelle,0.0,0.238,0.0,,
+30263,Saint-Hippolyte-du-Fort,30,Fort,0,,0.0,0.349,12.8,7.1,92.9
+30265,Saint-Jean-de-Crieulon,30,Fort,0,,0.0,0.0,0.0,0.0,100.0
+30266,Saint-Jean-de-Maruéjols-et-Avéjan,30,Fort,0,La Cèze et ses gorges,0.0,0.276,7.0,5.9,94.1
+30267,Saint-Jean-de-Serres,30,Modéré,0,,0.0,0.224,5.9,,
+30268,Saint-Jean-de-Valériscle,30,Modéré,0,,0.31,0.39,8.6,,
+30269,Saint-Jean-du-Gard,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.161,6.1,,
+30270,Saint-Jean-du-Pin,30,Fort,0,Vallée du Galeizon,0.0,0.107,0.0,,
+30271,Saint-Julien-de-Cassagnas,30,Modéré,0,,0.0,0.418,5.9,,
+30272,Saint-Julien-de-la-Nef,30,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.065,2.9,0.0,100.0
+30273,Saint-Julien-de-Peyrolas,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.444,12.0,10.0,90.0
+30274,Saint-Julien-les-Rosiers,30,Fort,0,,1.93,0.683,29.8,,
+30275,Saint-Just-et-Vacquières,30,Fort,0,,0.0,0.034,0.0,0.0,100.0
+30276,Saint-Laurent-d'Aigouze,30,Fort,0,Le Vidourle ; Petite Camargue,1.93,0.445,6.7,7.1,92.9
+30277,Saint-Laurent-de-Carnols,30,Fort,0,Forêt de Valbonne,0.0,0.327,15.0,,
+30278,Saint-Laurent-des-Arbres,30,Fort,0,,5.2,2.127,40.9,,
+30279,Saint-Laurent-la-Vernède,30,Modéré,0,,0.0,0.506,20.0,,
+30280,Saint-Laurent-le-Minier,30,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+30281,Saint-Mamert-du-Gard,30,Fort,0,,0.0,0.251,8.8,0.0,100.0
+30282,Saint-Marcel-de-Careiret,30,Modéré,0,,0.0,0.364,14.6,,
+30283,Saint-Martial,30,Fort,0,,0.0,0.031,0.0,,
+30284,Saint-Martin-de-Valgalgues,30,Fort,0,,6.93,1.306,47.3,,
+30285,Saint-Maurice-de-Cazevieille,30,Fort,0,,0.0,0.365,7.7,,
+30286,Saint-Maximin,30,Fort,0,,5.36,0.44,4.9,,
+30287,Saint-Michel-d'Euzet,30,Fort,0,Forêt de Valbonne ; La Cèze et ses gorges,0.0,0.501,15.9,,
+30288,Saint-Nazaire,30,Fort,0,,10.28,0.875,34.6,,
+30289,Saint-Nazaire-des-Gardies,30,Fort,0,,0.0,0.0,0.0,0.0,100.0
+30290,Saint-Paulet-de-Caisson,30,Fort,0,Basse Ardèche urgonienne ; Forêt de Valbonne,0.0,0.347,11.6,0.0,100.0
+30291,Saint-Paul-la-Coste,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+30292,Saint-Pons-la-Calm,30,Fort,0,,0.0,0.0,0.0,,
+30293,Saint-Privat-de-Champclos,30,Fort,0,La Cèze et ses gorges,0.0,0.083,2.2,0.0,100.0
+30294,Saint-Privat-des-Vieux,30,Modéré,0,,3.39,1.869,66.7,,
+30295,Saint-Quentin-la-Poterie,30,Modéré,0,,0.0,0.411,12.9,,
+30296,Saint-Roman-de-Codières,30,Fort,0,,0.0,0.0,0.0,,
+30297,Saint-Sauveur-Camprieu,30,Fort,0,Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+30298,Saint-Sébastien-d'Aigrefeuille,30,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+30299,Saint-Siffret,30,Fort,0,,0.0,0.36,0.0,,
+30300,Saint-Théodorit,30,Très fort,0,,0.0,0.218,0.0,,
+30301,Saint-Victor-des-Oules,30,Fort,0,Étang et mares de la Capelle,0.0,0.977,35.0,,
+30302,Saint-Victor-la-Coste,30,Modéré,0,,0.0,0.171,4.6,,
+30303,Saint-Victor-de-Malcap,30,Modéré,0,La Cèze et ses gorges,0.0,0.643,19.6,16.7,83.3
+30304,Salazac,30,Fort,0,Forêt de Valbonne,0.0,0.006,0.0,,
+30305,Salindres,30,Modéré,0,,1.84,6.699,84.1,,
+30306,Salinelles,30,Fort,0,,0.0,0.39,16.2,15.8,84.2
+30307,Les Salles-du-Gardon,30,Fort,0,Vallée du Galeizon,4.0,0.518,15.3,,
+30308,Sanilhac-Sagriès,30,Fort,0,Le Gardon et ses gorges,0.0,0.244,5.6,0.0,100.0
+30309,Sardan,30,Modéré,0,,0.0,0.224,3.8,0.0,100.0
+30310,Saumane,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.014,0.0,,
+30311,Sauve,30,Fort,0,,1.45,0.106,2.3,0.0,100.0
+30312,Sauveterre,30,Fort,0,Le Rhône aval,0.0,1.803,66.0,60.0,40.0
+30313,Sauzet,30,Fort,0,,10.8,0.813,24.1,0.0,100.0
+30314,Savignargues,30,Très fort,0,,0.0,0.165,0.0,,
+30315,Saze,30,Fort,0,,8.86,1.135,38.8,26.3,73.7
+30316,Sénéchas,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.0,0.0,,
+30317,Sernhac,30,Fort,0,,0.0,1.195,35.3,23.5,76.5
+30318,Servas,30,Modéré,0,,0.0,0.604,7.0,,
+30319,Serviers-et-Labaume,30,Fort,0,,0.0,0.171,6.0,0.0,100.0
+30320,Seynes,30,Fort,0,,0.0,0.0,0.0,,
+30321,Sommières,30,Fort,0,Le Vidourle,4.62,3.969,73.8,47.1,52.9
+30322,Soudorgues,30,Fort,0,Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30323,Soustelle,30,Fort,0,Vallée du Galeizon,0.0,0.0,0.0,,
+30324,Souvignargues,30,Fort,0,,0.0,0.035,0.0,,
+30325,Sumène,30,Fort,0,,0.0,0.043,0.7,0.0,100.0
+30326,Tavel,30,Fort,0,,2.69,0.757,17.7,,
+30327,Tharaux,30,Fort,0,La Cèze et ses gorges,0.0,0.006,0.0,,
+30328,Théziers,30,Fort,0,,0.0,1.151,28.3,17.6,82.4
+30329,Thoiras,30,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+30330,Tornac,30,Fort,0,,0.31,0.037,0.0,0.0,100.0
+30331,Tresques,30,Fort,0,,3.26,0.759,20.5,,
+30332,Trèves,30,Fort,0,Causse Noir ; Gorges de Trévezel ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+30333,Uchaud,30,Modéré,0,,12.31,5.33,68.6,66.7,33.3
+30334,Uzès,30,Modéré,0,,4.12,3.401,57.1,,
+30335,Vabres,30,Fort,0,,0.0,0.0,0.0,,
+30336,Vallabrègues,30,Fort,0,Le Rhône aval,0.22,1.053,27.8,0.0,100.0
+30337,Vallabrix,30,Fort,0,,0.0,0.179,3.0,,
+30338,Vallérargues,30,Fort,0,,0.0,0.0,0.0,,
+30339,Val-d'Aigoual,30,Fort,0,Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Saint-Jean,0.0,0.02,0.3,,
+30340,Valliguières,30,Modéré,0,Étang de Valliguières,0.0,0.2,5.1,,
+30341,Vauvert,30,Fort,0,Le petit Rhône ; Petite Camargue,1.2,1.431,20.0,60.4,39.6
+30342,Vénéjan,30,Fort,0,Le Rhône aval,2.18,0.479,13.9,9.4,90.6
+30343,Verfeuil,30,Modéré,0,La Cèze et ses gorges,0.0,0.102,2.9,,
+30344,Vergèze,30,Fort,0,,10.28,7.139,95.0,100.0,0.0
+30345,La Vernarède,30,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.114,0.0,,
+30346,Vers-Pont-du-Gard,30,Fort,0,Le Gardon et ses gorges,3.59,0.352,6.6,22.2,77.8
+30347,Vestric-et-Candiac,30,Fort,0,,13.98,3.062,84.8,100.0,0.0
+30348,Vézénobres,30,Fort,0,,7.37,0.567,12.9,0.0,100.0
+30349,Vic-le-Fesq,30,Modéré,0,,0.0,0.423,13.2,13.3,86.7
+30350,Le Vigan,30,Fort,0,,0.0,0.761,21.7,,
+30351,Villeneuve-lès-Avignon,30,Fort,0,Le Rhône aval,2.26,5.125,94.7,80.0,20.0
+30352,Villevieille,30,Fort,0,,3.36,1.147,42.4,33.3,66.7
+30353,Vissec,30,Modéré,0,Causse de Blandas ; Causse de Campestre et Luc ; Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+30354,Montagnac,30,Fort,0,,0.0,0.195,2.9,0.0,100.0
+30355,Saint-Paul-les-Fonts,30,Fort,0,,0.0,0.128,0.0,,
+30356,Rodilhan,30,Fort,0,,14.26,3.59,100.0,100.0,0.0
+34001,Abeilhan,34,Modéré,0,,0.0,0.206,0.0,,
+34002,Adissan,34,Fort,0,,0.0,1.37,43.8,,
+34003,Agde,34,Fort,0,Carrières de Notre-Dame de l'Agenouillade ; Cours inférieur de l'Hérault ; Côtes sableuses de l'infralittoral Languedocien ; Herbiers de l'étang de Thau ; Posidonies du Cap d'Agde ; Étang du Bagnas,12.26,6.824,69.5,66.7,33.3
+34004,Agel,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34005,Agonès,34,Fort,0,Gorges de l'Hérault,0.06,0.564,17.6,,
+34006,Aigne,34,Fort,0,Les Causses du Minervois,0.0,0.16,6.5,,
+34007,Aigues-Vives,34,Fort,0,Les Causses du Minervois,0.0,0.168,5.8,,
+34008,Les Aires,34,Fort,0,,0.0,0.261,12.0,0.0,100.0
+34009,Alignan-du-Vent,34,Modéré,0,Aqueduc de Pézenas,0.0,0.057,0.0,,
+34010,Aniane,34,Fort,0,Gorges de l'Hérault,1.31,0.065,0.0,0.0,100.0
+34011,Arboras,34,Fort,0,Gorges de l'Hérault ; Les contreforts du Larzac,0.0,0.0,0.0,0.0,100.0
+34012,Argelliers,34,Fort,0,Gorges de l'Hérault,0.0,0.002,0.0,,
+34013,Aspiran,34,Fort,0,,20.01,0.286,9.0,0.0,100.0
+34014,Assas,34,Fort,0,,2.29,0.369,2.5,0.0,100.0
+34015,Assignan,34,Fort,0,Les Causses du Minervois,0.0,0.013,0.0,,
+34016,Aumelas,34,Fort,3,Montagne de la Moure et Causse d'Aumelas,0.91,0.005,0.0,0.0,100.0
+34017,Aumes,34,Fort,0,,6.12,0.23,3.2,,
+34018,Autignac,34,Modéré,0,,0.0,0.248,8.3,,
+34019,Avène,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.02,0.8,,
+34020,Azillanet,34,Fort,0,Les Causses du Minervois,0.0,0.068,0.0,,
+34021,Babeau-Bouldoux,34,Fort,0,,0.0,0.029,0.0,,
+34022,Baillargues,34,Fort,0,,21.61,14.73,100.0,100.0,0.0
+34023,Balaruc-les-Bains,34,Fort,0,Herbiers de l'étang de Thau,11.94,2.443,87.9,,
+34024,Balaruc-le-Vieux,34,Fort,0,Herbiers de l'étang de Thau,7.82,2.041,51.9,28.6,71.4
+34025,Bassan,34,Modéré,0,,0.0,0.71,23.1,,
+34026,Beaufort,34,Fort,0,,0.0,0.034,0.0,,
+34027,Beaulieu,34,Fort,0,,0.0,0.68,17.2,0.0,100.0
+34028,Bédarieux,34,Fort,0,,2.93,0.909,25.0,0.0,100.0
+34029,Bélarga,34,Fort,0,,0.0,0.088,0.0,0.0,100.0
+34030,Berlou,34,Très fort,0,,0.0,0.0,0.0,,
+34031,Bessan,34,Fort,0,Cours inférieur de l'Hérault,5.94,1.179,25.7,15.0,85.0
+34032,Béziers,34,Fort,0,Collines d'Ensérune,13.45,6.6,70.1,6.2,93.8
+34033,Boisseron,34,Fort,0,Le Vidourle,11.37,0.884,25.8,16.7,83.3
+34034,Boisset,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34035,La Boissière,34,Fort,0,,3.96,0.0,0.0,0.0,100.0
+34036,Le Bosc,34,Modéré,0,,16.4,0.08,1.8,2.7,97.3
+34037,Boujan-sur-Libron,34,Fort,0,,0.03,1.054,22.6,,
+34038,Le Bousquet-d'Orb,34,Fort,0,,0.0,0.275,10.4,0.0,100.0
+34039,Bouzigues,34,Fort,0,Herbiers de l'étang de Thau,8.29,4.832,59.3,100.0,0.0
+34040,Brenas,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34041,Brignac,34,Fort,0,,15.35,1.662,42.1,12.5,87.5
+34042,Brissac,34,Fort,0,Gorges de l'Hérault,0.67,0.023,0.6,,
+34043,Buzignargues,34,Fort,0,,0.0,0.056,0.0,0.0,100.0
+34044,Cabrerolles,34,Modéré,0,,0.0,0.0,0.0,,
+34045,Cabrières,34,Modéré,0,Mines de Villeneuvette,0.0,0.0,0.0,0.0,100.0
+34046,Cambon-et-Salvergues,34,Très fort,5,Le Caroux et l'Espinouse,0.0,0.021,0.0,0.0,100.0
+34047,Campagnan,34,Modéré,0,,0.0,0.139,0.0,0.0,100.0
+34048,Campagne,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34049,Camplong,34,Fort,1,,0.0,0.03,0.0,,
+34050,Candillargues,34,Fort,0,Étang de Mauguio,0.44,0.675,0.0,0.0,100.0
+34051,Canet,34,Fort,0,Gorges de l'Hérault,10.67,1.486,46.4,44.4,55.6
+34052,Capestang,34,Fort,0,,0.93,0.636,13.5,0.0,100.0
+34053,Carlencas-et-Levas,34,Fort,0,,0.0,0.008,0.0,,
+34054,Cassagnoles,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34055,Castanet-le-Haut,34,Fort,3,Crêtes du Mont Marcou et des Monts de Mare ; Le Caroux et l'Espinouse,0.0,0.0,0.0,,
+34056,Castelnau-de-Guers,34,Fort,0,,0.0,0.252,1.1,,
+34057,Castelnau-le-Lez,34,Fort,0,Le Lez,16.86,20.284,100.0,100.0,0.0
+34058,Castries,34,Fort,0,,5.41,2.365,37.9,36.6,63.4
+34059,La Caunette,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34060,Causse-de-la-Selle,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,,
+34061,Causses-et-Veyran,34,Fort,0,,0.0,0.001,0.0,,
+34062,Caussiniojouls,34,Modéré,0,,0.0,0.0,0.0,,
+34063,Caux,34,Fort,0,,0.0,0.092,2.0,0.0,100.0
+34064,Le Caylar,34,Fort,0,Causse du Larzac,10.27,0.204,6.7,,
+34065,Cazedarnes,34,Fort,0,,0.0,0.037,0.0,,
+34066,Cazevieille,34,Fort,0,Pic Saint-Loup,0.24,0.041,0.0,0.0,100.0
+34067,Cazilhac,34,Fort,0,Gorges de l'Hérault ; Gorges de la Vis et de la Virenque,0.0,0.977,31.9,10.0,90.0
+34068,Cazouls-d'Hérault,34,Fort,0,,6.07,0.021,0.0,0.0,100.0
+34069,Cazouls-lès-Béziers,34,Fort,0,,1.6,0.612,11.0,13.3,86.7
+34070,Cébazan,34,Modéré,0,,4.95,0.0,0.0,,
+34071,Ceilhes-et-Rocozels,34,Fort,1,,0.0,0.084,2.7,,
+34072,Celles,34,Modéré,0,,4.45,0.011,0.0,0.0,100.0
+34073,Cers,34,Très fort,0,,11.71,1.613,68.8,66.7,33.3
+34074,Cessenon-sur-Orb,34,Fort,0,,0.0,0.055,0.7,,
+34075,Cesseras,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,0.0,100.0
+34076,Ceyras,34,Fort,0,,32.54,0.394,10.7,20.0,80.0
+34077,Clapiers,34,Fort,0,Le Lez,8.28,4.874,100.0,100.0,0.0
+34078,Claret,34,Fort,0,,0.0,0.011,0.0,0.0,100.0
+34079,Clermont-l'Hérault,34,Fort,0,Mines de Villeneuvette,11.85,2.131,34.1,15.0,85.0
+34080,Colombières-sur-Orb,34,Fort,0,,4.13,0.0,0.0,0.0,100.0
+34081,Colombiers,34,Fort,0,,16.16,1.492,45.2,0.0,100.0
+34082,Combaillaux,34,Fort,0,,0.0,0.518,2.6,10.0,90.0
+34083,Combes,34,Fort,0,,0.0,0.015,0.0,,
+34084,Corneilhan,34,Fort,0,,1.33,0.568,16.4,,
+34085,Coulobres,34,Modéré,0,,0.0,0.125,0.0,,
+34086,Courniou,34,Très fort,0,Grotte de la Rivière Morte,0.0,0.005,0.0,0.0,100.0
+34087,Cournonsec,34,Fort,0,,5.03,1.683,51.9,30.0,70.0
+34088,Cournonterral,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,2.08,1.095,32.8,20.8,79.2
+34089,Creissan,34,Modéré,0,,0.98,0.19,8.8,16.7,83.3
+34090,Le Crès,34,Fort,0,,16.82,15.401,100.0,100.0,0.0
+34091,Le Cros,34,Modéré,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.022,0.0,,
+34092,Cruzy,34,Fort,0,Les Causses du Minervois,0.0,0.07,1.9,0.0,100.0
+34093,Dio-et-Valquières,34,Fort,1,,0.0,0.0,0.0,,
+34094,Espondeilhan,34,Modéré,0,,0.0,0.147,0.0,,
+34095,Fabrègues,34,Fort,0,,6.7,3.679,61.7,65.1,34.9
+34096,Faugères,34,Fort,0,,0.0,0.084,2.0,,
+34097,Félines-Minervois,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34098,Ferrals-les-Montagnes,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34099,Ferrières-les-Verreries,34,Fort,0,,0.0,0.0,0.0,,
+34100,Ferrières-Poussarou,34,Très fort,0,,0.0,0.0,0.0,,
+34101,Florensac,34,Fort,0,Cours inférieur de l'Hérault,0.0,2.72,30.3,21.4,78.6
+34102,Fontanès,34,Fort,0,,0.0,0.025,0.0,0.0,100.0
+34103,Fontès,34,Fort,0,,0.0,0.176,5.6,3.1,96.9
+34104,Fos,34,Modéré,0,,0.0,0.0,0.0,,
+34105,Fouzilhon,34,Modéré,0,,0.0,0.0,0.0,,
+34106,Fozières,34,Très fort,0,Les contreforts du Larzac,1.46,0.077,0.0,0.0,100.0
+34107,Fraisse-sur-Agout,34,Fort,2,Vallée de l'Arn,0.0,0.001,0.0,0.0,100.0
+34108,Frontignan,34,Fort,0,Herbiers de l'étang de Thau ; Posidonies de la côte Palavasienne ; Étangs Palavasiens,18.62,3.061,58.8,42.4,57.6
+34109,Gabian,34,Modéré,0,,0.0,0.011,0.0,,
+34110,Galargues,34,Fort,0,,0.0,0.287,9.1,0.0,100.0
+34111,Ganges,34,Fort,0,,0.23,3.723,50.0,44.4,55.6
+34112,Garrigues,34,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+34113,Gigean,34,Fort,0,,6.03,5.619,60.6,50.0,50.0
+34114,Gignac,34,Fort,0,Gorges de l'Hérault,10.77,2.545,34.2,41.7,58.3
+34115,Gorniès,34,Fort,0,Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+34116,Grabels,34,Fort,0,,4.22,4.83,51.5,44.4,55.6
+34117,Graissessac,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.157,7.9,,
+34118,Guzargues,34,Fort,0,,3.61,0.143,4.2,2.9,97.1
+34119,Hérépian,34,Fort,0,Grotte du Trésor,2.61,0.096,0.0,0.0,100.0
+34120,Jacou,34,Fort,0,,8.15,6.876,100.0,100.0,0.0
+34121,Joncels,34,Fort,4,,0.0,0.023,0.0,,
+34122,Jonquières,34,Fort,0,,0.0,0.068,0.0,0.0,100.0
+34123,Juvignac,34,Fort,0,,17.68,10.563,79.5,100.0,0.0
+34124,Lacoste,34,Modéré,0,,7.79,0.108,3.3,4.8,95.2
+34125,Lagamas,34,Fort,0,Gorges de l'Hérault,0.0,0.161,0.0,0.0,100.0
+34126,Lamalou-les-Bains,34,Fort,0,Grotte du Trésor,6.44,0.675,32.0,0.0,100.0
+34127,Lansargues,34,Fort,0,Étang de Mauguio,4.12,0.861,28.8,13.3,86.7
+34128,Laroque,34,Fort,0,Gorges de l'Hérault,4.59,1.982,55.6,55.6,44.4
+34129,Lattes,34,Fort,0,Étangs Palavasiens,16.77,7.501,90.4,85.7,14.3
+34130,Laurens,34,Modéré,0,,0.0,0.088,0.0,,
+34131,Lauret,34,Fort,0,,0.0,0.09,0.0,0.0,100.0
+34132,Lauroux,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.121,2.8,5.3,94.7
+34133,Lavalette,34,Fort,0,,0.0,0.0,0.0,,
+34134,Lavérune,34,Fort,0,,5.09,3.01,100.0,100.0,0.0
+34135,Lespignan,34,Fort,0,Basse plaine de l'Aude ; Collines d'Ensérune ; Cours inférieur de l'Aude,0.71,0.756,18.5,0.0,100.0
+34136,Lézignan-la-Cèbe,34,Fort,0,,23.38,0.481,11.5,0.0,100.0
+34137,Liausson,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34138,Lieuran-Cabrières,34,Fort,0,Mines de Villeneuvette,0.0,0.0,0.0,0.0,100.0
+34139,Lieuran-lès-Béziers,34,Modéré,0,,5.55,0.617,17.1,,
+34140,Lignan-sur-Orb,34,Fort,0,,10.14,1.279,53.8,,
+34141,La Livinière,34,Fort,0,Les Causses du Minervois,0.0,0.016,0.0,,
+34142,Lodève,34,Modéré,0,,9.58,0.369,15.1,5.6,94.4
+34143,Loupian,34,Fort,0,Herbiers de l'étang de Thau,2.04,0.637,16.3,7.4,92.6
+34144,Lunas,34,Fort,1,,0.0,0.011,0.0,0.0,100.0
+34145,Lunel,34,Fort,0,Le Vidourle ; Étang de Mauguio,19.26,5.493,87.5,85.7,14.3
+34146,Lunel-Viel,34,Fort,0,,10.26,1.721,47.9,,
+34147,Magalas,34,Modéré,0,,1.06,1.085,20.7,,
+34148,Maraussan,34,Fort,0,,5.31,0.822,23.5,33.3,66.7
+34149,Margon,34,Modéré,0,,0.0,0.299,0.0,,
+34150,Marseillan,34,Fort,0,Herbiers de l'étang de Thau ; Étang du Bagnas,5.63,2.183,36.6,41.0,59.0
+34151,Marsillargues,34,Fort,0,Le Vidourle ; Petite Camargue ; Étang de Mauguio,7.12,1.863,19.2,11.5,88.5
+34152,Mas-de-Londres,34,Fort,0,Pic Saint-Loup,0.51,0.064,0.0,,
+34153,Les Matelles,34,Fort,0,Le Lez ; Pic Saint-Loup,6.63,0.087,0.0,0.0,100.0
+34154,Mauguio,34,Fort,0,Étang de Mauguio ; Étangs Palavasiens,9.79,2.983,56.8,40.9,59.1
+34155,Maureilhan,34,Modéré,0,,3.08,1.293,19.0,,
+34156,Mérifons,34,Fort,0,,0.0,0.008,0.0,0.0,100.0
+34157,Mèze,34,Fort,0,Herbiers de l'étang de Thau,2.6,0.636,18.0,30.0,70.0
+34158,Minerve,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34159,Mireval,34,Fort,0,Étangs Palavasiens,21.84,1.375,34.1,42.9,57.1
+34160,Mons,34,Fort,0,Le Caroux et l'Espinouse,0.56,0.008,0.0,0.0,100.0
+34161,Montady,34,Fort,0,,8.08,1.423,41.0,0.0,100.0
+34162,Montagnac,34,Fort,0,,2.98,0.725,12.2,0.0,100.0
+34163,Montarnaud,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,7.12,0.422,10.2,12.5,87.5
+34164,Montaud,34,Fort,0,,0.38,0.078,0.0,0.0,100.0
+34165,Montbazin,34,Fort,1,Montagne de la Moure et Causse d'Aumelas,1.05,0.317,6.0,7.1,92.9
+34166,Montblanc,34,Fort,0,,2.98,1.136,26.9,22.2,77.8
+34167,Montels,34,Fort,0,,0.0,0.066,0.0,0.0,100.0
+34168,Montesquieu,34,Modéré,0,,0.0,0.0,0.0,,
+34169,Montferrier-sur-Lez,34,Fort,0,Le Lez,6.96,4.373,100.0,100.0,0.0
+34170,Montouliers,34,Fort,0,Les Causses du Minervois,0.0,0.022,0.0,0.0,100.0
+34171,Montoulieu,34,Fort,0,Gorges de l'Hérault,0.0,0.052,0.0,0.0,100.0
+34172,Montpellier,34,Fort,0,Le Lez,16.31,33.356,100.0,100.0,0.0
+34173,Montpeyroux,34,Fort,0,Gorges de l'Hérault,0.0,0.018,0.0,0.0,100.0
+34174,Moulès-et-Baucels,34,Fort,0,Gorges de l'Hérault,0.0,0.298,9.9,3.0,97.0
+34175,Mourèze,34,Fort,0,Mines de Villeneuvette,0.0,0.038,0.0,0.0,100.0
+34176,Mudaison,34,Fort,0,,5.11,2.84,86.7,,
+34177,Murles,34,Fort,0,,0.19,0.016,0.0,,
+34178,Murviel-lès-Béziers,34,Modéré,0,,0.49,0.26,7.0,,
+34179,Murviel-lès-Montpellier,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.533,2.5,0.0,100.0
+34180,Nébian,34,Fort,0,Mines de Villeneuvette,9.73,0.236,2.5,10.0,90.0
+34181,Neffiès,34,Modéré,0,,0.0,0.008,0.0,,
+34182,Nézignan-l'Évêque,34,Fort,0,,5.02,0.842,31.6,0.0,100.0
+34183,Nissan-lez-Enserune,34,Fort,0,Basse plaine de l'Aude ; Collines d'Ensérune,13.18,0.399,15.6,8.3,91.7
+34184,Nizas,34,Fort,0,,7.9,0.044,0.0,0.0,100.0
+34185,Notre-Dame-de-Londres,34,Fort,0,Gorges de l'Hérault ; Pic Saint-Loup,1.79,0.0,0.0,,
+34186,Octon,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34187,Olargues,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34188,Olmet-et-Villecun,34,Modéré,0,,0.49,0.004,0.0,0.0,100.0
+34189,Olonzac,34,Fort,0,,0.0,0.695,21.3,0.0,100.0
+34190,Oupia,34,Fort,1,,0.0,0.702,17.6,,
+34191,Pailhès,34,Fort,0,,0.0,0.279,0.0,,
+34192,Palavas-les-Flots,34,Fort,0,Posidonies de la côte Palavasienne ; Étangs Palavasiens,43.8,9.806,91.4,100.0,0.0
+34193,Pardailhan,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34194,Paulhan,34,Fort,0,,22.38,0.903,34.0,,
+34195,Pégairolles-de-Buèges,34,Fort,0,Causse du Larzac ; Gorges de l'Hérault,0.0,0.0,0.0,,
+34196,Pégairolles-de-l'Escalette,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,5.22,0.037,1.6,6.5,93.5
+34197,Péret,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34198,Pérols,34,Fort,0,Étang de Mauguio ; Étangs Palavasiens,31.04,18.918,94.3,100.0,0.0
+34199,Pézenas,34,Fort,0,Aqueduc de Pézenas,11.7,1.186,30.2,7.7,92.3
+34200,Pézènes-les-Mines,34,Fort,0,,0.0,0.0,0.0,,
+34201,Pierrerue,34,Modéré,0,,1.04,0.0,0.0,,
+34202,Pignan,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,5.06,2.818,56.2,61.9,38.1
+34203,Pinet,34,Fort,0,,0.0,3.065,56.8,,
+34204,Plaissan,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.251,0.0,0.0,100.0
+34205,Les Plans,34,Modéré,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0,100.0
+34206,Poilhes,34,Fort,0,,0.0,0.032,0.0,,
+34207,Pomérols,34,Fort,0,Herbiers de l'étang de Thau,0.0,2.418,55.8,,
+34208,Popian,34,Fort,0,,1.79,0.346,8.0,,
+34209,Portiragnes,34,Très fort,0,La Grande Maire ; Plateau de Roquehaute,9.9,2.772,56.8,52.4,47.6
+34210,Le Pouget,34,Fort,0,,2.05,0.613,25.5,53.8,46.2
+34211,Le Poujol-sur-Orb,34,Fort,0,,10.84,0.055,5.3,0.0,100.0
+34212,Poujols,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,0.52,0.343,10.0,0.0,100.0
+34213,Poussan,34,Fort,1,Herbiers de l'étang de Thau ; Montagne de la Moure et Causse d'Aumelas,3.5,0.968,27.5,22.9,77.1
+34214,Pouzolles,34,Modéré,0,,0.0,0.667,15.8,,
+34215,Pouzols,34,Fort,0,Gorges de l'Hérault,8.11,0.387,0.0,0.0,100.0
+34216,Le Pradal,34,Fort,0,,0.0,0.01,0.0,,
+34217,Prades-le-Lez,34,Fort,0,Le Lez,9.99,0.935,51.4,40.0,60.0
+34218,Prades-sur-Vernazobre,34,Fort,0,,0.0,0.0,0.0,,
+34219,Prémian,34,Fort,0,,0.0,0.017,0.0,0.0,100.0
+34220,Le Puech,34,Fort,0,,2.63,0.035,0.0,0.0,100.0
+34221,Puéchabon,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,0.0,100.0
+34222,Puilacher,34,Fort,0,,0.0,0.314,0.0,,
+34223,Puimisson,34,Fort,0,,6.25,0.38,12.0,,
+34224,Puissalicon,34,Modéré,0,,0.57,0.439,7.4,,
+34225,Puisserguier,34,Modéré,0,,5.25,0.111,4.5,0.0,100.0
+34226,Quarante,34,Modéré,0,,0.0,0.676,10.7,20.8,79.2
+34227,Restinclières,34,Fort,0,,8.87,1.155,42.3,50.0,50.0
+34228,Rieussec,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34229,Riols,34,Fort,1,Vallée de l'Arn,0.0,0.018,0.0,0.0,100.0
+34230,Les Rives,34,Fort,0,Causse du Larzac ; Plateau et corniches du Guilhaumard,0.0,0.024,0.0,,
+34231,Romiguières,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,,
+34232,Roquebrun,34,Modéré,0,,0.0,0.002,0.0,,
+34233,Roqueredonde,34,Fort,0,Causse du Larzac,0.0,0.023,0.0,,
+34234,Roquessels,34,Modéré,0,,0.0,0.0,0.0,,
+34235,Rosis,34,Très fort,0,Le Caroux et l'Espinouse,0.0,0.003,0.0,,
+34236,Rouet,34,Fort,0,Pic Saint-Loup,0.0,0.0,0.0,0.0,100.0
+34237,Roujan,34,Modéré,0,,0.0,0.159,5.9,,
+34238,Saint-André-de-Buèges,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,,
+34239,Saint-André-de-Sangonis,34,Fort,0,Gorges de l'Hérault,11.82,1.093,29.9,35.0,65.0
+34240,Saint-Aunès,34,Fort,0,,15.87,4.859,100.0,,
+34241,Saint-Bauzille-de-la-Sylve,34,Fort,0,,0.0,0.441,17.1,0.0,100.0
+34242,Saint-Bauzille-de-Montmel,34,Fort,0,,0.0,0.017,0.0,0.0,100.0
+34243,Saint-Bauzille-de-Putois,34,Fort,0,Gorges de l'Hérault,2.24,0.439,9.5,,
+34244,Saint-Brès,34,Fort,0,,14.18,5.995,95.0,,
+34245,Saint-Chinian,34,Modéré,0,,0.4,0.159,6.4,,
+34246,Entre-Vignes,34,Fort,0,,0.07,0.513,8.9,6.2,93.8
+34247,Saint-Clément-de-Rivière,34,Fort,0,Le Lez,4.87,2.857,78.0,60.0,40.0
+34248,Sainte-Croix-de-Quintillargues,34,Fort,0,,0.0,0.066,0.0,0.0,100.0
+34249,Saint-Drézéry,34,Fort,0,,0.5,1.616,39.5,26.7,73.3
+34250,Saint-Étienne-d'Albagnan,34,Très fort,0,,0.0,0.0,0.0,0.0,100.0
+34251,Saint-Étienne-de-Gourgas,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.027,0.0,0.0,100.0
+34252,Saint-Étienne-Estréchoux,34,Fort,0,,0.0,0.716,21.4,,
+34253,Saint-Félix-de-l'Héras,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,8.93,0.027,0.0,0.0,100.0
+34254,Saint-Félix-de-Lodez,34,Fort,0,,20.48,0.973,33.3,,
+34255,Saint-Gély-du-Fesc,34,Fort,0,,8.41,1.27,46.9,0.0,100.0
+34256,Saint-Geniès-des-Mourgues,34,Fort,0,,2.42,1.702,45.5,66.7,33.3
+34257,Saint-Geniès-de-Varensal,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.045,0.0,,
+34258,Saint-Geniès-de-Fontedit,34,Modéré,0,,0.0,0.914,25.6,,
+34259,Saint-Georges-d'Orques,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,8.41,5.458,81.1,66.7,33.3
+34260,Saint-Gervais-sur-Mare,34,Fort,0,Crêtes du Mont Marcou et des Monts de Mare,0.0,0.004,0.0,,
+34261,Saint-Guilhem-le-Désert,34,Fort,0,Gorges de l'Hérault,0.0,0.0,0.0,0.0,100.0
+34262,Saint-Guiraud,34,Fort,0,,0.0,0.0,0.0,0.0,100.0
+34263,Saint-Hilaire-de-Beauvoir,34,Modéré,0,,0.0,0.027,0.0,0.0,100.0
+34264,Saint-Jean-de-Buèges,34,Fort,0,Causse du Larzac ; Gorges de l'Hérault,0.0,0.029,0.0,,
+34265,Saint-Jean-de-Cornies,34,Modéré,0,,0.0,0.196,0.0,0.0,100.0
+34266,Saint-Jean-de-Cuculles,34,Fort,0,Pic Saint-Loup,0.0,0.0,0.0,0.0,100.0
+34267,Saint-Jean-de-Fos,34,Fort,0,Gorges de l'Hérault,0.0,0.029,1.8,5.0,95.0
+34268,Saint-Jean-de-la-Blaquière,34,Fort,0,Les contreforts du Larzac,0.0,0.006,0.0,0.0,100.0
+34269,Saint-Jean-de-Minervois,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34270,Saint-Jean-de-Védas,34,Fort,0,,17.39,13.784,100.0,100.0,0.0
+34271,Saint-Julien,34,Fort,0,Le Caroux et l'Espinouse,0.0,0.0,0.0,0.0,100.0
+34272,Saint-Just,34,Fort,0,Étang de Mauguio,5.33,1.7,52.0,0.0,100.0
+34273,Saint-Martin-de-l'Arçon,34,Fort,0,Le Caroux et l'Espinouse,4.79,0.0,0.0,0.0,100.0
+34274,Saint-Martin-de-Londres,34,Fort,0,Gorges de l'Hérault ; Pic Saint-Loup,1.82,0.139,4.5,,
+34276,Saint-Mathieu-de-Tréviers,34,Fort,0,Pic Saint-Loup,1.49,0.436,14.6,2.6,97.4
+34277,Saint-Maurice-Navacelles,34,Fort,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+34278,Saint-Michel,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,,
+34279,Saint-Nazaire-de-Ladarez,34,Modéré,0,,0.0,0.055,1.7,,
+34280,Saint-Nazaire-de-Pézan,34,Fort,0,Étang de Mauguio,6.79,0.582,4.8,0.0,100.0
+34281,Saint-Pargoire,34,Modéré,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.107,0.0,0.0,100.0
+34282,Saint-Paul-et-Valmalle,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,3.63,0.15,3.9,0.0,100.0
+34283,Saint-Pierre-de-la-Fage,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0,100.0
+34284,Saint-Pons-de-Thomières,34,Fort,0,Grotte de la Rivière Morte ; Grotte de la source du Jaur,0.0,0.312,9.2,25.0,75.0
+34285,Saint-Pons-de-Mauchiens,34,Fort,0,,0.0,0.428,13.2,12.0,88.0
+34286,Saint-Privat,34,Fort,0,Causse du Larzac ; Les contreforts du Larzac,0.0,0.0,0.0,0.0,100.0
+34287,Saint-Saturnin-de-Lucian,34,Fort,0,Les contreforts du Larzac,0.0,0.091,0.0,0.0,100.0
+34288,Saint-Sériès,34,Fort,0,Le Vidourle,8.88,1.168,47.1,20.0,80.0
+34289,Saint-Thibéry,34,Fort,0,Cours inférieur de l'Hérault,3.01,1.574,36.4,16.7,83.3
+34290,Saint-Vincent-de-Barbeyrargues,34,Fort,0,,3.14,0.797,33.3,66.7,33.3
+34291,Saint-Vincent-d'Olargues,34,Fort,0,Grotte de Julio,0.0,0.0,0.0,0.0,100.0
+34292,Salasc,34,Fort,0,,0.0,0.003,0.0,0.0,100.0
+34293,La Salvetat-sur-Agout,34,Fort,0,Vallée de l'Arn,0.0,0.277,4.2,,
+34294,Saturargues,34,Fort,0,,11.13,2.572,80.0,,
+34295,Saussan,34,Fort,0,,5.3,4.136,100.0,100.0,0.0
+34296,Saussines,34,Fort,0,,1.48,0.265,0.0,0.0,100.0
+34297,Sauteyrargues,34,Fort,0,,0.0,0.134,2.0,0.0,100.0
+34298,Sauvian,34,Fort,0,Mare du plateau de Vendres,0.0,1.356,56.0,33.3,66.7
+34299,Sérignan,34,Modéré,0,Côtes sableuses de l'infralittoral Languedocien ; La Grande Maire ; Les Orpellières,4.45,2.907,60.2,80.0,20.0
+34300,Servian,34,Modéré,0,,5.76,0.492,15.8,29.4,70.6
+34301,Sète,34,Fort,0,Corniche de Sète ; Herbiers de l'étang de Thau,21.12,11.651,51.6,0.0,100.0
+34302,Siran,34,Fort,0,Les Causses du Minervois,0.0,0.182,4.8,0.0,100.0
+34303,Sorbs,34,Modéré,0,Causse du Larzac ; Gorges de la Vis et de la Virenque,0.0,0.0,0.0,,
+34304,Soubès,34,Très fort,0,Causse du Larzac ; Les contreforts du Larzac,4.01,0.836,25.0,28.6,71.4
+34305,Le Soulié,34,Fort,0,Vallée de l'Arn,0.0,0.013,0.0,,
+34306,Soumont,34,Modéré,0,Les contreforts du Larzac,0.93,0.043,0.0,0.0,100.0
+34307,Sussargues,34,Fort,0,,0.03,0.696,19.2,0.0,100.0
+34308,Taussac-la-Billière,34,Fort,0,,0.0,0.05,0.0,,
+34309,Teyran,34,Fort,0,,2.41,1.048,39.5,10.0,90.0
+34310,Thézan-lès-Béziers,34,Fort,0,,4.17,0.51,9.3,0.0,100.0
+34311,Tourbes,34,Fort,0,Aqueduc de Pézenas,7.94,0.827,23.8,19.0,81.0
+34312,La Tour-sur-Orb,34,Fort,0,,0.0,0.013,0.0,0.0,100.0
+34313,Tressan,34,Fort,0,,0.0,0.23,0.0,0.0,100.0
+34314,Le Triadou,34,Fort,0,,7.76,0.118,0.0,0.0,100.0
+34315,Usclas-d'Hérault,34,Fort,0,,0.0,0.225,0.0,,
+34316,Usclas-du-Bosc,34,Fort,0,Les contreforts du Larzac,0.0,0.0,0.0,0.0,100.0
+34317,La Vacquerie-et-Saint-Martin-de-Castries,34,Fort,0,Causse du Larzac,0.0,0.0,0.0,,
+34318,Vacquières,34,Modéré,0,,0.0,0.053,1.6,0.0,100.0
+34319,Vailhan,34,Modéré,0,,0.0,0.0,0.0,,
+34320,Vailhauquès,34,Fort,0,,0.0,0.248,6.3,,
+34321,Valergues,34,Fort,0,,17.13,1.622,77.3,,
+34322,Valflaunès,34,Fort,0,Pic Saint-Loup,0.0,0.025,0.0,0.0,100.0
+34323,Valmascle,34,Modéré,0,,0.0,0.0,0.0,,
+34324,Valras-Plage,34,Modéré,0,Côtes sableuses de l'infralittoral Languedocien ; Les Orpellières,0.0,13.335,100.0,100.0,0.0
+34325,Valros,34,Fort,0,,10.05,0.276,0.0,0.0,100.0
+34326,Vélieux,34,Fort,0,Les Causses du Minervois,0.0,0.0,0.0,,
+34327,Vendargues,34,Fort,0,,22.23,16.276,94.4,75.0,25.0
+34328,Vendémian,34,Fort,0,Montagne de la Moure et Causse d'Aumelas,0.0,0.043,0.0,0.0,100.0
+34329,Vendres,34,Modéré,0,Basse plaine de l'Aude ; Collines d'Ensérune ; Cours inférieur de l'Aude ; Côtes sableuses de l'infralittoral Languedocien ; Mare du plateau de Vendres,2.36,1.336,26.8,37.8,62.2
+34330,,34,Fort,0,,0.04,0.432,0.0,0.0,100.0
+34331,Verreries-de-Moussans,34,Très fort,0,,0.0,0.0,0.0,,
+34332,Vias,34,Fort,0,Côtes sableuses de l'infralittoral Languedocien ; Plateau de Roquehaute,15.14,3.482,53.8,23.1,76.9
+34333,Vic-la-Gardiole,34,Fort,0,Étangs Palavasiens,11.62,1.651,32.0,44.4,55.6
+34334,Vieussan,34,Fort,0,,0.0,0.007,0.0,,
+34335,Villemagne-l'Argentière,34,Fort,0,,2.19,0.04,3.2,0.0,100.0
+34336,Villeneuve-lès-Béziers,34,Très fort,0,,15.34,4.954,57.7,22.2,77.8
+34337,Villeneuve-lès-Maguelone,34,Fort,0,Étangs Palavasiens,13.12,1.745,45.5,59.3,40.7
+34338,Villeneuvette,34,Fort,0,Mines de Villeneuvette,0.0,0.293,7.7,0.0,100.0
+34339,Villespassans,34,Fort,0,Les Causses du Minervois,0.0,0.155,7.0,,
+34340,Villetelle,34,Fort,0,Le Vidourle,0.0,4.51,95.5,80.0,20.0
+34341,Villeveyrac,34,Fort,2,Montagne de la Moure et Causse d'Aumelas,0.0,0.167,4.6,1.3,98.7
+34342,Viols-en-Laval,34,Fort,0,Pic Saint-Loup,1.53,0.007,0.0,,
+34343,Viols-le-Fort,34,Fort,0,Gorges de l'Hérault,0.0,0.046,0.0,,
+34344,La Grande-Motte,34,Fort,0,Petite Camargue ; Étang de Mauguio,15.99,9.1,72.4,,
+48001,Albaret-le-Comtal,48,Modéré,0,,0.0,0.0,0.0,,
+48003,Allenc,48,Très fort,0,,0.0,0.019,0.0,,
+48004,Altier,48,Fort,0,Mont Lozère,0.0,0.021,0.0,,
+48005,Antrenas,48,Très fort,0,Plateau de l'Aubrac,10.12,0.045,0.0,,
+48007,Arzenc-d'Apcher,48,Modéré,0,,0.0,0.0,0.0,,
+48008,Arzenc-de-Randon,48,Fort,1,Plateau de Charpal,0.0,0.042,0.7,,
+48009,Peyre en Aubrac,48,Modéré,0,Plateau de l'Aubrac,2.26,0.027,0.5,,
+48010,Auroux,48,Modéré,0,,0.0,0.005,0.0,,
+48012,Les Monts-Verts,48,Modéré,0,,1.32,0.052,2.5,,
+48013,Badaroux,48,Très fort,0,,0.0,0.372,12.3,22.2,77.8
+48015,Pied-de-Borne,48,Fort,0,,0.0,0.07,0.9,,
+48016,Balsièges,48,Très fort,0,Falaises de Barjac ; Valdonnez,1.79,0.0,0.0,0.0,100.0
+48017,Banassac-Canilhac,48,Très fort,0,"Haute vallée du Lot entre Espalion et Saint-Laurent-d'Olt et gorges de la Truyère, basse vallée du Lot et le Goul ; Vallon de l'Urugne",7.48,0.26,8.2,0.0,100.0
+48018,Barjac,48,Fort,0,Falaises de Barjac,0.0,0.002,0.0,0.0,100.0
+48019,Barre-des-Cévennes,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.003,0.0,,
+48020,Bassurels,48,Fort,0,"Massif de l'Aigoual et du Lingas ; Vallée du Gardon de Saint-Jean ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48021,La Bastide-Puylaurent,48,Modéré,0,,0.0,0.218,5.2,,
+48025,Les Bessons,48,Modéré,0,,0.93,0.003,0.0,,
+48027,Mont Lozère et Goulet,48,Très fort,1,Mont Lozère,0.0,0.002,0.0,0.0,100.0
+48028,Les Bondons,48,Fort,0,"Combe des Cades ; Mont Lozère ; Valdonnez ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.026,0.5,,
+48029,Le Born,48,Très fort,1,Plateau de Charpal,0.0,0.0,0.0,,
+48030,Brenoux,48,Très fort,0,Valdonnez,0.0,0.015,0.0,0.0,100.0
+48031,Brion,48,Modéré,0,Plateau de l'Aubrac,0.0,0.048,0.0,,
+48032,Le Buisson,48,Très fort,0,Plateau de l'Aubrac,5.97,0.065,1.1,,
+48034,La Canourgue,48,Très fort,0,Vallon de l'Urugne,0.95,0.056,1.9,2.3,97.7
+48036,Cassagnas,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.019,0.0,,
+48037,Chadenet,48,Très fort,0,Mont Lozère ; Valdonnez,0.0,0.0,0.0,0.0,100.0
+48038,Bel-Air-Val-d'Ance,48,Très fort,0,,0.0,0.0,0.0,,
+48039,Chanac,48,Fort,0,Falaises de Barjac,0.0,0.019,0.0,0.0,100.0
+48041,Chastanier,48,Modéré,0,,0.0,0.013,0.0,,
+48042,Chastel-Nouvel,48,Fort,0,,0.0,0.011,0.0,,
+48043,Châteauneuf-de-Randon,48,Fort,0,,0.0,0.298,8.2,,
+48044,Chauchailles,48,Modéré,0,,0.0,0.037,0.0,,
+48045,Chaudeyrac,48,Fort,1,,0.0,0.086,2.3,,
+48048,Cheylard-l'Évêque,48,Fort,0,,0.0,0.016,0.0,,
+48050,Bédouès-Cocurès,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.001,0.0,,
+48051,Le Collet-de-Dèze,48,Fort,0,Vallée du Galeizon,0.0,0.017,0.0,,
+48053,Cubières,48,Fort,0,Mont Lozère,0.0,0.001,0.0,,
+48054,Cubiérettes,48,Fort,0,Mont Lozère,0.0,0.05,0.0,,
+48055,Cultures,48,Très fort,0,Falaises de Barjac,0.0,0.248,0.0,0.0,100.0
+48056,Esclanèdes,48,Fort,0,Falaises de Barjac,0.0,0.058,0.0,0.0,100.0
+48057,,48,Fort,0,Plateau de Charpal,0.0,0.0,0.0,,
+48058,La Fage-Montivernoux,48,Modéré,1,Plateau de l'Aubrac,0.0,0.029,0.0,,
+48059,La Fage-Saint-Julien,48,Modéré,0,,0.0,0.092,1.4,,
+48061,Florac Trois Rivières,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.044,0.5,,
+48063,Fontans,48,Modéré,0,,0.0,0.095,1.5,,
+48064,Fournels,48,Modéré,0,,0.0,0.0,0.0,,
+48065,Fraissinet-de-Fourques,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48067,Gabriac,48,Modéré,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+48068,Gabrias,48,Fort,0,Falaises de Barjac,0.0,0.0,0.0,0.0,100.0
+48069,Gatuzières,48,Fort,0,,0.0,0.0,0.0,,
+48070,Grandrieu,48,Modéré,0,,0.0,0.113,3.2,,
+48071,Grandvals,48,Modéré,0,Plateau de l'Aubrac,0.0,0.048,0.0,,
+48072,Grèzes,48,Fort,0,Falaises de Barjac,0.0,0.009,0.0,0.0,100.0
+48073,Les Hermaux,48,Très fort,0,Plateau de l'Aubrac,0.0,0.001,0.0,,
+48074,Hures-la-Parade,48,Très fort,0,Causse Méjean ; Gorges de la Jonte,0.0,0.0,0.0,,
+48075,Ispagnac,48,Très fort,0,"Combe des Cades ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.026,0.5,,
+48077,Julianges,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,,
+48078,,48,Fort,0,,0.0,0.0,0.0,,
+48079,Lajo,48,Modéré,0,Montagne de la Margeride,0.0,0.076,0.0,,
+48080,Langogne,48,Modéré,0,,0.0,1.136,22.1,,
+48081,Lanuéjols,48,Très fort,0,Mont Lozère ; Valdonnez,0.0,0.021,0.0,0.0,100.0
+48082,Laubert,48,Très fort,0,,0.0,0.121,1.7,,
+48083,Les Laubies,48,Fort,0,,0.0,0.012,0.0,,
+48085,Laval-du-Tarn,48,Très fort,0,,0.0,0.016,0.0,,
+48086,Luc,48,Fort,0,,0.0,0.1,3.4,,
+48087,Prinsuéjols-Malbouzon,48,Modéré,0,Plateau de l'Aubrac,0.0,0.001,0.0,,
+48088,La Malène,48,Très fort,0,Gorges du Tarn,0.0,0.0,0.0,,
+48089,Le Malzieu-Forain,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,,
+48090,Le Malzieu-Ville,48,Modéré,0,,0.0,0.094,0.0,,
+48091,Marchastel,48,Fort,0,Plateau de l'Aubrac,0.0,0.028,0.0,,
+48092,Marvejols,48,Très fort,0,,1.47,2.375,46.9,,
+48094,Massegros Causses Gorges,48,Très fort,0,Gorges du Tarn,0.0,0.136,3.2,,
+48095,Mende,48,Fort,0,,2.64,1.471,35.8,0.0,100.0
+48096,Meyrueis,48,Fort,0,Causse Noir ; Causse Noir et ses corniches ; Gorges de la Jonte ; Massif de l'Aigoual et du Lingas,0.0,0.0,0.0,,
+48097,Moissac-Vallée-Française,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+48098,Molezon,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48099,Bourgs sur Colagne,48,Très fort,0,Plateau de l'Aubrac,5.94,0.032,0.0,,
+48100,Montbel,48,Fort,0,,0.0,0.061,0.0,,
+48103,Montrodat,48,Fort,0,Falaises de Barjac,0.0,0.258,7.1,0.0,100.0
+48104,Nasbinals,48,Fort,0,Plateau central de l'Aubrac aveyronnais ; Plateau de l'Aubrac,0.0,0.1,2.8,,
+48105,Naussac-Fontanes,48,Modéré,0,,0.0,0.014,1.0,,
+48106,Noalhac,48,Modéré,0,,0.0,0.041,0.0,,
+48107,Palhers,48,Fort,0,Falaises de Barjac,0.0,0.211,8.6,15.4,84.6
+48108,La Panouse,48,Fort,0,,0.0,0.002,0.0,,
+48110,Paulhac-en-Margeride,48,Modéré,0,Montagne de la Margeride,0.0,0.029,0.0,,
+48111,Pelouse,48,Très fort,0,Plateau de Charpal,0.0,0.012,0.8,0.0,100.0
+48112,Pierrefiche,48,Fort,0,,0.0,0.1,3.1,,
+48115,Le Pompidou,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.022,0.0,,
+48116,Pont de Montvert - Sud Mont Lozère,48,Fort,0,"Hautes vallées de la Cèze et du Luech ; Mont Lozère ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.002,0.0,,
+48117,Pourcharesses,48,Fort,0,Mont Lozère,0.0,0.0,0.0,,
+48119,Prévenchères,48,Fort,0,,0.0,0.0,0.0,,
+48121,Prunières,48,Modéré,0,,0.0,0.0,0.0,,
+48123,Recoules-d'Aubrac,48,Modéré,0,Plateau de l'Aubrac,0.0,0.014,0.0,,
+48124,Recoules-de-Fumas,48,Fort,0,,0.0,0.0,0.0,,
+48126,Lachamp-Ribennes,48,Fort,0,,0.0,0.0,0.0,,
+48127,Monts-de-Randon,48,Fort,1,Plateau de Charpal,0.0,0.0,0.0,,
+48128,Rimeize,48,Modéré,0,,4.74,0.031,0.0,,
+48129,Rocles,48,Fort,0,,0.0,0.0,0.0,,
+48130,Rousses,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.004,0.0,,
+48131,Le Rozier,48,Très fort,0,Gorges de la Jonte ; Gorges du Tarn,0.0,0.0,0.0,,
+48132,Saint-Alban-sur-Limagnole,48,Modéré,0,Montagne de la Margeride,0.0,0.401,9.3,,
+48133,,48,Fort,0,,0.0,0.001,0.0,,
+48135,Saint-André-Capcèze,48,Modéré,0,Hautes vallées de la Cèze et du Luech,0.0,0.001,0.0,,
+48136,Saint-André-de-Lancize,48,Fort,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+48137,Saint-Bauzile,48,Très fort,0,Valdonnez,0.0,0.001,0.0,0.0,100.0
+48138,Saint-Bonnet-de-Chirac,48,Très fort,0,,0.0,0.089,0.0,0.0,100.0
+48139,Saint Bonnet-Laval,48,Modéré,0,,0.0,0.061,0.8,,
+48140,Saint-Chély-d'Apcher,48,Modéré,0,,5.76,0.349,11.8,,
+48141,Mas-Saint-Chély,48,Très fort,0,,0.0,0.0,0.0,,
+48144,Sainte-Croix-Vallée-Française,48,Fort,0,Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+48145,Saint-Denis-en-Margeride,48,Modéré,0,Montagne de la Margeride,0.0,0.0,0.0,,
+48146,Gorges du Tarn Causses,48,Très fort,0,"Causse Méjean ; Gorges du Tarn ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.001,0.0,,
+48147,Saint-Étienne-du-Valdonnez,48,Très fort,0,Combe des Cades ; Mont Lozère ; Valdonnez,0.0,0.0,0.0,0.0,100.0
+48148,Saint-Étienne-Vallée-Française,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet ; Vallée du Gardon de Saint-Jean,0.0,0.0,0.0,,
+48149,Sainte-Eulalie,48,Modéré,0,Montagne de la Margeride,0.0,0.058,1.2,,
+48150,Saint-Flour-de-Mercoire,48,Fort,0,,0.0,0.056,0.0,,
+48151,Saint-Frézal-d'Albuges,48,Fort,0,,0.0,0.0,0.0,,
+48152,Ventalon en Cévennes,48,Modéré,0,,0.0,0.0,0.0,,
+48153,Saint-Gal,48,Fort,0,,0.0,0.007,0.0,,
+48155,Saint-Germain-de-Calberte,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+48156,Saint-Germain-du-Teil,48,Très fort,0,,2.18,0.038,0.0,0.0,100.0
+48157,Sainte-Hélène,48,Très fort,0,Valdonnez,0.0,0.0,0.0,0.0,100.0
+48158,Saint-Hilaire-de-Lavit,48,Modéré,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+48160,Saint-Jean-la-Fouillouse,48,Fort,0,,0.0,0.04,0.0,,
+48161,Saint-Juéry,48,Modéré,0,,0.0,0.301,0.0,,
+48163,Saint-Julien-des-Points,48,Fort,0,,0.0,0.001,0.0,,
+48165,Saint-Laurent-de-Muret,48,Très fort,0,Plateau de l'Aubrac,0.0,0.007,0.0,,
+48166,Cans et Cévennes,48,Fort,0,"Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48167,Saint-Laurent-de-Veyrès,48,Modéré,0,Plateau de l'Aubrac,0.0,0.02,0.0,,
+48168,Saint-Léger-de-Peyre,48,Fort,0,,0.04,0.013,0.0,,
+48169,Saint-Léger-du-Malzieu,48,Modéré,0,,0.0,0.005,0.0,,
+48170,Saint-Martin-de-Boubaux,48,Fort,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+48171,Saint-Martin-de-Lansuscle,48,Fort,0,"Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48173,Saint-Michel-de-Dèze,48,Modéré,0,Vallée du Galeizon ; Vallée du Gardon de Mialet,0.0,0.011,0.0,,
+48174,Saint-Paul-le-Froid,48,Modéré,0,Montagne de la Margeride,0.0,0.03,0.0,,
+48175,Saint-Pierre-de-Nogaret,48,Très fort,0,"Haute vallée du Lot entre Espalion et Saint-Laurent-d'Olt et gorges de la Truyère, basse vallée du Lot et le Goul",0.0,0.082,0.0,0.0,100.0
+48176,Saint-Pierre-des-Tripiers,48,Très fort,0,Causse Méjean ; Gorges de la Jonte ; Gorges du Tarn,0.0,0.002,0.0,,
+48178,Saint-Privat-de-Vallongue,48,Modéré,0,Vallée du Gardon de Mialet,0.0,0.0,0.0,,
+48179,Saint-Privat-du-Fau,48,Modéré,0,Montagne de la Margeride,0.0,0.068,0.0,,
+48181,Saint-Saturnin,48,Très fort,0,Vallon de l'Urugne,0.36,0.057,0.0,0.0,100.0
+48182,Saint-Sauveur-de-Ginestoux,48,Fort,1,,0.0,0.0,0.0,,
+48184,,48,Très fort,0,,0.0,0.0,0.0,,
+48185,Les Salelles,48,Très fort,0,,0.0,0.123,2.4,0.0,100.0
+48187,Les Salces,48,Très fort,0,Plateau de l'Aubrac,0.0,0.0,0.0,,
+48188,Serverette,48,Fort,0,,0.0,0.002,0.0,,
+48189,,48,Fort,0,,0.0,0.0,0.0,,
+48190,Termes,48,Modéré,0,,0.0,0.061,0.0,,
+48191,La Tieule,48,Très fort,0,Vallon de l'Urugne,4.54,0.044,1.1,,
+48192,Trélans,48,Très fort,0,Plateau de l'Aubrac,0.0,0.0,0.0,,
+48193,Vebron,48,Fort,0,"Causse Méjean ; Vallée du Gardon de Mialet ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48194,Vialas,48,Fort,0,"Hautes vallées de la Cèze et du Luech ; Mont Lozère ; Vallées du Tarn, du Tarnon et de la Mimente",0.0,0.0,0.0,,
+48197,,48,Fort,0,,0.0,0.0,0.0,,
+48198,Villefort,48,Fort,0,Hautes vallées de la Cèze et du Luech,0.0,0.039,0.0,,
+66001,L'Albère,66,Modéré,0,,0.0,0.071,0.0,,
+66002,Alénya,66,Fort,0,Complexe lagunaire de Canet,0.0,1.249,77.3,0.0,100.0
+66003,Amélie-les-Bains-Palalda,66,Modéré,0,Le Tech,0.64,0.195,6.0,,
+66004,Les Angles,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.66,15.0,,
+66005,Angoustrine-Villeneuve-des-Escaldes,66,Modéré,0,"Capcir, Carlit et Campcardos ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.015,0.0,0.0,100.0
+66006,Ansignan,66,Fort,0,,0.0,0.004,0.0,,
+66007,Arboussols,66,Fort,0,,0.0,0.0,0.0,0.0,100.0
+66008,Argelès-sur-Mer,66,Fort,0,Côte rocheuse des Albères ; Embouchure du Tech et Grau de la Massane ; Le Tech ; Massif des Albères ; Posidonies de la côte des Albères,6.58,2.79,42.1,65.7,34.3
+66009,Arles-sur-Tech,66,Modéré,0,Le Tech,0.0,0.425,16.8,,
+66010,Ayguatébia-Talau,66,Fort,0,Massif de Madres-Coronat,0.0,0.014,0.0,0.0,100.0
+66011,Bages,66,Fort,0,,0.27,1.345,44.9,0.0,100.0
+66012,Baho,66,Fort,0,,8.21,2.96,84.4,100.0,0.0
+66013,Baillestavy,66,Fort,0,Massif du Canigou,0.0,0.0,0.0,,
+66014,Baixas,66,Fort,0,,0.0,1.245,36.7,46.2,53.8
+66015,Banyuls-dels-Aspres,66,Fort,0,Le Tech,7.74,1.378,33.3,0.0,100.0
+66016,Banyuls-sur-Mer,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,0.0,0.753,14.3,20.0,80.0
+66017,Le Barcarès,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,17.47,10.368,84.5,100.0,0.0
+66018,La Bastide,66,Modéré,0,,0.0,0.019,0.0,,
+66019,Bélesta,66,Fort,0,,0.0,0.079,3.7,,
+66020,Bolquère,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.186,1.4,0.0,100.0
+66021,Bompas,66,Modéré,0,,1.37,3.109,100.0,,
+66022,Boule-d'Amont,66,Modéré,0,,0.0,0.002,0.0,,
+66023,Bouleternère,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,6.06,0.17,0.0,0.0,100.0
+66024,Le Boulou,66,Fort,0,Le Tech,12.87,4.696,65.5,100.0,0.0
+66025,Bourg-Madame,66,Modéré,0,,0.0,1.225,42.9,83.3,16.7
+66026,Brouilla,66,Fort,0,Le Tech,0.0,0.837,15.6,20.0,80.0
+66027,La Cabanasse,66,Fort,0,,0.0,0.45,16.7,33.3,66.7
+66028,Cabestany,66,Modéré,0,,4.28,5.523,100.0,100.0,0.0
+66029,Caixas,66,Fort,0,,0.0,0.0,0.0,,
+66030,Calce,66,Fort,0,,0.0,0.596,8.4,33.3,66.7
+66032,Calmeilles,66,Fort,0,,0.0,0.0,0.0,,
+66033,Camélas,66,Modéré,0,,0.0,0.542,7.3,,
+66034,Campôme,66,Fort,0,,0.0,0.029,0.0,,
+66035,Campoussy,66,Fort,0,,0.0,0.005,0.0,,
+66036,Canaveilles,66,Fort,0,Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.044,0.0,0.0,100.0
+66037,Canet-en-Roussillon,66,Modéré,0,Complexe lagunaire de Canet,13.21,8.691,71.1,95.2,4.8
+66038,Canohès,66,Fort,0,,7.31,6.591,97.1,,
+66039,Caramany,66,Fort,0,,0.0,0.0,0.0,,
+66040,Casefabre,66,Fort,0,,0.0,0.0,0.0,,
+66041,Cases-de-Pène,66,Fort,0,,0.18,0.674,18.5,22.7,77.3
+66042,Cassagnes,66,Modéré,0,,0.0,0.168,4.9,,
+66043,Casteil,66,Fort,0,Conque de la Preste ; Massif du Canigou,0.0,0.0,0.0,,
+66044,Castelnou,66,Modéré,0,,0.0,0.247,4.1,,
+66045,Catllar,66,Fort,0,,0.0,0.147,6.1,0.0,100.0
+66046,Caudiès-de-Fenouillèdes,66,Modéré,0,,0.0,0.103,2.6,,
+66047,Caudiès-de-Conflent,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,0.0,100.0
+66048,Cerbère,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,0.0,2.821,34.5,21.4,78.6
+66049,Céret,66,Modéré,0,Le Tech,1.53,0.597,17.5,29.6,70.4
+66050,Claira,66,Modéré,0,,4.91,2.505,92.5,,
+66051,Clara-Villerach,66,Fort,0,Massif du Canigou,0.0,0.004,0.0,0.0,100.0
+66052,Codalet,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,1.58,0.547,23.1,14.3,85.7
+66053,Collioure,66,Fort,0,Côte rocheuse des Albères ; Massif des Albères ; Posidonies de la côte des Albères,4.73,3.881,47.8,58.3,41.7
+66054,Conat,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,,
+66055,Corbère,66,Modéré,0,,0.0,0.33,0.0,,
+66056,Corbère-les-Cabanes,66,Modéré,0,,0.0,0.48,0.0,,
+66057,Corneilla-de-Conflent,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,2.47,0.033,0.0,0.0,100.0
+66058,Corneilla-la-Rivière,66,Modéré,0,,0.98,0.324,0.0,0.0,100.0
+66059,Corneilla-del-Vercol,66,Fort,0,,19.32,1.155,76.2,66.7,33.3
+66060,Corsavy,66,Modéré,0,Massif du Canigou,0.0,0.028,0.5,,
+66061,Coustouges,66,Modéré,0,,0.0,0.0,0.0,,
+66062,Dorres,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.072,2.0,0.0,100.0
+66063,Les Cluses,66,Modéré,0,,4.67,0.508,11.8,,
+66064,Égat,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,2.014,56.2,0.0,100.0
+66065,Elne,66,Fort,0,Embouchure du Tech et Grau de la Massane ; Le Tech,6.73,1.78,50.6,39.3,60.7
+66066,Enveitg,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.296,9.8,37.5,62.5
+66067,Err,66,Fort,0,Massif du Puigmal,0.0,0.139,4.7,57.1,42.9
+66068,Escaro,66,Fort,0,Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.021,1.7,7.1,92.9
+66069,Espira-de-l'Agly,66,Fort,0,,3.19,1.604,31.8,16.7,83.3
+66070,Espira-de-Conflent,66,Fort,0,,0.0,0.358,7.7,6.2,93.8
+66071,Estagel,66,Fort,0,,0.0,0.953,21.7,61.1,38.9
+66073,Estoher,66,Fort,0,Massif du Canigou,0.0,0.04,0.0,0.0,100.0
+66074,Eus,66,Fort,0,,2.35,0.032,1.2,10.0,90.0
+66075,Eyne,66,Fort,0,Massif du Puigmal,0.0,0.0,0.0,0.0,100.0
+66076,Feilluns,66,Fort,0,,0.0,0.0,0.0,,
+66077,Fenouillet,66,Modéré,0,,0.0,0.0,0.0,,
+66078,Fillols,66,Fort,0,Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,0.0,100.0
+66079,Finestret,66,Fort,0,,0.0,0.052,0.0,0.0,100.0
+66080,Fontpédrouse,66,Fort,0,Massif du Canigou ; Massif du Puigmal,0.0,0.004,0.0,0.0,100.0
+66081,Fontrabiouse,66,Fort,0,"Capcir, Carlit et Campcardos ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.11,1.7,,
+66082,Formiguères,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.066,2.1,,
+66083,Fosse,66,Modéré,0,,0.0,0.0,0.0,,
+66084,Fourques,66,Fort,0,,0.0,0.092,0.0,,
+66085,Fuilla,66,Fort,0,Massif de Madres-Coronat ; Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,3.27,0.023,0.0,0.0,100.0
+66086,Glorianes,66,Modéré,0,,0.0,0.0,0.0,0.0,100.0
+66088,Ille-sur-Têt,66,Fort,0,Fenouillèdes,3.23,0.645,17.5,20.8,79.2
+66089,Joch,66,Fort,0,,0.0,0.153,6.2,33.3,66.7
+66090,Jujols,66,Fort,0,Massif de Madres-Coronat,0.6,0.07,5.1,100.0,0.0
+66091,Lamanère,66,Modéré,0,,0.0,0.012,0.0,,
+66092,Lansac,66,Fort,0,,0.0,0.251,5.0,,
+66093,Laroque-des-Albères,66,Fort,0,,1.49,0.552,20.9,0.0,100.0
+66094,Latour-Bas-Elne,66,Fort,0,,7.11,1.614,71.4,,
+66095,Latour-de-Carol,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.16,2.0,33.3,66.7
+66096,Latour-de-France,66,Modéré,0,,0.0,0.629,19.6,44.4,55.6
+66097,Lesquerde,66,Fort,1,,0.0,0.209,6.2,,
+66098,La Llagonne,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat",0.0,0.031,1.1,0.0,100.0
+66099,Llauro,66,Fort,0,,0.0,0.02,0.0,,
+66100,Llo,66,Fort,0,Massif du Puigmal,0.0,0.006,0.0,0.0,100.0
+66101,Llupia,66,Fort,0,,0.0,1.426,46.7,33.3,66.7
+66102,Mantet,66,Fort,0,Conque de la Preste ; Massif du Canigou ; Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,,
+66103,Marquixanes,66,Fort,0,,7.09,0.519,22.2,25.0,75.0
+66104,Los Masos,66,Fort,0,,0.0,0.168,0.0,0.0,100.0
+66105,Matemale,66,Fort,0,"Capcir, Carlit et Campcardos ; Massif de Madres-Coronat",0.0,0.122,0.0,0.0,100.0
+66106,Maureillas-las-Illas,66,Modéré,0,Le Tech,0.74,0.238,5.5,0.0,100.0
+66107,Maury,66,Fort,0,,0.0,0.246,6.5,0.0,100.0
+66108,Millas,66,Modéré,0,,4.1,0.412,15.6,22.2,77.8
+66109,Molitg-les-Bains,66,Modéré,0,,0.0,0.02,0.0,,
+66111,Montalba-le-Château,66,Fort,0,Fenouillèdes ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.061,0.0,,
+66112,Montauriol,66,Fort,0,,0.0,0.111,2.2,,
+66113,Montbolo,66,Modéré,0,Le Tech,0.0,0.039,1.1,,
+66114,Montescot,66,Fort,0,,0.0,0.929,26.9,25.0,75.0
+66115,Montesquieu-des-Albères,66,Modéré,0,Le Tech,3.85,1.293,54.3,42.9,57.1
+66116,Montferrer,66,Modéré,0,Le Tech,0.0,0.005,0.0,,
+66117,Mont-Louis,66,Fort,0,,0.0,2.734,100.0,100.0,0.0
+66118,Montner,66,Modéré,0,,0.0,0.021,0.0,,
+66119,Mosset,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,,
+66120,Nahuja,66,Modéré,0,,0.0,0.699,8.7,0.0,100.0
+66121,Néfiach,66,Modéré,0,,4.98,0.637,25.7,35.7,64.3
+66122,Nohèdes,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,,
+66123,Nyer,66,Fort,0,Massif du Canigou ; Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.124,2.7,0.0,100.0
+66124,Font-Romeu-Odeillo-Via,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,1.208,24.4,40.0,60.0
+66125,Olette,66,Fort,0,Massif de Madres-Coronat ; Sites à chiroptères des Pyrénées-Orientales,0.02,0.02,0.0,0.0,100.0
+66126,Oms,66,Fort,0,,0.0,0.109,2.8,,
+66127,Opoul-Périllos,66,Fort,1,,0.0,0.003,0.0,0.0,100.0
+66128,Oreilla,66,Modéré,0,Massif de Madres-Coronat,0.0,0.002,0.0,0.0,100.0
+66129,Ortaffa,66,Fort,0,Le Tech,0.0,0.733,6.5,10.0,90.0
+66130,Osséja,66,Modéré,0,Massif du Puigmal,0.0,0.412,14.5,0.0,100.0
+66132,Palau-de-Cerdagne,66,Modéré,0,,0.0,0.364,18.6,0.0,100.0
+66133,Palau-del-Vidre,66,Fort,0,Le Tech,3.86,3.245,44.2,35.3,64.7
+66134,Passa,66,Fort,0,,0.0,0.272,1.9,,
+66136,Perpignan,66,Modéré,0,Friches humides de Torremilla,29.59,28.466,100.0,100.0,0.0
+66137,Le Perthus,66,Modéré,0,,5.66,2.622,50.0,,
+66138,Peyrestortes,66,Fort,0,Friches humides de Torremilla,0.84,3.186,96.9,100.0,0.0
+66139,Pézilla-de-Conflent,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.038,0.0,,
+66140,Pézilla-la-Rivière,66,Fort,1,,1.07,1.923,39.4,53.8,46.2
+66141,Pia,66,Fort,0,,14.77,13.859,100.0,,
+66142,Planès,66,Fort,0,Massif du Puigmal,0.0,0.044,0.0,0.0,100.0
+66143,Planèzes,66,Modéré,0,,0.0,0.229,8.3,,
+66144,Pollestres,66,Modéré,0,,9.28,8.15,94.1,100.0,0.0
+66145,Ponteilla,66,Fort,0,,0.49,1.053,29.6,50.0,50.0
+66146,Porta,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.349,7.5,,
+66147,Porté-Puymorens,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.179,4.5,,
+66148,Port-Vendres,66,Fort,0,Côte rocheuse des Albères ; Posidonies de la côte des Albères,1.53,3.739,41.9,34.3,65.7
+66149,Prades,66,Fort,0,,8.66,1.554,47.7,13.3,86.7
+66150,Prats-de-Mollo-la-Preste,66,Fort,0,Conque de la Preste ; Le Tech ; Massif du Canigou,0.0,0.108,2.6,,
+66151,Prats-de-Sournia,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.001,0.0,,
+66152,Prugnanes,66,Fort,1,,0.0,0.019,0.0,,
+66153,Prunet-et-Belpuig,66,Fort,0,,0.0,0.0,0.0,,
+66154,Puyvalador,66,Fort,0,"Capcir, Carlit et Campcardos ; Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat ; Quérigut, Laurenti, Rabassolles, Balbonne, la Bruyante, haute vallée de l'Ariège",0.0,0.02,0.0,,
+66155,Py,66,Fort,0,Conque de la Preste ; Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,,
+66156,Rabouillet,66,Modéré,0,,0.0,0.0,0.0,,
+66157,Railleu,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,,
+66158,Rasiguères,66,Modéré,0,,0.0,0.057,1.7,,
+66159,Réal,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.0,0.0,,
+66160,Reynès,66,Modéré,0,Le Tech,1.22,0.072,0.0,0.0,100.0
+66161,Ria-Sirach,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,3.7,0.385,15.4,22.2,77.8
+66162,Rigarda,66,Fort,0,,0.0,0.973,46.2,42.9,57.1
+66164,Rivesaltes,66,Fort,2,,18.86,8.027,87.3,,
+66165,Rodès,66,Fort,0,Fenouillèdes ; Sites à chiroptères des Pyrénées-Orientales,2.41,0.215,7.9,10.5,89.5
+66166,Sahorre,66,Fort,0,Massif du Canigou ; Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.001,0.0,0.0,100.0
+66167,Saillagouse,66,Fort,0,,0.0,0.517,17.4,8.3,91.7
+66168,Saint-André,66,Fort,0,,7.68,1.093,51.2,66.7,33.3
+66169,Saint-Arnac,66,Fort,1,,0.0,0.32,6.9,,
+66170,Sainte-Colombe-de-la-Commanderie,66,Fort,0,,0.0,0.829,28.6,,
+66171,Saint-Cyprien,66,Fort,0,Complexe lagunaire de Canet,4.03,4.06,87.3,54.5,45.5
+66172,Saint-Estève,66,Fort,0,Friches humides de Torremilla,16.62,17.407,100.0,100.0,0.0
+66173,Saint-Féliu-d'Amont,66,Modéré,0,,7.6,1.004,41.7,57.1,42.9
+66174,Saint-Féliu-d'Avall,66,Modéré,0,,12.09,3.084,55.8,60.0,40.0
+66175,Saint-Génis-des-Fontaines,66,Fort,0,Le Tech,5.06,1.093,42.9,11.1,88.9
+66176,Saint-Hippolyte,66,Fort,0,Complexe lagunaire de Salses,2.78,2.528,26.9,22.2,77.8
+66177,Saint-Jean-Lasseille,66,Fort,0,,0.06,1.079,53.8,,
+66178,Saint-Jean-Pla-de-Corts,66,Modéré,0,Le Tech,8.02,1.846,65.1,77.8,22.2
+66179,Saint-Laurent-de-Cerdans,66,Modéré,0,Le Tech,0.0,0.054,1.7,,
+66180,Saint-Laurent-de-la-Salanque,66,Modéré,0,Complexe lagunaire de Salses,9.15,7.982,70.4,100.0,0.0
+66181,Sainte-Léocadie,66,Modéré,0,,0.0,1.231,45.7,64.7,35.3
+66182,Sainte-Marie-la-Mer,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,10.0,2.289,95.0,90.9,9.1
+66183,Saint-Marsal,66,Modéré,0,,0.0,0.007,0.0,,
+66184,Saint-Martin-de-Fenouillet,66,Fort,0,,0.0,0.042,0.0,,
+66185,Saint-Michel-de-Llotes,66,Fort,0,,0.0,0.173,2.8,,
+66186,Saint-Nazaire,66,Modéré,0,Complexe lagunaire de Canet,0.78,2.436,83.7,90.0,10.0
+66187,Saint-Paul-de-Fenouillet,66,Fort,0,,0.0,0.527,9.6,,
+66188,Saint-Pierre-dels-Forcats,66,Fort,0,Massif du Puigmal,0.0,0.012,0.0,0.0,100.0
+66189,Saleilles,66,Modéré,0,,1.13,5.683,100.0,100.0,0.0
+66190,Salses-le-Château,66,Fort,0,Château de Salses ; Complexe lagunaire de Salses,6.16,0.902,18.8,16.9,83.1
+66191,Sansa,66,Fort,0,Haute vallée de l'Aude et bassin de l'Aiguette ; Massif de Madres-Coronat,0.0,0.032,1.0,,
+66192,Sauto,66,Fort,0,,0.0,0.075,0.0,0.0,100.0
+66193,Serdinya,66,Fort,0,Massif de Madres-Coronat ; Pins de Salzmann du Conflent,2.67,0.139,2.8,6.7,93.3
+66194,Serralongue,66,Modéré,0,Le Tech,0.0,0.0,0.0,,
+66195,Le Soler,66,Fort,0,,16.53,3.771,85.7,91.7,8.3
+66196,Sorède,66,Fort,0,Massif des Albères,0.0,0.142,0.0,,
+66197,Souanyas,66,Fort,0,Pins de Salzmann du Conflent ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.363,5.6,20.0,80.0
+66198,Sournia,66,Modéré,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.007,0.0,,
+66199,Taillet,66,Fort,0,,0.0,0.046,0.0,,
+66201,Tarerach,66,Fort,0,Fenouillèdes,0.0,0.105,3.2,,
+66202,Targasonne,66,Fort,0,"Capcir, Carlit et Campcardos",0.0,0.064,0.0,0.0,100.0
+66203,Taulis,66,Modéré,0,,0.0,0.078,0.0,,
+66204,Taurinya,66,Fort,0,Massif du Canigou ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.0,0.0,,
+66205,Tautavel,66,Fort,0,,0.0,0.012,0.0,0.0,100.0
+66206,Le Tech,66,Modéré,0,Le Tech ; Massif du Canigou,0.0,0.0,0.0,,
+66207,Terrats,66,Fort,0,,0.0,0.392,10.0,,
+66208,Théza,66,Modéré,0,,13.86,2.982,100.0,100.0,0.0
+66209,Thuès-Entre-Valls,66,Fort,0,Massif du Puigmal ; Sites à chiroptères des Pyrénées-Orientales,0.0,0.022,0.0,0.0,100.0
+66210,Thuir,66,Fort,0,,4.24,1.939,40.3,44.4,55.6
+66211,Tordères,66,Fort,0,,0.0,0.01,0.0,,
+66212,Torreilles,66,Modéré,0,Complexe lagunaire de Salses ; Prolongement en mer des cap et étang de Leucate,4.4,3.117,82.1,72.7,27.3
+66213,Toulouges,66,Fort,0,,9.85,8.648,96.9,,
+66214,Tresserre,66,Fort,0,Le Tech,3.54,0.729,13.0,22.2,77.8
+66215,Trévillach,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,0.0,0.07,4.3,,
+66216,Trilla,66,Fort,0,,0.0,0.037,0.0,,
+66217,Trouillas,66,Fort,0,,0.26,0.713,17.4,,
+66218,Ur,66,Fort,0,,0.0,0.64,30.8,25.0,75.0
+66219,Urbanya,66,Fort,0,Massif de Madres-Coronat,0.0,0.0,0.0,,
+66220,Valcebollère,66,Modéré,0,Massif du Puigmal,0.0,0.011,0.0,,
+66221,Valmanya,66,Fort,0,Massif du Canigou,0.0,0.0,0.0,,
+66222,Vernet-les-Bains,66,Fort,0,Massif du Canigou,0.0,0.171,9.4,0.0,100.0
+66223,Villefranche-de-Conflent,66,Fort,0,Massif de Madres-Coronat,2.86,0.0,0.0,0.0,100.0
+66224,Villelongue-de-la-Salanque,66,Modéré,0,,0.0,1.515,100.0,100.0,0.0
+66225,Villelongue-dels-Monts,66,Fort,0,Le Tech,2.18,0.995,38.6,33.3,66.7
+66226,Villemolaque,66,Fort,0,,19.03,2.743,64.0,,
+66227,Villeneuve-de-la-Raho,66,Modéré,0,,4.39,2.371,100.0,100.0,0.0
+66228,Villeneuve-la-Rivière,66,Fort,0,,0.13,1.163,44.4,100.0,0.0
+66230,Vinça,66,Fort,0,Sites à chiroptères des Pyrénées-Orientales,11.89,0.273,3.0,5.9,94.1
+66231,Vingrau,66,Fort,0,,0.0,0.245,7.0,0.0,100.0
+66232,Vira,66,Modéré,0,,0.0,0.029,0.0,,
+66233,Vivès,66,Modéré,0,,0.0,0.192,2.2,,
+66234,Le Vivier,66,Modéré,0,,0.0,0.106,4.1,,
