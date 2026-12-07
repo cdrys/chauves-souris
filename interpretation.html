@@ -89,12 +89,11 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
           </button>
         </li>
       </sc-for>
-      <li style="font-size: 12px; color: #5B6577; padding: 6px 4px">[Autres espèces présentes à ajouter]</li>
+      <li style="font-size: 12px; color: #5B6577; padding: 6px 4px; line-height: 1.45">Toutes les espèces observées autour d'une commune s'affichent dans sa fiche, page Exploration.</li>
     </ul>
 
     <article style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
       <div style="display: flex; flex-wrap: wrap; gap: 20px">
-        <div style="flex: 0 0 240px; height: 170px; border-radius: 12px; background: #FFFFFF; border: 1px dashed #CDD4DE; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px; text-align: center; padding: 12px; box-sizing: border-box">[Photo de l'espèce — droits à vérifier]</div>
         <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #5B21B6; font-weight: 600">{{ cur.groupLabel }}</span>
           <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{ cur.name }}</h2>
@@ -108,31 +107,30 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Liste rouge nationale</span><strong>{{ cur.lrText }}</strong></div>
-        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Liste rouge régionale</span><strong>[statut]</strong></div>
-        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Directive Habitats</span><strong>[annexe]</strong></div>
-        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Espèce prioritaire du PNA</span><strong>[Oui / Non]</strong></div>
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Liste rouge France (2017)</span><strong>{{ cur.lrText }}</strong></div>
+                <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Directive Habitats</span><strong>{{ cur.dh }}</strong></div>
+        <div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Espèce prioritaire du PNA 2016-2025</span><strong>{{ cur.pna }}</strong></div>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
         <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
           <h3 style="margin: 0; font-size: 15px">Écologie</h3>
           <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
-            <li>Gîtes d'été : [à compléter]</li>
-            <li>Gîtes d'hiver : [à compléter]</li>
-            <li>Terrains de chasse : [à compléter]</li>
+            <li>Gîtes d'été : {{ cur.ete }}</li>
+            <li>Gîtes d'hiver : {{ cur.hiver }}</li>
+            <li>Terrains de chasse : {{ cur.chasse }}</li>
           </ul>
         </div>
         <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
           <h3 style="margin: 0; font-size: 15px">Répartition en Languedoc-Roussillon</h3>
-          <div style="height: 150px; border-radius: 10px; background: #FFFFFF; border: 1px dashed #CDD4DE; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px">[Mini-carte des mailles de présence]</div>
-          <span style="font-size: 12px; color: #5B6577">[N] mailles avec observation · Source : GBIF</span>
+          <p style="margin: 0; color: #3E4A5C; line-height: 1.55">{{ cur.repart }}</p>
+          <span style="font-size: 12px; color: #5B6577">Mailles de 10 km avec au moins une observation entre 2006 et 2025 · Source : GBIF</span>
         </div>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E1E5EB; padding-top: 16px">
         <a href="exploration.html" style="padding: 12px 16px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; font-weight: 600; text-decoration: none">Afficher l'espèce sur la carte</a>
-        <a href="#" style="padding: 12px 16px; border-radius: 10px; border: 1px solid #CDD4DE; color: #1A2230; text-decoration: none">Fiche complète sur l'INPN</a>
+        <a href="{{ cur.inpn }}" target="_blank" rel="noopener" style="padding: 12px 16px; border-radius: 10px; border: 1px solid #CDD4DE; color: #1A2230; text-decoration: none">Fiche complète sur l'INPN ↗</a>
       </div>
     </article>
   </div>
@@ -146,16 +144,27 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { group: 'toutes', sel: 0 };
+    fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).then((j) => { this.esp = j || { especes: [] }; this.forceUpdate(); }).catch(() => { this.esp = { especes: [] }; this.forceUpdate(); });
   }
   renderVals() {
     const s = this.state;
     const GL = { rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules', pipistrelles: 'Pipistrelles' };
     const SP = [
-      { name: 'Grand rhinolophe', lrText: 'LC · Préoccupation mineure', latin: 'Rhinolophus ferrumequinum', g: 'rhinolophes', light: true, wind: false, note: 'Espèce lucifuge : elle évite les secteurs éclairés et suit les haies et lisières pour se déplacer.' },
-      { name: 'Grand murin', lrText: 'LC · Préoccupation mineure', latin: 'Myotis myotis', g: 'murins', light: true, wind: false, noise: true, note: 'Glaneur : il repère au sol les insectes au bruit de leurs pas. Le bruit du trafic masque ces sons et l\u2019éclairage le fait fuir : il cumule deux pressions.' },
-      { name: 'Murin de Capaccini', lrText: 'NT · Quasi menacée', latin: 'Myotis capaccinii', g: 'murins', light: true, wind: false, note: 'Chasse au-dessus de l’eau : liée aux cours d’eau et sensible à l’éclairage des berges.' },
-      { name: 'Noctule de Leisler', lrText: 'NT · Quasi menacée', latin: 'Nyctalus leisleri', g: 'noctules', light: false, wind: true, note: 'Vol rapide en altitude : parmi les espèces les plus exposées aux collisions avec les éoliennes.' },
-      { name: 'Pipistrelle commune', lrText: 'NT · Quasi menacée', latin: 'Pipistrellus pipistrellus', g: 'pipistrelles', light: false, wind: true, note: 'Opportuniste, elle chasse autour des lampadaires, mais reste très exposée aux éoliennes.' }
+      { name: 'Grand rhinolophe', lrText: 'LC · Préoccupation mineure', latin: 'Rhinolophus ferrumequinum', cd: 60295, g: 'rhinolophes', light: true, wind: false, dh: 'Annexes II et IV', pna: 'Oui',
+        ete: 'combles, greniers chauds et caves de bâtiments', hiver: 'grottes, mines et souterrains', chasse: 'pâtures et bocage, le long des haies et des lisières',
+        note: 'Espèce lucifuge : elle évite les secteurs éclairés et suit les haies et lisières pour se déplacer.' },
+      { name: 'Grand murin', lrText: 'LC · Préoccupation mineure', latin: 'Myotis myotis', cd: 60418, g: 'murins', light: true, wind: false, noise: true, dh: 'Annexes II et IV', pna: 'Non',
+        ete: 'grands combles et clochers ; dans le Midi, aussi des cavités chaudes', hiver: 'cavités souterraines', chasse: 'au sol, dans les forêts claires et les prairies rases',
+        note: 'Glaneur : il repère au sol les insectes au bruit de leurs pas. Le bruit du trafic masque ces sons et l\u2019éclairage le fait fuir : il cumule deux pressions.' },
+      { name: 'Murin de Capaccini', lrText: 'NT · Quasi menacée', latin: 'Myotis capaccinii', cd: 60439, g: 'murins', light: true, wind: false, dh: 'Annexes II et IV', pna: 'Oui',
+        ete: 'grottes, souvent en essaims mixtes avec d\u2019autres espèces cavernicoles', hiver: 'grottes et mines', chasse: 'au-dessus des rivières, des fleuves et des étendues d\u2019eau calmes',
+        note: 'Chasse au-dessus de l’eau : liée aux cours d’eau et sensible à l’éclairage des berges.' },
+      { name: 'Noctule de Leisler', lrText: 'NT · Quasi menacée', latin: 'Nyctalus leisleri', cd: 60461, g: 'noctules', light: false, wind: true, dh: 'Annexe IV', pna: 'Oui',
+        ete: 'cavités d\u2019arbres, parfois bâtiments et nichoirs', hiver: 'arbres creux et bâtiments', chasse: 'en plein ciel, au-dessus des forêts et des plans d\u2019eau ; espèce migratrice',
+        note: 'Vol rapide en altitude : parmi les espèces les plus exposées aux collisions avec les éoliennes.' },
+      { name: 'Pipistrelle commune', lrText: 'NT · Quasi menacée', latin: 'Pipistrellus pipistrellus', cd: 60479, g: 'pipistrelles', light: false, wind: true, dh: 'Annexe IV', pna: 'Oui',
+        ete: 'interstices des bâtiments (volets, bardages, toitures)', hiver: 'bâtiments, caves et fissures', chasse: 'partout : villages, jardins, lisières, autour des lampadaires',
+        note: 'Opportuniste, elle chasse autour des lampadaires, mais reste très exposée aux éoliennes.' }
     ];
     const idx = SP.map((x, i) => i).filter((i) => s.group === 'toutes' || SP[i].g === s.group);
     const sel = idx.indexOf(s.sel) >= 0 ? s.sel : idx[0];
@@ -168,6 +177,9 @@ class Component extends DCLogic {
       pick: () => this.setState({ sel: i })
     }));
     const cur = Object.assign({}, SP[sel], { groupLabel: GL[SP[sel].g] });
+    const E = this.esp ? this.esp.especes.find((e) => e.sci === cur.latin) : null;
+    cur.repart = E && E.nm != null ? E.nm + ' maille' + (E.nm > 1 ? 's' : '') + ' de 10 km avec observation dans le Languedoc-Roussillon.' : (this.esp ? 'Pas d\u2019observation retenue dans le Languedoc-Roussillon.' : 'Chargement des données…');
+    cur.inpn = 'https://inpn.mnhn.fr/espece/cd_nom/' + cur.cd;
     return { chips, list, cur };
   }
 }
