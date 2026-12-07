@@ -33,12 +33,14 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 }
 @media (max-height: 880px) and (min-width: 901px){
   .ex-ind svg{height:46px !important}
-  .ex-ind h3 + span, .ex-note{display:none !important}
+  .ex-note{display:none !important}
+  .ex-ind h3 + span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ex-ind > div > div{padding-top:7px !important;padding-bottom:7px !important}
   .ex-main{padding-top:8px !important;padding-bottom:8px !important;gap:8px !important}
 }
-@media (max-height: 720px) and (min-width: 901px){
+@media (max-height: 740px) and (min-width: 901px){
   .ex-ind > div:last-child svg{display:none !important}
+  .ex-ind h3 + span{display:none !important}
 }
 </style>
 </head>
@@ -85,13 +87,6 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
         </sc-for>
       </section>
     </sc-for>
-    <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Pollution lumineuse</span>
-      <div role="group" aria-label="Moment de la nuit" style="display: flex; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 3px">
-        <button type="button" onClick="{{ setCoeur }}" aria-pressed="{{ isCoeur }}" style="flex: 1; border: 0; border-radius: 8px; padding: 9px 8px; font: inherit; font-size: 13px; cursor: pointer; background: {{ coeurBg }}; color: #1A2230">Cœur de nuit</button>
-        <button type="button" onClick="{{ setExtr }}" aria-pressed="{{ isExtr }}" style="flex: 1; border: 0; border-radius: 8px; padding: 9px 8px; font: inherit; font-size: 13px; cursor: pointer; background: {{ extrBg }}; color: #1A2230">Extrémités</button>
-      </div>
-    </div>
     <div style="display: flex; flex-direction: column; gap: 6px">
       <label for="sp" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Groupe d'espèces</label>
       <select id="sp" onChange="{{ setSpecies }}" style="background: #FFFFFF; color: #1A2230; border: 1px solid #CDD4DE; border-radius: 10px; padding: 10px; font: inherit">
@@ -199,7 +194,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <span aria-hidden="true" style="position: absolute; left: 30px; bottom: -7px; border-right: 1.5px solid #1E40AF; border-bottom: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 3 / 4</span>
           <strong style="font-size: 15px">Remontez le temps</strong>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Faites glisser le curseur de 2006 à 2025 : les éoliennes apparaissent à leur date de mise en service et les indicateurs se mettent à jour.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Faites glisser le curseur de 2006 à 2025 : les éoliennes apparaissent à leur date de mise en service, la pollution lumineuse change chaque année depuis 2012, et les indicateurs se mettent à jour.</p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
             <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
             <div style="display: flex; gap: 6px">
@@ -236,7 +231,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
           <h3 style="margin: 0; font-size: 14px">Parcs éoliens en service</h3>
-          <span style="font-size: 12px; color: #5B6577">Languedoc-Roussillon · {{ nParcs }} parcs en {{ year }}</span>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · {{ nParcs }} parc{{ nParcsS }} en {{ year }}</span>
           <svg viewBox="0 0 240 92" width="100%" height="74" preserveAspectRatio="none" role="img" aria-label="Courbe du nombre cumulé de parcs éoliens construits de 2006 à 2025">
             <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
             <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
@@ -248,7 +243,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
           <h3 style="margin: 0; font-size: 14px">Mailles exposées, par pression</h3>
-          <span style="font-size: 12px; color: #5B6577">Languedoc-Roussillon · mailles avec chauves-souris · {{ year }}</span>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · {{ maillesTxt }} · {{ year }}</span>
           <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 2px">
             <sc-for list="{{ press }}" as="p" hint-placeholder-count="4">
               <div style="display: grid; grid-template-columns: 128px minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-size: 12px">
@@ -262,7 +257,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
           <h3 style="margin: 0; font-size: 14px">Corridors éclairés</h3>
-          <span style="font-size: 12px; color: #5B6577">Languedoc-Roussillon · part de la surface des corridors en zone éclairée</span>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · part de la surface des corridors en zone éclairée</span>
           <svg viewBox="0 0 240 92" width="100%" height="74" preserveAspectRatio="none" role="img" aria-label="Courbe de la part des corridors éclairés de 2012 à 2025">
             <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
             <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
@@ -381,10 +376,11 @@ class Component extends DCLogic {
       const rep = await Promise.all(noms.map((n) => fetch('data/' + n).then((r) => { if (!r.ok) throw new Error(n + ' introuvable (' + r.status + ')'); return r.json(); })));
       const [man, dep, com, nat, cor, eol, mai] = rep;
       const esp = await fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const icom = await fetch('data/indicateurs_communes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
       this.forceUpdate();
@@ -511,14 +507,21 @@ class Component extends DCLogic {
     const op = {};
     Object.keys(L).forEach((k) => { op[k] = L[k] ? 1 : 0; });
     const px = (y) => 10 + (y - 2006) * (220 / 19);
-    const serie = man ? man.indicateurs.parcs_cumul : [];
+    // Séries des graphiques : tout le territoire, ou la commune choisie (bouton « Commune sélectionnée »)
+    const IC = this.data && this.data.icom;
+    const icC = s.scope === 'commune' && s.commune && IC ? IC.communes[s.commune.c_insee] : null;
+    const iy = IC ? IC.annees.indexOf(s.year) : -1;
+    const serie = icC ? IC.annees.map((a, i) => ({ annee: a, parcs_construits_cumul: icC.p[i] })) : (man ? man.indicateurs.parcs_cumul : []);
     const maxP = Math.max(1, ...serie.map((r) => r.parcs_construits_cumul));
     const pts = serie.map((r) => px(r.annee).toFixed(1) + ',' + (80 - r.parcs_construits_cumul / maxP * 70).toFixed(1));
     const rowP = serie.find((r) => r.annee === s.year);
-    const corS = man ? man.indicateurs.corridors_eclaires : [];
+    const corS = icC ? IC.annees.map((a, i) => ({ annee: a, pct_corridors_eclaires: icC.c[i] })).filter((r) => r.pct_corridors_eclaires != null)
+      : (man ? man.indicateurs.corridors_eclaires : []);
     const corPts = corS.map((r) => px(r.annee).toFixed(1) + ',' + (80 - r.pct_corridors_eclaires * 0.7).toFixed(1));
     const rowC = corS.find((r) => r.annee === s.year);
-    const rowI = man ? man.indicateurs.mailles_exposees.find((r) => r.annee === s.year) : null;
+    const pctC = (v) => (v == null || !icC.n ? null : 100 * v / icC.n);
+    const rowI = icC ? (iy < 0 ? null : { pct_eolien: pctC(icC.e[iy]), pct_lumiere: pctC(icC.l[iy]), pct_bruit: pctC(icC.b[iy]), pct_2_pressions_ou_plus: pctC(icC.d[iy]) })
+      : (man ? man.indicateurs.mailles_exposees.find((r) => r.annee === s.year) : null);
     const bar = (label, v, color) => ({ label, color, w: v == null ? '0%' : v + '%', txt: v == null ? 'n.d.' : Math.round(v) + ' %' });
     const press = [
       bar('Éoliennes (< 5 km)', rowI && rowI.pct_eolien, C.wind),
@@ -526,6 +529,8 @@ class Component extends DCLogic {
       bar('Bruit (> 50 dB)', rowI && rowI.pct_bruit, C.routes),
       bar('Au moins 2 pressions', rowI && rowI.pct_2_pressions_ou_plus, C.multi)
     ];
+    const lieu = icC ? s.commune.nom : 'Languedoc-Roussillon';
+    const maillesTxt = icC ? (icC.n ? icC.n + ' maille' + (icC.n > 1 ? 's' : '') + ' avec chauves-souris autour de la commune' : 'aucune maille avec chauves-souris autour de la commune') : 'mailles avec chauves-souris';
     const lumLeg = (man ? man.lumiere.palettes[s.cvd ? 'cvd' : 'normal'] : [C.n2, C.light, C.light, C.lightCore, C.lightCore]).map((color, i) => {
       const b = man ? man.lumiere.bornes : [1, 3, 10, 30, 50];
       return { color, label: i === 4 ? '≥ ' + b[4] : b[i] + '–' + b[i + 1] };
@@ -569,8 +574,8 @@ class Component extends DCLogic {
     const showPopup = !!(L.obs && s.popup && !s.tour);
     return {
       groups, op, press, fc, lumLeg, bruitLeg,
-      nParcs: rowP ? rowP.parcs_construits_cumul : '…',
-      corPts: corPts.join(' '), corTxt: rowC ? rowC.pct_corridors_eclaires + ' % en ' + s.year : 'n.d. avant 2012',
+      nParcs: rowP ? rowP.parcs_construits_cumul : '…', nParcsS: rowP && rowP.parcs_construits_cumul > 1 ? 's' : '', lieu, maillesTxt,
+      corPts: corPts.join(' '), corTxt: rowC ? rowC.pct_corridors_eclaires + ' % en ' + s.year : (s.year < 2012 ? 'n.d. avant 2012' : (icC ? 'pas de corridor' : 'n.d.')),
       noLight: !!(L.lumiere && s.year < 2012),
       dataErr: !!s.dataErr, dataErrMsg: s.dataErr || '',
       setFond: (e) => this.setState({ fond: e.target.value }),
