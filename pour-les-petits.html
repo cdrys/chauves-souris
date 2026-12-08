@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les chauves-souris expliquées aux petits – Nuits fragmentées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;family=Baloo+2:wght@600;800&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#1A2230;font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:15px}
+a{color:#1E40AF}a:hover{color:#1E3A8A}
+*{box-sizing:border-box}
+.lien-petits{font-family:"Gochi Hand",cursive;font-size:21px;line-height:1;color:#6D28D9;background:#F4EEFF;padding:10px 16px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.lien-petits:hover{color:#5B21B6;background:#EDE4FF}
+.lien-petits[aria-current="page"]{background:#6D28D9;color:#FFFFFF}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 56px}
+h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,54px);line-height:1.05;color:#6D28D9;margin:0}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:0 0 12px;color:#0B1220}
+h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin:0 0 6px;color:#0B1220}
+p{margin:0;line-height:1.6}
+.chapo{font-size:18px;color:#3E4A5C;max-width:820px;margin-top:12px}
+.grille3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.boite{border:1px solid #E1E5EB;border-radius:14px;padding:20px;background:#F7F8FA}
+.boite ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.bouton{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.bouton.plein{background:#1E40AF;color:#FFFFFF}.bouton.plein:hover{background:#1E3A8A;color:#FFFFFF}
+.bouton.clair{background:#FFFFFF;color:#1A2230;border:1px solid #CDD4DE}
+.bouton:disabled{opacity:.6;cursor:wait}
+section{margin-top:44px}
+.atelier{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:28px;align-items:start}
+form.reglages{display:flex;flex-direction:column;gap:16px;border:1px solid #E1E5EB;border-radius:14px;padding:20px;background:#F7F8FA;position:sticky;top:16px}
+label.champ{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.champ small{font-weight:400;color:#5B6577;font-size:13px;line-height:1.4}
+input[type=text],select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #CDD4DE;border-radius:8px;background:#FFFFFF;width:100%}
+.ligne{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:400}
+.ligne select{width:auto}
+.info-commune{font-size:13px;color:#3E4A5C;background:#FFFFFF;border:1px solid #E1E5EB;border-radius:8px;padding:8px 10px;display:none;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.etat{font-size:13px;color:#5B6577;min-height:18px}
+.apercu{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;background:#EEF1F5;border-radius:14px;padding:18px}
+.cadre-page{background:#FFFFFF;box-shadow:0 4px 18px rgba(15,23,42,.12);overflow:hidden;position:relative}
+.cadre-page .page{transform-origin:0 0;position:absolute;left:0;top:0}
+/* ---------- Prospectus (A4 = 794 x 1123 px) ---------- */
+.page{width:794px;height:1123px;background:#FFF8EC;font-family:"Nunito",sans-serif;color:#2A2440;display:flex;flex-direction:column;overflow:hidden}
+.page h1,.page h2,.page h3{font-family:"Baloo 2",sans-serif;color:inherit}
+.p-bandeau{background:#16213E;color:#FFFFFF;padding:40px 56px 36px;display:flex;gap:20px;align-items:center}
+.p-kicker{font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#FFD166;margin:0}
+.p-titre{font-family:"Baloo 2",sans-serif!important;font-weight:800;font-size:56px;line-height:1;color:#FFFFFF!important;margin:0}
+.p-carte{background:#FFFFFF;border:2px solid #F1E6D2;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.p-carte h3{font-weight:800;font-size:21px;line-height:1.1;margin:0}
+.p-carte p{font-size:15px;line-height:1.45}
+.p-geste{display:flex;gap:16px;align-items:flex-start}
+.p-num{flex:0 0 40px;height:40px;border-radius:50%;background:#16213E;color:#FFD166;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.p-geste h3{font-family:"Nunito",sans-serif!important;margin:0;font-size:18px;font-weight:800;color:#16213E}
+.p-geste p{font-size:15px;line-height:1.45}
+#impression{position:absolute;left:-10000px;top:0}
+@media (max-width:860px){.atelier{grid-template-columns:1fr}form.reglages{position:static}}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #impression,#impression *{visibility:visible}
+  #impression{position:absolute;left:0;top:0}
+  #impression .page{page-break-after:always;break-after:page}
+}
+</style>
+</head>
+<body>
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA">
+  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
+    <a href="exploration.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Exploration</a>
+    <a href="interpretation.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Interprétation</a>
+    <a href="donnees.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Données et méthode</a>
+    <a href="pour-les-petits.html" aria-current="page" style="margin-left: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-family: 'Gochi Hand', cursive; font-size: 21px; line-height: 1; background: #6D28D9; color: #FFFFFF"><svg width="30" height="18" viewBox="0 0 200 120" aria-hidden="true"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z" fill="currentColor"></path><path d="M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="currentColor"></path><circle cx="100" cy="50" r="16" fill="currentColor"></circle><ellipse cx="100" cy="76" rx="13" ry="19" fill="currentColor"></ellipse><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="currentColor"></path></svg>Les chauves-souris expliquées aux petits</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Les chauves-souris expliquées aux petits</h1>
+  <p class="chapo">Protéger les chauves-souris, c’est aussi changer nos habitudes la nuit. Pour en parler dès le plus jeune âge, le projet propose deux outils gratuits que votre commune peut relayer auprès des familles&#160;: un site pour les enfants de 6 à 11 ans et un prospectus personnalisable pour les parents.</p>
+
+  <div class="grille3">
+    <div class="boite">
+      <h3>Le site «&#160;Pipa la chauve-souris&#160;»</h3>
+      <p>Une page à faire défiler, racontée par Pipa la pipistrelle&#160;:</p>
+      <ul>
+        <li>qui sont les chauves-souris et comment elles «&#160;voient&#160;» avec l’écho&#160;;</li>
+        <li>six espèces de la région en cartes à retourner&#160;;</li>
+        <li>un village à explorer et le jeu «&#160;Éteins les lumières&#160;»&#160;;</li>
+        <li>les bons gestes, un quiz et un diplôme à imprimer.</li>
+      </ul>
+      <p style="margin-top:8px">Gratuit, sans inscription ni publicité, avec un bouton qui lit les textes à voix haute.</p>
+      <p style="margin-top:14px"><a class="bouton plein" href="pipa-la-chauve-souris/index.html">Ouvrir le site pour les enfants</a></p>
+    </div>
+    <div class="boite">
+      <h3>Le prospectus pour les familles</h3>
+      <p>Un recto-verso A4 pour les parents et les habitants&#160;:</p>
+      <ul>
+        <li>au recto, pourquoi les chauves-souris comptent et un QR code vers le site des enfants&#160;;</li>
+        <li>au verso, 5 gestes simples à la maison et la conduite à tenir si l’on trouve une chauve-souris au sol.</li>
+      </ul>
+      <p style="margin-top:8px">Vous l’adaptez à votre commune juste en dessous&#160;: nom, logo, contact local et horaires d’extinction de l’éclairage public.</p>
+    </div>
+    <div class="boite">
+      <h3>Comment le diffuser&#160;?</h3>
+      <ul style="margin-top:0">
+        <li>dans le bulletin municipal ou sur le site de la commune&#160;;</li>
+        <li>à l’accueil de la mairie, de la médiathèque et des centres de loisirs&#160;;</li>
+        <li>dans les écoles, avec l’accord des enseignants&#160;;</li>
+        <li>lors d’une animation, par exemple pendant la Nuit internationale de la chauve-souris, à la fin de l’été.</li>
+      </ul>
+      <p style="margin-top:8px">Il accompagne bien une décision d’extinction de l’éclairage public au cœur de la nuit&#160;: il l’explique aux habitants.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="titre-atelier">
+    <h2 id="titre-atelier">Personnaliser et télécharger le prospectus</h2>
+    <div class="atelier">
+      <form class="reglages" onsubmit="return false">
+        <label class="champ">Votre commune
+          <input type="text" id="commune" list="liste-communes" autocomplete="off" placeholder="Tapez le nom de la commune">
+          <small>Le nom apparaît en bas du verso («&#160;Distribué par la mairie de…&#160;»).</small>
+        </label>
+        <datalist id="liste-communes"></datalist>
+        <div class="info-commune" id="info-commune" aria-live="polite"></div>
+        <label class="champ">Logo de la commune (facultatif)
+          <input type="file" id="logo" accept="image/png,image/jpeg,image/webp">
+          <small>Image PNG ou JPG. Elle reste sur votre ordinateur&#160;: rien n’est envoyé en ligne.</small>
+        </label>
+        <label class="champ">Contact local en cas de chauve-souris trouvée (facultatif)
+          <input type="text" id="contact" maxlength="90" placeholder="Ex. : téléphone ou site de l’association locale">
+          <small>Sans contact, le prospectus renvoie vers le réseau SOS Chauves-souris de la SFEPM.</small>
+        </label>
+        <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+          <legend style="font-weight:600;font-size:14px;padding:0;margin-bottom:6px">Extinction de l’éclairage public (facultatif)</legend>
+          <label class="ligne"><input type="checkbox" id="extinction"> Mentionner l’extinction, de</label>
+          <div class="ligne"><select id="h-debut" aria-label="Heure d’extinction"></select> à <select id="h-fin" aria-label="Heure de rallumage"></select></div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="bouton plein" id="telecharger">Télécharger le PDF</button>
+          <button type="button" class="bouton clair" id="imprimer">Imprimer</button>
+        </div>
+        <p class="etat" id="etat" aria-live="polite"></p>
+      </form>
+      <div>
+        <div class="apercu" id="apercu" aria-label="Aperçu du prospectus, recto et verso"></div>
+        <p style="font-size:13px;color:#5B6577;margin-top:8px">Aperçu réduit. Le PDF est au format A4, recto puis verso, prêt à imprimer en recto-verso.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Projet UE Webmapping — M2 OTG, Université de Strasbourg · [Noms du binôme] · 2026</footer>
+
+<!-- Modèle du prospectus : recto et verso -->
+<template id="modele">
+  <div class="page" data-face="recto">
+    <div class="p-bandeau">
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:14px">
+        <p class="p-kicker">Parents, habitants, curieux</p>
+        <h1 class="p-titre">Aidons les chauves-souris&#160;!</h1>
+        <p style="margin:0;font-size:18px;line-height:1.45;color:#DDE3F7">Elles vivent tout près de chez nous. Faisons-les découvrir aux enfants… et protégeons-les ensemble.</p>
+      </div>
+      <div style="flex:0 0 230px;position:relative;height:230px">
+        <div style="position:absolute;right:0;top:0;width:120px;height:120px;border-radius:50%;background:#FFD166"></div>
+        <div style="position:absolute;left:0;right:0;top:50px"><svg viewBox="0 0 200 120" aria-hidden="true" style="width: 100%; height: auto; display: block"><g transform="translate(200,0) scale(-1,1)"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z" fill="#4E3524"></path></g><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z" fill="#7A5230"></path><path d="M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><path d="M89 36 L84 22 L95 32 Z" fill="#E8A3A0"></path><path d="M111 36 L116 22 L105 32 Z" fill="#E8A3A0"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><ellipse cx="100" cy="80" rx="8" ry="13" fill="#A9774C"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle><circle cx="93" cy="46" r="4.2" fill="#1B1B2F"></circle><circle cx="107" cy="46" r="4.2" fill="#1B1B2F"></circle><circle cx="94.4" cy="44.5" r="1.4" fill="#fff"></circle><circle cx="108.4" cy="44.5" r="1.4" fill="#fff"></circle><circle cx="87" cy="53" r="3" fill="#F0A0A0" opacity=".6"></circle><circle cx="113" cy="53" r="3" fill="#F0A0A0" opacity=".6"></circle><ellipse cx="100" cy="52" rx="3.2" ry="2.2" fill="#F0A0A0"></ellipse><path d="M96 57 Q100 60.5 104 57" stroke="#2A1A10" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg></div>
+      </div>
+    </div>
+    <div style="padding:32px 56px 0;display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-weight:800;font-size:32px;line-height:1.1;color:#16213E">Nos voisines de la nuit</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+        <div class="p-carte" style="color:#2A2440"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 style="color:#5B3FD6">Toutes protégées</h3><p>Les 36 espèces de France sont toutes protégées par la loi, comme leurs abris.</p></div>
+        <div class="p-carte"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 9V5M8 11L5 8M16 11l3-3M8 15l-3 2M16 15l3 2"/></svg><h3 style="color:#1F7A4D">Des alliées précieuses</h3><p>Une pipistrelle peut avaler des centaines de moustiques en une nuit.</p></div>
+        <div class="p-carte"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><h3 style="color:#C2410C">Mais fragiles</h3><p>Un seul petit par an. Lumière, bruit, éoliennes et perte des abris les menacent.</p></div>
+      </div>
+    </div>
+    <div style="margin:26px 56px 0;background:#FFFFFF;border:3px solid #16213E;border-radius:22px;padding:24px;display:flex;gap:26px;align-items:center">
+      <div style="flex:0 0 160px;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <canvas class="qr" width="164" height="164" style="width:160px;height:160px;display:block" aria-label="QR code vers le site Pipa la chauve-souris"></canvas>
+        <span style="font-size:13px;font-weight:800;color:#16213E">Scannez-moi</span>
+      </div>
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:10px">
+        <p style="margin:0;font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#C2410C">Pour les enfants de 6 à 11 ans</p>
+        <h2 style="margin:0;font-weight:800;font-size:26px;line-height:1.05;color:#16213E">Le site de Pipa la chauve-souris</h2>
+        <ul style="margin:0;padding-left:20px;font-size:16px;line-height:1.5">
+          <li>six chauves-souris de la région à découvrir&#160;;</li>
+          <li>un village la nuit à explorer&#160;;</li>
+          <li>le jeu «&#160;Éteins les lumières&#160;»&#160;;</li>
+          <li>un quiz et un diplôme à imprimer.</li>
+        </ul>
+        <p style="margin:0;font-size:15px;line-height:1.4">Gratuit, sans inscription, avec lecture à voix haute.</p>
+        <p style="margin:0;font-size:15px;font-weight:800;color:#16213E">cdrys.github.io/chauves-souris/pipa-la-chauve-souris</p>
+      </div>
+    </div>
+    <p style="margin:auto 56px 40px;font-size:16px;font-weight:800;color:#16213E">Les bons gestes pour les aider vous attendent au dos&#160;→</p>
+  </div>
+
+  <div class="page" data-face="verso">
+    <div style="padding:40px 56px 0;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-weight:800;font-size:36px;line-height:1.05;color:#16213E">5 gestes simples pour les aider</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="p-geste"><span class="p-num">1</span><div><h3>Éteindre les lumières extérieures la nuit</h3><p>Jardin, terrasse, façade&#160;: éteignez quand vous n’en avez pas besoin. Sinon, éclairez vers le sol, avec une lumière orangée et un détecteur de présence.</p></div></div>
+        <div class="p-geste"><span class="p-num">2</span><div><h3>Jardiner sans pesticides</h3><p>Fleurs, haies variées, coin laissé sauvage, petite mare&#160;: plus d’insectes, c’est plus de repas pour les chauves-souris.</p></div></div>
+        <div class="p-geste"><span class="p-num">3</span><div><h3>Garder leurs abris</h3><p>Gardez les vieux arbres creux et un accès aux combles. Avant des travaux de toiture, renseignez-vous&#160;: une colonie peut y vivre.</p></div></div>
+        <div class="p-geste"><span class="p-num">4</span><div><h3>Installer un gîte</h3><p>Un nichoir en bois brut, fixé à 3 ou 4 mètres de haut, exposé au soleil et loin des éclairages. Une belle activité à faire avec les enfants.</p></div></div>
+        <div class="p-geste"><span class="p-num">5</span><div><h3>Les laisser dormir en hiver</h3><p>De novembre à mars, elles hibernent dans les grottes et les caves. Un réveil leur fait perdre des réserves précieuses&#160;: n’y entrez pas.</p></div></div>
+      </div>
+    </div>
+    <div style="margin:26px 56px 0;background:#FFF0EB;border:3px solid #C2410C;border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+        <h2 style="margin:0;font-weight:800;font-size:26px;line-height:1.1;color:#9A3412">Vous trouvez une chauve-souris au sol&#160;?</h2>
+      </div>
+      <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.5">
+        <li style="margin-bottom:4px"><strong>Ne la touchez jamais à mains nues</strong>&#160;: apeurée, elle peut mordre et transmettre des maladies.</li>
+        <li style="margin-bottom:4px">Avec des gants épais, placez-la dans un carton avec un linge, percé de petits trous, au calme. Ne lui donnez pas à manger.</li>
+        <li style="margin-bottom:4px">Appelez un spécialiste&#160;: <strong class="v-contact"></strong>.</li>
+        <li>En cas de morsure ou de griffure, lavez la plaie 15 minutes à l’eau et au savon, puis consultez un médecin.</li>
+      </ul>
+    </div>
+    <div style="margin-top:auto;background:#16213E;color:#FFFFFF;padding:24px 56px 28px;display:flex;gap:26px;align-items:center">
+      <div class="v-logo" style="flex:0 0 150px;height:110px;border-radius:14px;background:#FFFFFF;display:none;align-items:center;justify-content:center;padding:8px"><img alt="" style="max-width:100%;max-height:100%;display:block"></div>
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:8px">
+        <p style="margin:0;font-size:16px;line-height:1.45"><strong class="v-commune" style="color:#FFD166"></strong></p>
+        <p class="v-extinction" style="margin:0;font-size:15px;line-height:1.45;display:none"></p>
+        <p style="margin:0;font-size:14px;line-height:1.45;color:#DDE3F7">Pour aller plus loin&#160;: la carte des pressions nocturnes en Languedoc-Roussillon sur <strong style="color:#FFFFFF">cdrys.github.io/chauves-souris</strong></p>
+        <p style="margin:0;font-size:12px;line-height:1.4;color:#B8C2E6">Projet de webmapping, Master 2 Géomatique, Université de Strasbourg.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<div id="impression" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const QR = ['111111100100110010111001101111111','100000100101111100000110001000001','101110101100001010011101101011101','101110101010000101110010101011101','101110101100000001111001001011101','100000101000001110100010001000001','111111101010101010101010101111111','000000001111001000011100000000000','101111100100011111000011001111100','001110010001011011110101001101101','010111110111111110000100011010110','011010011111010110010110111011111','101100100110001111001001110111000','101111001001010011011101111101011','110101101000001111001010011011010','000000011000011100001110111101100','101010111010100011100010010111001','001001000111010010111001001101111','101110111000011111101110100110110','011011000111001100001111100111110','001011101010010101001010110011011','100001000010000011111001001001101','101010101011111101001100100001110','100000000001011000000110111111110','100111111000111101001010111111011','000000001010010011111111100010101','111111100101110101000001101010100','100000101010000100000111100011111','101110101000011011010010111111000','101110101101001010011100110010111','101110101110110111100111101100000','100000100011001110000101001011100','111111101100000101010011110100010'];   // QR code de https://cdrys.github.io/chauves-souris/pipa-la-chauve-souris/
+  const reglages = { commune: '', contact: '', logo: '', extinction: false, debut: 23, fin: 5 };
+
+  // Heures d'extinction
+  const hh = (h) => h + ' h';
+  const sDeb = $('#h-debut'), sFin = $('#h-fin');
+  [21, 22, 23, 0, 1].forEach((h) => sDeb.add(new Option(hh(h), h, h === 23, h === 23)));
+  [4, 5, 6].forEach((h) => sFin.add(new Option(hh(h), h, h === 5, h === 5)));
+
+  function dessinerQR(canvas) {
+    const n = QR.length, marge = 2, taille = canvas.width, m = taille / (n + 2 * marge);
+    const c = canvas.getContext('2d');
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, taille, taille);
+    c.fillStyle = '#16213E';
+    QR.forEach((ligne, y) => { for (let x = 0; x < n; x++) if (ligne[x] === '1') c.fillRect(Math.floor((x + marge) * m), Math.floor((y + marge) * m), Math.ceil(m), Math.ceil(m)); });
+  }
+
+  // Remplit une copie du modèle avec les réglages
+  function fabriquer() {
+    const frag = $('#modele').content.cloneNode(true);
+    const pages = Array.from(frag.querySelectorAll('.page'));
+    pages.forEach((p) => p.querySelectorAll('canvas.qr').forEach((c) => { c.width = 492; c.height = 492; dessinerQR(c); }));
+    const v = pages[1];
+    $('.v-commune', v).textContent = reglages.commune ? 'Distribué par la mairie de ' + reglages.commune + '.' : 'Distribué par votre mairie.';
+    $('.v-contact', v).textContent = reglages.contact || 'le réseau SOS Chauves-souris de la SFEPM';
+    const ext = $('.v-extinction', v);
+    if (reglages.extinction) { ext.style.display = 'block'; ext.textContent = 'Ici, l’éclairage public s’éteint de ' + hh(reglages.debut) + ' à ' + hh(reglages.fin) + ' pour préserver la nuit.'; }
+    const lg = $('.v-logo', v);
+    if (reglages.logo) { lg.style.display = 'flex'; $('img', lg).src = reglages.logo; $('img', lg).alt = 'Logo de la commune'; }
+    return pages;
+  }
+
+  // Aperçu réduit, recto et verso
+  function apercu() {
+    const zone = $('#apercu');
+    const largeur = Math.max(220, Math.min(380, (zone.clientWidth - 18 * 3) / 2));
+    const k = largeur / 794;
+    zone.innerHTML = '';
+    fabriquer().forEach((p, i) => {
+      const cadre = document.createElement('div');
+      cadre.className = 'cadre-page';
+      cadre.style.width = largeur + 'px'; cadre.style.height = (1123 * k) + 'px';
+      cadre.setAttribute('role', 'img'); cadre.setAttribute('aria-label', i ? 'Verso du prospectus' : 'Recto du prospectus');
+      p.style.transform = 'scale(' + k + ')';
+      cadre.appendChild(p); zone.appendChild(cadre);
+    });
+  }
+  let attente;
+  const majApercu = () => { clearTimeout(attente); attente = setTimeout(apercu, 120); };
+  window.addEventListener('resize', majApercu);
+
+  // Communes : liste et petit rappel des enjeux
+  let COMMUNES = {};
+  fetch('data/indicateurs_par_commune.csv').then((r) => (r.ok ? r.text() : '')).then((t) => {
+    const lignes = t.replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+    if (!lignes.length) return;
+    const lire = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+    const tete = lire(lignes[0]);
+    const iNom = tete.indexOf('nom'), iDep = tete.indexOf('dep'), iPna = tete.indexOf('enjeu_pna'), iEcl = tete.indexOf('pct_eclaire');
+    const dl = $('#liste-communes'); const opts = [];
+    lignes.slice(1).forEach((l) => {
+      const c = lire(l); const nom = c[iNom]; if (!nom) return;
+      COMMUNES[nom.toLowerCase()] = { nom, dep: c[iDep], pna: c[iPna], ecl: c[iEcl] };
+      opts.push('<option value="' + nom.replace(/"/g, '&quot;') + '">' + (c[iDep] || '') + '</option>');
+    });
+    dl.innerHTML = opts.join('');
+  }).catch(() => {});
+
+  $('#commune').addEventListener('input', (e) => {
+    reglages.commune = e.target.value.trim();
+    const c = COMMUNES[reglages.commune.toLowerCase()], info = $('#info-commune');
+    if (c) {
+      const morceaux = [];
+      if (c.pna) morceaux.push('Enjeu chauves-souris (plan national d’actions) : <strong>' + c.pna + '</strong>');
+      if (c.ecl !== '' && c.ecl != null && !isNaN(+c.ecl)) morceaux.push('Part de la commune éclairée la nuit : <strong>' + Math.round(+c.ecl) + ' %</strong>');
+      info.innerHTML = morceaux.length ? morceaux.join('<br>') + '<br><a href="exploration.html#commune=' + encodeURIComponent(c.nom) + '">Voir la commune sur la carte</a>' : '';
+      info.style.display = morceaux.length ? 'block' : 'none';
+    } else info.style.display = 'none';
+    majApercu();
+  });
+  $('#contact').addEventListener('input', (e) => { reglages.contact = e.target.value.trim(); majApercu(); });
+  $('#extinction').addEventListener('change', (e) => { reglages.extinction = e.target.checked; majApercu(); });
+  sDeb.addEventListener('change', () => { reglages.debut = +sDeb.value; reglages.extinction = $('#extinction').checked = true; majApercu(); });
+  sFin.addEventListener('change', () => { reglages.fin = +sFin.value; reglages.extinction = $('#extinction').checked = true; majApercu(); });
+  $('#logo').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) { reglages.logo = ''; majApercu(); return; }
+    const lecteur = new FileReader();
+    lecteur.onload = () => { reglages.logo = lecteur.result; majApercu(); };
+    lecteur.readAsDataURL(f);
+  });
+
+  // Les pages en taille réelle, hors écran (pour le PDF et l'impression)
+  function pagesTailleReelle() {
+    const zone = $('#impression'); zone.innerHTML = '';
+    const pages = fabriquer(); pages.forEach((p) => zone.appendChild(p));
+    return pages;
+  }
+  const nomFichier = () => 'prospectus-chauves-souris' + (reglages.commune ? '-' + reglages.commune.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() : '') + '.pdf';
+
+  $('#telecharger').addEventListener('click', async () => {
+    const b = $('#telecharger'), etat = $('#etat');
+    if (!window.html2canvas || !window.jspdf) { etat.textContent = 'Le module PDF n’a pas pu se charger. Utilisez « Imprimer », puis « Enregistrer en PDF ».'; return; }
+    b.disabled = true; etat.textContent = 'Préparation du PDF…';
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const pages = pagesTailleReelle();
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      for (let i = 0; i < pages.length; i++) {
+        const canvas = await window.html2canvas(pages[i], { scale: 2.5, backgroundColor: '#FFF8EC', useCORS: true, logging: false, width: 794, height: 1123, windowWidth: 1200 });
+        if (i) pdf.addPage('a4', 'portrait');
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+      }
+      pdf.save(nomFichier());
+      etat.textContent = 'PDF téléchargé : ' + nomFichier();
+    } catch (err) {
+      etat.textContent = 'Le PDF n’a pas pu être créé. Utilisez « Imprimer », puis « Enregistrer en PDF ».';
+      console.error(err);
+    } finally {
+      $('#impression').innerHTML = ''; b.disabled = false;
+    }
+  });
+  $('#imprimer').addEventListener('click', async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    pagesTailleReelle();
+    window.print();
+  });
+  window.addEventListener('afterprint', () => { $('#impression').innerHTML = ''; });
+
+  apercu();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(apercu);
+})();
+</script>
+</body>
+</html>
