@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 .menu .logo{display:flex;align-items:center;gap:8px;font-family:var(--titre);font-size:22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .menu nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 .menu nav::-webkit-scrollbar{display:none}
-.menu nav a{text-decoration:none;font-weight:800;font-size:16px;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.menu nav a{text-decoration:none;font-weight:800;font-size:15px;padding:8px 10px;border-radius:99px;white-space:nowrap}
 .menu nav a:hover{background:rgba(255,255,255,.12)}
 
 /* Sections */
@@ -190,6 +190,45 @@ svg.bat .aile,#echo-pipa .aile,#jeu-pipa .aile{transform-box:fill-box;transform-
   .glisse{display:block}
   .carte{min-height:450px}
 }
+/* Activités à imprimer */
+.actions-activites{display:flex;flex-wrap:wrap;gap:12px;margin:-14px 0 24px}
+.contour{border:3px solid var(--nuit)!important}
+.activites{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.activite{background:#fff;border:3px solid #F1E6D2;border-radius:24px;padding:16px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.vignette{width:120px;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 2px 8px rgba(42,36,64,.18);background:#fff}
+.vignette .fiche{position:absolute;left:0;top:0;transform-origin:0 0}
+.activite h3{font-size:22px;margin:6px 0 4px}
+.activite p{font-size:16px;line-height:1.4}
+.activite .petit{font-size:14px;color:#6B6386;margin-top:4px}
+.badge{display:inline-block;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:800}
+.badge.acti{background:#E9F8F0;color:#1F7A4D}.badge.colo{background:#F4EEFF;color:#5B3FD6}
+.bouton-imprimer{margin-top:10px;background:var(--corail);color:#fff;border:0;border-radius:99px;padding:8px 20px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #C9603A}
+/* Fiches A4 (794 x 1123 px) */
+.fiche{width:794px;height:1123px;box-sizing:border-box;background:#fff;color:#2A2440;font-family:var(--corps);padding:52px 60px 40px;display:flex;flex-direction:column;overflow:hidden;font-size:17px;line-height:1.5}
+.f-entete{border-bottom:4px solid #16213E;padding-bottom:12px;margin-bottom:18px}
+.f-type{display:inline-block;background:#16213E;color:#FFD166;border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px;letter-spacing:.5px}
+.f-titre{font-family:var(--titre);font-size:38px;line-height:1.05;margin:10px 0 4px;color:#16213E}
+.f-infos{font-size:16px;color:#5B5670;margin:0}
+.f-corps h3{font-family:var(--titre);font-size:24px;color:#5B3FD6;margin:14px 0 4px}
+.f-corps ul,.f-corps ol{margin:0;padding-left:22px}
+.f-corps li{margin-bottom:4px}
+.f-intro{font-size:19px}
+.f-deux{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f-variante{border:2px dashed #8E7CFF;border-radius:14px;padding:12px 14px}
+.f-variante p{font-size:17px;margin-top:4px}
+.f-astuce{margin-top:18px;background:#FFF6DD;border-radius:14px;padding:12px 16px;font-size:16px}
+ul.f-cases{list-style:none;padding-left:0}
+ul.f-cases li{position:relative;padding-left:32px;margin-bottom:6px}
+ul.f-cases li::before{content:"";position:absolute;left:0;top:3px;width:21px;height:21px;border:2.5px solid #16213E;border-radius:5px}
+.f-tableau{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.f-tableau th,.f-tableau td{border:1.5px solid #16213E;padding:6px;text-align:left}
+.f-tableau td{height:38px}
+.f-tableau th{background:#EEF0F8}
+.f-dessin{flex:1;display:flex;align-items:center;justify-content:center}
+.f-dessin svg{max-width:100%;height:auto}
+.f-prenom{font-family:var(--titre);font-size:22px;margin-top:6px}
+.f-pied{margin-top:auto;padding-top:10px;border-top:1.5px solid #E6E0F5;font-size:13px;color:#6B6386}
+#zone-impression{display:none}
 /* Pied de page */
 footer{background:var(--nuit);color:#C9D1F2;padding:34px 0;font-size:16px}
 footer a{color:#fff;font-weight:800}
@@ -208,10 +247,15 @@ footer a{color:#fff;font-weight:800}
   html{scroll-behavior:auto}
 }
 @media print{
-  body *{visibility:hidden}
-  #diplome,#diplome *{visibility:visible}
-  #diplome{position:absolute;left:0;top:0;width:100%;margin:0}
-  #diplome .pas-imprime,#diplome input{display:none}
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.imprime-fiches > *:not(#zone-impression){display:none!important}
+  body.imprime-fiches #zone-impression{display:block!important}
+  #zone-impression .fiche{break-after:page;page-break-after:always}
+  body.imprime-diplome > header, body.imprime-diplome > footer, body.imprime-diplome main > section:not(#quiz),
+  body.imprime-diplome #quiz > .etoiles, body.imprime-diplome #quiz .entete, body.imprime-diplome #quiz .chapo,
+  body.imprime-diplome #boite-quiz, body.imprime-diplome #diplome .pas-imprime, body.imprime-diplome #diplome input{display:none!important}
+  body.imprime-diplome #quiz{background:#fff;padding:15mm 12mm}
 }
 </style>
 </head>
@@ -226,6 +270,7 @@ footer a{color:#fff;font-weight:800}
       <a href="#village">Le village</a>
       <a href="#jeu">Le jeu</a>
       <a href="#aider">Les aider</a>
+      <a href="#activites">À imprimer</a>
       <a href="#quiz">Le quiz</a>
     </nav>
   </div>
@@ -478,6 +523,19 @@ footer a{color:#fff;font-weight:800}
   </div>
 </section>
 
+<!-- ============ ACTIVITÉS À IMPRIMER ============ -->
+<section id="activites">
+  <div class="contenu">
+    <div class="entete"><h2 class="a-lire">Activités et coloriages à imprimer</h2><button class="ecouter" type="button"></button></div>
+    <p class="chapo a-lire">Pour les parents et les enfants&#160;: des fiches à faire ensemble, à la maison ou dehors, et des coloriages. Clique sur «&#160;Imprimer&#160;» pour avoir la fiche sur papier.</p>
+    <div class="actions-activites">
+      <button type="button" class="bouton-clair contour" id="imprimer-tout-activites">Imprimer toutes les activités</button>
+      <button type="button" class="bouton-clair contour" id="imprimer-tout-coloriages">Imprimer tous les coloriages</button>
+    </div>
+    <div class="activites" id="cartes-activites"></div>
+  </div>
+</section>
+
 <!-- ============ QUIZ ============ -->
 <section id="quiz" class="nuit">
   <div class="etoiles" aria-hidden="true"></div>
@@ -503,7 +561,7 @@ footer a{color:#fff;font-weight:800}
       <p style="margin-top:6px">qui sait maintenant comment aider les gardiennes de la nuit. Signé : Pipa la pipistrelle.</p>
       <p id="diplome-date" style="margin-top:6px;font-size:16px;opacity:.75"></p>
       <div class="pas-imprime">
-        <button class="gros-bouton" type="button" onclick="window.print()">Imprimer mon diplôme</button>
+        <button class="gros-bouton" type="button" id="imprimer-diplome">Imprimer mon diplôme</button>
         <button class="bouton-clair" type="button" id="quiz-recommencer" style="border:3px solid var(--nuit)">Recommencer le quiz</button>
       </div>
     </div>
@@ -517,6 +575,7 @@ footer a{color:#fff;font-weight:800}
     <p style="margin-top:8px">Toutes les illustrations ont été dessinées pour ce site. Informations : Plan national d'actions Chiroptères, Groupe Chiroptères Languedoc-Roussillon (GCLR), Société française pour l'étude et la protection des mammifères (SFEPM).</p>
   </div>
 </footer>
+<div id="zone-impression" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -803,6 +862,160 @@ footer a{color:#fff;font-weight:800}
     afficherQuestion();
   });
   afficherQuestion();
+
+  // ---------- Activités et coloriages à imprimer ----------
+  const TRAIT = '#222222';
+  function chauveSourisTrait() {
+    const aile = '<path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M100 60 C 80 46 56 40 30 40 M100 62 C 80 56 62 58 46 66 M100 64 C 88 64 78 67 70 72" stroke="' + TRAIT + '" stroke-width="1" fill="none"/>';
+    return '<g transform="translate(200,0) scale(-1,1)">' + aile + '</g>' + aile
+      + '<path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M89 36 L84 23 L95 32 M111 36 L116 23 L105 32" fill="none" stroke="' + TRAIT + '" stroke-width="1"/>'
+      + '<ellipse cx="100" cy="76" rx="14" ry="20" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.4"/>'
+      + '<ellipse cx="100" cy="80" rx="8" ry="13" fill="none" stroke="' + TRAIT + '" stroke-width="1"/>'
+      + '<circle cx="100" cy="48" r="16" fill="#fff" stroke="' + TRAIT + '" stroke-width="1.4"/>'
+      + '<circle cx="93" cy="46" r="3.6" fill="' + TRAIT + '"/><circle cx="107" cy="46" r="3.6" fill="' + TRAIT + '"/><circle cx="94.2" cy="44.8" r="1.2" fill="#fff"/><circle cx="108.2" cy="44.8" r="1.2" fill="#fff"/>'
+      + '<ellipse cx="100" cy="52" rx="3" ry="2" fill="none" stroke="' + TRAIT + '" stroke-width="1"/>'
+      + '<path d="M96 57 Q100 60.5 104 57" stroke="' + TRAIT + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+      + '<path d="M95 95 l-2 5 M105 95 l2 5" stroke="' + TRAIT + '" stroke-width="1.4" stroke-linecap="round"/>';
+  }
+  const etoile = (x, y, r) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; d += (k ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); } return '<path d="' + d + 'Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="3" stroke-linejoin="round"/>'; };
+  const silhouette = (x, y, s) => '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><path d="M0 0 q-8 -10 -22 -4 q8 2 8 8 q6 -4 10 2 q2 -6 4 -6 q2 0 4 6 q4 -6 10 -2 q0 -6 8 -8 q-14 -6 -22 4z" fill="#fff" stroke="' + TRAIT + '" stroke-width="' + (2.6 / s).toFixed(2) + '" stroke-linejoin="round"/></g>';
+
+  const COLO_PIPA = '<svg viewBox="0 0 660 820" width="660" height="820" aria-hidden="true">'
+    + '<circle cx="470" cy="190" r="130" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><circle cx="430" cy="160" r="22" fill="none" stroke="' + TRAIT + '" stroke-width="3"/><circle cx="510" cy="240" r="14" fill="none" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + etoile(90, 90, 26) + etoile(220, 60, 18) + etoile(600, 420, 22) + etoile(70, 330, 16) + etoile(300, 140, 14)
+    + '<g transform="translate(30,170) scale(3)">' + chauveSourisTrait() + '</g>'
+    + '<path d="M0 820 V640 Q120 600 230 640 Q340 680 450 630 Q560 590 660 620 V820Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M560 640 V520 M560 560 L520 520 M560 545 L600 505" stroke="' + TRAIT + '" stroke-width="10" stroke-linecap="round" fill="none"/>'
+    + '<circle cx="560" cy="490" r="62" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><circle cx="515" cy="530" r="42" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><circle cx="605" cy="525" r="42" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M150 700 c-14 -12 -40 -12 -40 6 c0 16 26 18 40 4 c14 14 40 12 40 -4 c0 -18 -26 -18 -40 -6 z M150 700 v26" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '<path d="M300 720 q20 -30 40 0 q20 30 40 0" fill="none" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '</svg>';
+
+  const COLO_VILLAGE = '<svg viewBox="0 0 660 820" width="660" height="820" aria-hidden="true">'
+    + '<circle cx="560" cy="90" r="55" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>' + etoile(70, 70, 16) + etoile(250, 110, 14) + etoile(420, 60, 18)
+    + silhouette(170, 210, 2.4) + silhouette(420, 180, 2) + silhouette(330, 290, 1.6) + silhouette(590, 260, 1.8)
+    + '<path d="M0 470 Q160 400 330 450 T660 420 V600 H0Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<rect x="270" y="330" width="90" height="230" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M258 334 L315 220 L372 334Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4" stroke-linejoin="round"/><path d="M315 220 v-34 M302 200 h26" stroke="' + TRAIT + '" stroke-width="4"/><path d="M300 400 a15 15 0 0 1 30 0 v40 h-30z" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '<rect x="380" y="430" width="130" height="130" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M370 434 L445 370 L520 434Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4" stroke-linejoin="round"/><rect x="405" y="460" width="34" height="34" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/><rect x="455" y="500" width="34" height="60" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '<rect x="130" y="450" width="120" height="110" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M120 454 L190 400 L260 454Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4" stroke-linejoin="round"/><rect x="150" y="475" width="34" height="34" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/><path d="M167 475 v34 M150 492 h34" stroke="' + TRAIT + '" stroke-width="2"/>'
+    + '<path d="M580 560 V400 M580 404 q0 -12 16 -12 h14" stroke="' + TRAIT + '" stroke-width="6" fill="none"/><rect x="596" y="396" width="26" height="12" rx="3" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '<circle cx="75" cy="470" r="52" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><circle cx="48" cy="520" r="38" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M82 525 v35" stroke="' + TRAIT + '" stroke-width="10"/>'
+    + '<rect x="0" y="560" width="660" height="70" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M20 595 h40 M100 595 h40 M180 595 h40 M260 595 h40 M340 595 h40 M420 595 h40 M500 595 h40 M580 595 h40" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M0 700 Q160 660 330 700 T660 690 V820 H0Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M60 750 q20 -14 40 0 M260 770 q20 -14 40 0 M470 745 q20 -14 40 0" fill="none" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + silhouette(150, 660, 1.6) + silhouette(420, 650, 1.4)
+    + '<g fill="none" stroke="' + TRAIT + '" stroke-width="3"><path d="M40 640 q6 -26 12 0 M220 645 q6 -26 12 0 M560 640 q6 -26 12 0"/></g>'
+    + '</svg>';
+
+  const COLO_MAMAN = '<svg viewBox="0 0 660 820" width="660" height="820" aria-hidden="true">'
+    + '<rect x="20" y="40" width="620" height="56" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M60 58 q80 10 160 0 M300 76 q90 -10 180 0 M500 58 q60 8 120 0" fill="none" stroke="' + TRAIT + '" stroke-width="2.5"/>'
+    + '<rect x="470" y="150" width="150" height="170" rx="6" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/><path d="M545 150 v170 M470 235 h150" stroke="' + TRAIT + '" stroke-width="3"/><circle cx="510" cy="195" r="22" fill="#fff" stroke="' + TRAIT + '" stroke-width="3"/>' + etoile(585, 270, 12)
+    // maman, la tête en bas
+    + '<path d="M290 96 v26 M320 96 v26" stroke="' + TRAIT + '" stroke-width="5" stroke-linecap="round"/>'
+    + '<ellipse cx="305" cy="270" rx="105" ry="150" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M305 125 C 270 200 265 330 290 415 M305 125 C 340 200 345 330 320 415 M240 170 C 225 250 235 340 260 400 M370 170 C 385 250 375 340 350 400" fill="none" stroke="' + TRAIT + '" stroke-width="2.5"/>'
+    + '<path d="M262 470 L245 540 L285 490 Z M348 470 L365 540 L325 490 Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="4" stroke-linejoin="round"/>'
+    + '<circle cx="305" cy="455" r="58" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M275 470 q10 10 20 0 M315 470 q10 10 20 0" fill="none" stroke="' + TRAIT + '" stroke-width="4" stroke-linecap="round"/>'
+    + '<ellipse cx="305" cy="445" rx="6" ry="4" fill="none" stroke="' + TRAIT + '" stroke-width="3"/><path d="M293 432 q12 -10 24 0" fill="none" stroke="' + TRAIT + '" stroke-width="3" stroke-linecap="round"/>'
+    // bébé
+    + '<path d="M175 165 v22" stroke="' + TRAIT + '" stroke-width="4" stroke-linecap="round"/>'
+    + '<ellipse cx="178" cy="250" rx="45" ry="68" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M178 185 C 160 230 162 280 172 315 M178 185 C 196 230 194 280 184 315" fill="none" stroke="' + TRAIT + '" stroke-width="2"/>'
+    + '<path d="M160 335 L152 370 L172 345 Z M196 335 L204 370 L184 345 Z" fill="#fff" stroke="' + TRAIT + '" stroke-width="3.5" stroke-linejoin="round"/>'
+    + '<circle cx="178" cy="333" r="30" fill="#fff" stroke="' + TRAIT + '" stroke-width="4"/>'
+    + '<path d="M164 340 q6 6 12 0 M182 340 q6 6 12 0" fill="none" stroke="' + TRAIT + '" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M215 240 q20 -6 30 6" fill="none" stroke="' + TRAIT + '" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M60 760 h540" stroke="' + TRAIT + '" stroke-width="4"/><path d="M80 700 l30 60 M150 690 l20 70 M520 700 l-20 60 M580 690 l-30 70" stroke="' + TRAIT + '" stroke-width="3"/>'
+    + '</svg>';
+
+  const SCHEMA_GITE = '<svg viewBox="0 0 300 330" width="260" height="286" aria-hidden="true" style="flex:none">'
+    + '<rect x="110" y="20" width="22" height="280" fill="#F3E3C9" stroke="#5A3E2B" stroke-width="2"/>'
+    + '<rect x="150" y="40" width="22" height="190" fill="#F3E3C9" stroke="#5A3E2B" stroke-width="2"/>'
+    + '<path d="M96 20 L190 34 L190 44 L96 30Z" fill="#C9A27A" stroke="#5A3E2B" stroke-width="2"/>'
+    + '<g stroke="#5A3E2B" stroke-width="1.5"><path d="M134 60 h14 M134 85 h14 M134 110 h14 M134 135 h14 M134 160 h14 M134 185 h14 M134 210 h14 M134 240 h14 M134 265 h14 M134 290 h14"/></g>'
+    + '<path d="M190 230 h40 M190 230 l8 -6 M190 230 l8 6" stroke="#C2410C" stroke-width="2.5" fill="none"/><text x="236" y="225" font-size="15" font-family="Nunito, sans-serif" font-weight="800" fill="#9A3412">entrée</text><text x="236" y="243" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">2 cm</text>'
+    + '<path d="M60 230 v70" stroke="#2A2440" stroke-width="1.5"/><path d="M54 230 h12 M54 300 h12" stroke="#2A2440" stroke-width="1.5"/><text x="6" y="262" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">piste</text><text x="6" y="279" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">d’atterrissage</text>'
+    + '<text x="186" y="120" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">façade</text><text x="186" y="137" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">35 cm</text>'
+    + '<text x="20" y="120" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">dos</text><text x="20" y="137" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">50 cm</text>'
+    + '<text x="150" y="16" font-size="14" font-family="Nunito, sans-serif" fill="#2A2440">toit</text>'
+    + '<text x="20" y="322" font-size="13" font-family="Nunito, sans-serif" fill="#5B5670">Vu de côté · intérieur rainuré</text>'
+    + '</svg>';
+
+  const ligneTableau = (n) => Array.from({ length: n }, () => '<tr><td></td><td></td><td></td><td></td><td></td></tr>').join('');
+  const pied = '<div class="f-pied">Pipa la chauve-souris · cdrys.github.io/chauves-souris/pipa-la-chauve-souris</div>';
+  const entete = (type, titre, infos) => '<div class="f-entete"><span class="f-type">' + type + '</span><h2 class="f-titre">' + titre + '</h2>' + (infos ? '<p class="f-infos">' + infos + '</p>' : '') + '</div>';
+
+  const FICHES = [
+    { id: 'gite', type: 'Activité', titre: 'Fabrique un gîte pour les chauves-souris', resume: 'Une petite maison en bois à accrocher au soleil.', infos: 'Avec un adulte · dès 6 ans · environ 2 heures',
+      html: () => entete('Activité · avec un adulte', 'Fabrique un gîte pour les chauves-souris', 'Dès 6 ans · environ 2 heures')
+        + '<div class="f-corps"><div style="display:flex;gap:26px;align-items:flex-start"><div style="flex:1 1 0">'
+        + '<h3>Le matériel</h3><ul><li>Une planche de bois brut, non raboté et non traité, d’environ 2 cm d’épaisseur.</li><li>Deux tasseaux de 2 cm pour les côtés.</li><li>Une scie, des vis à bois et une visseuse (pour l’adulte).</li><li>Pas de peinture ni de vernis à l’intérieur&#160;: l’odeur les ferait fuir.</li></ul>'
+        + '</div>' + SCHEMA_GITE + '</div>'
+        + '<h3>Les étapes</h3><ol><li><strong>Découpez</strong> le dos (50 cm × 25 cm), la façade (35 cm × 25 cm) et le toit (30 cm × 10 cm).</li><li><strong>Rayez l’intérieur</strong> du dos et de la façade avec la scie, tous les 2 cm&#160;: les chauves-souris s’y accrochent avec leurs griffes. L’enfant peut aider, avec un adulte.</li><li><strong>Assemblez</strong>&#160;: vissez la façade sur les tasseaux pour laisser un espace de 2 cm, ouvert en bas&#160;: c’est l’entrée. Le dos dépasse de 15 cm sous la façade&#160;: c’est la piste d’atterrissage.</li><li><strong>Fixez le toit</strong>, qui déborde un peu pour protéger de la pluie.</li><li><strong>L’adulte installe le gîte</strong> à 3 à 5 m de haut, contre un mur ou un arbre, au soleil (côté sud ou sud-est), loin des lampes et hors de portée des chats.</li></ol>'
+        + '<div class="f-astuce"><strong>Patience&#160;!</strong> Il faut parfois plusieurs mois, voire plus d’un an, pour qu’une chauve-souris s’installe. Un indice&#160;: de petites crottes noires sous le gîte, qui s’effritent en poudre quand on les écrase (avec un bâton&#160;!). Ce sont des restes d’insectes.</div></div>' + pied },
+    { id: 'balade', type: 'Activité', titre: 'À l’affût des chauves-souris', resume: 'Une balade du soir et un carnet d’observation.', infos: 'Avec un adulte · de mai à septembre · 1 heure',
+      html: () => entete('Activité · avec un adulte', 'À l’affût des chauves-souris', 'De mai à septembre · environ 1 heure')
+        + '<div class="f-corps"><div class="f-deux"><div><h3>Quand&#160;?</h3><p>Par une soirée douce et sans vent. Les chauves-souris sortent environ 20 à 30 minutes après le coucher du soleil.</p></div><div><h3>Où&#160;?</h3><p>Au bord d’une rivière ou d’un étang, le long d’une haie, à la lisière d’un bois ou près de vieux bâtiments.</p></div></div>'
+        + '<h3>Dans le sac</h3><ul><li>Un vêtement chaud, ce carnet et un crayon.</li><li>Une lampe pour marcher, que l’on éteint pour observer&#160;: on n’éclaire pas les chauves-souris.</li></ul>'
+        + '<h3>Mes défis</h3><ul class="f-cases"><li>J’ai vu une chauve-souris voler.</li><li>J’en ai compté plus de trois en même temps.</li><li>J’en ai vu une voler au ras de l’eau (c’est peut-être un Murin de Daubenton).</li><li>J’ai vu des insectes tourner autour d’un lampadaire.</li></ul>'
+        + '<h3>Mon carnet d’observation</h3><table class="f-tableau"><thead><tr><th>Date</th><th>Lieu</th><th>Heure</th><th>Combien&#160;?</th><th>Où volaient-elles&#160;?</th></tr></thead><tbody>' + ligneTableau(5) + '</tbody></table>'
+        + '<div class="f-astuce"><strong>Les règles du bon observateur&#160;:</strong> toujours avec un adulte, on reste silencieux, on ne touche jamais une chauve-souris et on n’entre pas dans les grottes. Certaines associations prêtent des détecteurs qui rendent leurs cris audibles lors de sorties nature.</div></div>' + pied },
+    { id: 'jeu', type: 'Activité', titre: 'Le jeu de la chauve-souris et des papillons', resume: 'Un jeu dehors pour comprendre l’écho.', infos: 'À partir de 5 joueurs · dehors · 20 minutes',
+      html: () => entete('Jeu en groupe', 'Le jeu de la chauve-souris et des papillons', 'À partir de 5 joueurs · dans un jardin ou une cour · 20 minutes')
+        + '<div class="f-corps"><h3>Comment jouer</h3><ol><li>Les joueurs se tiennent par la main en un grand cercle&#160;: c’est la nuit.</li><li>Au centre, un joueur a les yeux bandés&#160;: c’est <strong>la chauve-souris</strong>. Deux ou trois autres joueurs entrent dans le cercle&#160;: ce sont <strong>les papillons de nuit</strong>.</li><li>La chauve-souris crie «&#160;Chauve-souris&#160;!&#160;». Chaque papillon doit répondre tout de suite «&#160;Papillon&#160;!&#160;»&#160;: c’est l’écho.</li><li>En écoutant les réponses, la chauve-souris essaie de toucher un papillon. Un papillon attrapé devient la nouvelle chauve-souris.</li></ol>'
+        + '<h3>Pour aller plus loin</h3><div class="f-deux"><div class="f-variante"><strong>Variante «&#160;lampadaire&#160;»</strong><p>Un joueur se place dans le cercle, bras levés&#160;: c’est un lampadaire. Un papillon qui le touche reste collé à lui, comme les insectes attirés par la lumière. La chauve-souris a moins à manger&#160;!</p></div><div class="f-variante"><strong>Variante «&#160;route&#160;»</strong><p>Les joueurs du cercle tapent dans leurs mains et font «&#160;vroum&#160;»&#160;: la chauve-souris n’entend plus les papillons. C’est ce que vit le Grand murin près des routes bruyantes.</p></div></div>'
+        + '<div class="f-astuce"><strong>Ce qu’on a compris&#160;:</strong> les chauves-souris chassent grâce à l’écho de leurs cris. La lumière et le bruit de la nuit les empêchent de bien trouver leur repas.</div></div>' + pied },
+    { id: 'jardin', type: 'Activité', titre: 'Un jardin ami des chauves-souris', resume: 'Des fleurs du soir et une liste à cocher.', infos: 'En famille · au printemps',
+      html: () => entete('Activité en famille', 'Un jardin ami des chauves-souris', 'Au printemps · sur un balcon ou dans un jardin')
+        + '<div class="f-corps"><p class="f-intro">Plus il y a d’insectes la nuit, plus les chauves-souris ont à manger. Et beaucoup de papillons de nuit adorent les fleurs qui sentent bon le soir.</p>'
+        + '<h3>Sème un pot de fleurs du soir</h3><ol><li>Remplis un grand pot de terreau et place-le dehors, au soleil.</li><li>Choisis avec un adulte des fleurs parfumées le soir&#160;: chèvrefeuille, onagre, jasmin, lavande, saponaire…</li><li>Arrose quand la terre est sèche, sans produit chimique.</li><li>Un soir d’été, regarde avec une petite lampe&#160;: qui vient butiner&#160;?</li></ol>'
+        + '<h3>Mon jardin est-il ami des chauves-souris&#160;?</h3><ul class="f-cases"><li>On n’utilise pas de pesticides.</li><li>On laisse un coin d’herbes hautes.</li><li>Il y a une haie ou des arbustes variés.</li><li>Il y a un point d’eau ou une petite mare.</li><li>On garde les vieux arbres.</li><li>La lumière du jardin est éteinte la nuit.</li><li>On a installé un gîte à chauves-souris.</li></ul>'
+        + '<div class="f-astuce"><strong>Ton score&#160;:</strong> chaque case cochée est un cadeau pour les chauves-souris. Combien en as-tu&#160;? Tu peux refaire le test l’année prochaine&#160;!</div></div>' + pied },
+    { id: 'colo-pipa', type: 'Coloriage', titre: 'Pipa sous la lune', resume: 'Pipa, la lune, les étoiles et un papillon.', infos: 'Coloriage · tous âges',
+      html: () => entete('Coloriage', 'Pipa sous la lune', '') + '<div class="f-dessin">' + COLO_PIPA + '</div><div class="f-prenom">Colorié par&#160;: ______________________</div>' + pied },
+    { id: 'colo-village', type: 'Coloriage', titre: 'Une nuit au village', resume: 'Le village, l’église et les chauves-souris.', infos: 'Coloriage · tous âges',
+      html: () => entete('Coloriage', 'Une nuit au village', '') + '<div class="f-dessin">' + COLO_VILLAGE + '</div><div class="f-prenom">Colorié par&#160;: ______________________</div>' + pied },
+    { id: 'colo-maman', type: 'Coloriage', titre: 'La maman et son bébé', resume: 'Une maman et son petit, la tête en bas au grenier.', infos: 'Coloriage · tous âges',
+      html: () => entete('Coloriage', 'La maman et son bébé', 'Au grenier, la tête en bas, elles dorment pendant la journée.') + '<div class="f-dessin">' + COLO_MAMAN + '</div><div class="f-prenom">Colorié par&#160;: ______________________</div>' + pied }
+  ];
+
+  const zoneAct = $('#cartes-activites');
+  const nouvelleFiche = (f) => { const d = document.createElement('div'); d.className = 'fiche'; d.innerHTML = f.html(); return d; };
+  FICHES.forEach((f) => {
+    const art = document.createElement('article');
+    art.className = 'activite';
+    const vignette = document.createElement('div');
+    vignette.className = 'vignette'; vignette.setAttribute('aria-hidden', 'true');
+    const fi = nouvelleFiche(f); vignette.appendChild(fi);
+    art.appendChild(vignette);
+    const texte = document.createElement('div');
+    texte.className = 'activite-texte';
+    texte.innerHTML = '<span class="badge ' + (f.type === 'Coloriage' ? 'colo' : 'acti') + '">' + f.type + '</span><h3>' + f.titre + '</h3><p>' + f.resume + '</p><p class="petit">' + f.infos + '</p>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bouton-imprimer'; b.textContent = 'Imprimer';
+    b.setAttribute('aria-label', 'Imprimer : ' + f.titre);
+    b.addEventListener('click', () => imprimerFiches([f]));
+    texte.appendChild(b);
+    art.appendChild(texte);
+    zoneAct.appendChild(art);
+  });
+  const ajusterVignettes = () => document.querySelectorAll('.vignette').forEach((v) => { const k = v.clientWidth / 794; const f = v.firstChild; f.style.transform = 'scale(' + k + ')'; v.style.height = (1123 * k) + 'px'; });
+  window.addEventListener('resize', ajusterVignettes);
+  ajusterVignettes();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterVignettes);
+
+  function imprimerFiches(liste) {
+    const zone = $('#zone-impression'); zone.innerHTML = '';
+    liste.forEach((f) => zone.appendChild(nouvelleFiche(f)));
+    document.body.classList.add('imprime-fiches');
+    setTimeout(() => window.print(), 50);
+  }
+  $('#imprimer-tout-activites').addEventListener('click', () => imprimerFiches(FICHES.filter((f) => f.type === 'Activité')));
+  $('#imprimer-tout-coloriages').addEventListener('click', () => imprimerFiches(FICHES.filter((f) => f.type === 'Coloriage')));
+  $('#imprimer-diplome').addEventListener('click', () => { document.body.classList.add('imprime-diplome'); setTimeout(() => window.print(), 50); });
+  window.addEventListener('afterprint', () => { document.body.classList.remove('imprime-fiches', 'imprime-diplome'); $('#zone-impression').innerHTML = ''; });
 })();
 </script>
 </body>
