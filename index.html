@@ -37,8 +37,8 @@ a{color:#1E40AF}a:hover{color:#1E3A8A}
     </div>
     <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 20px">
       <label for="q2" style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Votre commune est-elle concernée ?</label>
-      <input id="q2" type="search" placeholder="Nom ou code postal…" style="background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; color: #1A2230; font: inherit; padding: 13px 14px">
-      <a href="exploration.html" style="text-align: center; padding: 13px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; text-decoration: none; font-weight: 600">Voir la fiche de la commune</a>
+      <input id="q2" type="search" onChange="{{ aller }}" placeholder="Nom de la commune…" style="background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; color: #1A2230; font: inherit; padding: 13px 14px">
+      <button type="button" onClick="{{ aller }}" style="text-align: center; padding: 13px; border-radius: 10px; border: 0; background: #1E40AF; color: #FFFFFF; font: inherit; cursor: pointer; font-weight: 600">Voir la fiche de la commune</button>
       <p style="margin: 0; font-size: 12px; color: #5B6577">Espèces présentes, pressions nocturnes et continuités, en un coup d'œil.</p>
     </div>
   </div>
@@ -94,7 +94,14 @@ a{color:#1E40AF}a:hover{color:#1E3A8A}
 </template>
 <script type="text/x-dc" id="dc-logic">
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() {
+    return {
+      aller: () => {
+        const v = (document.getElementById('q2') || {}).value || '';
+        location.href = 'exploration.html' + (v.trim() ? '#commune=' + encodeURIComponent(v.trim()) : '');
+      }
+    };
+  }
 }
 </script>
 <script src="runtime.js"></script>

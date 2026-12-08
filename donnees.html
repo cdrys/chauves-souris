@@ -45,7 +45,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
           <tr><td></td><td>Parcs éoliens</td><td>PICTO</td><td style="color: #3E4A5C">Parcs et non éoliennes ; seuls les parcs construits sont comptés ; date de mise en service parfois absente ; mortalité réelle non disponible</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
           <tr><td></td><td>Bruit nocturne (Lnight)</td><td>PICTO (cartes de bruit stratégiques)</td><td style="color: #3E4A5C">Grands axes et agglomérations de plus de 100 000 hab. seulement ; une seule échéance</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
           <tr><td style="color: #15803D; font-weight: 600">Continuités</td><td>Réservoirs et corridors</td><td>SRCE Languedoc-Roussillon</td><td style="color: #3E4A5C">Données de 2014, non spécifiques aux chauves-souris</td><td><a href="https://www.data.gouv.fr">data.gouv.fr ↗</a></td></tr>
-          <tr><td></td><td>Trame noire</td><td>Région Occitanie (OPenIG)</td><td style="color: #3E4A5C">Fichiers actuellement indisponibles en ligne ; demande en cours</td><td><a href="https://www.data.gouv.fr/datasets/modelisation-de-la-trame-noire-en-occitanie">data.gouv.fr ↗</a></td></tr>
+          <tr><td></td><td>Trame noire</td><td>Calcul du projet (corridors SRCE × Black Marble)</td><td style="color: #3E4A5C">Corridors situés hors des pixels éclairés (&gt; 1 nW/cm²/sr) la dernière année ; résolution 500 m ; cœur de nuit. La modélisation régionale (Région Occitanie, OPenIG) est indisponible en ligne</td><td><a href="https://www.data.gouv.fr/datasets/modelisation-de-la-trame-noire-en-occitanie">data.gouv.fr ↗</a></td></tr>
           <tr><td style="color: #4D7C0F; font-weight: 600">Contexte</td><td>Sites Natura 2000</td><td>PICTO</td><td style="color: #3E4A5C">—</td><td><a href="https://www.picto-occitanie.fr">PICTO ↗</a></td></tr>
           <tr><td></td><td>Statuts de conservation</td><td>UICN France, MNHN, SFEPM &amp; ONCFS (2017)</td><td style="color: #3E4A5C">Liste rouge nationale ; espèces décrites depuis (Murin cryptique) non évaluées</td><td><a href="https://inpn.mnhn.fr">INPN ↗</a></td></tr>
           <tr><td style="color: #5B6577; font-weight: 600">Fond</td><td>Fond de carte</td><td>OpenStreetMap ; IGN (BD ORTHO)</td><td style="color: #3E4A5C">Éclairci pour la lisibilité des couches</td><td><a href="https://www.openstreetmap.org/copyright">OSM ↗</a></td></tr>
@@ -74,6 +74,8 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
         <li>Bruit : zones Lnight des cartes de bruit stratégiques (routes et voies ferrées) fusionnées par tranches de 5 dB, en gardant le niveau le plus fort</li>
         <li>Pressions par maille : éclairée si plus de 5 % de sa surface est éclairée, bruyante si plus de 1 % dépasse 50 dB la nuit, exposée à l'éolien si un parc construit est à moins de 5 km</li>
         <li>Conflit potentiel : maille avec chauves-souris soumise à au moins deux pressions</li>
+        <li>Trame noire : parties des corridors écologiques (et des réservoirs s'ils sont disponibles) situées hors des zones éclairées, selon le même principe de superposition que l'étude régionale</li>
+        <li>Sites Natura 2000 découpés aux limites du Languedoc-Roussillon</li>
         <li>Fiche commune : espèces des mailles qui touchent la commune ; sensibilités attribuées par genre</li>
       </ul>
     </div>

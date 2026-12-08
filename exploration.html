@@ -67,7 +67,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
     <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 0 12px; min-width: 220px">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6577" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
       <label for="q" class="sr">Rechercher une commune</label>
-      <input id="q" type="search" placeholder="Rechercher une commune…" style="background: transparent; border: 0; color: #1A2230; font: inherit; padding: 11px 0; width: 100%; outline: none">
+      <input id="q" type="search" list="communes-liste" autocomplete="off" onChange="{{ chercher }}" onInput="{{ chercherSuggestion }}" placeholder="Rechercher une commune…" aria-invalid="{{ qErr }}" style="background: transparent; border: 0; color: #1A2230; font: inherit; padding: 11px 0; width: 100%; outline: none">
     </div>
   </div>
 </header>
@@ -121,6 +121,9 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 
     <div class="ex-map" style="position: relative; flex: 1 1 auto; min-height: 240px; container-type: size; border-radius: 14px; overflow: hidden; border: 1px solid #E1E5EB; background: #EEF1F5">
       <div id="map-slot" style="position: absolute; inset: 0; z-index: 0"></div>
+      <sc-if value="{{ qMsgOn }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 3; background: #1A2230; color: #FFFFFF; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(15,23,42,0.2)">{{ qMsg }}</div>
+      </sc-if>
       <sc-if value="{{ dataErr }}" hint-placeholder-val="{{ false }}">
         <div role="alert" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 360px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px rgba(15,23,42,0.15)"><strong>Données non chargées.</strong> {{ dataErrMsg }}</div>
       </sc-if>
@@ -333,7 +336,7 @@ class Component extends DCLogic {
     this.state = {
       layers: { pna: true, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: true, tnoire: true, natura: true },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: true, scope: 'territoire', popup: true, tour: 0, cvd: false,
-      commune: null, dataErr: null, fond: 'osm'
+      commune: null, dataErr: null, fond: 'osm', qMsg: ''
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
     this.mapEl = document.createElement('div');
@@ -366,7 +369,7 @@ class Component extends DCLogic {
     map.attributionControl.setPrefix(false);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     // Ordre d'empilement des couches (du bas vers le haut)
-    [['natura', 410], ['pna', 415], ['obs', 420], ['lumiere', 425], ['bruit', 430], ['tvb', 435], ['conflit', 440], ['dep', 445], ['eol', 450]]
+    [['natura', 410], ['pna', 415], ['obs', 420], ['lumiere', 425], ['bruit', 430], ['tvb', 435], ['tnoire', 437], ['conflit', 440], ['dep', 445], ['sel', 447], ['eol', 450]]
       .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
     map.getPane('lumiere').style.pointerEvents = 'none';
     map.getPane('bruit').style.pointerEvents = 'none';
@@ -381,13 +384,18 @@ class Component extends DCLogic {
       const [man, dep, com, nat, cor, eol, mai] = rep;
       const esp = await fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const icom = await fetch('data/indicateurs_communes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
+      this.remplirListe();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
       this.forceUpdate();
+      // Arrivée depuis la page d'accueil : exploration.html#commune=…
+      const h = decodeURIComponent((location.hash.match(/commune=([^&]+)/) || [])[1] || '');
+      if (h) { const q = document.getElementById('q'); if (q) q.value = h; this.chercherCommune(h); }
     } catch (err) {
       this.setState({ dataErr: 'Le fichier ' + err.message + '. Vérifiez que le dossier « data » est bien à la racine du site, et ouvrez le site depuis GitHub Pages (ou un serveur local) : un fichier ouvert directement depuis l\'ordinateur ne peut pas lire les données.' });
     }
@@ -404,6 +412,8 @@ class Component extends DCLogic {
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
     this.lyr.conflit = L.geoJSON(d.mai, { pane: 'conflit', renderer: cv('conflit'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 && nbP(f.properties) >= 2 });
     this.lyr.eol = L.layerGroup();
+    this.lyr.tnoire = d.tnoire ? L.geoJSON(d.tnoire, { pane: 'tnoire', renderer: cv('tnoire'), interactive: false }) : null;
+    this.lyr.sel = L.geoJSON(null, { pane: 'sel', interactive: false, style: { color: '#1E40AF', weight: 3, fill: false } }).addTo(m);
     if (d.man.bruit) this.lyr.bruit = L.imageOverlay('data/bruit_lnight.png', d.man.bruit.bounds, { pane: 'bruit', opacity: 0.9 });
     this.memo = {};
   }
@@ -415,6 +425,7 @@ class Component extends DCLogic {
     this.lyr.tvb.setStyle({ stroke: false, fillColor: C.tvb, fillOpacity: 0.5 });
     this.lyr.natura.setStyle({ color: C.natura, weight: 1.3, dashArray: '4 3', fillColor: C.natura, fillOpacity: 0.14 });
     this.lyr.conflit.setStyle({ color: C.conflict, weight: 2.2, dashArray: '6 4', fill: false });
+    if (this.lyr.tnoire) this.lyr.tnoire.setStyle({ stroke: false, fillColor: C.tnoire, fillOpacity: 0.55 });
   }
 
   syncLayers() {
@@ -428,7 +439,7 @@ class Component extends DCLogic {
     const show = (lyr, on) => { if (!lyr) return; if (on && !m.hasLayer(lyr)) lyr.addTo(m); if (!on && m.hasLayer(lyr)) m.removeLayer(lyr); };
     if (this.memo.cvd !== s.cvd) { this.restyle(C); this.memo.cvd = s.cvd; this.memo.eolKey = null; this.memo.lumKey = null; }
     show(this.lyr.pna, L_.pna); show(this.lyr.obs, L_.obs); show(this.lyr.tvb, L_.tvb); show(this.lyr.natura, L_.natura);
-    show(this.lyr.bruit, L_.routes); show(this.lyr.conflit, s.conflict);
+    show(this.lyr.bruit, L_.routes); show(this.lyr.conflit, s.conflict); show(this.lyr.tnoire, L_.tnoire);
     // Parcs éoliens construits à l'année choisie (les parcs sans date n'apparaissent qu'en 2025)
     const eolKey = s.year + '|' + s.cvd;
     if (this.memo.eolKey !== eolKey) {
@@ -463,6 +474,37 @@ class Component extends DCLogic {
     return L.divIcon({ html: svg, className: 'icone-eol', iconSize: [26, 26], iconAnchor: [13, 25] });
   }
 
+  // ---------- Recherche d'une commune ----------
+  norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').replace(/\s+/g, ' ').trim(); }
+  remplirListe() {
+    let dl = document.getElementById('communes-liste');
+    if (!dl) { dl = document.createElement('datalist'); dl.id = 'communes-liste'; document.body.appendChild(dl); }
+    const noms = this.data.com.features.map((f) => f.properties.nom + ' (' + f.properties.c_insee.slice(0, 2) + ')').sort((a, b) => a.localeCompare(b, 'fr'));
+    dl.innerHTML = noms.map((n) => '<option value="' + n.replace(/"/g, '&quot;') + '"></option>').join('');
+  }
+  chercherCommune(texte) {
+    if (!this.data) return;
+    const brut = String(texte || '').trim();
+    if (!brut) return;
+    const q = this.norm(brut.replace(/\s*\(\d{2}\)\s*$/, ''));
+    const dept = (brut.match(/\((\d{2})\)\s*$/) || [])[1];
+    const F = this.data.com.features.filter((f) => !dept || f.properties.c_insee.startsWith(dept));
+    const n = (f) => this.norm(f.properties.nom);
+    const trouve = F.find((f) => f.properties.c_insee === brut) || F.find((f) => n(f) === q) || F.find((f) => n(f).startsWith(q)) || F.find((f) => n(f).includes(q));
+    if (!trouve) { this.flash('Aucune commune du Languedoc-Roussillon ne correspond à « ' + brut + ' »'); return; }
+    this.choisirCommune(trouve, true);
+  }
+  choisirCommune(f, zoomer) {
+    if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.spScroll = 0;
+    this.lyr.sel.clearLayers(); this.lyr.sel.addData(f);
+    if (zoomer) { this.map.closePopup(); this.map.fitBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40] }); }
+    this.setState({ commune: f.properties, scope: 'commune', qMsg: '' });
+  }
+  flash(msg) {
+    this.setState({ qMsg: msg });
+    clearTimeout(this._flashT); this._flashT = setTimeout(() => this.setState({ qMsg: '' }), 3500);
+  }
+
   inPoly(lon, lat, geom) {
     const ring = (r) => { let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) ins = !ins; } return ins; };
     const poly = (p) => ring(p[0]) && !p.slice(1).some(ring);
@@ -475,7 +517,7 @@ class Component extends DCLogic {
   onMapClick(ll) {
     if (!this.data) return;
     const com = this.trouver(this.data.com, ll);
-    if (com) { if (!this.state.commune || this.state.commune.c_insee !== com.properties.c_insee) this.spScroll = 0; this.setState({ commune: com.properties, scope: 'commune' }); }
+    if (com) this.choisirCommune(com, false);
     const mai = this.trouver(this.data.mai, ll);
     if (!mai || !this.state.layers.obs) return;
     const p = mai.properties;
@@ -507,7 +549,7 @@ class Component extends DCLogic {
     const defs = [
       { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO', C.pna], ['obs', 'Observations', 'GBIF', C.obs], ['gites', 'Gîtes', 'GCLR · à venir', C.gites]] },
       { title: 'Pressions nocturnes', items: [['lumiere', 'Pollution lumineuse', 'NASA', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO', C.wind], ['routes', 'Bruit nocturne', 'PICTO', C.routes]] },
-      { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'à venir', C.tnoire]] },
+      { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'calcul du projet', C.tnoire]] },
       { title: 'Contexte', items: [['natura', 'Sites Natura 2000', 'PICTO', C.natura]] }
     ];
     const toggle = (k) => () => this.setState({ layers: Object.assign({}, this.state.layers, { [k]: !this.state.layers[k] }) });
@@ -557,7 +599,7 @@ class Component extends DCLogic {
       pna: fcP.enjeu_pna ? 'Oui · enjeu ' + fcP.enjeu_pna.toLowerCase() : 'Non',
       lum: num(fcP.radiance_moy, ' nW/cm²/sr'), bruit: num(fcP.pct_bruit_Ln50, ' % surface'),
       eol: fcP.parcs_eoliens == null ? '—' : String(fcP.parcs_eoliens), cor: num(fcP.pct_corridors_eclaires, ' %'),
-      tn: 'Données en attente', natura: fcP.natura2000 ? fcP.natura2000 : 'Aucun'
+      tn: fcP.pct_trame_noire == null ? 'Pas de corridor' : (fcP.pct_trame_noire > 0 ? 'Oui · ' + num(fcP.pct_trame_noire, ' % des corridors') : 'Non'), natura: fcP.natura2000 ? fcP.natura2000 : 'Aucun'
     } : { nom: 'Cliquez sur une commune', dep: 'La fiche se remplit au clic sur la carte', pna: '—', lum: '—', bruit: '—', eol: '—', cor: '—', tn: '—', natura: '—' };
     const notes = {
       toutes: 'Choisissez un groupe pour adapter la lecture des pressions.',
@@ -592,6 +634,9 @@ class Component extends DCLogic {
       noLight: !!(L.lumiere && s.year < 2012),
       dataErr: !!s.dataErr, dataErrMsg: s.dataErr || '',
       setFond: (e) => this.setState({ fond: e.target.value }),
+      chercher: (e) => this.chercherCommune(e.target.value),
+      chercherSuggestion: (e) => { if (/\(\d{2}\)\s*$/.test(e.target.value)) this.chercherCommune(e.target.value); },
+      qMsg: s.qMsg, qMsgOn: !!s.qMsg, qErr: s.qMsg ? 'true' : 'false',
       zoomIn: () => this.map && this.map.zoomIn(), zoomOut: () => this.map && this.map.zoomOut(),
       extrOp: s.mode === 'coeur' ? 0.5 : 1, coeurOp: s.mode === 'coeur' ? 1 : 0.5,
       c: C, cvd: !!s.cvd,
