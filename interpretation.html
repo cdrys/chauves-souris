@@ -159,25 +159,26 @@ class Component extends DCLogic {
     this.photos = this.photos || {};
     if (this.photos[sp.latin]) return;
     this.photos[sp.latin] = { etat: 'chargement' };
-    const resume = (titre, lang) => fetch('https://' + lang + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(titre.replace(/ /g, '_')))
-      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    // API MediaWiki (CORS ouvert avec origin=*). pageimages ne renvoie que des images sous licence libre.
+    const api = (lang, params) => fetch('https://' + lang + '.wikipedia.org/w/api.php?' + new URLSearchParams(Object.assign({ action: 'query', format: 'json', formatversion: '2', origin: '*' }, params)))
+      .then((r) => (r.ok ? r.json() : null)).catch((e) => { console.warn('Photo Wikipédia :', e); return null; });
+    const imageDe = async (titre, lang) => {
+      const j = await api(lang, { titles: titre, redirects: '1', prop: 'pageimages', piprop: 'name' });
+      const p = j && j.query && j.query.pages ? j.query.pages[0] : null;
+      return p && p.pageimage ? { fichier: p.pageimage, lang, page: 'https://' + lang + '.wikipedia.org/wiki/' + encodeURIComponent(p.title.replace(/ /g, '_')) } : null;
+    };
+    const fini = (v) => { this.photos[sp.latin] = v; this.forceUpdate(); };
     (async () => {
-      let j = await resume(sp.name, 'fr');
-      if (!j || !j.originalimage) j = await resume(sp.latin, 'fr');
-      if (!j || !j.originalimage) j = await resume(sp.latin, 'en');
-      if (!j || !j.originalimage) { this.photos[sp.latin] = { etat: 'aucune' }; this.forceUpdate(); return; }
-      const fichier = decodeURIComponent(j.originalimage.source.split('/').pop());
-      const page = j.content_urls && j.content_urls.desktop ? j.content_urls.desktop.page : '';
-      const c = await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&titles=File:' + encodeURIComponent(fichier))
-        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      const pg = c && c.query && c.query.pages ? Object.values(c.query.pages)[0] : null;
+      const im = (await imageDe(sp.name, 'fr')) || (await imageDe(sp.latin, 'fr')) || (await imageDe(sp.latin, 'en'));
+      if (!im) return fini({ etat: 'aucune' });
+      const c = await api(im.lang, { titles: 'File:' + im.fichier, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '640' });
+      const pg = c && c.query && c.query.pages ? c.query.pages[0] : null;
       const ii = pg && pg.imageinfo ? pg.imageinfo[0] : null;
-      if (!ii) { this.photos[sp.latin] = { etat: 'aucune' }; this.forceUpdate(); return; }   // licence inconnue : on n'affiche pas
+      if (!ii) return fini({ etat: 'aucune' });
       const md = ii.extmetadata || {};
       const txt = (v) => (v && v.value ? String(v.value).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '');
-      this.photos[sp.latin] = { etat: 'ok', src: ii.thumburl || ii.url, auteur: txt(md.Artist) || 'auteur inconnu',
-        licence: txt(md.LicenseShortName) || 'licence libre', lien: ii.descriptionurl, wiki: page };
-      this.forceUpdate();
+      fini({ etat: 'ok', src: ii.thumburl || ii.url, auteur: txt(md.Artist) || 'auteur inconnu',
+        licence: txt(md.LicenseShortName) || 'licence libre', lien: ii.descriptionurl, wiki: im.page });
     })();
   }
 

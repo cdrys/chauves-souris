@@ -340,7 +340,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {
-      layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: false, tvb: true, tnoire: true, natura: false },
+      layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: true, scope: 'territoire', popup: true, tour: 0, cvd: false,
       commune: null, dataErr: null, fond: 'osm', qMsg: ''
     };
@@ -503,9 +503,11 @@ class Component extends DCLogic {
 
   iconeEol(coul) {
     const pales = '<path d="M12 9.5V22"/><path d="M12 9.5V2"/><path d="M12 9.5l6.8 3.9"/><path d="M12 9.5l-6.8 3.9"/>';
+    // Éolienne blanche cernée de noir : lisible sur le fond clair comme sur l'orthophoto
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">'
-      + '<g fill="none" stroke="' + coul + '" stroke-width="2.4" stroke-linecap="round">' + pales + '</g>'
-      + '<circle cx="12" cy="9.5" r="2.2" fill="' + coul + '"/></svg>';
+      + '<g fill="none" stroke="' + coul + '" stroke-width="4.4" stroke-linecap="round">' + pales + '</g>'
+      + '<g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">' + pales + '</g>'
+      + '<circle cx="12" cy="9.5" r="2.3" fill="#FFFFFF" stroke="' + coul + '" stroke-width="1.2"/></svg>';
     return L.divIcon({ html: svg, className: 'icone-eol', iconSize: [26, 26], iconAnchor: [13, 25] });
   }
 
@@ -589,8 +591,8 @@ class Component extends DCLogic {
     const s = this.state;
     const L = s.layers;
     const PAL = {
-      normal: { pna: '#6D28D9', obs: '#7C3AED', gites: '#111827', light: '#F59E0B', lightMid: '#FDE68A', lightCore: '#B91C1C', wind: '#4B5563', routes: '#0891B2', routeDash: 'none', tvb: '#15803D', tnoire: '#1E3A8A', natura: '#65A30D', conflict: '#DC2626', multi: '#B91C1C', n1: '#E5E7EB', n2: '#FDE68A', n3: '#F59E0B', n4: '#B91C1C' },
-      cvd: { pna: '#CC79A7', obs: '#CC79A7', gites: '#882255', light: '#E69F00', lightMid: '#F0E442', lightCore: '#D55E00', wind: '#4B5563', routes: '#0891B2', routeDash: '9 5', tvb: '#009E73', tnoire: '#0072B2', natura: '#56B4E9', conflict: '#D55E00', multi: '#D55E00', n1: '#E5E7EB', n2: '#F0E442', n3: '#E69F00', n4: '#D55E00' }
+      normal: { pna: '#6D28D9', obs: '#7C3AED', gites: '#111827', light: '#F59E0B', lightMid: '#FDE68A', lightCore: '#B91C1C', wind: '#111827', routes: '#0891B2', routeDash: 'none', tvb: '#15803D', tnoire: '#1E3A8A', natura: '#65A30D', conflict: '#DC2626', multi: '#B91C1C', n1: '#E5E7EB', n2: '#FDE68A', n3: '#F59E0B', n4: '#B91C1C' },
+      cvd: { pna: '#CC79A7', obs: '#CC79A7', gites: '#882255', light: '#E69F00', lightMid: '#F0E442', lightCore: '#D55E00', wind: '#111827', routes: '#0891B2', routeDash: '9 5', tvb: '#009E73', tnoire: '#0072B2', natura: '#56B4E9', conflict: '#D55E00', multi: '#D55E00', n1: '#E5E7EB', n2: '#F0E442', n3: '#E69F00', n4: '#D55E00' }
     };
     const C = s.cvd ? PAL.cvd : PAL.normal;
     this.C = C;
