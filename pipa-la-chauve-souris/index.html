@@ -314,7 +314,7 @@ footer a{color:#fff;font-weight:800}
       <h1 class="a-lire">Les chauves-souris, gardiennes de la nuit</h1>
       <p class="sous a-lire">Quand tu dors, elles se réveillent ! Viens découvrir ces petites voisines qui volent dans le noir, ce qui les dérange… et comment tu peux les aider.</p>
       <a class="gros-bouton" href="#qui">C'est parti !</a>
-      <p style="margin-top:22px;font-size:16px;opacity:.85">Tu ne sais pas encore bien lire ? Appuie sur <strong>« Écouter »</strong> en haut de chaque partie : la page te lira le texte.</p>
+      <p style="margin-top:22px;font-size:16px;opacity:.85;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><button class="ecouter" type="button" data-libelle="Écouter Pipa"></button><span>Tu ne sais pas encore bien lire&#160;? Pipa te raconte chaque partie avec le bouton «&#160;Écouter&#160;».</span></p>
     </div>
     <div class="mascotte">
       <div class="lune" aria-hidden="true"></div>
@@ -328,7 +328,7 @@ footer a{color:#fff;font-weight:800}
 <section id="qui">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Qui sommes-nous ?</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Il existe plus de 1 400 sortes de chauves-souris dans le monde. En France, il y en a 36… et presque toutes vivent dans le sud, autour de Montpellier, Nîmes, Perpignan, Carcassonne et Mende !</p>
+    <p class="chapo a-lire">Il existe plus de 1 400 sortes de chauves-souris dans le monde. En France, il y en a 36… et beaucoup vivent dans le sud, autour de Montpellier, Nîmes, Perpignan, Carcassonne et Mende !</p>
     <div class="grille">
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F4EEFF"/><path d="M20 40c0-8 5-14 12-14s12 6 12 14" fill="#B79CFF"/><circle cx="26" cy="24" r="5" fill="#8E7CFF"/><circle cx="40" cy="27" r="4" fill="#8E7CFF"/><path d="M28 46c2 3 6 3 8 0" stroke="#5B3FD6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
@@ -664,29 +664,85 @@ footer a{color:#fff;font-weight:800}
   });
 
   // ---------- Lecture à voix haute ----------
+  // Textes écrits pour être dits (et non lus tels qu'affichés), racontés par Pipa.
+  const NARRATION = {
+    accueil: 'Salut ! Moi, c’est Pipa, une petite pipistrelle. Je vis peut-être tout près de chez toi ! Quand tu dors, moi, je me réveille. Viens découvrir comment je vis, ce qui me dérange la nuit, et comment tu peux m’aider. Pour m’écouter, appuie sur le bouton Écouter, en haut de chaque partie.',
+    qui: 'Laisse-moi te présenter ma famille. Dans le monde, il existe plus de mille quatre cents sortes de chauves-souris. En France, nous sommes trente-six espèces, et beaucoup d’entre nous vivent dans le sud. D’abord, sache que je suis un mammifère, comme toi. J’ai des poils, et quand j’étais bébé, je buvais le lait de ma maman. Je ne suis pas un oiseau : mes ailes sont faites de peau, tendue entre mes doigts très longs. Le jour, je dors bien cachée, dans un grenier, un arbre creux ou une grotte. Et quand le soleil se couche, je pars chasser. Je mange des insectes : en une seule nuit, je peux avaler des centaines de moustiques ! Pour dormir, je m’accroche avec les griffes de mes pieds, la tête en bas. En hiver, quand il n’y a plus d’insectes, je dors pendant plusieurs mois dans une grotte bien fraîche. C’est l’hibernation, et surtout, il ne faut pas me réveiller ! Chaque maman a en général un seul bébé par an. C’est pour ça que chacune de nous compte. Et tu sais quoi ? Je vois avec mes oreilles ! Je pousse des petits cris très aigus, et j’écoute l’écho qui revient. Appuie sur le bouton orange pour essayer avec moi.',
+    especes: 'Voici six de mes cousines qui vivent dans notre région. Il y a moi, la pipistrelle commune, la plus petite de toutes. Le grand rhinolophe, avec son drôle de nez en forme de fer à cheval. L’oreillard, qui a des oreilles presque aussi longues que son corps. La noctule, qui vole très haut et très vite. Le murin de Daubenton, qui pêche les insectes au-dessus de l’eau. Et le grand murin, qui entend les scarabées marcher dans l’herbe ! Clique sur une carte pour la retourner et découvrir tous leurs secrets.',
+    village: 'Viens, je t’emmène faire un tour dans mon village, la nuit. Certains endroits sont parfaits pour nous : ce sont nos maisons, ou nos garde-manger. D’autres sont dangereux. Les ronds verts montrent les endroits où l’on se sent bien, et les ronds rouges, les dangers. Clique sur chaque rond pour découvrir ce qui s’y passe. Tu pourras aussi écouter chaque endroit.',
+    dangers: 'Les humains font de plus en plus de choses la nuit, et trois choses nous gênent beaucoup. D’abord, la lumière. Les lampadaires attirent les insectes et les piègent. Et beaucoup d’entre nous ont peur de la lumière : une rue éclairée, c’est comme un mur qu’on ne peut pas traverser. Ensuite, le bruit. Certaines chauves-souris chassent en écoutant les insectes qui marchent dans l’herbe. Près d’une route, le bruit des voitures cache ces tout petits sons. Enfin, les éoliennes. Elles fabriquent de l’électricité grâce au vent, et c’est une bonne chose pour la planète. Mais leurs grandes pales peuvent nous heurter quand on vole haut. Heureusement, on peut les arrêter les nuits où nous volons beaucoup.',
+    jeu: 'J’ai faim, et je voudrais rejoindre la forêt pour chasser. Mais les lampadaires m’éblouissent ! Aide-moi : clique sur chaque lampadaire pour l’éteindre. Attention, l’un d’eux éclaire un passage piéton. Celui-là, on le garde pour la sécurité des gens. Mais on peut le tourner vers le sol.',
+    aider: 'Bonne nouvelle : toi aussi, tu peux nous aider ! Avec tes parents, vous pouvez éteindre les lumières dehors la nuit, planter des fleurs et des haies, et jardiner sans produits chimiques. Vous pouvez aussi installer un petit gîte en bois, ou creuser une mare. Et surtout, si tu trouves une chauve-souris par terre, ne la touche jamais : préviens tout de suite un adulte. Retourne les cartes pour découvrir tous les bons gestes.',
+    activites: 'Voici des activités à faire en famille, et des coloriages. Tu peux fabriquer un gîte, partir à ma recherche un soir d’été, jouer à la chauve-souris et aux papillons avec tes amis, ou préparer un jardin plein de fleurs. Demande à un adulte de les imprimer pour toi !'
+  };
   const parle = 'speechSynthesis' in window;
   const ICONE_SON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
-  let boutonActif = null;
-  function stopLecture() { if (parle) speechSynthesis.cancel(); if (boutonActif) { boutonActif.setAttribute('aria-pressed', 'false'); boutonActif.lastChild.textContent = 'Écouter'; } boutonActif = null; }
-  function voixFr() { const v = parle ? speechSynthesis.getVoices() : []; return v.find((x) => /^fr(-|_)FR/i.test(x.lang)) || v.find((x) => /^fr/i.test(x.lang)) || null; }
-  $$('.ecouter').forEach((b) => {
-    if (!parle) { b.remove(); return; }
-    b.innerHTML = ICONE_SON + '<span>Écouter</span>';
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => {
-      if (boutonActif === b) { stopLecture(); return; }
-      stopLecture();
-      const sec = b.closest('section');
-      let texte;
-      if (b.dataset.quiz) texte = $('#quiz-q').textContent + ' Vrai ou faux ? ' + ($('#quiz-rep').textContent || '');
-      else texte = $$('.a-lire', sec).map((e) => e.textContent.trim()).join(' … ');
-      const u = new SpeechSynthesisUtterance(texte);
-      u.lang = 'fr-FR'; u.rate = 0.92; const v = voixFr(); if (v) u.voice = v;
-      u.onend = u.onerror = () => { if (boutonActif === b) stopLecture(); };
-      boutonActif = b; b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = 'Arrêter';
+  let boutonActif = null, lectureId = 0;
+
+  // Choix de la voix : française, féminine, la plus naturelle disponible sur l'appareil
+  const FEMININES = /\b(denise|eloise|vivienne|brigitte|coralie|yvette|jacqueline|josephine|ariane|audrey|aur[ée]lie|am[ée]lie|marie|julie|hortense|c[ée]line|l[ée]a|virginie|charlotte|chantal|sylvie|google fran[cç]ais|zira|female|femme)\b/i;
+  const MASCULINES = /\b(thomas|henri|paul|claude|r[ée]mi|daniel|nicolas|jacques|antoine|jean|mathieu|yannick|gr[ée]goire|alain|fabrice|guillaume|jerome|j[ée]r[ôo]me|male|homme)\b/i;
+  let voixChoisie = null;
+  function choisirVoix() {
+    const toutes = parle ? speechSynthesis.getVoices() : [];
+    let meilleure = null, scoreMax = -1e9;
+    toutes.forEach((v) => {
+      if (!/^fr/i.test(v.lang)) return;
+      let sc = 0;
+      if (/^fr[-_]FR/i.test(v.lang)) sc += 30;
+      if (/natural|neural|premium|enhanced|am[ée]lior|online/i.test(v.name)) sc += 60;
+      if (/google/i.test(v.name)) sc += 25;
+      if (FEMININES.test(v.name)) sc += 40;
+      if (MASCULINES.test(v.name)) sc -= 80;
+      if (/compact|eloquence|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy/i.test(v.name)) sc -= 50;
+      if (sc > scoreMax) { scoreMax = sc; meilleure = v; }
+    });
+    voixChoisie = meilleure;
+  }
+  if (parle) { choisirVoix(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', choisirVoix) : (speechSynthesis.onvoiceschanged = choisirVoix); }
+
+  function stopLecture() {
+    lectureId++;
+    if (parle) speechSynthesis.cancel();
+    if (boutonActif) { boutonActif.setAttribute('aria-pressed', 'false'); boutonActif.lastChild.textContent = boutonActif.dataset.libelle || 'Écouter'; }
+    boutonActif = null;
+  }
+  // On lit phrase par phrase : plus naturel, et évite que certains navigateurs coupent les longs textes
+  function dire(texte, bouton) {
+    stopLecture();
+    if (!voixChoisie) choisirVoix();
+    const phrases = (texte.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*/g) || [texte]).map((p) => p.trim()).filter(Boolean);
+    const id = lectureId;
+    boutonActif = bouton; bouton.setAttribute('aria-pressed', 'true'); bouton.lastChild.textContent = 'Arrêter';
+    phrases.forEach((ph, i) => {
+      const u = new SpeechSynthesisUtterance(ph);
+      u.lang = voixChoisie ? voixChoisie.lang : 'fr-FR';
+      if (voixChoisie) u.voice = voixChoisie;
+      u.rate = 0.95; u.pitch = 1.08;
+      if (i === phrases.length - 1) u.onend = () => { if (lectureId === id) stopLecture(); };
+      u.onerror = () => { if (lectureId === id) stopLecture(); };
       speechSynthesis.speak(u);
     });
-  });
+  }
+  function preparerBouton(b, texteFn) {
+    if (!parle) { b.remove(); return; }
+    b.innerHTML = ICONE_SON + '<span>' + (b.dataset.libelle || 'Écouter') + '</span>';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { if (boutonActif === b) { stopLecture(); return; } dire(texteFn(), b); });
+  }
+  $$('.ecouter').forEach((b) => preparerBouton(b, () => {
+    if (b.dataset.quiz) return texteQuiz();
+    const sec = b.closest('section');
+    return NARRATION[sec.id] || $$('.a-lire', sec).map((e) => e.textContent.trim()).join(' ');
+  }));
+  function texteQuiz() {
+    const q = $('#quiz-q').textContent, rep = $('#quiz-rep');
+    const num = (($('#quiz-prog').textContent.match(/\d+/) || [])[0]) || '';
+    if (!rep.textContent) return 'Question ' + num + '. ' + q + ' À ton avis, c’est vrai, ou c’est faux ?';
+    const juste = rep.classList.contains('ok');
+    const item = QUIZ.find((x) => x.q === q);
+    return (juste ? 'Bravo, tu as trouvé ! ' : 'Eh non, pas tout à fait. ') + (item ? 'C’est ' + (item.r ? 'vrai' : 'faux') + '. ' + item.e : '');
+  }
 
   // ---------- Écholocation ----------
   const scene = $('#scene-echo');
@@ -756,6 +812,9 @@ footer a{color:#fff;font-weight:800}
       $('#info-village').innerHTML = '<div class="num" style="background:' + COUL[l.type] + '">' + (i + 1) + '</div><div><h3>' + l.titre + (l.type === 'danger' ? ' · un danger' : ' · un abri') + '</h3><p>' + l.texte + '</p><p class="action">' + l.action + '</p></div>';
       $('#compteur-village').textContent = 'Endroits découverts : ' + vus.size + ' / ' + LIEUX.length;
       if (vus.size === LIEUX.length) $('#bravo-village').style.display = 'block';
+      const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'ecouter'; bl.dataset.libelle = 'Écouter'; bl.style.marginTop = '10px';
+      $('#info-village > div:last-child').appendChild(bl);
+      preparerBouton(bl, () => l.titre + '. ' + l.texte + ' ' + l.action);
     };
     g.addEventListener('click', ouvrir);
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrir(); } });
