@@ -70,7 +70,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
   </section>
 
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Fiches espèces</h2>
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Fiches espèces <span style="font-size: 14px; font-weight: 500; color: #5B6577">· {{ nbEsp }} espèces observées en Languedoc-Roussillon</span></h2>
     <div role="group" aria-label="Filtrer par groupe" style="display: flex; flex-wrap: wrap; gap: 6px">
       <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
         <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="border: 1px solid #CDD4DE; border-radius: 99px; padding: 9px 14px; font: inherit; font-size: 13px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
@@ -79,7 +79,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
   </div>
 
   <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-    <ul aria-label="Liste des espèces" style="list-style: none; margin: 0; padding: 0; flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 8px">
+    <ul aria-label="Liste des espèces" tabindex="0" style="list-style: none; margin: 0; padding: 0 6px 0 0; flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 8px; max-height: 720px; overflow-y: auto">
       <sc-for list="{{ list }}" as="sp" hint-placeholder-count="5">
         <li>
           <button type="button" onClick="{{ sp.pick }}" aria-pressed="{{ sp.on }}" style="width: 100%; text-align: left; border: 1px solid {{ sp.border }}; border-radius: 12px; background: #FFFFFF; color: #1A2230; padding: 12px 14px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px">
@@ -89,11 +89,19 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
           </button>
         </li>
       </sc-for>
-      <li style="font-size: 12px; color: #5B6577; padding: 6px 4px; line-height: 1.45">Toutes les espèces observées autour d'une commune s'affichent dans sa fiche, page Exploration.</li>
     </ul>
 
     <article style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
       <div style="display: flex; flex-wrap: wrap; gap: 20px">
+        <figure style="flex: 0 0 260px; margin: 0; display: flex; flex-direction: column; gap: 5px">
+          <sc-if value="{{ cur.hasPhoto }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ cur.photo }}" alt="Photo : {{ cur.name }}" style="width: 260px; height: 190px; object-fit: cover; border-radius: 12px; background: #F1F3F6">
+            <figcaption style="font-size: 10.5px; color: #5B6577; line-height: 1.35">Photo : {{ cur.credit }} · <a href="{{ cur.photoLien }}" target="_blank" rel="noopener" style="color: #5B6577">Wikimedia Commons</a></figcaption>
+          </sc-if>
+          <sc-if value="{{ cur.noPhoto }}" hint-placeholder-val="{{ true }}">
+            <div style="width: 260px; height: 190px; border-radius: 12px; background: #F1F3F6; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px; text-align: center; padding: 12px; box-sizing: border-box">{{ cur.photoMsg }}</div>
+          </sc-if>
+        </figure>
         <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #5B21B6; font-weight: 600">{{ cur.groupLabel }}</span>
           <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{ cur.name }}</h2>
@@ -130,57 +138,126 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
 
       <div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E1E5EB; padding-top: 16px">
         <a href="exploration.html" style="padding: 12px 16px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; font-weight: 600; text-decoration: none">Afficher l'espèce sur la carte</a>
-        <a href="{{ cur.inpn }}" target="_blank" rel="noopener" style="padding: 12px 16px; border-radius: 10px; border: 1px solid #CDD4DE; color: #1A2230; text-decoration: none">Fiche complète sur l'INPN ↗</a>
+        <a href="{{ cur.lien }}" target="_blank" rel="noopener" style="padding: 12px 16px; border-radius: 10px; border: 1px solid #CDD4DE; color: #1A2230; text-decoration: none">{{ cur.lienLabel }}</a>
       </div>
     </article>
   </div>
 </div>
 
-<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Sources : INPN, biodiv-occitanie, GBIF · Projet UE Webmapping — M2 OTG, Université de Strasbourg</footer>
+<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Sources : INPN ; Liste rouge France (UICN France, MNHN, SFEPM &amp; ONCFS, 2017) ; PNA Chiroptères 2016-2025 ; GBIF ; photos : Wikimedia Commons (auteur et licence sous chaque photo) · Projet UE Webmapping — M2 OTG, Université de Strasbourg</footer>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { group: 'toutes', sel: 0 };
+    this.state = { group: 'toutes', selSp: null };
     fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).then((j) => { this.esp = j || { especes: [] }; this.forceUpdate(); }).catch(() => { this.esp = { especes: [] }; this.forceUpdate(); });
   }
+  // Photo de l'espèce : image principale de l'article Wikipédia, crédit lu sur Wikimedia Commons
+  chargerPhoto(sp) {
+    this.photos = this.photos || {};
+    if (this.photos[sp.latin]) return;
+    this.photos[sp.latin] = { etat: 'chargement' };
+    const resume = (titre, lang) => fetch('https://' + lang + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(titre.replace(/ /g, '_')))
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    (async () => {
+      let j = await resume(sp.name, 'fr');
+      if (!j || !j.originalimage) j = await resume(sp.latin, 'fr');
+      if (!j || !j.originalimage) j = await resume(sp.latin, 'en');
+      if (!j || !j.originalimage) { this.photos[sp.latin] = { etat: 'aucune' }; this.forceUpdate(); return; }
+      const fichier = decodeURIComponent(j.originalimage.source.split('/').pop());
+      const page = j.content_urls && j.content_urls.desktop ? j.content_urls.desktop.page : '';
+      const c = await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&titles=File:' + encodeURIComponent(fichier))
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const pg = c && c.query && c.query.pages ? Object.values(c.query.pages)[0] : null;
+      const ii = pg && pg.imageinfo ? pg.imageinfo[0] : null;
+      if (!ii) { this.photos[sp.latin] = { etat: 'aucune' }; this.forceUpdate(); return; }   // licence inconnue : on n'affiche pas
+      const md = ii.extmetadata || {};
+      const txt = (v) => (v && v.value ? String(v.value).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '');
+      this.photos[sp.latin] = { etat: 'ok', src: ii.thumburl || ii.url, auteur: txt(md.Artist) || 'auteur inconnu',
+        licence: txt(md.LicenseShortName) || 'licence libre', lien: ii.descriptionurl, wiki: page };
+      this.forceUpdate();
+    })();
+  }
+
   renderVals() {
     const s = this.state;
-    const GL = { rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules', pipistrelles: 'Pipistrelles' };
-    const SP = [
-      { name: 'Grand rhinolophe', lrText: 'LC · Préoccupation mineure', latin: 'Rhinolophus ferrumequinum', cd: 60295, g: 'rhinolophes', light: true, wind: false, dh: 'Annexes II et IV', pna: 'Oui',
-        ete: 'combles, greniers chauds et caves de bâtiments', hiver: 'grottes, mines et souterrains', chasse: 'pâtures et bocage, le long des haies et des lisières',
-        note: 'Espèce lucifuge : elle évite les secteurs éclairés et suit les haies et lisières pour se déplacer.' },
-      { name: 'Grand murin', lrText: 'LC · Préoccupation mineure', latin: 'Myotis myotis', cd: 60418, g: 'murins', light: true, wind: false, noise: true, dh: 'Annexes II et IV', pna: 'Non',
-        ete: 'grands combles et clochers ; dans le Midi, aussi des cavités chaudes', hiver: 'cavités souterraines', chasse: 'au sol, dans les forêts claires et les prairies rases',
-        note: 'Glaneur : il repère au sol les insectes au bruit de leurs pas. Le bruit du trafic masque ces sons et l\u2019éclairage le fait fuir : il cumule deux pressions.' },
-      { name: 'Murin de Capaccini', lrText: 'NT · Quasi menacée', latin: 'Myotis capaccinii', cd: 60439, g: 'murins', light: true, wind: false, dh: 'Annexes II et IV', pna: 'Oui',
-        ete: 'grottes, souvent en essaims mixtes avec d\u2019autres espèces cavernicoles', hiver: 'grottes et mines', chasse: 'au-dessus des rivières, des fleuves et des étendues d\u2019eau calmes',
-        note: 'Chasse au-dessus de l’eau : liée aux cours d’eau et sensible à l’éclairage des berges.' },
-      { name: 'Noctule de Leisler', lrText: 'NT · Quasi menacée', latin: 'Nyctalus leisleri', cd: 60461, g: 'noctules', light: false, wind: true, dh: 'Annexe IV', pna: 'Oui',
-        ete: 'cavités d\u2019arbres, parfois bâtiments et nichoirs', hiver: 'arbres creux et bâtiments', chasse: 'en plein ciel, au-dessus des forêts et des plans d\u2019eau ; espèce migratrice',
-        note: 'Vol rapide en altitude : parmi les espèces les plus exposées aux collisions avec les éoliennes.' },
-      { name: 'Pipistrelle commune', lrText: 'NT · Quasi menacée', latin: 'Pipistrellus pipistrellus', cd: 60479, g: 'pipistrelles', light: false, wind: true, dh: 'Annexe IV', pna: 'Oui',
-        ete: 'interstices des bâtiments (volets, bardages, toitures)', hiver: 'bâtiments, caves et fissures', chasse: 'partout : villages, jardins, lisières, autour des lampadaires',
-        note: 'Opportuniste, elle chasse autour des lampadaires, mais reste très exposée aux éoliennes.' }
-    ];
-    const idx = SP.map((x, i) => i).filter((i) => s.group === 'toutes' || SP[i].g === s.group);
-    const sel = idx.indexOf(s.sel) >= 0 ? s.sel : idx[0];
-    const chips = [['toutes', 'Toutes'], ['rhinolophes', 'Rhinolophes'], ['murins', 'Murins'], ['noctules', 'Noctules'], ['pipistrelles', 'Pipistrelles']].map(([k, label]) => ({
+    const GL = { rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules et sérotines', pipistrelles: 'Pipistrelles et vespère', autres: 'Oreillards, barbastelle, minioptère, molosse' };
+    const ORDRE_G = ['rhinolophes', 'murins', 'noctules', 'pipistrelles', 'autres'];
+    const LR = { CR: 'CR · En danger critique', EN: 'EN · En danger', VU: 'VU · Vulnérable', NT: 'NT · Quasi menacée', LC: 'LC · Préoccupation mineure', DD: 'DD · Données insuffisantes', NE: 'NE · Non évaluée (espèce décrite en 2019)' };
+    // Fiches : statuts (Liste rouge France 2017, directive Habitats, PNA 2016-2025) et écologie résumée
+    const II = 'Annexes II et IV', IV = 'Annexe IV';
+    const INFO = {
+      'Rhinolophus ferrumequinum': ['Grand rhinolophe', 'rhinolophes', 'LC', II, 'Oui', 60295, 'combles, greniers chauds et caves de bâtiments', 'grottes, mines et souterrains', 'pâtures et bocage, le long des haies et des lisières', 'Espèce lucifuge : elle évite les secteurs éclairés et suit les haies et lisières pour se déplacer.'],
+      'Rhinolophus hipposideros': ['Petit rhinolophe', 'rhinolophes', 'LC', II, 'Oui', 60313, 'combles, caves et petits bâtiments chauds', 'grottes, caves et mines', 'lisières, haies et forêts de feuillus proches du gîte', 'Très fidèle à ses routes de vol : une haie coupée ou un lampadaire peut suffire à isoler une colonie.'],
+      'Rhinolophus euryale': ['Rhinolophe euryale', 'rhinolophes', 'LC', II, 'Oui', 60330, 'grottes chaudes, en colonies parfois mêlées à d’autres espèces', 'grottes et mines', 'forêts de feuillus, ripisylves et garrigues boisées', 'Espèce méditerranéenne cavernicole, sensible au dérangement des grottes et à l’éclairage.'],
+      'Rhinolophus mehelyi': ['Rhinolophe de Méhely', 'rhinolophes', 'CR', II, 'Oui', null, 'grottes', 'grottes', 'milieux ouverts méditerranéens', 'L’une des chauves-souris les plus menacées de France.'],
+      'Myotis myotis': ['Grand murin', 'murins', 'LC', II, 'Non', 60418, 'grands combles et clochers ; dans le Midi, aussi des cavités chaudes', 'cavités souterraines', 'au sol, dans les forêts claires et les prairies rases', 'Glaneur : il repère au sol les insectes au bruit de leurs pas. Le bruit du trafic masque ces sons et l’éclairage le fait fuir : il cumule deux pressions.'],
+      'Myotis blythii': ['Petit murin', 'murins', 'NT', II, 'Oui', 60427, 'grottes chaudes et grands combles, souvent avec le Grand murin', 'cavités souterraines', 'prairies, pelouses et steppes herbacées riches en sauterelles', 'Comme le Grand murin, il chasse à l’écoute de ses proies : bruit et lumière le gênent.'],
+      'Myotis capaccinii': ['Murin de Capaccini', 'murins', 'NT', II, 'Oui', 60439, 'grottes, souvent en essaims mixtes avec d’autres espèces cavernicoles', 'grottes et mines', 'au-dessus des rivières, des fleuves et des étendues d’eau calmes', 'Chasse au-dessus de l’eau : liée aux cours d’eau et sensible à l’éclairage des berges.'],
+      'Myotis emarginatus': ['Murin à oreilles échancrées', 'murins', 'LC', II, 'Non', 60400, 'combles et bâtiments, parfois grottes', 'cavités souterraines', 'forêts, vergers, bords de rivières et bâtiments d’élevage', 'Glaneur qui cueille araignées et mouches sur le feuillage : il fuit les zones éclairées.'],
+      'Myotis bechsteinii': ['Murin de Bechstein', 'murins', 'NT', II, 'Oui', 79301, 'cavités d’arbres en forêt', 'arbres creux et cavités souterraines', 'vieilles forêts de feuillus', 'Espèce forestière liée aux vieux arbres à cavités ; elle évite la lumière.'],
+      'Myotis daubentonii': ['Murin de Daubenton', 'murins', 'LC', IV, 'Non', 200118, 'arbres creux et ponts près de l’eau', 'cavités souterraines', 'au ras de l’eau calme : rivières, canaux, étangs', 'Très sensible à l’éclairage des ponts et des berges, qui coupe ses trajets.'],
+      'Myotis mystacinus': ['Murin à moustaches', 'murins', 'LC', IV, 'Non', 60383, 'fissures de bâtiments, volets, écorces', 'cavités souterraines', 'lisières, ripisylves et abords des villages', 'Petit murin discret, qui évite les secteurs éclairés.'],
+      'Myotis nattereri': ['Murin de Natterer', 'murins', 'LC', IV, 'Non', 60408, 'arbres, bâtiments et ponts', 'cavités souterraines', 'forêts et haies, en glanant les insectes sur la végétation', 'Glaneur forestier, lucifuge.'],
+      'Myotis crypticus': ['Murin cryptique', 'murins', 'NE', IV, 'Non', null, 'arbres, bâtiments et ponts', 'cavités souterraines', 'forêts et haies', 'Séparé du Murin de Natterer en 2019 : son statut en France reste à évaluer.'],
+      'Myotis alcathoe': ['Murin d’Alcathoe', 'murins', 'LC', IV, 'Non', 79299, 'cavités d’arbres', 'arbres et cavités', 'forêts humides et ripisylves', 'Petite espèce forestière, longtemps confondue avec le Murin à moustaches.'],
+      'Myotis brandtii': ['Murin de Brandt', 'murins', 'LC', IV, 'Non', null, 'arbres et bâtiments forestiers', 'cavités souterraines', 'forêts', 'Espèce forestière plutôt montagnarde dans le Sud.'],
+      'Myotis escalerai': ['Murin d’Escalera', 'murins', 'VU', IV, 'Oui', null, 'grottes et fissures', 'cavités souterraines', 'milieux boisés et ouverts méditerranéens', 'Espèce ibéro-méditerranéenne rare en France.'],
+      'Nyctalus leisleri': ['Noctule de Leisler', 'noctules', 'NT', IV, 'Oui', 60461, 'cavités d’arbres, parfois bâtiments et nichoirs', 'arbres creux et bâtiments', 'en plein ciel, au-dessus des forêts et des plans d’eau ; espèce migratrice', 'Vol rapide en altitude : parmi les espèces les plus exposées aux collisions avec les éoliennes.'],
+      'Nyctalus noctula': ['Noctule commune', 'noctules', 'VU', IV, 'Oui', 60468, 'arbres creux, parfois bâtiments', 'arbres creux et bâtiments', 'haut dans le ciel, au-dessus des plans d’eau et des forêts ; migratrice', 'En fort déclin en France ; très exposée aux éoliennes.'],
+      'Nyctalus lasiopterus': ['Grande noctule', 'noctules', 'VU', IV, 'Oui', null, 'cavités de grands arbres', 'arbres', 'en altitude ; elle capture aussi de petits oiseaux en migration', 'La plus grande chauve-souris d’Europe, rare et exposée aux éoliennes.'],
+      'Eptesicus serotinus': ['Sérotine commune', 'noctules', 'NT', IV, 'Oui', 60360, 'combles et bâtiments', 'bâtiments et fissures', 'prairies, lisières, villages et autour des lampadaires', 'Chasse souvent autour des éclairages, mais exposée aux éoliennes.'],
+      'Eptesicus nilssonii': ['Sérotine de Nilsson', 'noctules', 'DD', IV, 'Oui', null, 'bâtiments en montagne', 'bâtiments et cavités', 'au-dessus des forêts et des lacs de montagne', 'Espèce montagnarde, rare dans la région.'],
+      'Vespertilio murinus': ['Sérotine bicolore', 'noctules', 'DD', IV, 'Non', null, 'bâtiments et falaises', 'bâtiments', 'en altitude au-dessus des milieux ouverts', 'Espèce migratrice peu connue en France.'],
+      'Pipistrellus pipistrellus': ['Pipistrelle commune', 'pipistrelles', 'NT', IV, 'Oui', 60479, 'interstices des bâtiments (volets, bardages, toitures)', 'bâtiments, caves et fissures', 'partout : villages, jardins, lisières, autour des lampadaires', 'Opportuniste, elle chasse autour des lampadaires, mais reste très exposée aux éoliennes.'],
+      'Pipistrellus kuhlii': ['Pipistrelle de Kuhl', 'pipistrelles', 'LC', IV, 'Non', 79303, 'fissures et interstices des bâtiments', 'bâtiments', 'villages, jardins et autour des lampadaires', 'Espèce très commune dans le Midi, habituée aux zones bâties.'],
+      'Pipistrellus pygmaeus': ['Pipistrelle pygmée', 'pipistrelles', 'LC', IV, 'Non', 60489, 'bâtiments et arbres près de l’eau', 'bâtiments et arbres', 'ripisylves, étangs et zones humides', 'Liée aux milieux humides, notamment sur le littoral.'],
+      'Pipistrellus nathusii': ['Pipistrelle de Nathusius', 'pipistrelles', 'NT', IV, 'Oui', null, 'cavités d’arbres', 'arbres et bâtiments', 'forêts humides et plans d’eau ; grande migratrice', 'Migratrice au long cours, très touchée par les éoliennes.'],
+      'Hypsugo savii': ['Vespère de Savi', 'pipistrelles', 'LC', IV, 'Non', null, 'fissures de falaises et de bâtiments', 'fissures', 'au-dessus des falaises, des gorges et des villages', 'Espèce rupestre qui chasse en hauteur : exposée aux éoliennes.'],
+      'Plecotus auritus': ['Oreillard roux', 'autres', 'LC', IV, 'Non', null, 'cavités d’arbres et combles', 'caves et cavités', 'forêts, en glanant sur le feuillage', 'Glaneur aux très grandes oreilles : sensible au bruit et à la lumière.'],
+      'Plecotus austriacus': ['Oreillard gris', 'autres', 'LC', IV, 'Non', 60527, 'combles et bâtiments', 'caves et cavités', 'milieux ouverts, vergers, villages', 'Glaneur, sensible au bruit et à l’éclairage.'],
+      'Plecotus macrobullaris': ['Oreillard montagnard', 'autres', 'VU', IV, 'Oui', null, 'bâtiments en montagne', 'cavités', 'milieux ouverts d’altitude', 'Espèce des Pyrénées et des Alpes.'],
+      'Barbastella barbastellus': ['Barbastelle d’Europe', 'autres', 'LC', II, 'Non', 60345, 'écorces décollées et fissures d’arbres, parfois bâtiments', 'cavités froides, tunnels', 'forêts et lisières, le long des allées', 'Espèce forestière spécialisée dans les papillons de nuit ; elle évite la lumière.'],
+      'Miniopterus schreibersii': ['Minioptère de Schreibers', 'autres', 'VU', II, 'Oui', 79305, 'grottes, en très grandes colonies', 'grottes', 'vol rapide le long des lisières, jusqu’à plusieurs dizaines de kilomètres du gîte', 'Strictement cavernicole : quelques grottes regroupent l’essentiel des populations. Exposé aux éoliennes.'],
+      'Tadarida teniotis': ['Molosse de Cestoni', 'autres', 'NT', IV, 'Non', null, 'fissures de falaises et de grands bâtiments', 'fissures', 'très haut dans le ciel', 'Vole à grande hauteur : exposé aux éoliennes.']
+    };
+    const LUM = ['Rhinolophus', 'Myotis', 'Plecotus', 'Barbastella'];
+    const EOL = ['Nyctalus', 'Eptesicus', 'Vespertilio', 'Tadarida', 'Miniopterus', 'Pipistrellus', 'Hypsugo'];
+    const BRUIT = ['Plecotus auritus', 'Plecotus austriacus', 'Myotis myotis', 'Myotis blythii'];
+    const obs = this.esp && this.esp.especes ? this.esp.especes : null;
+    const noms = obs && obs.length ? obs.map((e) => e.sci) : Object.keys(INFO);
+    const SP = noms.map((sci) => {
+      const i = INFO[sci], e = obs ? obs.find((x) => x.sci === sci) : null, genre = sci.split(' ')[0];
+      const lr = i ? i[2] : (e && e.lr) || 'NE';
+      return { latin: sci, name: i ? i[0] : (e && e.fr) || sci, g: i ? i[1] : 'autres', lr, lrText: LR[lr] || lr, dh: i ? i[3] : IV, pna: i ? i[4] : '—', cd: i ? i[5] : null,
+        ete: i ? i[6] : 'à compléter', hiver: i ? i[7] : 'à compléter', chasse: i ? i[8] : 'à compléter', note: i ? i[9] : '',
+        light: LUM.includes(genre), wind: EOL.includes(genre), noise: BRUIT.includes(sci), nm: e ? e.nm : null };
+    }).sort((a, b) => (ORDRE_G.indexOf(a.g) - ORDRE_G.indexOf(b.g)) || a.name.localeCompare(b.name, 'fr'));
+    const cle = s.selSp && SP.some((x) => x.latin === s.selSp) ? s.selSp : (SP.find((x) => x.latin === 'Rhinolophus ferrumequinum') || SP[0]).latin;
+    const vis = SP.filter((x) => s.group === 'toutes' || x.g === s.group);
+    const selSp = vis.some((x) => x.latin === cle) ? cle : (vis[0] || SP[0]).latin;
+    const chips = [['toutes', 'Toutes'], ['rhinolophes', 'Rhinolophes'], ['murins', 'Murins'], ['noctules', 'Noctules et sérotines'], ['pipistrelles', 'Pipistrelles'], ['autres', 'Autres']].map(([k, label]) => ({
       label, on: s.group === k, bg: s.group === k ? '#1E40AF' : 'transparent', fg: s.group === k ? '#FFFFFF' : '#1A2230',
       pick: () => this.setState({ group: k })
     }));
-    const list = idx.map((i) => Object.assign({}, SP[i], {
-      groupLabel: GL[SP[i].g], on: i === sel, border: i === sel ? '#1E40AF' : '#E1E5EB',
-      pick: () => this.setState({ sel: i })
+    const list = vis.map((x) => Object.assign({}, x, {
+      groupLabel: 'Liste rouge France : ' + x.lr, on: x.latin === selSp, border: x.latin === selSp ? '#1E40AF' : '#E1E5EB',
+      pick: () => this.setState({ selSp: x.latin })
     }));
-    const cur = Object.assign({}, SP[sel], { groupLabel: GL[SP[sel].g] });
-    const E = this.esp ? this.esp.especes.find((e) => e.sci === cur.latin) : null;
-    cur.repart = E && E.nm != null ? E.nm + ' maille' + (E.nm > 1 ? 's' : '') + ' de 10 km avec observation dans le Languedoc-Roussillon.' : (this.esp ? 'Pas d\u2019observation retenue dans le Languedoc-Roussillon.' : 'Chargement des données…');
-    cur.inpn = 'https://inpn.mnhn.fr/espece/cd_nom/' + cur.cd;
-    return { chips, list, cur };
+    const cur = Object.assign({}, SP.find((x) => x.latin === selSp));
+    cur.groupLabel = GL[cur.g];
+    cur.repart = cur.nm != null ? cur.nm + ' maille' + (cur.nm > 1 ? 's' : '') + ' de 10 km avec observation dans le Languedoc-Roussillon.' : (this.esp ? 'Pas d’observation retenue dans le Languedoc-Roussillon.' : 'Chargement des données…');
+    cur.lien = cur.cd ? 'https://inpn.mnhn.fr/espece/cd_nom/' + cur.cd : 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(cur.name.replace(/ /g, '_'));
+    cur.lienLabel = cur.cd ? 'Fiche complète sur l’INPN ↗' : 'Article Wikipédia ↗';
+    this.chargerPhoto(cur);
+    const ph = (this.photos || {})[cur.latin] || { etat: 'chargement' };
+    cur.hasPhoto = ph.etat === 'ok'; cur.noPhoto = ph.etat !== 'ok';
+    cur.photo = ph.src || ''; cur.photoLien = ph.lien || '#';
+    cur.credit = ph.etat === 'ok' ? ph.auteur + ' · ' + ph.licence : '';
+    cur.photoMsg = ph.etat === 'chargement' ? 'Chargement de la photo…' : 'Pas de photo libre de droits disponible';
+    return { chips, list, cur, nbEsp: SP.length };
   }
 }
 </script>

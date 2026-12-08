@@ -181,7 +181,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       <sc-if value="{{ obsOn }}" hint-placeholder-val="{{ true }}">
         <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
           <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Espèces observées par maille de 10 km</span>
-          <span style="display: flex; align-items: flex-end; gap: 14px"><sc-for list="{{ obsLeg }}" as="o" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: #5B6577"><span style="width: {{ o.d }}px; height: {{ o.d }}px; border-radius: 50%; background: {{ c.obs }}; opacity: 0.85"></span>{{ o.n }}</span></sc-for></span>
+          <span style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px"><sc-for list="{{ obsLeg }}" as="o" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 10px; color: #5B6577; text-align: center"><span style="height: 8px; border-radius: 2px; background: {{ o.color }}"></span>{{ o.label }}</span></sc-for></span>
         </div>
       </sc-if>
       <sc-if value="{{ lightOn }}" hint-placeholder-val="{{ true }}">
@@ -365,7 +365,7 @@ class Component extends DCLogic {
   }
 
   initMap() {
-    const map = this.map = L.map(this.mapEl, { zoomControl: false, preferCanvas: true, minZoom: 6, maxZoom: 15 }).setView([43.65, 3.2], 8);
+    const map = this.map = L.map(this.mapEl, { zoomControl: false, preferCanvas: true, closePopupOnClick: false, minZoom: 6, maxZoom: 15 }).setView([43.65, 3.2], 8);
     this.fonds = {
       osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'fond-osm', attribution: '© <a href="https://www.openstreetmap.org/copyright">les contributeurs d\'OpenStreetMap</a>' }),
       ortho: L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 19, className: 'fond-ortho', attribution: '© <a href="https://www.ign.fr">IGN</a> – BD ORTHO®' })
@@ -375,15 +375,19 @@ class Component extends DCLogic {
     map.attributionControl.setPrefix(false);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     // Ordre d'empilement des couches (du bas vers le haut)
-    [['lumiere', 405], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['obs', 445], ['eol', 450], ['gites', 455]]
+    [['obs', 403], ['lumiere', 405], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['eol', 450], ['gites', 455]]
       .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
     map.getPane('lumiere').style.pointerEvents = 'none';
     map.getPane('bruit').style.pointerEvents = 'none';
-    map.on('click', (e) => this.onMapClick(e.latlng));
-    map.on('zoomend', () => {
-      (this.centresMailles || []).forEach((c) => c.m && c.m.setRadius(this.rObs(c.n)));
-      this.setState({ zoom: map.getZoom() });
+    // Clic sur la carte : géré au relâchement du bouton (le tout premier « click » de Leaflet peut être perdu
+    // quand la carte vient d'être replacée dans la page) ; un vrai glisser-déplacer n'est pas compté comme un clic
+    map.on('mousedown', (e) => { this._down = { p: e.containerPoint, t: Date.now() }; });
+    map.on('mouseup', (e) => {
+      const d = this._down; this._down = null;
+      if (d && d.p.distanceTo(e.containerPoint) < 6 && Date.now() - d.t < 700) { this._dernierClic = Date.now(); this.onMapClick(e.latlng); }
     });
+    map.on('click', (e) => { if (Date.now() - (this._dernierClic || 0) > 400) this.onMapClick(e.latlng); });
+
     this.loadData();
   }
 
@@ -418,11 +422,7 @@ class Component extends DCLogic {
     this.lyr.dep = L.geoJSON(d.dep, { pane: 'dep', renderer: cv('dep'), interactive: false, style: { color: '#475569', weight: 1.6, fill: false } }).addTo(m);
     this.lyr.pna = L.geoJSON(d.com, { pane: 'pna', renderer: cv('pna'), interactive: false, filter: (f) => !!f.properties.enjeu_pna });
     // Centre de chaque maille avec observations (pour les cercles proportionnels)
-    this.centresMailles = d.mai.features.filter((f) => (f.properties.n_especes || 0) > 0).map((f) => {
-      const b = L.geoJSON(f).getBounds().getCenter();
-      return { ll: b, n: f.properties.n_especes };
-    });
-    this.lyr.obs = L.layerGroup();
+    this.lyr.obs = L.geoJSON(d.mai, { pane: 'obs', renderer: cv('obs'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 });
     this.lyr.tvb = L.geoJSON(d.cor, { pane: 'tvb', renderer: cv('tvb'), interactive: false });
     this.lyr.natura = L.geoJSON(d.nat, { pane: 'natura', renderer: cv('natura'), interactive: false });
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
@@ -441,12 +441,9 @@ class Component extends DCLogic {
     const enj = { 'Modéré': 0.12, 'Fort': 0.24, 'Très fort': 0.38 };
     const ep = { 'Modéré': 1, 'Fort': 1.8, 'Très fort': 2.8 };
     this.lyr.pna.setStyle((f) => ({ color: C.pna, weight: ep[f.properties.enjeu_pna] || 1, opacity: 0.9, fill: false }));
-    // Surface du cercle proportionnelle au nombre d'espèces (rayon en racine carrée)
-    this.lyr.obs.clearLayers();
-    this.centresMailles.sort((a, b) => b.n - a.n).forEach((c) => {
-      c.m = L.circleMarker(c.ll, { pane: 'obs', renderer: this.cvObs || (this.cvObs = L.canvas({ pane: 'obs' })), interactive: false,
-        radius: this.rObs(c.n), color: '#FFFFFF', weight: 1, fillColor: C.obs, fillOpacity: 0.75 }).addTo(this.lyr.obs);
-    });
+    // Mailles en 4 classes de nombre d'espèces (violet clair → foncé)
+    const cl = this.classesObs();
+    this.lyr.obs.setStyle((f) => ({ stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(f.properties.n_especes || 0), fillOpacity: 0.6 }));
     this.lyr.tvb.setStyle({ stroke: false, fillColor: C.tvb, fillOpacity: 0.55 });
     this.lyr.natura.setStyle({ color: C.natura, weight: 1.8, dashArray: '5 4', fill: false });
     this.lyr.conflit.setStyle({ color: C.conflict, weight: 2.2, dashArray: '6 4', fill: false });
@@ -513,12 +510,16 @@ class Component extends DCLogic {
     return L.divIcon({ html: svg, className: 'icone-eol', iconSize: [26, 26], iconAnchor: [13, 25] });
   }
 
-  // Rayon des cercles : le plus grand cercle tient dans sa maille de 10 km, quel que soit le zoom
-  rObs(n) {
-    const z = this.map ? this.map.getZoom() : 8;
-    const mParPx = 40075016.686 * Math.cos(43.6 * Math.PI / 180) / (256 * Math.pow(2, z));
-    const rMax = Math.min(16, 0.48 * 10000 / mParPx);
-    return Math.max(1.8, rMax * Math.sqrt(n / (this.data ? this.data.maxEsp : 20)));
+  // Classes du nombre d'espèces par maille (bornes arrondies, adaptées au maximum observé)
+  classesObs() {
+    const mx = this.data ? this.data.maxEsp : 20;
+    const b = [1, Math.max(2, Math.round(mx * 0.25)), Math.max(3, Math.round(mx * 0.5)), Math.max(4, Math.round(mx * 0.75))];
+    const cvd = this.state.cvd;
+    const coul = cvd ? ['#F3D9E8', '#E3A9C9', '#CC79A7', '#8E3F6E'] : ['#EDE9FE', '#C4B5FD', '#8B5CF6', '#5B21B6'];
+    return {
+      couleur: (n) => coul[n >= b[3] ? 3 : n >= b[2] ? 2 : n >= b[1] ? 1 : 0],
+      legende: coul.map((c, i) => ({ color: c, label: i < 3 ? (b[i] === b[i + 1] - 1 ? String(b[i]) : b[i] + '–' + (b[i + 1] - 1)) : '≥ ' + b[3] }))
+    };
   }
 
   // ---------- Recherche d'une commune ----------
@@ -544,7 +545,7 @@ class Component extends DCLogic {
   choisirCommune(f, zoomer) {
     if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.spScroll = 0;
     this.lyr.sel.clearLayers(); this.lyr.sel.addData(f);
-    if (zoomer) { this.map.closePopup(); this.map.fitBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40] }); }
+    if (zoomer) { this.map.closePopup(); this.map.flyToBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40], duration: 0.6 }); }
     this.setState({ commune: f.properties, scope: 'commune', qMsg: '' });
   }
   flash(msg) {
@@ -564,7 +565,8 @@ class Component extends DCLogic {
   onMapClick(ll) {
     if (!this.data) return;
     const com = this.trouver(this.data.com, ll);
-    if (com) this.choisirCommune(com, false);
+    // Zoom sur la commune cliquée (seulement si on change de commune, pour pouvoir ensuite cliquer dans la commune sans que la carte bouge)
+    if (com) this.choisirCommune(com, !this.state.commune || this.state.commune.c_insee !== com.properties.c_insee);
     const mai = this.trouver(this.data.mai, ll);
     if (!mai || !this.state.layers.obs) return;
     const p = mai.properties;
@@ -605,7 +607,6 @@ class Component extends DCLogic {
       title: g.title,
       items: g.items.map(([k, label, src, color]) => {
         const forme = {
-          obs: 'border-radius: 50%; background: ' + color + '; border: 1.5px solid #FFFFFF; box-shadow: 0 0 0 1px ' + color,
           gites: 'transform: rotate(45deg) scale(0.8); background: ' + color,
           pna: 'border: 2px solid ' + color + '; border-radius: 2px; background: transparent',
           natura: 'border: 2px dashed ' + color + '; border-radius: 2px; background: transparent',
@@ -691,8 +692,7 @@ class Component extends DCLogic {
       dataErr: !!s.dataErr, dataErrMsg: s.dataErr || '',
       setFond: (e) => this.setState({ fond: e.target.value }),
       obsOn: !!L.obs,
-      obsLeg: (() => { const mx = this.data ? this.data.maxEsp : 20;
-        return [Math.max(1, Math.round(mx / 6)), Math.round(mx / 2), mx].map((n) => ({ n: n + ' esp.', d: Math.round(2 * this.rObs(n)) })); })(),
+      obsLeg: this.classesObs().legende,
       chercher: (e) => this.chercherCommune(e.target.value),
       chercherSuggestion: (e) => { if (/\(\d{2}\)\s*$/.test(e.target.value)) this.chercherCommune(e.target.value); },
       qMsg: s.qMsg, qMsgOn: !!s.qMsg, qErr: s.qMsg ? 'true' : 'false',
