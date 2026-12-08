@@ -410,10 +410,11 @@ class Component extends DCLogic {
       const icom = await fetch('data/indicateurs_communes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const gites = await fetch('data/gites.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const bruitV = await fetch('data/bruit_lnight.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, bruitV, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.remplirListe();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
@@ -443,7 +444,13 @@ class Component extends DCLogic {
     if (d.gites) d.gites.features.forEach((f) => { this.gitesParMaille[f.properties.id_maille] = f.properties; });
     this.lyr.gites = L.layerGroup();
     this.lyr.sel = L.geoJSON(null, { pane: 'sel', interactive: false, style: { color: '#1E40AF', weight: 3, fill: false } }).addTo(m);
-    if (d.man.bruit) this.lyr.bruit = L.imageOverlay('data/bruit_lnight.png', d.man.bruit.bounds, { pane: 'bruit', opacity: 0.9 });
+    // Bruit : couche vectorielle (cellule 15 bis), sinon ancienne image PNG
+    if (d.bruitV) {
+      const PB = { 50: '#7CB8FF', 55: '#3D8BFF', 60: '#1F6BFF', 65: '#0B4FE0', 70: '#0A2FA8' };
+      d.bruitV.features.sort((a, b) => a.properties.db - b.properties.db);   // du plus faible au plus fort
+      this.lyr.bruit = L.geoJSON(d.bruitV, { pane: 'bruit', renderer: cv('bruit'), interactive: false,
+        style: (f) => ({ stroke: false, fillColor: PB[f.properties.db] || PB[50], fillOpacity: 0.85 }) });
+    } else if (d.man.bruit) this.lyr.bruit = L.imageOverlay('data/bruit_lnight.png', d.man.bruit.bounds, { pane: 'bruit', opacity: 0.9 });
     this.memo = {};
   }
 
