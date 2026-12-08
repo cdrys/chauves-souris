@@ -12,7 +12,7 @@
 body{margin:0;background:#FFFFFF}
 .leaflet-container{font-family:Inter,-apple-system,system-ui,sans-serif;background:#FFFFFF}
 /* Fonds de carte éclaircis pour que les couches ressortent */
-.fond-osm{filter:saturate(.35) brightness(1.06) contrast(.9);opacity:.72}
+.fond-osm{}
 .fond-ortho{filter:saturate(.6) brightness(1.08);opacity:.78}
 .icone-eol,.icone-gite{background:none;border:0}
 .leaflet-popup-content{margin:10px 12px;font-size:12px;line-height:1.4;color:#1A2230}
@@ -97,8 +97,9 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
         <option value="toutes">Toutes les espèces</option>
         <option value="rhinolophes">Rhinolophes</option>
         <option value="murins">Murins</option>
-        <option value="noctules">Noctules</option>
-        <option value="pipistrelles">Pipistrelles</option>
+        <option value="noctules">Noctules et sérotines</option>
+        <option value="pipistrelles">Pipistrelles et vespère</option>
+        <option value="autres">Oreillards, barbastelle, minioptère, molosse</option>
       </select>
       <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #3E4A5C; background: #F1F3F6; border-radius: 8px; padding: 10px">{{ speciesNote }}</p>
     </div>
@@ -308,7 +309,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 4px">
               <sc-if value="{{ sp.light }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; padding: 2px 5px; border-radius: 99px; background: #FEF3C7; color: #92400E">Sensible à la lumière</span></sc-if>
-              <sc-if value="{{ sp.wind }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 2px 5px; border-radius: 99px; background: #E6EBF2; color: #1A2230">Exposée aux éoliennes</span></sc-if><sc-if value="{{ sp.noise }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 1px 5px; border-radius: 99px; border: 1px solid #0E7490; color: #0E7490">Sensible au bruit</span></sc-if>
+              <sc-if value="{{ sp.wind }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 2px 5px; border-radius: 99px; background: #E6EBF2; color: #1A2230">Exposée aux éoliennes</span></sc-if><sc-if value="{{ sp.noise }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; padding: 1px 5px; border-radius: 99px; border: 1px solid #1F6BFF; color: #1F6BFF">Sensible au bruit</span></sc-if>
             </div>
           </li>
         </sc-for>
@@ -601,8 +602,8 @@ class Component extends DCLogic {
     const s = this.state;
     const L = s.layers;
     const PAL = {
-      normal: { pna: '#6D28D9', obs: '#7C3AED', gites: '#111827', light: '#F59E0B', lightMid: '#FDE68A', lightCore: '#B91C1C', wind: '#111827', routes: '#0891B2', routeDash: 'none', tvb: '#15803D', tnoire: '#1E3A8A', natura: '#65A30D', conflict: '#DC2626', multi: '#B91C1C', n1: '#E5E7EB', n2: '#FDE68A', n3: '#F59E0B', n4: '#B91C1C' },
-      cvd: { pna: '#CC79A7', obs: '#CC79A7', gites: '#882255', light: '#E69F00', lightMid: '#F0E442', lightCore: '#D55E00', wind: '#111827', routes: '#0891B2', routeDash: '9 5', tvb: '#009E73', tnoire: '#0072B2', natura: '#56B4E9', conflict: '#D55E00', multi: '#D55E00', n1: '#E5E7EB', n2: '#F0E442', n3: '#E69F00', n4: '#D55E00' }
+      normal: { pna: '#6D28D9', obs: '#7C3AED', gites: '#111827', light: '#F59E0B', lightMid: '#FDE68A', lightCore: '#B91C1C', wind: '#111827', routes: '#1F6BFF', routeDash: 'none', tvb: '#15803D', tnoire: '#1E3A8A', natura: '#65A30D', conflict: '#DC2626', multi: '#B91C1C', n1: '#E5E7EB', n2: '#FDE68A', n3: '#F59E0B', n4: '#B91C1C' },
+      cvd: { pna: '#CC79A7', obs: '#CC79A7', gites: '#882255', light: '#E69F00', lightMid: '#F0E442', lightCore: '#D55E00', wind: '#111827', routes: '#1F6BFF', routeDash: '9 5', tvb: '#009E73', tnoire: '#0072B2', natura: '#56B4E9', conflict: '#D55E00', multi: '#D55E00', n1: '#E5E7EB', n2: '#F0E442', n3: '#E69F00', n4: '#D55E00' }
     };
     const C = s.cvd ? PAL.cvd : PAL.normal;
     this.C = C;
@@ -656,7 +657,7 @@ class Component extends DCLogic {
     const maillesTxt = icC ? (icC.n ? icC.n + ' maille' + (icC.n > 1 ? 's' : '') + ' avec chauves-souris autour de la commune' : 'aucune maille avec chauves-souris autour de la commune') : 'mailles avec chauves-souris';
     const lumLeg = this.legendeBarre(man ? man.lumiere.palettes[s.cvd ? 'cvd' : 'normal'] : [C.n2, C.light, C.light, C.lightCore, C.lightCore],
       (man ? man.lumiere.bornes : [1, 3, 10, 30, 50]).slice(0, 5).concat(['']));
-    const bruitLeg = this.legendeBarre(man && man.bruit ? man.bruit.couleurs : ['#67E8F9', '#22D3EE', '#06B6D4', '#0E7490', '#164E63'], [50, 55, 60, 65, 70, '']);
+    const bruitLeg = this.legendeBarre(['#7CB8FF', '#3D8BFF', '#1F6BFF', '#0B4FE0', '#0A2FA8'], [50, 55, 60, 65, 70, '']);
     const fcP = s.commune;
     const dn = this.data ? this.data.depNom : {};
     const num = (v, suf) => (v == null || Number.isNaN(v) ? '—' : (Math.round(v * 10) / 10).toLocaleString('fr-FR') + suf);
@@ -671,10 +672,14 @@ class Component extends DCLogic {
       toutes: 'Choisissez un groupe pour adapter la lecture des pressions.',
       rhinolophes: 'Lucifuges : ils évitent les zones éclairées. Très sensibles à la pollution lumineuse.',
       murins: 'Majoritairement lucifuges ; certaines espèces glaneuses sont aussi sensibles au bruit routier.',
-      noctules: 'Vol en altitude : fortement exposées aux collisions avec les éoliennes.',
-      pipistrelles: 'Opportunistes : chassent autour des lampadaires, mais restent exposées aux éoliennes.'
+      noctules: 'Noctules et sérotines volent haut et en milieu ouvert : fortement exposées aux collisions avec les éoliennes.',
+      pipistrelles: 'Pipistrelles et Vespère de Savi : opportunistes, elles chassent autour des lampadaires mais restent très exposées aux éoliennes.',
+      autres: 'Groupe varié : oreillards et barbastelle sont lucifuges (lumière) ; minioptère et molosse, qui volent haut et loin, sont exposés aux éoliennes.'
     };
-    const spLabels = { toutes: 'Toutes les espèces', rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules', pipistrelles: 'Pipistrelles' };
+    const spLabels = { toutes: 'Toutes les espèces', rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules et sérotines', pipistrelles: 'Pipistrelles et vespère', autres: 'Oreillards, barbastelle, minioptère, molosse' };
+    // Groupe par genre (mêmes groupes que la page Interprétation)
+    const GENRES = { Rhinolophus: 'rhinolophes', Myotis: 'murins', Nyctalus: 'noctules', Eptesicus: 'noctules', Vespertilio: 'noctules', Pipistrellus: 'pipistrelles', Hypsugo: 'pipistrelles' };
+    const groupeDe = (sci) => GENRES[String(sci).split(' ')[0]] || 'autres';
     const SP = [
       { name: 'Grand rhinolophe', lr: 'LC', lrLabel: 'Préoccupation mineure', lrBg: '#60C659', g: 'rhinolophes', light: true, wind: false },
       { name: 'Grand murin', lr: 'LC', lrLabel: 'Préoccupation mineure', lrBg: '#60C659', g: 'murins', light: true, wind: false, noise: true },
@@ -690,7 +695,7 @@ class Component extends DCLogic {
     const ordreLR = { CR: 0, EN: 1, VU: 2, NT: 3, LC: 4, DD: 5, NE: 6 };
     const spCom = (E && s.commune ? (E.communes[s.commune.c_insee] || []) : []).map((i) => {
       const e = E.especes[i], lr = e.lr || 'NE';
-      return { name: e.fr, sci: e.sci, lr, lrLabel: (LRC[lr] || LRC.NE)[1], lrBg: (LRC[lr] || LRC.NE)[0], g: e.groupe, light: e.lumiere, wind: e.eolien, noise: e.bruit };
+      return { name: e.fr, sci: e.sci, lr, lrLabel: (LRC[lr] || LRC.NE)[1], lrBg: (LRC[lr] || LRC.NE)[0], g: groupeDe(e.sci), light: e.lumiere, wind: e.eolien, noise: e.bruit };
     }).sort((a, b) => (ordreLR[a.lr] - ordreLR[b.lr]) || a.name.localeCompare(b.name, 'fr'));
     const showPopup = !!(L.obs && s.popup && !s.tour);
     return {
