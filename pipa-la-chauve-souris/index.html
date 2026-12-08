@@ -257,6 +257,28 @@ ul.f-cases li::before{content:"";position:absolute;left:0;top:3px;width:21px;hei
 .f-check-item{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;background:#F7F5FF;border-radius:14px;padding:6px 10px}
 .f-astuce-illu{display:flex;gap:14px;align-items:center}
 .f-astuce-illu svg{flex:none}
+.vignette{border:0;padding:0;cursor:zoom-in}
+.vignette:hover{box-shadow:0 4px 14px rgba(42,36,64,.3)}
+.boutons-fiche{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.boutons-fiche .bouton-imprimer{margin-top:0}
+.bouton-voir{background:#fff;color:var(--nuit);border:3px solid var(--nuit);border-radius:99px;padding:6px 16px;font-weight:800;font-size:17px}
+.bouton-voir:disabled{opacity:.6;cursor:wait}
+#apercu-fiche{width:min(920px,96vw);height:94vh;max-height:94vh;padding:0;border:0;border-radius:22px;background:#E9E5F2;color:var(--texte);flex-direction:column;overflow:hidden}
+#apercu-fiche[open]{display:flex}
+#apercu-fiche::backdrop{background:rgba(16,24,48,.7)}
+.ap-barre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#fff;border-bottom:2px solid #E6E0F5}
+.ap-barre h2{font-size:26px}
+.ap-barre p{font-size:15px;color:#6B6386}
+.ap-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ap-actions .bouton-imprimer{margin-top:0}
+.ap-fermer{background:transparent;border:0;color:var(--nuit);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ap-fermer:hover{background:#F4EEFF}
+#apercu-etat{padding:0 20px;font-size:15px;font-weight:700;color:#5B3FD6;min-height:0}
+#apercu-etat:not(:empty){padding:8px 20px}
+#apercu-pages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ap-page{position:relative;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(42,36,64,.25);flex:none}
+.ap-page .fiche{position:absolute;left:0;top:0;transform-origin:0 0}
+#rendu-pdf{position:absolute;left:-10000px;top:0}
 #zone-impression{display:none}
 /* Pied de page */
 footer{background:var(--nuit);color:#C9D1F2;padding:34px 0;font-size:16px}
@@ -280,7 +302,9 @@ footer a{color:#fff;font-weight:800}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.imprime-fiches > *:not(#zone-impression){display:none!important}
   body.imprime-fiches #zone-impression{display:block!important}
-  #zone-impression .fiche{break-after:page;page-break-after:always}
+  #zone-impression .fiche{zoom:.88;margin:0 auto;break-inside:avoid;page-break-inside:avoid}
+  #zone-impression .fiche + .fiche{break-before:page;page-break-before:always}
+  body.imprime-fiches{background:#fff}
   body.imprime-diplome > header, body.imprime-diplome > footer, body.imprime-diplome main > section:not(#quiz),
   body.imprime-diplome #quiz > .etoiles, body.imprime-diplome #quiz .entete, body.imprime-diplome #quiz .chapo,
   body.imprime-diplome #boite-quiz, body.imprime-diplome #diplome .pas-imprime, body.imprime-diplome #diplome input{display:none!important}
@@ -558,8 +582,8 @@ footer a{color:#fff;font-weight:800}
     <div class="entete"><h2 class="a-lire">Activités et coloriages à imprimer</h2><button class="ecouter" type="button"></button></div>
     <p class="chapo a-lire">Pour les parents et les enfants&#160;: des fiches à faire ensemble, à la maison ou dehors, et des coloriages. Clique sur «&#160;Imprimer&#160;» pour avoir la fiche sur papier.</p>
     <div class="actions-activites">
-      <button type="button" class="bouton-clair contour" id="imprimer-tout-activites">Imprimer toutes les activités</button>
-      <button type="button" class="bouton-clair contour" id="imprimer-tout-coloriages">Imprimer tous les coloriages</button>
+      <button type="button" class="bouton-clair contour" id="imprimer-tout-activites">Voir et imprimer toutes les activités</button>
+      <button type="button" class="bouton-clair contour" id="imprimer-tout-coloriages">Voir et imprimer tous les coloriages</button>
     </div>
     <div class="activites" id="cartes-activites"></div>
   </div>
@@ -605,6 +629,19 @@ footer a{color:#fff;font-weight:800}
   </div>
 </footer>
 <div id="zone-impression" aria-hidden="true"></div>
+<div id="rendu-pdf" aria-hidden="true"></div>
+<dialog id="apercu-fiche" aria-labelledby="apercu-titre">
+  <div class="ap-barre">
+    <div><h2 id="apercu-titre">Aperçu</h2><p id="apercu-nb"></p></div>
+    <div class="ap-actions">
+      <button type="button" class="bouton-imprimer" id="apercu-imprimer">Imprimer</button>
+      <button type="button" class="bouton-voir" id="apercu-pdf">Télécharger le PDF</button>
+      <button type="button" class="ap-fermer" id="apercu-fermer" aria-label="Fermer l’aperçu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <p id="apercu-etat" aria-live="polite"></p>
+  <div id="apercu-pages"></div>
+</dialog>
 
 <script>
 (function () {
@@ -1201,18 +1238,26 @@ footer a{color:#fff;font-weight:800}
   FICHES.forEach((f) => {
     const art = document.createElement('article');
     art.className = 'activite';
-    const vignette = document.createElement('div');
-    vignette.className = 'vignette'; vignette.setAttribute('aria-hidden', 'true');
+    const vignette = document.createElement('button');
+    vignette.type = 'button'; vignette.className = 'vignette';
+    vignette.setAttribute('aria-label', 'Voir en grand : ' + f.titre);
     vignette.appendChild(nouvellesPages(f)[0]);
+    vignette.addEventListener('click', () => ouvrirApercu([f], f.titre));
     art.appendChild(vignette);
     const texte = document.createElement('div');
     texte.className = 'activite-texte';
     texte.innerHTML = '<span class="badge ' + (f.type === 'Coloriage' ? 'colo' : 'acti') + '">' + f.type + '</span><h3>' + f.titre + '</h3><p>' + f.resume + '</p><p class="petit">' + f.infos + '</p>';
+    const boutons = document.createElement('div'); boutons.className = 'boutons-fiche';
+    const bv = document.createElement('button');
+    bv.type = 'button'; bv.className = 'bouton-voir'; bv.textContent = 'Voir en grand';
+    bv.setAttribute('aria-label', 'Voir en grand : ' + f.titre);
+    bv.addEventListener('click', () => ouvrirApercu([f], f.titre));
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bouton-imprimer'; b.textContent = 'Imprimer';
     b.setAttribute('aria-label', 'Imprimer : ' + f.titre);
     b.addEventListener('click', () => imprimerFiches([f]));
-    texte.appendChild(b);
+    boutons.appendChild(bv); boutons.appendChild(b);
+    texte.appendChild(boutons);
     art.appendChild(texte);
     zoneAct.appendChild(art);
   });
@@ -1227,8 +1272,62 @@ footer a{color:#fff;font-weight:800}
     document.body.classList.add('imprime-fiches');
     setTimeout(() => window.print(), 50);
   }
-  $('#imprimer-tout-activites').addEventListener('click', () => imprimerFiches(FICHES.filter((f) => f.type === 'Activité')));
-  $('#imprimer-tout-coloriages').addEventListener('click', () => imprimerFiches(FICHES.filter((f) => f.type === 'Coloriage')));
+
+  // ---------- Aperçu en grand ----------
+  const dlg = $('#apercu-fiche');
+  let listeApercu = [];
+  function placerPagesApercu() {
+    const corps = $('#apercu-pages');
+    const largeur = Math.min(794, corps.clientWidth - 32);
+    const k = largeur / 794;
+    $$('.ap-page', corps).forEach((w) => { w.style.width = largeur + 'px'; w.style.height = (1123 * k) + 'px'; w.firstChild.style.transform = 'scale(' + k + ')'; });
+  }
+  function ouvrirApercu(liste, titre) {
+    listeApercu = liste;
+    $('#apercu-titre').textContent = titre;
+    const corps = $('#apercu-pages'); corps.innerHTML = '';
+    let n = 0;
+    liste.forEach((f) => nouvellesPages(f).forEach((d) => { const w = document.createElement('div'); w.className = 'ap-page'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', f.titre + ', page ' + (++n)); w.appendChild(d); corps.appendChild(w); }));
+    $('#apercu-nb').textContent = n + (n > 1 ? ' pages' : ' page') + ' au format A4';
+    $('#apercu-etat').textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    placerPagesApercu(); corps.scrollTop = 0;
+  }
+  function fermerApercu() { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
+  dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+  $('#apercu-fermer').addEventListener('click', fermerApercu);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) fermerApercu(); });
+  window.addEventListener('resize', () => { if (dlg.open) placerPagesApercu(); });
+  $('#apercu-imprimer').addEventListener('click', () => imprimerFiches(listeApercu));
+
+  // PDF : les bibliothèques ne sont chargées qu'au premier clic
+  const chargerScript = (src) => new Promise((ok, ko) => { if (document.querySelector('script[src="' + src + '"]')) return ok(); const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+  $('#apercu-pdf').addEventListener('click', async () => {
+    const bouton = $('#apercu-pdf'), etat = $('#apercu-etat');
+    bouton.disabled = true; etat.textContent = 'Préparation du PDF…';
+    const rendu = $('#rendu-pdf');
+    try {
+      await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      rendu.innerHTML = '';
+      const pages = []; listeApercu.forEach((f) => nouvellesPages(f).forEach((d) => { rendu.appendChild(d); pages.push(d); }));
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      for (let i = 0; i < pages.length; i++) {
+        const c = await window.html2canvas(pages[i], { scale: 2.2, backgroundColor: '#FFFFFF', logging: false, width: 794, height: 1123, windowWidth: 1200 });
+        if (i) pdf.addPage('a4', 'portrait');
+        pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+      }
+      const nom = 'pipa-' + (listeApercu.length === 1 ? listeApercu[0].id : (listeApercu[0].type === 'Coloriage' ? 'coloriages' : 'activites')) + '.pdf';
+      pdf.save(nom);
+      etat.textContent = 'PDF téléchargé : ' + nom;
+    } catch (err) {
+      etat.textContent = 'Le PDF n’a pas pu être créé (connexion ?). Utilisez « Imprimer ».';
+    } finally { rendu.innerHTML = ''; bouton.disabled = false; }
+  });
+  $('#imprimer-tout-activites').addEventListener('click', () => ouvrirApercu(FICHES.filter((f) => f.type === 'Activité'), 'Toutes les activités'));
+  $('#imprimer-tout-coloriages').addEventListener('click', () => ouvrirApercu(FICHES.filter((f) => f.type === 'Coloriage'), 'Tous les coloriages'));
   $('#imprimer-diplome').addEventListener('click', () => { document.body.classList.add('imprime-diplome'); setTimeout(() => window.print(), 50); });
   window.addEventListener('afterprint', () => { document.body.classList.remove('imprime-fiches', 'imprime-diplome'); $('#zone-impression').innerHTML = ''; });
 })();
