@@ -7,7 +7,7 @@
 <meta name="description" content="Un site pour les enfants : découvrir les chauves-souris, ce qui les dérange la nuit et comment les aider.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --nuit:#16213E; --nuit2:#1F2E57; --nuit3:#2B3F72; --lune:#FFD166; --creme:#FFF8EC; --texte:#2A2440;
@@ -280,6 +280,73 @@ ul.f-cases li::before{content:"";position:absolute;left:0;top:3px;width:21px;hei
 .ap-page .fiche{position:absolute;left:0;top:0;transform-origin:0 0}
 #rendu-pdf{position:absolute;left:-10000px;top:0}
 #zone-impression{display:none}
+/* ====== Habillage enfantin ====== */
+main > section{position:relative}
+main > section:not(#accueil){padding-top:96px}
+.vague{position:absolute;left:0;top:-1px;width:100%;height:56px;display:block;pointer-events:none}
+#qui{background:#FFF1C9}
+#especes{background:#2D2A6E}
+#village{background:#DDF5E7}
+#dangers{background:#3B2257}
+#jeu{background:#DCEFFF}
+#aider{background:#FFE3EC}
+#activites{background:#FFE9D6}
+#quiz{background:#1F2E57}
+main > section:not(#accueil) h2{font-family:"Gochi Hand","Baloo 2",cursive;font-weight:400;font-size:clamp(40px,6vw,62px);line-height:1;letter-spacing:.5px}
+#qui h2{color:#C2410C}#village h2{color:#1F7A4D}#jeu h2{color:#1E40AF}#aider h2{color:#BE185D}#activites h2{color:#C2410C}
+#especes h2,#dangers h2,#quiz h2{color:#FFD166}
+mark{background:#FFE27A;color:inherit;border-radius:6px;padding:0 4px}
+mark.vert{background:#BFF0D4}mark.rouge{background:#FFD0D0}
+.nuit mark,#dangers mark,#especes mark{color:#2A2440}
+.pipa-dit{display:flex;align-items:center;gap:10px;margin:4px 0 34px}
+.pipa-guide{width:160px;flex:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.bulle-bd{position:relative;background:#fff;color:var(--texte);border:4px solid #2A2440;border-radius:28px;padding:14px 22px;font-size:clamp(19px,2.4vw,24px);font-weight:800;line-height:1.35;max-width:680px}
+.bulle-bd::before{content:"";position:absolute;left:-22px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:20px solid #2A2440;border-left:0}
+.bulle-bd::after{content:"";position:absolute;left:-14px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:14px solid #fff;border-left:0}
+.fait{border-radius:30px;border:4px solid var(--bord,#F4B400);box-shadow:0 7px 0 var(--bord,#F4B400);transform:rotate(var(--r,0deg));transition:transform .2s}
+.fait:hover{transform:rotate(0deg) scale(1.03)}
+.grille .fait:nth-child(4n+1){--bord:#F4B400;--r:-1.2deg}.grille .fait:nth-child(4n+2){--bord:#8E7CFF;--r:1deg}
+.grille .fait:nth-child(4n+3){--bord:#2FA56B;--r:-.8deg}.grille .fait:nth-child(4n){--bord:#EC4899;--r:1.3deg}
+.fait h3{font-size:27px}
+.fait p{font-size:20px;line-height:1.45}
+.fait .ico{width:76px;height:76px}
+.gene-carte{border-radius:30px;border-width:4px}
+.gene-carte p{font-size:20px}
+.gene-carte h3{font-size:28px}
+.carte .face{border-radius:30px}
+.carte .avant{box-shadow:inset 0 0 0 4px #FFD166}
+.carte .arriere h3{font-family:"Gochi Hand",cursive;font-weight:400;font-size:32px}
+.carte dl{font-size:18px}
+.info-village p{font-size:19px}
+/* Menu en icônes */
+.menu .contenu{height:68px}
+.menu nav a.lien-ico{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px}
+.pastille-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+/* Mission et badges */
+#mission-bouton{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#FFD166;color:#2A2440;border:4px solid #2A2440;border-radius:99px;padding:8px 18px 8px 10px;font-family:var(--titre);font-weight:800;font-size:20px;box-shadow:0 6px 0 #2A2440}
+#mission-bouton svg{width:34px;height:34px}
+#mission-bouton:active{transform:translateY(3px);box-shadow:0 3px 0 #2A2440}
+#mission-panneau{position:fixed;right:18px;bottom:96px;z-index:30;width:min(400px,calc(100vw - 36px));background:#fff;color:var(--texte);border:4px solid #2A2440;border-radius:26px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none}
+#mission-panneau.ouvert{display:block}
+#mission-panneau h3{font-family:"Gochi Hand",cursive;font-weight:400;font-size:34px;color:#5B3FD6}
+#mission-panneau .barre{height:16px;border-radius:99px;background:#EEE8FF;margin:8px 0 14px;overflow:hidden}
+#mission-panneau .barre span{display:block;height:100%;background:linear-gradient(90deg,#FFD166,#FF8A5B);border-radius:99px;transition:width .5s}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.badge-m{text-align:center;font-size:14px;line-height:1.25;font-weight:800}
+.badge-m .rond{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:#E6E2F0;border:4px dashed #B9B0D6}
+.badge-m .rond svg{width:36px;height:36px;opacity:.35}
+.badge-m.gagne .rond{border:4px solid #2A2440;box-shadow:0 4px 0 #2A2440}
+.badge-m.gagne .rond svg{opacity:1}
+.badge-m small{display:block;font-weight:600;color:#6B6386;font-size:12.5px;margin-top:2px}
+#toast-badge{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:40;background:#2A2440;color:#fff;border-radius:22px;padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+#toast-badge.visible{transform:translate(-50%,0)}
+#toast-badge .rond{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+#toast-badge .rond svg{width:30px;height:30px}
+.badges-diplome{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.badges-diplome .rond{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid #2A2440}
+.badges-diplome .rond svg{width:26px;height:26px}
+@media (max-width:820px){.pipa-dit{flex-direction:column;align-items:flex-start}.pipa-guide{width:120px}.bulle-bd::before,.bulle-bd::after{display:none}.menu nav a.lien-ico{padding:4px 8px 4px 4px}}
+@media print{#mission-bouton,#mission-panneau,#toast-badge{display:none!important}}
 /* Pied de page */
 footer{background:var(--nuit);color:#C9D1F2;padding:34px 0;font-size:16px}
 footer a{color:#fff;font-weight:800}
@@ -318,13 +385,13 @@ footer a{color:#fff;font-weight:800}
   <div class="contenu">
     <a class="logo" href="#accueil" aria-label="Retour en haut"><svg width="40" height="26" viewBox="0 0 200 120" aria-hidden="true" class="mini-bat"></svg><span>Pipa la chauve-souris</span></a>
     <nav aria-label="Chapitres">
-      <a href="#qui">Qui sommes-nous ?</a>
-      <a href="#especes">Les espèces</a>
-      <a href="#village">Le village</a>
-      <a href="#jeu">Le jeu</a>
-      <a href="#aider">Les aider</a>
-      <a href="#activites">À imprimer</a>
-      <a href="#quiz">Le quiz</a>
+      <a href="#qui" class="lien-ico"><span class="pastille-ico" style="background:#F59E0B"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#fff" stroke="none"/></svg></span>Pipa</a>
+      <a href="#especes" class="lien-ico"><span class="pastille-ico" style="background:#8E7CFF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11c3-4 6-4 10 0 4-4 7-4 10 0-3 0-4 2-5 4-2-2-3-2-5 0-2-2-3-2-5 0-1-2-2-4-5-4z" fill="#fff" stroke="none"/></svg></span>Famille</a>
+      <a href="#village" class="lien-ico"><span class="pastille-ico" style="background:#2FA56B"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Village</a>
+      <a href="#jeu" class="lien-ico"><span class="pastille-ico" style="background:#3B82F6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg></span>Jeu</a>
+      <a href="#aider" class="lien-ico"><span class="pastille-ico" style="background:#EC4899"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#fff" stroke="none"/></svg></span>Aider</a>
+      <a href="#activites" class="lien-ico"><span class="pastille-ico" style="background:#F97316"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>À faire</a>
+      <a href="#quiz" class="lien-ico"><span class="pastille-ico" style="background:#5B3FD6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#fff" stroke="none"/></svg></span>Quiz</a>
     </nav>
   </div>
 </header>
@@ -352,44 +419,44 @@ footer a{color:#fff;font-weight:800}
 <section id="qui">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Qui sommes-nous ?</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Il existe plus de 1 400 sortes de chauves-souris dans le monde. En France, il y en a 36… et beaucoup vivent dans le sud, autour de Montpellier, Nîmes, Perpignan, Carcassonne et Mende !</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="lunettes" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Dans le monde, il existe plus de <mark>1&#160;400</mark> sortes de chauves-souris. En France, nous sommes <mark>36</mark>&#160;!</p></div>
     <div class="grille">
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F4EEFF"/><path d="M20 40c0-8 5-14 12-14s12 6 12 14" fill="#B79CFF"/><circle cx="26" cy="24" r="5" fill="#8E7CFF"/><circle cx="40" cy="27" r="4" fill="#8E7CFF"/><path d="M28 46c2 3 6 3 8 0" stroke="#5B3FD6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
         <h3 class="a-lire">Un mammifère qui vole</h3>
-        <p class="a-lire">Comme toi, nous sommes des mammifères : nous avons des poils et les bébés boivent le lait de leur maman. Nous ne sommes pas des oiseaux ! Nos ailes sont faites de peau, tendue entre des doigts très longs.</p>
+        <p class="a-lire">Comme toi, je suis un <mark>mammifère</mark>. Mes ailes sont faites de <mark>peau</mark>, pas de plumes&#160;!</p>
       </article>
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1F2E57"/><path d="M38 14a16 16 0 1 0 12 26A13 13 0 0 1 38 14z" fill="#FFD166"/><circle cx="18" cy="18" r="2" fill="#fff"/><circle cx="14" cy="34" r="1.5" fill="#fff"/></svg>
-        <h3 class="a-lire">On sort la nuit</h3>
-        <p class="a-lire">Le jour, nous dormons, cachées dans un grenier, un arbre creux, une fente de mur ou une grotte. Quand le soleil se couche, nous partons chasser.</p>
+        <h3 class="a-lire">Je sors la nuit</h3>
+        <p class="a-lire">Le jour, je dors bien cachée. La <mark>nuit</mark>, je pars chasser&#160;!</p>
       </article>
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E9F8F0"/><path d="M14 30c6-6 14-6 18 0 4-6 12-6 18 0" stroke="#2FA56B" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="23" cy="40" r="4" fill="#2FA56B"/><circle cx="41" cy="40" r="4" fill="#2FA56B"/><path d="M32 40v10" stroke="#2FA56B" stroke-width="3"/></svg>
-        <h3 class="a-lire">Des mangeuses d'insectes</h3>
-        <p class="a-lire">En une seule nuit, une toute petite pipistrelle peut avaler des centaines de moustiques et de petits papillons de nuit. Nous sommes de super alliées des jardiniers et des agriculteurs !</p>
+        <h3 class="a-lire">Une mangeuse d’insectes</h3>
+        <p class="a-lire">En une nuit, je peux avaler des <mark>centaines de moustiques</mark>&#160;!</p>
       </article>
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FFF3D6"/><path d="M10 14h44" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/><path d="M28 14v6M36 14v6" stroke="#5A3A22" stroke-width="3"/><ellipse cx="32" cy="34" rx="10" ry="14" fill="#7A5230"/><circle cx="32" cy="48" r="7" fill="#7A5230"/><circle cx="29.5" cy="48" r="1.5" fill="#fff"/><circle cx="34.5" cy="48" r="1.5" fill="#fff"/></svg>
-        <h3 class="a-lire">On dort la tête en bas</h3>
-        <p class="a-lire">Nous nous accrochons avec les griffes de nos pieds et nous dormons la tête en bas. Pour s'envoler, il suffit de se laisser tomber !</p>
+        <h3 class="a-lire">Je dors la tête en bas</h3>
+        <p class="a-lire">Je dors <mark>la tête en bas</mark>, accrochée par les pieds.</p>
       </article>
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E6F4FF"/><path d="M32 10v44M13 21l38 22M13 43l38-22" stroke="#7FB8E6" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="#7FB8E6" stroke-width="3"/></svg>
         <h3 class="a-lire">Un long sommeil d'hiver</h3>
-        <p class="a-lire">En hiver, il n'y a plus d'insectes. Alors nous dormons pendant plusieurs mois, bien au frais dans une grotte : c'est l'hibernation. Si quelqu'un nous réveille, nous perdons nos réserves… et nous risquons de mourir de faim.</p>
+        <p class="a-lire">L’hiver, je dors des mois dans une grotte. <mark>Chut</mark>, ne me réveille pas&#160;!</p>
       </article>
       <article class="fait">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FFEFF3"/><path d="M32 50s-16-9-16-21a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 21-16 21z" fill="#FF8FA8"/></svg>
         <h3 class="a-lire">Un seul bébé par an</h3>
-        <p class="a-lire">Au début de l'été, les mamans se retrouvent dans un endroit bien chaud, comme un grenier ou un clocher, pour avoir leur bébé. Chaque maman a en général un seul petit par an : c'est pour ça que chaque chauve-souris compte !</p>
+        <p class="a-lire">Chaque maman a <mark>un seul bébé</mark> par an. Chaque chauve-souris compte&#160;!</p>
       </article>
     </div>
 
     <div class="echo">
       <div>
         <h3 class="a-lire">Je vois avec mes oreilles !</h3>
-        <p class="a-lire">Je pousse des cris très aigus, trop aigus pour tes oreilles. Le son rebondit sur les insectes et revient vers moi : c'est l'écho. Grâce à lui, je sais où se trouve mon repas, même dans le noir complet. Et non, je ne suis pas aveugle !</p>
+        <p class="a-lire">Je pousse des cris très aigus et j’écoute l’<mark>écho</mark> qui revient. Comme ça, je trouve mon repas dans le noir&#160;!</p>
         <button class="gros-bouton" type="button" id="bouton-echo">Fais crier Pipa</button>
       </div>
       <svg id="scene-echo" viewBox="0 0 600 220" role="img" aria-label="Pipa envoie des cris qui rebondissent sur un papillon de nuit">
@@ -423,7 +490,7 @@ footer a{color:#fff;font-weight:800}
   <div class="etoiles" aria-hidden="true"></div>
   <div class="contenu" style="position:relative">
     <div class="entete"><h2 class="a-lire">Fais connaissance avec la famille</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Voici six chauves-souris qui vivent dans notre région. Clique sur une carte pour la retourner et découvrir son super-pouvoir !</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="loupe" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Voici six de mes cousines&#160;! <mark>Clique sur une carte</mark> pour découvrir son super-pouvoir.</p></div>
     <div class="cartes" id="cartes-especes"></div>
   </div>
 </section>
@@ -432,7 +499,7 @@ footer a{color:#fff;font-weight:800}
 <section id="village">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Une nuit au village</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Voici un village la nuit. Certains endroits sont des maisons ou des garde-manger pour les chauves-souris. D'autres sont des dangers. Clique sur les ronds pour tout découvrir !</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="lanterne" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Viens visiter mon village la nuit&#160;! Clique sur les ronds&#160;: <mark class="vert">vert</mark> = abri, <mark class="rouge">rouge</mark> = danger.</p></div>
     <div class="village">
       <p class="glisse">Fais glisser le dessin avec ton doigt pour tout voir →</p><div class="defile"><svg id="carte-village" viewBox="0 0 1000 560" role="group" aria-label="Dessin d'un village la nuit avec huit endroits à découvrir">
         <defs>
@@ -509,22 +576,22 @@ footer a{color:#fff;font-weight:800}
   <div class="etoiles" aria-hidden="true"></div>
   <div class="contenu" style="position:relative">
     <div class="entete"><h2 class="a-lire">Les trois gênes de la nuit</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Les humains font de plus en plus de choses la nuit. Pour les chauves-souris, trois choses posent surtout problème.</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="attention" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">La nuit, <mark>trois choses</mark> me gênent beaucoup…</p></div>
     <div class="genes">
       <article class="gene-carte">
         <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="28" r="22" fill="#FFD166" opacity=".35"/><path d="M35 62V24" stroke="#C9D1F2" stroke-width="4"/><rect x="25" y="18" width="20" height="10" rx="3" fill="#FFD166"/></svg>
         <h3 class="a-lire">La lumière</h3>
-        <p class="a-lire">Les lampadaires attirent les insectes et les piègent. Beaucoup de chauves-souris, comme les rhinolophes, ont peur de la lumière : une rue éclairée devient pour elles un mur qu'elles ne peuvent pas traverser.</p>
+        <p class="a-lire">Les lampadaires m’<mark>éblouissent</mark> et piègent les insectes.</p>
       </article>
       <article class="gene-carte">
         <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M12 28v14h10l12 10V18L22 28z" fill="#7CB8FF"/><path d="M44 26a12 12 0 0 1 0 18M50 20a20 20 0 0 1 0 30" stroke="#7CB8FF" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
         <h3 class="a-lire">Le bruit</h3>
-        <p class="a-lire">Certaines chauves-souris, comme le Grand murin, chassent en écoutant les petits bruits des insectes qui marchent dans l'herbe. Près d'une route, le bruit des voitures cache ces sons : elles n'entendent plus leur repas.</p>
+        <p class="a-lire">Le bruit des voitures cache les petits bruits des insectes. Je n’entends plus <mark>mon repas</mark>&#160;!</p>
       </article>
       <article class="gene-carte">
         <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 66V30" stroke="#E8EEF7" stroke-width="4"/><g stroke="#E8EEF7" stroke-width="4" stroke-linecap="round"><path d="M35 30V6"/><path d="M35 30l20 12"/><path d="M35 30l-20 12"/></g><circle cx="35" cy="30" r="4" fill="#E8EEF7"/></svg>
         <h3 class="a-lire">Les éoliennes</h3>
-        <p class="a-lire">Les éoliennes fabriquent de l'électricité grâce au vent, ce qui est une bonne chose pour la planète. Mais les chauves-souris qui volent haut, comme les noctules, peuvent être heurtées par leurs grandes pales. On peut les arrêter les nuits où les chauves-souris volent beaucoup.</p>
+        <p class="a-lire">Leurs grandes pales peuvent me <mark>heurter</mark> quand je vole haut.</p>
       </article>
     </div>
   </div>
@@ -534,7 +601,7 @@ footer a{color:#fff;font-weight:800}
 <section id="jeu">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Le jeu : éteins les lumières !</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Pipa a faim : elle veut rejoindre la forêt pour chasser. Mais les lampadaires l'éblouissent ! Clique sur chaque lampadaire pour l'éteindre. Attention : l'un d'eux éclaire un passage piéton. Celui-là, on le garde… mais on peut le tourner vers le sol.</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="casquette" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">J’ai faim&#160;! <mark>Éteins les lampadaires</mark> pour que je rejoigne la forêt. Celui du passage piéton, on le tourne vers le sol&#160;!</p></div>
     <div class="jeu">
       <p class="glisse" style="color:#fff">Fais glisser le dessin avec ton doigt pour tout voir →</p><div class="defile"><svg id="svg-jeu" viewBox="0 0 900 380" role="group" aria-label="Une rue avec six lampadaires entre l'arbre de Pipa et la forêt">
         <defs>
@@ -568,10 +635,10 @@ footer a{color:#fff;font-weight:800}
 </section>
 
 <!-- ============ AIDER ============ -->
-<section id="aider" style="background:#F3FBF6">
+<section id="aider">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Comment les aider ?</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Bonne nouvelle : toi aussi, tu peux protéger les chauves-souris ! Retourne les cartes pour découvrir les bons gestes. Certains se font avec un adulte.</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="coeur" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Toi aussi, tu peux m’aider&#160;! <mark>Retourne les cartes</mark> pour découvrir les bons gestes.</p></div>
     <div class="cartes gestes" id="cartes-gestes"></div>
   </div>
 </section>
@@ -580,7 +647,7 @@ footer a{color:#fff;font-weight:800}
 <section id="activites">
   <div class="contenu">
     <div class="entete"><h2 class="a-lire">Activités et coloriages à imprimer</h2><button class="ecouter" type="button"></button></div>
-    <p class="chapo a-lire">Pour les parents et les enfants&#160;: des fiches à faire ensemble, à la maison ou dehors, et des coloriages. Clique sur «&#160;Imprimer&#160;» pour avoir la fiche sur papier.</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="crayon" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Des activités et des coloriages à faire <mark>en famille</mark>. Demande à un adulte de les imprimer&#160;!</p></div>
     <div class="actions-activites">
       <button type="button" class="bouton-clair contour" id="imprimer-tout-activites">Voir et imprimer toutes les activités</button>
       <button type="button" class="bouton-clair contour" id="imprimer-tout-coloriages">Voir et imprimer tous les coloriages</button>
@@ -594,7 +661,7 @@ footer a{color:#fff;font-weight:800}
   <div class="etoiles" aria-hidden="true"></div>
   <div class="contenu" style="position:relative">
     <div class="entete"><h2>Le grand quiz : vrai ou faux ?</h2><button class="ecouter" type="button" data-quiz="1"></button></div>
-    <p class="chapo">Réponds aux 10 questions et gagne ton diplôme de protecteur ou protectrice des chauves-souris !</p>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="toque" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Réponds à mes <mark>10 questions</mark> et gagne ton diplôme&#160;!</p></div>
     <div class="quiz" id="boite-quiz">
       <p class="progression" id="quiz-prog">Question 1 sur 10</p>
       <p class="question" id="quiz-q"></p>
@@ -611,6 +678,7 @@ footer a{color:#fff;font-weight:800}
       <label for="prenom" class="pas-imprime" style="display:block;margin-top:0;font-weight:800">Écris ton prénom :</label>
       <input id="prenom" type="text" maxlength="30" autocomplete="off" placeholder="Ton prénom">
       <p id="diplome-score" style="margin-top:14px;font-weight:800"></p>
+      <div class="badges-diplome" id="badges-diplome"></div>
       <p style="margin-top:6px">qui sait maintenant comment aider les gardiennes de la nuit. Signé : Pipa la pipistrelle.</p>
       <p id="diplome-date" style="margin-top:6px;font-size:16px;opacity:.75"></p>
       <div class="pas-imprime">
@@ -628,6 +696,9 @@ footer a{color:#fff;font-weight:800}
     <p style="margin-top:8px">Toutes les illustrations ont été dessinées pour ce site. Informations : Plan national d'actions Chiroptères, Groupe Chiroptères Languedoc-Roussillon (GCLR), Société française pour l'étude et la protection des mammifères (SFEPM).</p>
   </div>
 </footer>
+<button type="button" id="mission-bouton" aria-expanded="false" aria-controls="mission-panneau"></button>
+<div id="mission-panneau" role="dialog" aria-label="Ta mission avec Pipa"></div>
+<div id="toast-badge" role="status" aria-live="polite"></div>
 <div id="zone-impression" aria-hidden="true"></div>
 <div id="rendu-pdf" aria-hidden="true"></div>
 <dialog id="apercu-fiche" aria-labelledby="apercu-titre">
@@ -802,30 +873,30 @@ footer a{color:#fff;font-weight:800}
   }
 
   const ESPECES = [
-    { nom: 'Pipistrelle commune', o: PIPA, taille: 'Ses ailes ouvertes mesurent environ 20 cm, la longueur d’une règle d’école.', poids: 'Environ 5 grammes : autant qu’un morceau de sucre !', maison: 'Les petites fentes des maisons, derrière les volets ou sous les tuiles.', pouvoir: 'C’est la plus petite et la plus fréquente : tu en as sûrement déjà vu tourner autour d’un lampadaire.', gene: 'Ce qui la gêne : les éoliennes et les chats qui l’attrapent.' },
-    { nom: 'Grand rhinolophe', o: { corps: '#9C7B5E', aile: '#6B5240', ventre: '#C9AE90', oreilles: 'larges', nez: 'fer' }, taille: 'Ses ailes ouvertes mesurent environ 35 à 40 cm.', poids: 'Environ 20 à 30 grammes.', maison: 'Les grands greniers en été, les grottes en hiver.', pouvoir: 'Son nez a la forme d’un fer à cheval ! Pour dormir, il s’enroule dans ses ailes comme dans une cape.', gene: 'Ce qui le gêne : la lumière, qu’il fuit, et les haies qu’on arrache.' },
-    { nom: 'Oreillard', o: { corps: '#A68A64', aile: '#77634A', ventre: '#D6C2A0', oreilles: 'geantes' }, taille: 'Ses ailes ouvertes mesurent environ 25 cm.', poids: 'Environ 7 à 12 grammes.', maison: 'Les greniers, les clochers et les arbres creux.', pouvoir: 'Ses oreilles sont presque aussi longues que son corps ! Pour dormir, il les replie sous ses ailes.', gene: 'Ce qui le gêne : la lumière et le bruit, car il écoute ses proies.' },
-    { nom: 'Noctule commune', o: { corps: '#B8723A', aile: '#7A4A25', ventre: '#D9A36E', oreilles: 'rondes' }, taille: 'Une des plus grandes de France : ses ailes ouvertes mesurent environ 35 à 40 cm.', poids: 'Environ 20 à 40 grammes.', maison: 'Les trous des vieux arbres.', pouvoir: 'Elle vole très haut et très vite, parfois avant la fin du jour, comme une hirondelle.', gene: 'Ce qui la gêne : les éoliennes, car elle vole à leur hauteur, et l’abattage des vieux arbres.' },
-    { nom: 'Murin de Daubenton', o: { corps: '#7D6B5D', aile: '#53463C', ventre: '#C9BBAA', oreilles: 'normales' }, taille: 'Ses ailes ouvertes mesurent environ 25 cm.', poids: 'Environ 7 à 10 grammes.', maison: 'Les trous des arbres et les fissures des ponts, près de l’eau.', pouvoir: 'C’est une pêcheuse ! Elle vole au ras de l’eau et attrape les insectes avec ses grands pieds.', gene: 'Ce qui la gêne : les ponts et les berges éclairés la nuit.' },
-    { nom: 'Grand murin', o: { corps: '#8F7A69', aile: '#5E4F43', ventre: '#D2C4B4', oreilles: 'larges' }, taille: 'Une des plus grandes de France : ses ailes ouvertes mesurent environ 40 cm.', poids: 'Environ 20 à 40 grammes.', maison: 'Les grands greniers et les clochers en été, les grottes en hiver.', pouvoir: 'Il entend les scarabées marcher dans l’herbe, puis il se pose au sol pour les attraper !', gene: 'Ce qui le gêne : le bruit des routes, qui cache les pas de ses proies, et la lumière.' }
+    { nom: 'Pipistrelle commune', o: PIPA, taille: '20 cm, la taille d’une règle d’école', poids: '5 g, comme un morceau de sucre', maison: 'Les fentes des maisons', pouvoir: 'La plus petite… et la plus facile à voir&#160;!', gene: 'Ce qui me gêne&#160;: les éoliennes et les chats.' },
+    { nom: 'Grand rhinolophe', o: { corps: '#9C7B5E', aile: '#6B5240', ventre: '#C9AE90', oreilles: 'larges', nez: 'fer' }, taille: 'Environ 35 à 40 cm', poids: '20 à 30 g', maison: 'Les greniers et les grottes', pouvoir: 'Mon nez a la forme d’un fer à cheval&#160;!', gene: 'Ce qui me gêne&#160;: la lumière.' },
+    { nom: 'Oreillard', o: { corps: '#A68A64', aile: '#77634A', ventre: '#D6C2A0', oreilles: 'geantes' }, taille: 'Environ 25 cm', poids: '7 à 12 g', maison: 'Les greniers et les arbres creux', pouvoir: 'Mes oreilles sont presque aussi longues que mon corps&#160;!', gene: 'Ce qui me gêne&#160;: la lumière et le bruit.' },
+    { nom: 'Noctule commune', o: { corps: '#B8723A', aile: '#7A4A25', ventre: '#D9A36E', oreilles: 'rondes' }, taille: 'Environ 35 à 40 cm', poids: '20 à 40 g', maison: 'Les trous des vieux arbres', pouvoir: 'Je vole très haut et très vite&#160;!', gene: 'Ce qui me gêne&#160;: les éoliennes.' },
+    { nom: 'Murin de Daubenton', o: { corps: '#7D6B5D', aile: '#53463C', ventre: '#C9BBAA', oreilles: 'normales' }, taille: 'Environ 25 cm', poids: '7 à 10 g', maison: 'Les arbres et les ponts, près de l’eau', pouvoir: 'Je pêche les insectes au ras de l’eau&#160;!', gene: 'Ce qui me gêne&#160;: les ponts éclairés.' },
+    { nom: 'Grand murin', o: { corps: '#8F7A69', aile: '#5E4F43', ventre: '#D2C4B4', oreilles: 'larges' }, taille: 'Environ 40 cm', poids: '20 à 40 g', maison: 'Les greniers, les clochers et les grottes', pouvoir: 'J’entends les scarabées marcher dans l’herbe&#160;!', gene: 'Ce qui me gêne&#160;: le bruit des routes.' },
   ];
   const zoneEsp = $('#cartes-especes');
   ESPECES.forEach((e) => {
     const avant = '<svg class="bat" viewBox="0 0 200 120" aria-hidden="true">' + chauveSouris(e.o) + '</svg><span class="nom">' + e.nom + '</span><span class="indice">' + ICONE_TOURNER + 'Clique pour me découvrir</span>';
-    const arriere = '<h3>' + e.nom + '</h3><dl><div><dt>Ma taille</dt><dd>' + e.taille + '</dd></div><div><dt>Mon poids</dt><dd>' + e.poids + '</dd></div><div><dt>Ma maison</dt><dd>' + e.maison + '</dd></div><div><dt>Mon super-pouvoir</dt><dd>' + e.pouvoir + '</dd></div></dl><p class="gene">' + e.gene + '</p>';
+    const arriere = '<h3>' + e.nom + '</h3><dl><div><dt>Mes ailes ouvertes</dt><dd>' + e.taille + '</dd></div><div><dt>Mon poids</dt><dd>' + e.poids + '</dd></div><div><dt>Ma maison</dt><dd>' + e.maison + '</dd></div><div><dt>Mon super-pouvoir</dt><dd>' + e.pouvoir + '</dd></div></dl><p class="gene">' + e.gene + '</p>';
     zoneEsp.appendChild(carte(avant, arriere, e.nom));
   });
 
   // ---------- Village ----------
   const LIEUX = [
-    { x: 420, y: 300, type: 'danger', titre: 'Les lampadaires', texte: 'La lumière attire les insectes, qui tournent autour des lampes jusqu’à l’épuisement. Les chauves-souris qui ont peur de la lumière, comme les rhinolophes, ne peuvent plus passer par la rue.', action: 'Ce qu’on peut faire : éteindre l’éclairage au milieu de la nuit, et éclairer seulement vers le sol.' },
-    { x: 600, y: 410, type: 'danger', titre: 'La route', texte: 'Les voitures font du bruit et peuvent heurter les chauves-souris qui traversent en volant bas. Le bruit cache aussi les petits sons des insectes que certaines écoutent pour chasser.', action: 'Ce qu’on peut faire : planter des haies et des arbres de chaque côté, pour qu’elles traversent plus haut.' },
-    { x: 760, y: 165, type: 'danger', titre: 'Les éoliennes', texte: 'Les éoliennes produisent de l’électricité sans polluer l’air. Mais leurs grandes pales peuvent heurter les chauves-souris qui volent haut.', action: 'Ce qu’on peut faire : arrêter les éoliennes les nuits chaudes et sans vent, quand les chauves-souris volent le plus, et ne pas en construire près de leurs maisons.' },
-    { x: 475, y: 205, type: 'abri', titre: 'Le clocher et les greniers', texte: 'En été, les mamans chauves-souris se retrouvent dans les endroits chauds et calmes, comme les clochers et les greniers, pour avoir leur bébé. C’est leur maternité !', action: 'Ce qu’on peut faire : laisser une petite ouverture pour qu’elles puissent entrer, et ne pas les déranger en été.' },
-    { x: 915, y: 345, type: 'abri', titre: 'La grotte', texte: 'En hiver, beaucoup de chauves-souris dorment dans les grottes, où il fait frais et humide toute l’année. Elles y passent tout l’hiver sans manger.', action: 'Ce qu’on peut faire : ne pas entrer dans les grottes en hiver, pour ne pas les réveiller.' },
-    { x: 110, y: 300, type: 'abri', titre: 'La forêt et les haies', texte: 'Les vieux arbres creux sont des maisons. Les haies sont comme des routes : les chauves-souris les suivent pour se déplacer, en se repérant grâce à l’écho.', action: 'Ce qu’on peut faire : garder les vieux arbres et planter des haies.' },
-    { x: 250, y: 505, type: 'abri', titre: 'La rivière', texte: 'Au-dessus de l’eau volent plein de moustiques et de petits insectes. C’est un vrai garde-manger ! Le Murin de Daubenton y pêche ses insectes au ras de l’eau.', action: 'Ce qu’on peut faire : garder l’eau propre et ne pas éclairer les berges ni les ponts.' },
-    { x: 760, y: 345, type: 'danger', titre: 'Le champ arrosé de pesticides', texte: 'Les pesticides sont des produits qui tuent les insectes. Moins d’insectes, c’est moins de repas pour les chauves-souris. Et celles qui mangent des insectes empoisonnés peuvent tomber malades.', action: 'Ce qu’on peut faire : cultiver et jardiner sans pesticides.' }
+    { x: 420, y: 300, type: 'danger', titre: 'Les lampadaires', texte: 'La lumière m’éblouit et attire les insectes, qui tournent autour des lampes jusqu’à l’épuisement.', action: 'Ce qu’on peut faire&#160;: éteindre au milieu de la nuit.' },
+    { x: 600, y: 410, type: 'danger', titre: 'La route', texte: 'Les voitures font du bruit et peuvent nous heurter quand on traverse en volant bas.', action: 'Ce qu’on peut faire&#160;: planter des haies au bord des routes.' },
+    { x: 760, y: 165, type: 'danger', titre: 'Les éoliennes', texte: 'Elles fabriquent de l’électricité avec le vent, mais leurs pales peuvent nous heurter.', action: 'Ce qu’on peut faire&#160;: les arrêter les nuits où l’on vole beaucoup.' },
+    { x: 475, y: 205, type: 'abri', titre: 'Le clocher et les greniers', texte: 'C’est notre maternité&#160;! En été, les mamans y ont leur bébé, au chaud.', action: 'Ce qu’on peut faire&#160;: laisser une petite ouverture et ne pas nous déranger.' },
+    { x: 915, y: 345, type: 'abri', titre: 'La grotte', texte: 'En hiver, nous y dormons pendant des mois, au frais.', action: 'Ce qu’on peut faire&#160;: ne pas entrer dans les grottes en hiver.' },
+    { x: 110, y: 300, type: 'abri', titre: 'La forêt et les haies', texte: 'Les arbres creux sont des maisons, et les haies sont nos routes pour voler.', action: 'Ce qu’on peut faire&#160;: garder les vieux arbres et planter des haies.' },
+    { x: 250, y: 505, type: 'abri', titre: 'La rivière', texte: 'C’est mon garde-manger&#160;: plein de moustiques volent au-dessus de l’eau&#160;!', action: 'Ce qu’on peut faire&#160;: garder l’eau propre et ne pas l’éclairer.' },
+    { x: 760, y: 345, type: 'danger', titre: 'Le champ arrosé de pesticides', texte: 'Les pesticides tuent les insectes&#160;: il y a moins de repas pour moi.', action: 'Ce qu’on peut faire&#160;: cultiver sans pesticides.' }
   ];
   const COUL = { danger: '#E5484D', abri: '#2FA56B' };
   const groupeReperes = $('#reperes');
@@ -848,7 +919,7 @@ footer a{color:#fff;font-weight:800}
       vus.add(i); g.classList.add('vu');
       $('#info-village').innerHTML = '<div class="num" style="background:' + COUL[l.type] + '">' + (i + 1) + '</div><div><h3>' + l.titre + (l.type === 'danger' ? ' · un danger' : ' · un abri') + '</h3><p>' + l.texte + '</p><p class="action">' + l.action + '</p></div>';
       $('#compteur-village').textContent = 'Endroits découverts : ' + vus.size + ' / ' + LIEUX.length;
-      if (vus.size === LIEUX.length) $('#bravo-village').style.display = 'block';
+      if (vus.size === LIEUX.length) { $('#bravo-village').style.display = 'block'; gagner('village'); }
       const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'ecouter'; bl.dataset.libelle = 'Écouter'; bl.style.marginTop = '10px';
       $('#info-village > div:last-child').appendChild(bl);
       preparerBouton(bl, () => l.titre + '. ' + l.texte + ' ' + l.action);
@@ -900,6 +971,7 @@ footer a{color:#fff;font-weight:800}
     const faits = etat.filter((v) => v !== 'on').length;
     $('#score-jeu').textContent = 'Lampadaires réglés : ' + faits + ' / ' + XL.length;
     if (faits === XL.length) {
+      gagner('lumieres');
       $('#jeu-vol').classList.add('part');
       $('#message-jeu').textContent = 'Bravo ! Grâce à toi, Pipa a pu rejoindre la forêt pour manger. Dans la vraie vie, beaucoup de villages éteignent les lampadaires au milieu de la nuit : c’est bon pour les chauves-souris… et ça fait des économies d’électricité !';
     }
@@ -917,15 +989,15 @@ footer a{color:#fff;font-weight:800}
   // ---------- Gestes pour aider ----------
   const ic = (corps) => '<svg class="ico-geste" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#E9F8F0"/>' + corps + '</svg>';
   const GESTES = [
-    { titre: 'Éteindre la lumière dehors', ico: ic('<path d="M55 86V44" stroke="#5B6378" stroke-width="6"/><rect x="40" y="34" width="30" height="13" rx="4" fill="#5B6378"/><path d="M30 30l50 50" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'La nuit, on éteint les lumières du jardin, de la terrasse ou du balcon quand on n’en a pas besoin. Les chauves-souris et les insectes te disent merci !' },
-    { titre: 'Planter des fleurs et des haies', ico: ic('<g fill="#FF8FA8"><circle cx="40" cy="44" r="8"/><circle cx="50" cy="38" r="8"/><circle cx="48" cy="52" r="8"/></g><circle cx="46" cy="46" r="5" fill="#FFD166"/><path d="M46 54v30" stroke="#2FA56B" stroke-width="5"/><circle cx="72" cy="60" r="16" fill="#2FA56B"/><path d="M72 76v10" stroke="#5A3E2B" stroke-width="5"/>'), texte: 'Les fleurs attirent les insectes, et les insectes sont le repas des chauves-souris. Les haies leur servent de routes pour se déplacer la nuit.' },
-    { titre: 'Un jardin sans pesticides', ico: ic('<rect x="34" y="40" width="34" height="40" rx="6" fill="#9AA3B8"/><path d="M68 50h14" stroke="#9AA3B8" stroke-width="6"/><path d="M28 28l54 54" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'Pas de produits qui tuent les insectes ! Un jardin un peu sauvage, c’est un restaurant pour les chauves-souris.' },
-    { titre: 'Installer un gîte', ico: ic('<path d="M30 46 L55 26 L80 46Z" fill="#8F5A43"/><rect x="34" y="44" width="42" height="42" fill="#C9A27A"/><rect x="44" y="78" width="22" height="5" fill="#5A3E2B"/>'), texte: 'Un gîte est une petite maison en bois pour chauves-souris. Avec un adulte, on l’accroche en hauteur, au soleil, loin des lampes.', adulte: true },
-    { titre: 'Creuser une mare', ico: ic('<ellipse cx="55" cy="66" rx="36" ry="16" fill="#3E86C4"/><path d="M34 64h12M60 70h16" stroke="#9FD0FF" stroke-width="3" stroke-linecap="round"/><path d="M40 50v-16M44 52v-12" stroke="#2FA56B" stroke-width="4"/>'), texte: 'Une mare attire plein d’insectes : c’est un garde-manger pour les chauves-souris. Elles viennent aussi y boire.', adulte: true },
-    { titre: 'Ne jamais toucher une chauve-souris', ico: ic('<path d="M38 70V44a5 5 0 0 1 10 0v12M48 54V38a5 5 0 0 1 10 0v16M58 54V42a5 5 0 0 1 10 0v20c0 12-8 20-18 20s-14-6-16-12l-6-12a5 5 0 0 1 9-4l3 6" fill="#FFE0C2" stroke="#C08A5A" stroke-width="3"/><path d="M28 28l54 54" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'Tu trouves une chauve-souris par terre ? Ne la touche pas : elle a peur et pourrait mordre. Préviens un adulte, qui appellera les spécialistes, comme le réseau SOS Chauves-souris.' },
-    { titre: 'Laisser les grottes tranquilles', ico: ic('<path d="M22 84 Q30 30 55 28 Q80 30 88 84Z" fill="#4A4E69"/><path d="M42 84 Q44 56 55 54 Q66 56 68 84Z" fill="#0E1224"/><path d="M48 62 q7 -6 14 0" stroke="#7A5230" stroke-width="5" fill="none"/>'), texte: 'L’hiver, les chauves-souris dorment dans les grottes. Si on les réveille, elles perdent leurs réserves. Alors en hiver, on ne rentre pas dans les grottes.' },
-    { titre: 'Garder les vieux arbres', ico: ic('<circle cx="55" cy="42" r="26" fill="#2FA56B"/><rect x="47" y="56" width="16" height="32" fill="#5A3E2B"/><ellipse cx="55" cy="68" rx="4" ry="6" fill="#2A1A10"/>'), texte: 'Les trous des vieux arbres sont des maisons pour les noctules et d’autres chauves-souris. Un vieil arbre creux est un trésor !' },
-    { titre: 'En parler autour de toi', ico: ic('<path d="M26 36h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H46l-12 10v-10h-8a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6z" fill="#8E7CFF"/><circle cx="38" cy="52" r="3.5" fill="#fff"/><circle cx="48" cy="52" r="3.5" fill="#fff"/><circle cx="58" cy="52" r="3.5" fill="#fff"/>'), texte: 'Raconte à ta famille et à tes amis que les chauves-souris sont gentilles et utiles. Tu deviens leur ambassadeur ou leur ambassadrice !' }
+    { titre: 'Éteindre la lumière dehors', ico: ic('<path d="M55 86V44" stroke="#5B6378" stroke-width="6"/><rect x="40" y="34" width="30" height="13" rx="4" fill="#5B6378"/><path d="M30 30l50 50" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'La nuit, on éteint la lumière du jardin et du balcon.' },
+    { titre: 'Planter des fleurs et des haies', ico: ic('<g fill="#FF8FA8"><circle cx="40" cy="44" r="8"/><circle cx="50" cy="38" r="8"/><circle cx="48" cy="52" r="8"/></g><circle cx="46" cy="46" r="5" fill="#FFD166"/><path d="M46 54v30" stroke="#2FA56B" stroke-width="5"/><circle cx="72" cy="60" r="16" fill="#2FA56B"/><path d="M72 76v10" stroke="#5A3E2B" stroke-width="5"/>'), texte: 'Les fleurs attirent les insectes, mon repas. Les haies sont mes routes.' },
+    { titre: 'Un jardin sans pesticides', ico: ic('<rect x="34" y="40" width="34" height="40" rx="6" fill="#9AA3B8"/><path d="M68 50h14" stroke="#9AA3B8" stroke-width="6"/><path d="M28 28l54 54" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'Pas de produits qui tuent les insectes&#160;!' },
+    { titre: 'Installer un gîte', ico: ic('<path d="M30 46 L55 26 L80 46Z" fill="#8F5A43"/><rect x="34" y="44" width="42" height="42" fill="#C9A27A"/><rect x="44" y="78" width="22" height="5" fill="#5A3E2B"/>'), texte: 'Une petite maison en bois, accrochée en hauteur, au soleil.', adulte: true },
+    { titre: 'Creuser une mare', ico: ic('<ellipse cx="55" cy="66" rx="36" ry="16" fill="#3E86C4"/><path d="M34 64h12M60 70h16" stroke="#9FD0FF" stroke-width="3" stroke-linecap="round"/><path d="M40 50v-16M44 52v-12" stroke="#2FA56B" stroke-width="4"/>'), texte: 'Plein d’insectes volent au-dessus de l’eau, et j’y bois.', adulte: true },
+    { titre: 'Ne jamais toucher une chauve-souris', ico: ic('<path d="M38 70V44a5 5 0 0 1 10 0v12M48 54V38a5 5 0 0 1 10 0v16M58 54V42a5 5 0 0 1 10 0v20c0 12-8 20-18 20s-14-6-16-12l-6-12a5 5 0 0 1 9-4l3 6" fill="#FFE0C2" stroke="#C08A5A" stroke-width="3"/><path d="M28 28l54 54" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>'), texte: 'Tu en trouves une par terre&#160;? Ne la touche pas&#160;: préviens un adulte.' },
+    { titre: 'Laisser les grottes tranquilles', ico: ic('<path d="M22 84 Q30 30 55 28 Q80 30 88 84Z" fill="#4A4E69"/><path d="M42 84 Q44 56 55 54 Q66 56 68 84Z" fill="#0E1224"/><path d="M48 62 q7 -6 14 0" stroke="#7A5230" stroke-width="5" fill="none"/>'), texte: 'L’hiver, je dors dans les grottes. Chut&#160;!' },
+    { titre: 'Garder les vieux arbres', ico: ic('<circle cx="55" cy="42" r="26" fill="#2FA56B"/><rect x="47" y="56" width="16" height="32" fill="#5A3E2B"/><ellipse cx="55" cy="68" rx="4" ry="6" fill="#2A1A10"/>'), texte: 'Leurs trous sont des maisons pour mes cousines.' },
+    { titre: 'En parler autour de toi', ico: ic('<path d="M26 36h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H46l-12 10v-10h-8a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6z" fill="#8E7CFF"/><circle cx="38" cy="52" r="3.5" fill="#fff"/><circle cx="48" cy="52" r="3.5" fill="#fff"/><circle cx="58" cy="52" r="3.5" fill="#fff"/>'), texte: 'Raconte à tes amis que je suis gentille et utile&#160;!' }
   ];
   const zoneG = $('#cartes-gestes');
   GESTES.forEach((g) => {
@@ -974,6 +1046,7 @@ footer a{color:#fff;font-weight:800}
   $('#quiz-suivant').addEventListener('click', () => {
     if (iq < QUIZ.length - 1) { iq++; afficherQuestion(); return; }
     $('#boite-quiz').style.display = 'none';
+    gagner('quiz');
     const d = $('#diplome'); d.style.display = 'block';
     $('#diplome-score').textContent = 'Score : ' + score + ' / ' + QUIZ.length + (score >= 8 ? ' : un vrai champion ou une vraie championne !' : score >= 5 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
     $('#diplome-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -987,6 +1060,76 @@ footer a{color:#fff;font-weight:800}
     afficherQuestion();
   });
   afficherQuestion();
+
+  // ---------- Pipa guide : accessoires ----------
+  const ACC = {
+    lunettes: '<g fill="none" stroke="#2A2440" stroke-width="2.2"><circle cx="93" cy="46" r="7"/><circle cx="107" cy="46" r="7"/><path d="M100 46h0M86 44l-6-3M114 44l6-3"/></g>',
+    loupe: '<g transform="translate(150,70)"><path d="M10 12 L24 30" stroke="#8B5E3C" stroke-width="6" stroke-linecap="round"/><circle r="15" fill="#CDEBFF" fill-opacity=".7" stroke="#5B6378" stroke-width="4"/></g>',
+    lanterne: '<g transform="translate(36,70)"><path d="M10 -6 v-8" stroke="#5B6378" stroke-width="3"/><rect x="0" y="-6" width="20" height="26" rx="5" fill="#FFE27A" stroke="#5B6378" stroke-width="3"/><circle cx="10" cy="7" r="12" fill="#FFE8A3" opacity=".5"/></g>',
+    attention: '<g transform="translate(146,62)"><path d="M14 0 L30 28 H-2Z" fill="#FFD166" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/><path d="M14 9v9M14 23v1" stroke="#2A2440" stroke-width="3" stroke-linecap="round"/></g>',
+    casquette: '<path d="M86 34 q14 -16 28 0 z" fill="#3B82F6"/><path d="M112 34 h14 q2 3 -2 4 h-14z" fill="#1E40AF"/>',
+    coeur: '<path transform="translate(150,64)" d="M14 26s-14-8-14-18a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 10-14 18-14 18z" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>',
+    crayon: '<g transform="translate(150,58) rotate(30)"><rect x="0" y="0" width="10" height="34" fill="#FF8A5B"/><path d="M0 34 l5 10 l5 -10z" fill="#F2C7A5"/><rect x="0" y="-5" width="10" height="6" fill="#EC4899"/></g>',
+    toque: '<g><path d="M78 30 L100 20 L122 30 L100 40Z" fill="#2A2440"/><path d="M90 34 v6 q10 6 20 0 v-6" fill="#2A2440"/><path d="M122 30 v12" stroke="#FFD166" stroke-width="2.5"/><circle cx="122" cy="44" r="3" fill="#FFD166"/></g>'
+  };
+  $$('.pipa-guide').forEach((sv) => { sv.innerHTML = chauveSouris(PIPA) + (ACC[sv.dataset.acc] || ''); });
+
+  // ---------- Vagues entre les parties ----------
+  const sections = $$('main > section');
+  sections.forEach((sec, i) => {
+    if (!i) return;
+    const fond = getComputedStyle(sections[i - 1]).backgroundColor;
+    const coul = (fond && fond !== 'rgba(0, 0, 0, 0)') ? fond : '#1F2E57';
+    const v = document.createElementNS(NS, 'svg');
+    v.setAttribute('class', 'vague'); v.setAttribute('viewBox', '0 0 1200 56'); v.setAttribute('preserveAspectRatio', 'none'); v.setAttribute('aria-hidden', 'true');
+    const forme = i % 2 ? 'M0 0 H1200 V22 Q1100 52 1000 30 T800 28 T600 34 T400 24 T200 36 T0 26 Z' : 'M0 0 H1200 V30 Q1080 8 960 30 T720 32 T480 22 T240 38 T0 20 Z';
+    v.innerHTML = '<path d="' + forme + '" fill="' + coul + '"/>';
+    sec.insertBefore(v, sec.firstChild);
+  });
+
+  // ---------- Mission et badges ----------
+  const BADGES = [
+    { id: 'echo', nom: 'Écho', aide: 'Fais crier Pipa', coul: '#FFD166', ico: '<path d="M6 12h4M14 7a6 6 0 0 1 0 10M17 4a10 10 0 0 1 0 16" stroke="#2A2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>' },
+    { id: 'famille', nom: 'La famille', aide: 'Retourne 3 cartes espèces', coul: '#C4B5FD', ico: '<path d="M2 11c3-4 6-4 10 0 4-4 7-4 10 0-3 0-4 2-5 4-2-2-3-2-5 0-2-2-3-2-5 0-1-2-2-4-5-4z" fill="#2A2440"/>' },
+    { id: 'village', nom: 'Explorateur', aide: 'Découvre les 8 endroits du village', coul: '#86EFAC', ico: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" stroke="#2A2440" stroke-width="2.4" fill="none" stroke-linejoin="round"/>' },
+    { id: 'lumieres', nom: 'Gardien de la nuit', aide: 'Réussis le jeu des lumières', coul: '#93C5FD', ico: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#2A2440"/>' },
+    { id: 'gestes', nom: 'Bons gestes', aide: 'Retourne 5 cartes « Les aider »', coul: '#F9A8D4', ico: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#2A2440"/>' },
+    { id: 'quiz', nom: 'Champion du quiz', aide: 'Termine le quiz', coul: '#FDBA74', ico: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/>' }
+  ];
+  let gagnes = new Set();
+  try { gagnes = new Set(JSON.parse(localStorage.getItem('pipa-badges') || '[]')); } catch (e) { /* stockage indisponible */ }
+  const svgBadge = (b) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + b.ico + '</svg>';
+  function dessinerMission() {
+    const n = gagnes.size, N = BADGES.length;
+    $('#mission-bouton').innerHTML = '<svg viewBox="0 0 200 120" aria-hidden="true">' + chauveSouris(PIPA) + '</svg>Ma mission ' + n + '/' + N;
+    $('#mission-panneau').innerHTML = '<h3>Ta mission avec Pipa</h3><p style="font-size:16px">' + (n === N ? 'Bravo, tu as tous les badges&#160;! Tu es un vrai protecteur ou une vraie protectrice des chauves-souris.' : 'Gagne les ' + N + ' badges en explorant le site&#160;!') + '</p>'
+      + '<div class="barre"><span style="width:' + Math.round(100 * n / N) + '%"></span></div><div class="badges">'
+      + BADGES.map((b) => '<div class="badge-m' + (gagnes.has(b.id) ? ' gagne' : '') + '"><div class="rond" style="' + (gagnes.has(b.id) ? 'background:' + b.coul : '') + '">' + svgBadge(b) + '</div>' + b.nom + '<small>' + (gagnes.has(b.id) ? 'Gagné&#160;!' : b.aide) + '</small></div>').join('') + '</div>';
+    const bd = $('#badges-diplome');
+    if (bd) bd.innerHTML = BADGES.filter((b) => gagnes.has(b.id)).map((b) => '<span class="rond" style="background:' + b.coul + '" title="' + b.nom + '">' + svgBadge(b) + '</span>').join('');
+  }
+  let minuteurToast;
+  function gagner(id) {
+    if (gagnes.has(id)) return;
+    gagnes.add(id);
+    try { localStorage.setItem('pipa-badges', JSON.stringify([...gagnes])); } catch (e) { /* stockage indisponible */ }
+    const b = BADGES.find((x) => x.id === id);
+    const t = $('#toast-badge');
+    t.innerHTML = '<span class="rond" style="background:' + b.coul + '">' + svgBadge(b) + '</span><span>Bravo&#160;! Badge «&#160;' + b.nom + '&#160;» gagné (' + gagnes.size + '/' + BADGES.length + ')</span>';
+    t.classList.add('visible'); clearTimeout(minuteurToast); minuteurToast = setTimeout(() => t.classList.remove('visible'), 3200);
+    dessinerMission();
+  }
+  $('#mission-bouton').addEventListener('click', () => {
+    const pnl = $('#mission-panneau'), ouvert = pnl.classList.toggle('ouvert');
+    $('#mission-bouton').setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#mission-panneau, #mission-bouton')) { $('#mission-panneau').classList.remove('ouvert'); $('#mission-bouton').setAttribute('aria-expanded', 'false'); } });
+  dessinerMission();
+  // Suivi des actions
+  $('#bouton-echo').addEventListener('click', () => gagner('echo'));
+  const retournees = { esp: new Set(), ges: new Set() };
+  $$('#cartes-especes .carte').forEach((c, i) => c.addEventListener('click', () => { retournees.esp.add(i); if (retournees.esp.size >= 3) gagner('famille'); }));
+  $$('#cartes-gestes .carte').forEach((c, i) => c.addEventListener('click', () => { retournees.ges.add(i); if (retournees.ges.size >= 5) gagner('gestes'); }));
 
   // ---------- Activités et coloriages à imprimer ----------
   const TRAIT = '#222222';
@@ -1183,7 +1326,7 @@ footer a{color:#fff;font-weight:800}
           + '<div class="f-dessine">Dessine la chauve-souris que tu as vue&#160;:</div>'
           + '<div class="f-astuce"><strong>Les règles du bon observateur&#160;:</strong> toujours avec un adulte, on reste silencieux, on ne touche jamais une chauve-souris et on n’entre pas dans les grottes.</div></div>' + pied(2, 2)
       ] },
-    { id: 'jeu', type: 'Activité', titre: 'Le jeu de la chauve-souris et des papillons', resume: 'Un jeu dehors pour comprendre l’écho.', infos: 'À partir de 5 joueurs · dehors · 2 pages',
+    { id: 'jeu', type: 'Activité', titre: 'Le jeu de la chauve-souris et des papillons', resume: 'Un jeu dehors pour comprendre l’écho.', infos: 'À partir de 5 joueurs · dehors · 1 page',
       pages: [
         () => entete('Jeu en groupe', 'Le jeu de la chauve-souris et des papillons', 'À partir de 5 joueurs · dans un jardin ou une cour · 20 minutes') + SC_JEU
           + '<div class="f-corps"><h3>Comment jouer</h3><div class="f-etapes">'
@@ -1191,13 +1334,7 @@ footer a{color:#fff;font-weight:800}
           + etape(2, D.enfant(36, 46, 0.6, '#16213E', { bandeau: true }) + D.enfant(86, 50, 0.55, '#FF8FA8', { ailes: true }), 'Choisir les rôles', 'Au centre, un joueur a les yeux bandés&#160;: c’est <strong>la chauve-souris</strong>. Deux ou trois joueurs sont <strong>les papillons de nuit</strong>.')
           + etape(3, D.bulle(4, 14, 'Chauve-souris !', 112, '#16213E').replace('font-size="20"', 'font-size="12"') + D.bulle(24, 58, 'Papillon !', 92, '#C2410C').replace('font-size="20"', 'font-size="12"'), 'Crier… et répondre', 'La chauve-souris crie «&#160;Chauve-souris&#160;!&#160;». Chaque papillon répond tout de suite «&#160;Papillon&#160;!&#160;»&#160;: c’est l’écho.')
           + etape(4, D.enfant(40, 46, 0.6, '#16213E', { bandeau: true }) + '<path d="M58 40 h20" stroke="#16213E" stroke-width="3"/><path d="M72 34 l8 6 l-8 6" stroke="#16213E" stroke-width="3" fill="none"/>' + D.enfant(96, 50, 0.55, '#7FD1FF', { ailes: true }), 'Attraper un papillon', 'En écoutant les réponses, la chauve-souris essaie de toucher un papillon. Un papillon attrapé devient la nouvelle chauve-souris.')
-          + '</div></div>' + pied(1, 2),
-        () => suite('Le jeu de la chauve-souris et des papillons') + '<div class="f-corps"><h3>Pour aller plus loin&#160;: deux variantes</h3>'
-          + '<div class="f-variante-illu">' + sceneF(210, '#1F2E57', D.etoiles([[40, 30], [200, 24, 1.6], [600, 40]]) + '<path d="M0 170 H674 V210 H0Z" fill="#24573F"/><circle cx="337" cy="60" r="90" fill="#FFE8A3" opacity=".45"/>' + D.enfant(337, 110, 1.05, '#FFD166', { brasHaut: true }) + D.enfant(270, 124, 0.8, '#FF8FA8', { ailes: true }) + D.enfant(404, 124, 0.8, '#7FD1FF', { ailes: true }) + D.bulle(470, 40, 'Je suis collé !', 170, '#C2410C') + D.enfant(120, 120, 0.9, '#16213E', { bandeau: true }) + '<text x="70" y="60" font-family="Baloo 2, sans-serif" font-size="30" font-weight="800" fill="#FFD166">?</text>')
-          + '<div class="f-variante"><strong>Variante «&#160;lampadaire&#160;»</strong><p>Un joueur se place dans le cercle, bras levés&#160;: c’est un lampadaire. Un papillon qui le touche reste collé à lui, comme les insectes attirés par la lumière. La chauve-souris a moins à manger&#160;!</p></div></div>'
-          + '<div class="f-variante-illu">' + sceneF(210, '#BFE6A8', '<rect x="0" y="150" width="674" height="60" fill="#3B4252"/><path d="M20 180 h50 M110 180 h50 M200 180 h50 M290 180 h50 M380 180 h50 M470 180 h50 M560 180 h50" stroke="#E8E2C8" stroke-width="4"/>' + D.enfant(110, 74, 0.85, '#FF8A5B') + D.enfant(560, 74, 0.85, '#5DA9E9') + D.bulle(40, 10, 'Vroum !', 120, '#16213E') + D.bulle(510, 10, 'Clap clap !', 140, '#16213E') + D.enfant(337, 74, 0.9, '#16213E', { bandeau: true }) + '<text x="380" y="40" font-family="Baloo 2, sans-serif" font-size="30" font-weight="800" fill="#16213E">?</text>' + D.enfant(250, 84, 0.7, '#FF8FA8', { ailes: true }))
-          + '<div class="f-variante"><strong>Variante «&#160;route&#160;»</strong><p>Les joueurs du cercle tapent dans leurs mains et font «&#160;vroum&#160;»&#160;: la chauve-souris n’entend plus les papillons. C’est ce que vit le Grand murin près des routes bruyantes.</p></div></div>'
-          + '<div class="f-astuce"><strong>Ce qu’on a compris&#160;:</strong> les chauves-souris chassent grâce à l’écho de leurs cris. La lumière et le bruit de la nuit les empêchent de bien trouver leur repas.</div></div>' + pied(2, 2)
+          + '</div><div class="f-astuce"><strong>Ce qu’on a compris&#160;:</strong> les chauves-souris chassent grâce à l’écho de leurs cris. Dans le noir, elles «&#160;voient&#160;» avec leurs oreilles&#160;!</div></div>' + pied(1, 1)
       ] },
     { id: 'jardin', type: 'Activité', titre: 'Un jardin ami des chauves-souris', resume: 'Des fleurs du soir et une liste à cocher.', infos: 'En famille · au printemps · 2 pages',
       pages: [
