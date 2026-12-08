@@ -41,7 +41,7 @@ section{padding:72px 0}
 .entete{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .chapo{font-size:21px;max-width:760px;margin-bottom:34px}
 .ecouter{display:inline-flex;align-items:center;gap:8px;border:3px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:6px 16px;font-weight:800;font-size:17px}
-.ecouter svg{width:22px;height:22px}
+.ecouter svg{width:22px!important;height:22px!important;flex:none;border-radius:0!important}
 .ecouter[aria-pressed="true"]{background:var(--lune);color:var(--nuit);border-color:var(--lune)}
 .etoiles{position:absolute;inset:0;pointer-events:none}
 .etoiles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:scintille 3s ease-in-out infinite alternate}
@@ -661,9 +661,9 @@ footer a{color:#fff;font-weight:800}
   <div class="etoiles" aria-hidden="true"></div>
   <div class="contenu" style="position:relative">
     <div class="entete"><h2>Le grand quiz : vrai ou faux ?</h2><button class="ecouter" type="button" data-quiz="1"></button></div>
-    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="toque" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Réponds à mes <mark>10 questions</mark> et gagne ton diplôme&#160;!</p></div>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="toque" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Réponds à mes <mark>3 questions</mark> et gagne ton diplôme&#160;!</p></div>
     <div class="quiz" id="boite-quiz">
-      <p class="progression" id="quiz-prog">Question 1 sur 10</p>
+      <p class="progression" id="quiz-prog">Question 1 sur 3</p>
       <p class="question" id="quiz-q"></p>
       <div class="vf"><button class="vrai" type="button" data-rep="true">VRAI</button><button class="faux" type="button" data-rep="false">FAUX</button></div>
       <div class="reponse" id="quiz-rep" aria-live="polite"></div>
@@ -919,7 +919,8 @@ footer a{color:#fff;font-weight:800}
       vus.add(i); g.classList.add('vu');
       $('#info-village').innerHTML = '<div class="num" style="background:' + COUL[l.type] + '">' + (i + 1) + '</div><div><h3>' + l.titre + (l.type === 'danger' ? ' · un danger' : ' · un abri') + '</h3><p>' + l.texte + '</p><p class="action">' + l.action + '</p></div>';
       $('#compteur-village').textContent = 'Endroits découverts : ' + vus.size + ' / ' + LIEUX.length;
-      if (vus.size === LIEUX.length) { $('#bravo-village').style.display = 'block'; gagner('village'); }
+      if (vus.size >= 3) gagner('village');
+      if (vus.size === LIEUX.length) $('#bravo-village').style.display = 'block';
       const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'ecouter'; bl.dataset.libelle = 'Écouter'; bl.style.marginTop = '10px';
       $('#info-village > div:last-child').appendChild(bl);
       preparerBouton(bl, () => l.titre + '. ' + l.texte + ' ' + l.action);
@@ -1009,15 +1010,8 @@ footer a{color:#fff;font-weight:800}
   // ---------- Quiz ----------
   const QUIZ = [
     { q: 'Les chauves-souris sont aveugles.', r: false, e: 'Elles voient ! Mais dans le noir, elles « voient » surtout avec leurs oreilles, grâce à l’écho de leurs cris.' },
-    { q: 'La chauve-souris est un oiseau.', r: false, e: 'C’est un mammifère, comme toi : elle a des poils et ses bébés boivent du lait. Ses ailes sont faites de peau.' },
-    { q: 'Les chauves-souris dorment la tête en bas.', r: true, e: 'Elles s’accrochent avec les griffes de leurs pieds. Pour s’envoler, elles n’ont qu’à se laisser tomber !' },
-    { q: 'Les chauves-souris s’accrochent dans les cheveux.', r: false, e: 'C’est une vieille légende ! Grâce à l’écho, elles évitent très bien les obstacles… et ta tête.' },
-    { q: 'Une petite pipistrelle peut manger des centaines de moustiques en une nuit.', r: true, e: 'Elle mange énormément d’insectes : c’est une super alliée contre les moustiques !' },
-    { q: 'En France, il y a des chauves-souris qui boivent du sang.', r: false, e: 'Aucune ! Les chauves-souris « vampires » vivent en Amérique du Sud et en Amérique centrale. Celles de France mangent des insectes.' },
-    { q: 'En hiver, les chauves-souris dorment pendant plusieurs mois.', r: true, e: 'C’est l’hibernation. Il ne faut surtout pas les réveiller : elles perdraient leurs réserves.' },
-    { q: 'Les lampadaires allumés toute la nuit aident les chauves-souris.', r: false, e: 'Beaucoup de chauves-souris fuient la lumière. Les lampadaires leur bloquent le passage et piègent les insectes.' },
-    { q: 'Si je trouve une chauve-souris par terre, je la prends dans mes mains pour l’aider.', r: false, e: 'Il ne faut jamais la toucher : elle pourrait mordre pour se défendre. On prévient un adulte, qui appelle des spécialistes.' },
-    { q: 'En France, les chauves-souris sont protégées par la loi.', r: true, e: 'Il est interdit de leur faire du mal, de les capturer ou de détruire leurs maisons.' }
+    { q: 'La chauve-souris est un oiseau.', r: false, e: 'C\u2019est un mammifère, comme toi : elle a des poils et ses bébés boivent du lait. Ses ailes sont faites de peau.' },
+    { q: 'Les chauves-souris dorment la tête en bas.', r: true, e: 'Elles s’accrochent avec les griffes de leurs pieds. Pour s’envoler, elles n’ont qu’à se laisser tomber !' }
   ];
   let iq = 0, score = 0, resultats = [];
   const boutonsVF = $$('.vf button');
@@ -1048,7 +1042,7 @@ footer a{color:#fff;font-weight:800}
     $('#boite-quiz').style.display = 'none';
     gagner('quiz');
     const d = $('#diplome'); d.style.display = 'block';
-    $('#diplome-score').textContent = 'Score : ' + score + ' / ' + QUIZ.length + (score >= 8 ? ' : un vrai champion ou une vraie championne !' : score >= 5 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
+    $('#diplome-score').textContent = 'Score : ' + score + ' / ' + QUIZ.length + (score >= 3 ? ' : un vrai champion ou une vraie championne !' : score >= 2 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
     $('#diplome-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#prenom').focus({ preventScroll: true });
@@ -1091,9 +1085,9 @@ footer a{color:#fff;font-weight:800}
   const BADGES = [
     { id: 'echo', nom: 'Écho', aide: 'Fais crier Pipa', coul: '#FFD166', ico: '<path d="M6 12h4M14 7a6 6 0 0 1 0 10M17 4a10 10 0 0 1 0 16" stroke="#2A2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>' },
     { id: 'famille', nom: 'La famille', aide: 'Retourne 3 cartes espèces', coul: '#C4B5FD', ico: '<path d="M2 11c3-4 6-4 10 0 4-4 7-4 10 0-3 0-4 2-5 4-2-2-3-2-5 0-2-2-3-2-5 0-1-2-2-4-5-4z" fill="#2A2440"/>' },
-    { id: 'village', nom: 'Explorateur', aide: 'Découvre les 8 endroits du village', coul: '#86EFAC', ico: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" stroke="#2A2440" stroke-width="2.4" fill="none" stroke-linejoin="round"/>' },
+    { id: 'village', nom: 'Explorateur', aide: 'Découvre 3 endroits du village', coul: '#86EFAC', ico: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" stroke="#2A2440" stroke-width="2.4" fill="none" stroke-linejoin="round"/>' },
     { id: 'lumieres', nom: 'Gardien de la nuit', aide: 'Réussis le jeu des lumières', coul: '#93C5FD', ico: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#2A2440"/>' },
-    { id: 'gestes', nom: 'Bons gestes', aide: 'Retourne 5 cartes « Comment nous aider ? »', coul: '#F9A8D4', ico: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#2A2440"/>' },
+    { id: 'gestes', nom: 'Bons gestes', aide: 'Retourne 3 cartes « Comment nous aider ? »', coul: '#F9A8D4', ico: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#2A2440"/>' },
     { id: 'quiz', nom: 'Champion du quiz', aide: 'Termine le quiz', coul: '#FDBA74', ico: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/>' }
   ];
   let gagnes = new Set();
@@ -1129,7 +1123,7 @@ footer a{color:#fff;font-weight:800}
   $('#bouton-echo').addEventListener('click', () => gagner('echo'));
   const retournees = { esp: new Set(), ges: new Set() };
   $$('#cartes-especes .carte').forEach((c, i) => c.addEventListener('click', () => { retournees.esp.add(i); if (retournees.esp.size >= 3) gagner('famille'); }));
-  $$('#cartes-gestes .carte').forEach((c, i) => c.addEventListener('click', () => { retournees.ges.add(i); if (retournees.ges.size >= 5) gagner('gestes'); }));
+  $$('#cartes-gestes .carte').forEach((c, i) => c.addEventListener('click', () => { retournees.ges.add(i); if (retournees.ges.size >= 3) gagner('gestes'); }));
 
   // ---------- Activités et coloriages à imprimer ----------
   const TRAIT = '#222222';
