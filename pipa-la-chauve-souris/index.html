@@ -347,6 +347,7 @@ mark.vert{background:#BFF0D4}mark.rouge{background:#FFD0D0}
 .badges-diplome .rond svg{width:26px;height:26px}
 @media (max-width:820px){.pipa-dit{flex-direction:column;align-items:flex-start}.pipa-guide{width:120px}.bulle-bd::before,.bulle-bd::after{display:none}.menu nav a.lien-ico{padding:4px 8px 4px 4px}}
 /* bouton recommencer */
+.diplome-mission{margin-top:14px;width:100%;background:var(--corail);color:#fff;border:0;border-radius:99px;padding:10px 14px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #C9603A}
 .recommencer-mission{margin-top:14px;width:100%;background:#fff;border:3px solid #2A2440;border-radius:99px;padding:8px 14px;font-weight:800;font-size:16px;color:#2A2440}
 @media print{#mission-bouton,#mission-panneau,#toast-badge{display:none!important}}
 /* Pied de page */
@@ -663,9 +664,9 @@ footer a{color:#fff;font-weight:800}
   <div class="etoiles" aria-hidden="true"></div>
   <div class="contenu" style="position:relative">
     <div class="entete"><h2>Le grand quiz : vrai ou faux ?</h2><button class="ecouter" type="button" data-quiz="1"></button></div>
-    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="toque" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Réponds à mes <mark>3 questions</mark> et gagne ton diplôme&#160;!</p></div>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="toque" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Réponds à mes <mark>5 questions</mark> et gagne ton diplôme&#160;!</p></div>
     <div class="quiz" id="boite-quiz">
-      <p class="progression" id="quiz-prog">Question 1 sur 3</p>
+      <p class="progression" id="quiz-prog">Question 1 sur 5</p>
       <p class="question" id="quiz-q"></p>
       <div class="vf"><button class="vrai" type="button" data-rep="true">VRAI</button><button class="faux" type="button" data-rep="false">FAUX</button></div>
       <div class="reponse" id="quiz-rep" aria-live="polite"></div>
@@ -685,6 +686,7 @@ footer a{color:#fff;font-weight:800}
       <p id="diplome-date" style="margin-top:6px;font-size:16px;opacity:.75"></p>
       <div class="pas-imprime">
         <button class="gros-bouton" type="button" id="imprimer-diplome">Imprimer mon diplôme</button>
+        <button class="bouton-clair" type="button" id="telecharger-diplome" style="border:3px solid var(--nuit)">Télécharger mon diplôme</button>
         <button class="bouton-clair" type="button" id="quiz-recommencer" style="border:3px solid var(--nuit)">Recommencer le quiz</button>
       </div>
     </div>
@@ -1011,9 +1013,11 @@ footer a{color:#fff;font-weight:800}
 
   // ---------- Quiz ----------
   const QUIZ = [
-    { q: 'Les chauves-souris sont aveugles.', r: false, e: 'Elles voient ! Mais dans le noir, elles « voient » surtout avec leurs oreilles, grâce à l’écho de leurs cris.' },
-    { q: 'La chauve-souris est un oiseau.', r: false, e: 'C\u2019est un mammifère, comme toi : elle a des poils et ses bébés boivent du lait. Ses ailes sont faites de peau.' },
-    { q: 'Les chauves-souris dorment la tête en bas.', r: true, e: 'Elles s’accrochent avec les griffes de leurs pieds. Pour s’envoler, elles n’ont qu’à se laisser tomber !' }
+    { q: 'Les chauves-souris sont aveugles.', r: false, e: 'Elles voient ! Mais dans le noir, elles « voient » surtout avec leurs oreilles, grâce à l\u2019écho de leurs cris.' },
+    { q: 'Les chauves-souris dorment la tête en bas.', r: true, e: 'Elles s\u2019accrochent avec les griffes de leurs pieds. Pour s\u2019envoler, elles n\u2019ont qu\u2019à se laisser tomber !' },
+    { q: 'Une chauve-souris peut manger des centaines de moustiques en une nuit.', r: true, e: 'Elle mange énormément d\u2019insectes : c\u2019est une super alliée contre les moustiques !' },
+    { q: 'Les lampadaires allumés toute la nuit aident les chauves-souris.', r: false, e: 'Beaucoup de chauves-souris fuient la lumière. Les lampadaires leur bloquent le passage et piègent les insectes.' },
+    { q: 'Si je trouve une chauve-souris par terre, je la prends dans mes mains pour l\u2019aider.', r: false, e: 'Il ne faut jamais la toucher : elle pourrait mordre pour se défendre. On prévient un adulte, qui appelle des spécialistes.' }
   ];
   let iq = 0, score = 0, resultats = [];
   const boutonsVF = $$('.vf button');
@@ -1030,6 +1034,7 @@ footer a{color:#fff;font-weight:800}
     const item = QUIZ[iq], juste = (b.dataset.rep === 'true') === item.r;
     if (juste) score++;
     resultats[iq] = juste;
+    if (resultats.filter((x) => x !== undefined).length >= 3) gagner('quiz');
     boutonsVF.forEach((x) => { x.disabled = true; });
     const rep = $('#quiz-rep');
     rep.className = 'reponse ' + (juste ? 'ok' : 'ko');
@@ -1041,15 +1046,38 @@ footer a{color:#fff;font-weight:800}
   }));
   $('#quiz-suivant').addEventListener('click', () => {
     if (iq < QUIZ.length - 1) { iq++; afficherQuestion(); return; }
-    $('#boite-quiz').style.display = 'none';
-    gagner('quiz');
-    const d = $('#diplome'); d.style.display = 'block';
-    $('#diplome-score').textContent = 'Score : ' + score + ' / ' + QUIZ.length + (score >= 3 ? ' : un vrai champion ou une vraie championne !' : score >= 2 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
-    $('#diplome-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { sessionStorage.setItem('pipa-diplome', JSON.stringify({ score: score, total: QUIZ.length })); } catch (e) { /* stockage indisponible */ }
+    afficherDiplome(score, QUIZ.length);
+    dessinerMission();
     $('#prenom').focus({ preventScroll: true });
   });
-  $('#prenom').addEventListener('input', (e) => { $('#prenom-aff').textContent = e.target.value.trim() || '…'; });
+  function afficherDiplome(sc, total) {
+    $('#boite-quiz').style.display = 'none';
+    const d = $('#diplome'); d.style.display = 'block';
+    $('#diplome-score').textContent = 'Score au quiz : ' + sc + ' / ' + total + (sc >= 5 ? ' : un vrai champion ou une vraie championne !' : sc >= 3 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
+    $('#diplome-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function diplomeDispo() { try { return JSON.parse(sessionStorage.getItem('pipa-diplome') || 'null'); } catch (e) { return null; } }
+  $('#prenom').addEventListener('input', (e) => { $('#prenom-aff').textContent = e.target.value.trim() || '…'; try { sessionStorage.setItem('pipa-prenom', e.target.value); } catch (er) { /* rien */ } });
+  try { const pr = sessionStorage.getItem('pipa-prenom'); if (pr) { $('#prenom').value = pr; $('#prenom-aff').textContent = pr; } } catch (e) { /* rien */ }
+  // Télécharger le diplôme en PDF (bibliothèques chargées au premier clic)
+  $('#telecharger-diplome').addEventListener('click', async () => {
+    const b = $('#telecharger-diplome'); b.disabled = true; const lib = b.textContent; b.textContent = 'Préparation…';
+    try {
+      await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const d = $('#diplome');
+      const c = await window.html2canvas(d, { scale: 2.5, backgroundColor: '#FFFDF6', logging: false, ignoreElements: (el) => el.classList && (el.classList.contains('pas-imprime') || el.id === 'prenom') });
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const l = 180, h = l * c.height / c.width;
+      pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 15, Math.max(15, (297 - h) / 2), l, h);
+      const pr = ($('#prenom').value || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+      pdf.save('diplome-pipa' + (pr ? '-' + pr : '') + '.pdf');
+    } catch (err) { alert('Le diplôme n’a pas pu être téléchargé. Utilise « Imprimer mon diplôme ».'); }
+    finally { b.disabled = false; b.textContent = lib; }
+  });
   $('#quiz-recommencer').addEventListener('click', () => {
     iq = 0; score = 0; resultats = [];
     $('#diplome').style.display = 'none'; $('#boite-quiz').style.display = 'block';
@@ -1090,7 +1118,7 @@ footer a{color:#fff;font-weight:800}
     { id: 'village', nom: 'Explorateur', aide: 'Découvre 3 endroits du village', coul: '#86EFAC', ico: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" stroke="#2A2440" stroke-width="2.4" fill="none" stroke-linejoin="round"/>' },
     { id: 'lumieres', nom: 'Gardien de la nuit', aide: 'Réussis le jeu des lumières', coul: '#93C5FD', ico: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#2A2440"/>' },
     { id: 'gestes', nom: 'Bons gestes', aide: 'Retourne 3 cartes « Comment nous aider ? »', coul: '#F9A8D4', ico: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#2A2440"/>' },
-    { id: 'quiz', nom: 'Champion du quiz', aide: 'Termine le quiz', coul: '#FDBA74', ico: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/>' }
+    { id: 'quiz', nom: 'Champion du quiz', aide: 'Réponds à 3 questions du quiz', coul: '#FDBA74', ico: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/>' }
   ];
   let gagnes = new Set();
   const retournees = { esp: new Set(), ges: new Set() };
@@ -1103,9 +1131,12 @@ footer a{color:#fff;font-weight:800}
     $('#mission-panneau').innerHTML = '<h3>Ta mission avec Pipa</h3><p style="font-size:16px">' + (n === N ? 'Bravo, tu as tous les badges&#160;! Tu es un vrai protecteur ou une vraie protectrice des chauves-souris.' : 'Gagne les ' + N + ' badges en explorant le site&#160;!') + '</p>'
       + '<div class="barre"><span style="width:' + Math.round(100 * n / N) + '%"></span></div><div class="badges">'
       + BADGES.map((b) => '<div class="badge-m' + (gagnes.has(b.id) ? ' gagne' : '') + '"><div class="rond" style="' + (gagnes.has(b.id) ? 'background:' + b.coul : '') + '">' + svgBadge(b) + '</div>' + b.nom + '<small>' + (gagnes.has(b.id) ? 'Gagné&#160;!' : b.aide) + '</small></div>').join('') + '</div>'
+      + (diplomeDispo() ? '<button type="button" class="diplome-mission" id="diplome-mission">Voir et télécharger mon diplôme</button>' : (gagnes.has('quiz') ? '<p style="font-size:14px;margin-top:10px">Termine le quiz pour obtenir ton diplôme&#160;!</p>' : ''))
       + (n ? '<button type="button" class="recommencer-mission" id="recommencer-mission">Recommencer la mission</button>' : '');
+    const dm = $('#diplome-mission');
+    if (dm) dm.addEventListener('click', (e) => { e.stopPropagation(); $('#mission-panneau').classList.remove('ouvert'); const dd = diplomeDispo(); if (dd) afficherDiplome(dd.score, dd.total); });
     const rm = $('#recommencer-mission');
-    if (rm) rm.addEventListener('click', (e) => { e.stopPropagation(); gagnes = new Set(); retournees.esp.clear(); retournees.ges.clear(); try { sessionStorage.removeItem('pipa-badges'); } catch (er) { /* rien */ } dessinerMission(); });
+    if (rm) rm.addEventListener('click', (e) => { e.stopPropagation(); gagnes = new Set(); retournees.esp.clear(); retournees.ges.clear(); try { sessionStorage.removeItem('pipa-badges'); sessionStorage.removeItem('pipa-diplome'); } catch (er) { /* rien */ } dessinerMission(); });
     const bd = $('#badges-diplome');
     if (bd) bd.innerHTML = BADGES.filter((b) => gagnes.has(b.id)).map((b) => '<span class="rond" style="background:' + b.coul + '" title="' + b.nom + '">' + svgBadge(b) + '</span>').join('');
   }
