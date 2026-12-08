@@ -14,7 +14,7 @@ body{margin:0;background:#FFFFFF}
 /* Fonds de carte éclaircis pour que les couches ressortent */
 .fond-osm{filter:saturate(.35) brightness(1.06) contrast(.9);opacity:.72}
 .fond-ortho{filter:saturate(.6) brightness(1.08);opacity:.78}
-.icone-eol{background:none;border:0}
+.icone-eol,.icone-gite{background:none;border:0}
 .leaflet-popup-content{margin:10px 12px;font-size:12px;line-height:1.4;color:#1A2230}
 .leaflet-popup-content-wrapper{border-radius:10px}
 .pp-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#5B6577;margin-top:6px}
@@ -369,7 +369,7 @@ class Component extends DCLogic {
     map.attributionControl.setPrefix(false);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     // Ordre d'empilement des couches (du bas vers le haut)
-    [['natura', 410], ['pna', 415], ['obs', 420], ['lumiere', 425], ['bruit', 430], ['tvb', 435], ['tnoire', 437], ['conflit', 440], ['dep', 445], ['sel', 447], ['eol', 450]]
+    [['natura', 410], ['pna', 415], ['obs', 420], ['lumiere', 425], ['bruit', 430], ['tvb', 435], ['tnoire', 437], ['conflit', 440], ['dep', 445], ['sel', 447], ['eol', 450], ['gites', 455]]
       .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
     map.getPane('lumiere').style.pointerEvents = 'none';
     map.getPane('bruit').style.pointerEvents = 'none';
@@ -385,10 +385,11 @@ class Component extends DCLogic {
       const esp = await fetch('data/especes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const icom = await fetch('data/indicateurs_communes.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const gites = await fetch('data/gites.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.remplirListe();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
@@ -413,6 +414,9 @@ class Component extends DCLogic {
     this.lyr.conflit = L.geoJSON(d.mai, { pane: 'conflit', renderer: cv('conflit'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 && nbP(f.properties) >= 2 });
     this.lyr.eol = L.layerGroup();
     this.lyr.tnoire = d.tnoire ? L.geoJSON(d.tnoire, { pane: 'tnoire', renderer: cv('tnoire'), interactive: false }) : null;
+    this.gitesParMaille = {};
+    if (d.gites) d.gites.features.forEach((f) => { this.gitesParMaille[f.properties.id_maille] = f.properties; });
+    this.lyr.gites = L.layerGroup();
     this.lyr.sel = L.geoJSON(null, { pane: 'sel', interactive: false, style: { color: '#1E40AF', weight: 3, fill: false } }).addTo(m);
     if (d.man.bruit) this.lyr.bruit = L.imageOverlay('data/bruit_lnight.png', d.man.bruit.bounds, { pane: 'bruit', opacity: 0.9 });
     this.memo = {};
@@ -454,6 +458,20 @@ class Component extends DCLogic {
       this.memo.eolKey = eolKey;
     }
     show(this.lyr.eol, L_.eoliennes);
+    // Gîtes suivis (PRAC), affichés au centre de leur maille de 10 km
+    if (this.memo.gitesCvd !== s.cvd && this.data.gites) {
+      this.lyr.gites.clearLayers();
+      this.data.gites.features.forEach((f) => {
+        const p = f.properties, [x, y] = f.geometry.coordinates;
+        const icon = L.divIcon({ className: 'icone-gite', iconSize: [16, 16], iconAnchor: [8, 8],
+          html: '<span style="display:block;width:11px;height:11px;margin:2px;transform:rotate(45deg);background:' + C.gites + ';border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px ' + C.gites + '"></span>' });
+        L.marker([y, x], { pane: 'gites', icon, keyboard: false })
+          .bindTooltip('<strong>Gîtes suivis</strong> · ' + p.type + '<br>' + p.n_sites + ' site' + (p.n_sites > 1 ? 's' : '') + ' dans la maille · ' + p.n_especes + ' espèce' + (p.n_especes > 1 ? 's' : '') + ' · ' + p.annee_min + '–' + p.annee_max, { direction: 'top', offset: [0, -6] })
+          .addTo(this.lyr.gites);
+      });
+      this.memo.gitesCvd = s.cvd;
+    }
+    show(this.lyr.gites, L_.gites);
     // Pollution lumineuse de l'année choisie (Black Marble, depuis 2012)
     const ans = man.lumiere.annees, anLum = ans.includes(s.year) ? s.year : null;
     const lumKey = anLum + '|' + s.cvd;
@@ -529,6 +547,7 @@ class Component extends DCLogic {
       + '<div class="pp-r"><span>Zone éclairée</span><strong>' + oui(p.p_lumiere) + '</strong></div>'
       + '<div class="pp-r"><span>Parc éolien &lt; 5 km</span><strong>' + oui(p.p_eolien) + '</strong></div>'
       + '<div class="pp-r"><span>Bruit nocturne &gt; 50 dB</span><strong>' + (p.bruit_Ln50_pct != null ? p.bruit_Ln50_pct + ' % de la surface' : '—') + '</strong></div>'
+      + (this.gitesParMaille[p.id_maille] ? '<div class="pp-k">Gîtes suivis (PRAC)</div><div>' + this.gitesParMaille[p.id_maille].n_sites + ' site(s) · ' + this.gitesParMaille[p.id_maille].type.toLowerCase() + '<br><span style="color:#5B6577">' + this.gitesParMaille[p.id_maille].especes + '</span></div>' : '')
       + (nb >= 2 ? '<div class="pp-c">Conflit potentiel · ' + nb + ' pressions</div>' : '');
     L.popup({ maxWidth: 240 }).setLatLng(ll).setContent(html).openOn(this.map);
   }
@@ -547,7 +566,7 @@ class Component extends DCLogic {
     this.C = C;
     const man = this.data ? this.data.man : null;
     const defs = [
-      { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO', C.pna], ['obs', 'Observations', 'GBIF', C.obs], ['gites', 'Gîtes', 'GCLR · à venir', C.gites]] },
+      { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO', C.pna], ['obs', 'Observations', 'GBIF', C.obs], ['gites', 'Gîtes suivis', 'PRAC · GCLR', C.gites]] },
       { title: 'Pressions nocturnes', items: [['lumiere', 'Pollution lumineuse', 'NASA', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO', C.wind], ['routes', 'Bruit nocturne', 'PICTO', C.routes]] },
       { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'calcul du projet', C.tnoire]] },
       { title: 'Contexte', items: [['natura', 'Sites Natura 2000', 'PICTO', C.natura]] }
