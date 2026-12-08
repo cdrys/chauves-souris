@@ -15,6 +15,7 @@ body{margin:0;background:#FFFFFF}
 .fond-osm{}
 .fond-ortho{filter:saturate(.6) brightness(1.08);opacity:.78}
 .icone-eol,.icone-gite{background:none;border:0}
+.conflit-hach{fill:url(#hach-conflit)}
 .leaflet-popup-content{margin:10px 12px;font-size:12px;line-height:1.4;color:#1A2230}
 .leaflet-popup-content-wrapper{border-radius:10px}
 .pp-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#5B6577;margin-top:6px}
@@ -49,6 +50,8 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
 </style>
 </head>
 <body>
+<!-- Motif de hachures des zones de conflit (utilisé par la carte et la légende) -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="hach-conflit" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#DC2626" stroke-width="2.2"></line></pattern></defs></svg>
 <div id="app"></div>
 <template id="dc-template"><div class="ex-root" style="height: 100vh; min-height: 560px; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
 
@@ -190,6 +193,12 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Pollution lumineuse · radiance vers 1 h 30 (nW/cm²/sr)</span>
           <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ lumBar }}" as="c" hint-placeholder-count="5"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ lumTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
           <sc-if value="{{ noLight }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #92400E">Pas de donnée avant 2012 (début de la mesure).</span></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ conflict }}" hint-placeholder-val="{{ false }}">
+        <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box">
+          <svg width="22" height="14" aria-hidden="true" style="flex: none"><rect x="1" y="1" width="20" height="12" class="conflit-hach" stroke="{{ conflictCol }}" stroke-width="1.4"></rect></svg>
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Conflit potentiel : maille avec chauves-souris et au moins 2 pressions</span>
         </div>
       </sc-if>
       <sc-if value="{{ noiseOn }}" hint-placeholder-val="{{ true }}">
@@ -342,7 +351,7 @@ class Component extends DCLogic {
     super(p);
     this.state = {
       layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
-      year: 2025, mode: 'coeur', species: 'toutes', conflict: true, scope: 'territoire', popup: true, tour: 0, cvd: false,
+      year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
       commune: null, dataErr: null, fond: 'osm', qMsg: ''
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
@@ -427,7 +436,7 @@ class Component extends DCLogic {
     this.lyr.tvb = L.geoJSON(d.cor, { pane: 'tvb', renderer: cv('tvb'), interactive: false });
     this.lyr.natura = L.geoJSON(d.nat, { pane: 'natura', renderer: cv('natura'), interactive: false });
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
-    this.lyr.conflit = L.geoJSON(d.mai, { pane: 'conflit', renderer: cv('conflit'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 && nbP(f.properties) >= 2 });
+    this.lyr.conflit = L.geoJSON(d.mai, { pane: 'conflit', renderer: L.svg({ pane: 'conflit' }), interactive: false, style: { className: 'conflit-hach' }, filter: (f) => (f.properties.n_especes || 0) > 0 && nbP(f.properties) >= 2 });
     this.lyr.eol = L.layerGroup();
     this.lyr.tnoire = d.tnoire ? L.geoJSON(d.tnoire, { pane: 'tnoire', renderer: cv('tnoire'), interactive: false }) : null;
     this.gitesParMaille = {};
@@ -447,7 +456,8 @@ class Component extends DCLogic {
     this.lyr.obs.setStyle((f) => ({ stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(f.properties.n_especes || 0), fillOpacity: 0.6 }));
     this.lyr.tvb.setStyle({ stroke: false, fillColor: C.tvb, fillOpacity: 0.55 });
     this.lyr.natura.setStyle({ color: C.natura, weight: 1.8, dashArray: '5 4', fill: false });
-    this.lyr.conflit.setStyle({ color: C.conflict, weight: 2.2, dashArray: '6 4', fill: false });
+    this.lyr.conflit.setStyle({ color: C.conflict, weight: 1.6, opacity: 0.95, fill: true, fillOpacity: 1 });
+    document.querySelectorAll('#hach-conflit line').forEach((l) => l.setAttribute('stroke', C.conflict));
     if (this.lyr.tnoire) this.lyr.tnoire.setStyle({ stroke: false, fillColor: C.tnoire, fillOpacity: 0.9 });
   }
 
@@ -482,8 +492,8 @@ class Component extends DCLogic {
       this.lyr.gites.clearLayers();
       this.data.gites.features.forEach((f) => {
         const p = f.properties, [x, y] = f.geometry.coordinates;
-        const icon = L.divIcon({ className: 'icone-gite', iconSize: [16, 16], iconAnchor: [8, 8],
-          html: '<span style="display:block;width:11px;height:11px;margin:2px;transform:rotate(45deg);background:' + C.gites + ';border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px ' + C.gites + '"></span>' });
+        const icon = L.divIcon({ className: 'icone-gite', iconSize: [10, 10], iconAnchor: [5, 5],
+          html: '<span style="display:block;width:6px;height:6px;margin:1px;transform:rotate(45deg);background:' + C.gites + ';border:1px solid #FFFFFF;box-shadow:0 0 0 1px ' + C.gites + '"></span>' });
         L.marker([y, x], { pane: 'gites', icon, keyboard: false })
           .bindTooltip('<strong>Gîtes suivis</strong> · ' + p.type + '<br>' + p.n_sites + ' site' + (p.n_sites > 1 ? 's' : '') + ' dans la maille · ' + p.n_especes + ' espèce' + (p.n_especes > 1 ? 's' : '') + ' · ' + p.annee_min + '–' + p.annee_max, { direction: 'top', offset: [0, -6] })
           .addTo(this.lyr.gites);
@@ -743,7 +753,7 @@ class Component extends DCLogic {
       setExtr: () => this.setState({ mode: 'extr' }),
       speciesNote: notes[s.species],
       setSpecies: (e) => this.setState({ species: e.target.value }),
-      conflict: s.conflict, conflictOp: s.conflict ? 1 : 0,
+      conflict: s.conflict, conflictOp: s.conflict ? 1 : 0, conflictCol: s.cvd ? '#D55E00' : '#DC2626',
       conflictBg: s.conflict ? '#B91C1C' : 'transparent',
       conflictFg: s.conflict ? '#FFFFFF' : '#B91C1C',
       toggleConflict: () => this.setState({ conflict: !this.state.conflict }),
