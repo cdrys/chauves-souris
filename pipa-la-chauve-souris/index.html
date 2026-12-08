@@ -176,11 +176,40 @@ svg.bat .aile,#echo-pipa .aile,#jeu-pipa .aile{transform-box:fill-box;transform-
 .points i.bon{background:var(--vert)}.points i.rate{background:var(--rouge)}
 
 /* Diplôme */
-#diplome{display:none;max-width:760px;margin:26px auto 0;background:#FFFDF6;color:var(--texte);border-radius:28px;padding:30px;text-align:center;border:10px double #E0B84B}
-#diplome h3{font-size:clamp(28px,4vw,40px);color:#5B3FD6}
-#diplome .prenom-aff{font-family:var(--titre);font-size:40px;color:var(--corail);margin:6px 0;min-height:52px}
-#diplome input{font:inherit;font-size:22px;padding:8px 14px;border-radius:14px;border:3px solid #E0B84B;text-align:center;max-width:280px;width:100%}
-#diplome svg{width:150px}
+#diplome{display:none;max-width:1000px;margin:26px auto 0;background:#fff;color:var(--texte);border-radius:28px;padding:24px;text-align:center}
+.diplome-intro{font-family:var(--titre);font-size:24px;font-weight:800;color:#5B3FD6}
+.diplome-label{display:block;font-weight:800;margin-top:10px}
+#diplome input{font-family:"Gochi Hand",cursive;font-size:28px;padding:6px 14px;border-radius:14px;border:3px solid #F4B400;text-align:center;max-width:320px;width:100%;margin:6px 0 16px}
+.diplome-apercu{position:relative;width:100%;overflow:hidden;border-radius:16px;box-shadow:0 8px 24px rgba(42,36,64,.25)}
+.diplome-apercu .dip{position:absolute;left:0;top:0;transform-origin:0 0}
+/* Le diplôme lui-même */
+.dip{position:relative;width:1123px;height:794px;overflow:hidden;font-family:"Nunito",sans-serif;color:#2A2440;text-align:center}
+.dip-fond{display:block}
+.dip-pipa{position:absolute;left:28px;top:250px}
+.dip-cousine{position:absolute;right:62px;top:250px}
+.dip-cousine2{position:absolute;right:190px;top:136px}
+.dip-texte{position:absolute;z-index:1;left:290px;width:543px;top:108px;display:flex;flex-direction:column;align-items:center}
+.dip-titre{font-family:"Gochi Hand",cursive;font-size:104px;line-height:1;color:#5B3FD6;text-shadow:4px 4px 0 #FFD166}
+.dip-ruban{margin-top:6px;position:relative;background:#FF8A5B;color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:25px;padding:6px 34px;border-radius:6px}
+.dip-ruban::before,.dip-ruban::after{content:"";position:absolute;top:8px;border:21px solid #E0673A;z-index:-1}
+.dip-ruban::before{left:-26px;border-left-color:transparent}
+.dip-ruban::after{right:-26px;border-right-color:transparent}
+.dip-remis{margin-top:20px;font-size:21px;color:#6B6386;font-weight:700}
+.dip-nom{font-family:"Gochi Hand",cursive;font-size:84px;line-height:1.05;color:#FF6B3D;border-bottom:4px dotted #F4B400;padding:0 30px 2px;max-width:540px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dip-vide{color:#E8DFC9}
+.dip-pour{margin-top:12px;font-size:20px;line-height:1.35;font-weight:700}
+.dip-quiz{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:16px;color:#5B3FD6}
+.dip-etoiles{display:flex;gap:4px}
+.dip-stickers{margin-top:12px;display:flex;justify-content:center;gap:12px}
+.dip-sticker{width:76px;font-size:12px;font-weight:800;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dip-sticker span{width:54px;height:54px;border-radius:50%;border:3px solid #2A2440;box-shadow:0 3px 0 #2A2440;display:grid;place-items:center}
+.dip-sticker svg{width:30px;height:30px}
+.dip-signature{position:absolute;left:58px;width:230px;top:540px;display:flex;flex-direction:column-reverse;align-items:center;gap:22px}
+.dip-date{font-size:17px;font-weight:700;color:#6B6386;border-top:2px solid #D9CFF2;padding-top:4px;min-width:190px}
+.dip-signe{display:flex;flex-direction:column-reverse;align-items:center;min-width:190px}
+.dip-pipa-sig{font-family:"Gochi Hand",cursive;font-size:46px;line-height:1;color:#16213E;transform:rotate(-4deg)}
+.dip-signe small{font-size:14px;color:#6B6386;font-weight:700;border-top:2px solid #D9CFF2;padding-top:4px;min-width:190px}
+#rendu-pdf .dip{transform:none}
 .pas-imprime{margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 .defile{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:18px}
@@ -374,6 +403,8 @@ footer a{color:#fff;font-weight:800}
   body.imprime-fiches #zone-impression{display:block!important}
   #zone-impression .fiche{zoom:.88;margin:0 auto;break-inside:avoid;page-break-inside:avoid}
   #zone-impression .fiche + .fiche{break-before:page;page-break-before:always}
+  #zone-impression .dip-print{zoom:.88;width:794px;height:1123px;margin:0 auto;position:relative;overflow:hidden}
+  #zone-impression .dip-print .dip{position:absolute;left:0;top:0;transform:translate(794px,0) rotate(90deg);transform-origin:0 0}
   body.imprime-fiches{background:#fff}
   body.imprime-diplome > header, body.imprime-diplome > footer, body.imprime-diplome main > section:not(#quiz),
   body.imprime-diplome #quiz > .etoiles, body.imprime-diplome #quiz .entete, body.imprime-diplome #quiz .chapo,
@@ -674,19 +705,13 @@ footer a{color:#fff;font-weight:800}
       <div class="points" id="quiz-points" aria-hidden="true"></div>
     </div>
     <div id="diplome">
-      <svg viewBox="0 0 200 120" class="bat" id="pipa-diplome" aria-hidden="true"></svg>
-      <h3>Diplôme de protecteur·rice des chauves-souris</h3>
-      <p style="margin-top:8px">Ce diplôme est remis à</p>
-      <p class="prenom-aff" id="prenom-aff">…</p>
-      <label for="prenom" class="pas-imprime" style="display:block;margin-top:0;font-weight:800">Écris ton prénom :</label>
-      <input id="prenom" type="text" maxlength="30" autocomplete="off" placeholder="Ton prénom">
-      <p id="diplome-score" style="margin-top:14px;font-weight:800"></p>
-      <div class="badges-diplome" id="badges-diplome"></div>
-      <p style="margin-top:6px">qui sait maintenant comment aider les chauves-souris. Signé : Pipa la pipistrelle.</p>
-      <p id="diplome-date" style="margin-top:6px;font-size:16px;opacity:.75"></p>
+      <p class="diplome-intro">Bravo&#160;! Voici ton diplôme. Écris ton prénom, puis télécharge-le ou imprime-le pour le garder.</p>
+      <label for="prenom" class="diplome-label">Écris ton prénom&#160;:</label>
+      <input id="prenom" type="text" maxlength="24" autocomplete="off" placeholder="Ton prénom">
+      <div class="diplome-apercu" id="diplome-apercu" role="img" aria-label="Ton diplôme de protecteur ou protectrice des chauves-souris"></div>
       <div class="pas-imprime">
-        <button class="gros-bouton" type="button" id="imprimer-diplome">Imprimer mon diplôme</button>
-        <button class="bouton-clair" type="button" id="telecharger-diplome" style="border:3px solid var(--nuit)">Télécharger mon diplôme</button>
+        <button class="gros-bouton" type="button" id="telecharger-diplome">Télécharger mon diplôme</button>
+        <button class="bouton-clair" type="button" id="imprimer-diplome" style="border:3px solid var(--nuit)">Imprimer mon diplôme</button>
         <button class="bouton-clair" type="button" id="quiz-recommencer" style="border:3px solid var(--nuit)">Recommencer le quiz</button>
       </div>
     </div>
@@ -1051,33 +1076,116 @@ footer a{color:#fff;font-weight:800}
     dessinerMission();
     $('#prenom').focus({ preventScroll: true });
   });
+  // ---------- Le beau diplôme (A4 paysage : 1123 x 794 px) ----------
+  let etatDiplome = null;
+  const etoile5 = (cx, cy, r, fill, stroke) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.48 : r; d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); } return '<path d="' + d + 'Z" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"' : '') + '/>'; };
+  function guirlande() {
+    const C = ['#FF8A5B', '#FFD166', '#8E7CFF', '#5DD39E', '#7FD1FF', '#FF8FA8'];
+    const P0 = [40, 30], P1 = [561, 150], P2 = [1083, 30];
+    const pt = (t) => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+    let s = '<path d="M' + P0 + ' Q' + P1 + ' ' + P2 + '" fill="none" stroke="#B9A06B" stroke-width="3"/>';
+    const n = 17;
+    for (let k = 1; k < n; k++) {
+      const [x, y] = pt(k / n), [x2, y2] = pt(k / n + 0.02), ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+      s += '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')"><path d="M-20 0 L20 0 L0 40Z" fill="' + C[k % C.length] + '"/><path d="M-20 0 L20 0" stroke="#fff" stroke-width="3" opacity=".5"/></g>';
+    }
+    return s;
+  }
+  function rosette(cx, cy) {
+    let s = '<path d="M' + (cx - 30) + ' ' + (cy + 40) + ' l-18 70 l22 -12 l14 22 l12 -70z" fill="#E5484D"/><path d="M' + (cx + 30) + ' ' + (cy + 40) + ' l18 70 l-22 -12 l-14 22 l-12 -70z" fill="#C2410C"/>';
+    for (let k = 0; k < 24; k++) { const a = k * 15 * Math.PI / 180; s += '<circle cx="' + (cx + 62 * Math.cos(a)).toFixed(1) + '" cy="' + (cy + 62 * Math.sin(a)).toFixed(1) + '" r="13" fill="#FFD166"/>'; }
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="62" fill="#FFD166"/><circle cx="' + cx + '" cy="' + cy + '" r="50" fill="#FFF3C4" stroke="#F4B400" stroke-width="4" stroke-dasharray="6 5"/>';
+    s += '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="34" fill="#C2410C">Bravo&#160;!</text>';
+    s += etoile5(cx, cy + 24, 11, '#F4B400');
+    return s;
+  }
+  function construireDiplome(prenom, sc, total, badges) {
+    const el = document.createElement('div');
+    el.className = 'dip';
+    const etoilesQuiz = Array.from({ length: total }, (_, k) => '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">' + etoile5(20, 21, 17, k < sc ? '#FFD166' : '#EDE7FF', k < sc ? '#E0A100' : '#C9BFEA') + '</svg>').join('');
+    const stickers = badges.map((b) => '<div class="dip-sticker"><span style="background:' + b.coul + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + b.ico + '</svg></span>' + b.nom + '</div>').join('');
+    const fond = '<div style="position:absolute;left:0;top:0"><svg class="dip-fond" viewBox="0 0 1123 794" width="1123" height="794" aria-hidden="true">'
+      + '<rect width="1123" height="794" fill="#FFF7E8"/>'
+      + '<circle cx="90" cy="420" r="260" fill="#EFE9FF"/><circle cx="1060" cy="700" r="230" fill="#E3F6EA"/><circle cx="1040" cy="210" r="150" fill="#FFEFD6"/>'
+      + '<rect x="18" y="18" width="1087" height="758" rx="34" fill="none" stroke="#F4B400" stroke-width="8"/>'
+      + '<rect x="34" y="34" width="1055" height="726" rx="24" fill="none" stroke="#8E7CFF" stroke-width="2.5" stroke-dasharray="10 8"/>'
+      + guirlande()
+      + etoile5(120, 150, 14, '#FFD166') + etoile5(250, 92, 9, '#FF8FA8') + etoile5(880, 92, 10, '#7FD1FF') + etoile5(1000, 150, 15, '#FFD166') + etoile5(300, 690, 9, '#8E7CFF') + etoile5(820, 300, 8, '#FF8A5B') + etoile5(70, 640, 11, '#5DD39E') + etoile5(860, 700, 8, '#FFD166')
+      + '<path d="M1040 150 a46 46 0 1 0 34 78 a40 40 0 0 1 -34 -78z" fill="#FFD166"/>'
+      + '<path d="M0 794 V735 Q140 700 280 732 T560 728 T840 738 T1123 724 V794Z" fill="#BFE6A8"/><path d="M0 794 V760 Q190 742 380 762 T760 758 T1123 754 V794Z" fill="#8FD18E"/>'
+      + [[120, 745, '#FF8FA8'], [200, 752, '#FFD166'], [930, 742, '#8E7CFF'], [1010, 748, '#FF8A5B'], [440, 770, '#FFFFFF']].map(([x, y, c]) => '<g transform="translate(' + x + ',' + y + ')">' + [0, 72, 144, 216, 288].map((a) => '<ellipse cx="0" cy="-7" rx="5" ry="7" fill="' + c + '" transform="rotate(' + a + ')"/>').join('') + '<circle r="4" fill="#F4B400"/></g>').join('')
+      + rosette(985, 610)
+      // confettis
+      + [[330, 230, '#FF8A5B', 20], [840, 240, '#8E7CFF', -30], [360, 520, '#5DD39E', 40], [800, 470, '#FF8FA8', -15], [300, 380, '#7FD1FF', 60], [850, 380, '#FFD166', 10]].map(([x, y, c, r]) => '<rect x="' + x + '" y="' + y + '" width="14" height="7" rx="2" fill="' + c + '" transform="rotate(' + r + ' ' + x + ' ' + y + ')"/>').join('')
+      + '</svg></div>';
+    // Pipa avec sa médaille
+    const pipa = '<div class="dip-pipa"><svg viewBox="0 0 200 150" width="270" height="203" aria-hidden="true"><g transform="rotate(-8 100 75)">' + chauveSouris(PIPA)
+      + '<path d="M92 66 L100 92 L108 66" fill="none" stroke="#E5484D" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="100" r="13" fill="#FFD166" stroke="#E0A100" stroke-width="3"/>' + etoile5(100, 100.5, 7, '#E0A100')
+      + '</g></svg></div>';
+    const cousine = '<div class="dip-cousine"><svg viewBox="0 0 200 120" width="170" height="102" aria-hidden="true"><g transform="rotate(10 100 60)">' + chauveSouris({ corps: '#A68A64', aile: '#77634A', ventre: '#D6C2A0', oreilles: 'geantes' }) + '</g></svg></div>';
+    const cousine2 = '<div class="dip-cousine2"><svg viewBox="0 0 200 120" width="110" height="66" aria-hidden="true"><g transform="rotate(-6 100 60)">' + chauveSouris({ corps: '#B8723A', aile: '#7A4A25', ventre: '#D9A36E', oreilles: 'rondes' }) + '</g></svg></div>';
+    const nom = prenom ? '<span class="dip-nom">' + prenom.replace(/[<>&]/g, '') + '</span>' : '<span class="dip-nom dip-vide">…………………</span>';
+    el.innerHTML = fond + pipa + cousine + cousine2
+      + '<div class="dip-texte">'
+      + '<div class="dip-titre">Diplôme</div>'
+      + '<div class="dip-ruban"><span>de protecteur·rice des chauves-souris</span></div>'
+      + '<div class="dip-remis">décerné avec fierté à</div>' + nom
+      + '<div class="dip-pour">pour avoir découvert les secrets des chauves-souris<br>et appris à les protéger&#160;!</div>'
+      + '<div class="dip-quiz"><span class="dip-etoiles">' + etoilesQuiz + '</span><span>' + sc + (sc > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur ' + total + ' au quiz</span></div>'
+      + (stickers ? '<div class="dip-stickers">' + stickers + '</div>' : '')
+      + '</div>'
+      + '<div class="dip-signature"><span class="dip-date">Le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span><span class="dip-signe"><small>Pipa la pipistrelle</small><span class="dip-pipa-sig">Pipa</span></span></div>';
+    return el;
+  }
+  function dessinerDiplome() {
+    if (!etatDiplome) return;
+    const zone = $('#diplome-apercu');
+    zone.innerHTML = '';
+    const el = construireDiplome(($('#prenom').value || '').trim(), etatDiplome.score, etatDiplome.total, BADGES.filter((b) => gagnes.has(b.id)));
+    zone.appendChild(el);
+    const k = Math.min(1, zone.clientWidth / 1123);
+    el.style.transform = 'scale(' + k + ')';
+    zone.style.height = (794 * k) + 'px';
+  }
+  window.addEventListener('resize', () => { if ($('#diplome').style.display === 'block') dessinerDiplome(); });
   function afficherDiplome(sc, total) {
+    etatDiplome = { score: sc, total: total };
     $('#boite-quiz').style.display = 'none';
     const d = $('#diplome'); d.style.display = 'block';
-    $('#diplome-score').textContent = 'Score au quiz : ' + sc + ' / ' + total + (sc >= 5 ? ' : un vrai champion ou une vraie championne !' : sc >= 3 ? ' : bien joué !' : ' : tu en sais déjà plus qu’avant !');
-    $('#diplome-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    dessinerDiplome();
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function diplomeDispo() { try { return JSON.parse(sessionStorage.getItem('pipa-diplome') || 'null'); } catch (e) { return null; } }
-  $('#prenom').addEventListener('input', (e) => { $('#prenom-aff').textContent = e.target.value.trim() || '…'; try { sessionStorage.setItem('pipa-prenom', e.target.value); } catch (er) { /* rien */ } });
-  try { const pr = sessionStorage.getItem('pipa-prenom'); if (pr) { $('#prenom').value = pr; $('#prenom-aff').textContent = pr; } } catch (e) { /* rien */ }
+  $('#prenom').addEventListener('input', (e) => { try { sessionStorage.setItem('pipa-prenom', e.target.value); } catch (er) { /* rien */ } dessinerDiplome(); });
+  try { const pr = sessionStorage.getItem('pipa-prenom'); if (pr) $('#prenom').value = pr; } catch (e) { /* rien */ }
   // Télécharger le diplôme en PDF (bibliothèques chargées au premier clic)
   $('#telecharger-diplome').addEventListener('click', async () => {
     const b = $('#telecharger-diplome'); b.disabled = true; const lib = b.textContent; b.textContent = 'Préparation…';
+    const rendu = $('#rendu-pdf');
     try {
       await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
       await chargerScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const d = $('#diplome');
-      const c = await window.html2canvas(d, { scale: 2.5, backgroundColor: '#FFFDF6', logging: false, ignoreElements: (el) => el.classList && (el.classList.contains('pas-imprime') || el.id === 'prenom') });
-      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-      const l = 180, h = l * c.height / c.width;
-      pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 15, Math.max(15, (297 - h) / 2), l, h);
-      const pr = ($('#prenom').value || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+      rendu.innerHTML = '';
+      const el = construireDiplome(($('#prenom').value || '').trim(), etatDiplome.score, etatDiplome.total, BADGES.filter((x) => gagnes.has(x.id)));
+      rendu.appendChild(el);
+      const c = await window.html2canvas(el, { scale: 2.5, backgroundColor: '#FFF7E8', logging: false, width: 1123, height: 794, windowWidth: 1400 });
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
+      pdf.addImage(c.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 297, 210);
+      const pr = ($('#prenom').value || '').trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
       pdf.save('diplome-pipa' + (pr ? '-' + pr : '') + '.pdf');
     } catch (err) { alert('Le diplôme n’a pas pu être téléchargé. Utilise « Imprimer mon diplôme ».'); }
-    finally { b.disabled = false; b.textContent = lib; }
+    finally { rendu.innerHTML = ''; b.disabled = false; b.textContent = lib; }
   });
+  $('#imprimer-diplome').addEventListener('click', () => {
+    const zone = $('#zone-impression'); zone.innerHTML = '';
+    const w = document.createElement('div'); w.className = 'dip-print';
+    w.appendChild(construireDiplome(($('#prenom').value || '').trim(), etatDiplome.score, etatDiplome.total, BADGES.filter((x) => gagnes.has(x.id))));
+    zone.appendChild(w);
+    document.body.classList.add('imprime-fiches');
+    setTimeout(() => window.print(), 80);
+  });
+
   $('#quiz-recommencer').addEventListener('click', () => {
     iq = 0; score = 0; resultats = [];
     $('#diplome').style.display = 'none'; $('#boite-quiz').style.display = 'block';
@@ -1116,7 +1224,7 @@ footer a{color:#fff;font-weight:800}
     { id: 'echo', nom: 'Écho', aide: 'Fais crier Pipa', coul: '#FFD166', ico: '<path d="M6 12h4M14 7a6 6 0 0 1 0 10M17 4a10 10 0 0 1 0 16" stroke="#2A2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>' },
     { id: 'famille', nom: 'La famille', aide: 'Retourne 3 cartes espèces', coul: '#C4B5FD', ico: '<path d="M2 11c3-4 6-4 10 0 4-4 7-4 10 0-3 0-4 2-5 4-2-2-3-2-5 0-2-2-3-2-5 0-1-2-2-4-5-4z" fill="#2A2440"/>' },
     { id: 'village', nom: 'Explorateur', aide: 'Découvre 3 endroits du village', coul: '#86EFAC', ico: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" stroke="#2A2440" stroke-width="2.4" fill="none" stroke-linejoin="round"/>' },
-    { id: 'lumieres', nom: 'Lumières éteintes', aide: 'Réussis le jeu des lumières', coul: '#93C5FD', ico: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#2A2440"/>' },
+    { id: 'lumieres', nom: 'Gardien de la nuit', aide: 'Réussis le jeu des lumières', coul: '#93C5FD', ico: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z" fill="#2A2440"/>' },
     { id: 'gestes', nom: 'Bons gestes', aide: 'Retourne 3 cartes « Comment nous aider ? »', coul: '#F9A8D4', ico: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#2A2440"/>' },
     { id: 'quiz', nom: 'Champion du quiz', aide: 'Réponds à 3 questions du quiz', coul: '#FDBA74', ico: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/>' }
   ];
@@ -1137,8 +1245,7 @@ footer a{color:#fff;font-weight:800}
     if (dm) dm.addEventListener('click', (e) => { e.stopPropagation(); $('#mission-panneau').classList.remove('ouvert'); const dd = diplomeDispo(); if (dd) afficherDiplome(dd.score, dd.total); });
     const rm = $('#recommencer-mission');
     if (rm) rm.addEventListener('click', (e) => { e.stopPropagation(); gagnes = new Set(); retournees.esp.clear(); retournees.ges.clear(); try { sessionStorage.removeItem('pipa-badges'); sessionStorage.removeItem('pipa-diplome'); } catch (er) { /* rien */ } dessinerMission(); });
-    const bd = $('#badges-diplome');
-    if (bd) bd.innerHTML = BADGES.filter((b) => gagnes.has(b.id)).map((b) => '<span class="rond" style="background:' + b.coul + '" title="' + b.nom + '">' + svgBadge(b) + '</span>').join('');
+    if ($('#diplome').style.display === 'block') dessinerDiplome();
   }
   let minuteurToast;
   function gagner(id) {
@@ -1496,7 +1603,6 @@ footer a{color:#fff;font-weight:800}
   });
   $('#imprimer-tout-activites').addEventListener('click', () => ouvrirApercu(FICHES.filter((f) => f.type === 'Activité'), 'Toutes les activités'));
   $('#imprimer-tout-coloriages').addEventListener('click', () => ouvrirApercu(FICHES.filter((f) => f.type === 'Coloriage'), 'Tous les coloriages'));
-  $('#imprimer-diplome').addEventListener('click', () => { document.body.classList.add('imprime-diplome'); setTimeout(() => window.print(), 50); });
   window.addEventListener('afterprint', () => { document.body.classList.remove('imprime-fiches', 'imprime-diplome'); $('#zone-impression').innerHTML = ''; });
 })();
 </script>
