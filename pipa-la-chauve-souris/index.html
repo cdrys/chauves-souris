@@ -321,6 +321,41 @@ main > section:not(#accueil){padding-top:96px}
 #aider{background:#FFE3EC}
 #activites{background:#FFE9D6}
 #quiz{background:#1F2E57}
+#histoire{background:#EDE7FF}
+#histoire h2{color:#5B3FD6!important}
+.livre-carte{background:#fff;border:3px solid #D9CCFF;border-radius:28px;padding:22px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;max-width:920px}
+.livre-vignette{width:240px;border:0;padding:0;cursor:pointer;border-radius:12px;box-shadow:0 8px 0 rgba(91,63,214,.25)}
+.livre-texte h3{font-family:"Gochi Hand",cursive;font-weight:400;font-size:40px;line-height:1;color:#16213E;margin:10px 0 8px}
+.livre-texte p{font-size:18px;line-height:1.45;margin:0 0 6px}
+.livre-texte .petit{font-size:14px;color:#6B6386}
+.badge.histoire{background:#F4EEFF;color:#5B3FD6}
+@media (max-width:640px){.livre-carte{grid-template-columns:1fr}.livre-vignette{width:200px}}
+/* Livre A4 */
+.lv{display:flex;flex-direction:column;height:100%}
+.lv-scene{display:block;border-radius:22px;flex:none}
+.lv-texte{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 10px 0}
+.lv-texte p{margin:0;font-size:31px;line-height:1.45;font-weight:700;text-align:center;color:#2A2440}
+.lv-dit{color:#5B3FD6;font-weight:800}
+.lv-fin{display:block;font-family:"Gochi Hand",cursive;font-size:60px;line-height:1;color:#C2410C;margin-top:14px;font-weight:400}
+.lv-num{display:flex;justify-content:center;margin-top:8px}
+.lv-num span{width:46px;height:46px;border-radius:50%;background:#FFE9A8;color:#16213E;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:inset -8px -5px 0 #F5D98A}
+.lv-couv{margin:-52px -60px -40px;width:794px;height:1123px;position:relative;flex:none}
+.lv-couv > svg{position:absolute;left:0;top:0}
+.lv-couv-titre{position:absolute;left:64px;top:64px;display:flex;flex-direction:column}
+.lv-couv-pipa{font-family:"Gochi Hand",cursive;font-size:180px;line-height:.85;color:#FFD166;text-shadow:7px 7px 0 #C2410C}
+.lv-couv-sous{font-family:"Gochi Hand",cursive;font-size:66px;line-height:1;color:#fff;margin:6px 0 0 10px}
+.lv-couv-bas{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#fff}
+.lv-couv-bas p{margin:0;font-size:32px;font-weight:800}
+.lv-couv-bas .lv-couv-site{font-size:15px;font-weight:600;opacity:.85;margin-top:8px}
+.lv-grands h2{font-family:"Gochi Hand",cursive;font-weight:400;font-size:60px;line-height:1;color:#5B3FD6;margin:0 0 18px}
+.lv-encadre{background:#F7F3FF;border-radius:18px;padding:16px 22px;margin-bottom:14px}
+.lv-encadre h3{font-family:var(--titre);font-size:24px;line-height:1.15;color:#16213E;margin:0 0 6px}
+.lv-encadre p,.lv-encadre li{font-size:17px;line-height:1.5;margin:0}
+.lv-encadre ul{margin:0;padding-left:22px}
+.lv-encadre li+li{margin-top:4px}
+.lv-gestes{background:#E9F8F0}.lv-questions{background:#FFF1C9}
+.lv-site{margin-top:auto;display:flex;gap:16px;align-items:center;border-top:2px solid #E6E0F5;padding-top:14px}
+.lv-site p{margin:0;font-size:16px;line-height:1.45}
 main > section:not(#accueil) h2{font-family:"Gochi Hand","Baloo 2",cursive;font-weight:400;font-size:clamp(40px,6vw,62px);line-height:1;letter-spacing:.5px}
 #qui h2{color:#C2410C}#village h2{color:#1F7A4D}#jeu h2{color:#1E40AF}#aider h2{color:#BE185D}#activites h2{color:#C2410C}
 #especes h2,#dangers h2,#quiz h2{color:#FFD166}
@@ -452,6 +487,7 @@ footer a{color:#fff;font-weight:800}
       <a href="#village" class="lien-ico"><span class="pastille-ico" style="background:#2FA56B"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Village</a>
       <a href="#jeu" class="lien-ico"><span class="pastille-ico" style="background:#3B82F6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg></span>Jeu</a>
       <a href="#aider" class="lien-ico"><span class="pastille-ico" style="background:#EC4899"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="#fff" stroke="none"/></svg></span>Aider</a>
+      <a href="#histoire" class="lien-ico"><span class="pastille-ico" style="background:#A855F7"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 1v14c-3-2.5-6-2.5-9-1z"/><path d="M21 5c-3-1.5-6-1.5-9 1v14c3-2.5 6-2.5 9-1z"/></svg></span>Histoire</a>
       <a href="#activites" class="lien-ico"><span class="pastille-ico" style="background:#F97316"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>À faire</a>
       <a href="#quiz" class="lien-ico"><span class="pastille-ico" style="background:#5B3FD6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#fff" stroke="none"/></svg></span>Quiz</a>
     </nav>
@@ -714,6 +750,25 @@ footer a{color:#fff;font-weight:800}
   </div>
 </section>
 
+<!-- ============ HISTOIRE À LIRE ============ -->
+<section id="histoire">
+  <div class="contenu">
+    <div class="entete"><h2 class="a-lire">Une histoire à lire</h2><button class="ecouter" type="button"></button></div>
+    <div class="pipa-dit"><svg class="bat pipa-guide" data-acc="livre" viewBox="0 0 200 120" aria-hidden="true"></svg><p class="bulle-bd">Pour les plus petits&#160;: demande à un grand de te lire <mark>mon histoire</mark>, ou appuie sur «&#160;Écouter&#160;»&#160;!</p></div>
+    <div class="livre-carte">
+      <button type="button" class="vignette livre-vignette" id="livre-vignette" aria-label="Lire l’histoire : Pipa et la nuit étoilée"></button>
+      <div class="livre-texte">
+        <span class="badge histoire">Histoire · dès 3 ans</span>
+        <h3>Pipa et la nuit étoilée</h3>
+        <p>Un soir, une grande lumière empêche Pipa d’aller chasser. Heureusement, Lou va l’aider…</p>
+        <p>Un petit livre illustré de 12 pages à lire à voix haute, avec une page de conseils pour les grands.</p>
+        <div class="boutons-fiche"><button type="button" class="bouton-voir" id="livre-lire">Lire l’histoire</button><button type="button" class="bouton-imprimer" id="livre-imprimer">Imprimer</button></div>
+        <p class="petit">Dans «&#160;Lire l’histoire&#160;», le bouton «&#160;Télécharger le PDF&#160;» enregistre le livre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ACTIVITÉS À IMPRIMER ============ -->
 <section id="activites">
   <div class="contenu">
@@ -848,6 +903,7 @@ footer a{color:#fff;font-weight:800}
     dangers: 'Les humains font de plus en plus de choses la nuit, et trois choses nous gênent beaucoup. D’abord, la lumière. Les lampadaires attirent les insectes et les piègent. Et beaucoup d’entre nous ont peur de la lumière : une rue éclairée, c’est comme un mur qu’on ne peut pas traverser. Ensuite, le bruit. Certaines chauves-souris chassent en écoutant les insectes qui marchent dans l’herbe. Près d’une route, le bruit des voitures cache ces tout petits sons. Enfin, les éoliennes. Elles fabriquent de l’électricité grâce au vent, et c’est une bonne chose pour la planète. Mais leurs grandes pales peuvent nous heurter quand on vole haut. Heureusement, on peut les arrêter les nuits où nous volons beaucoup.',
     jeu: 'J’ai faim, et je voudrais rejoindre la forêt pour chasser. Mais les lampadaires m’éblouissent ! Aide-moi : clique sur chaque lampadaire pour l’éteindre. Attention, l’un d’eux éclaire un passage piéton. Celui-là, on le garde pour la sécurité des gens. Mais on peut le tourner vers le sol.',
     aider: 'Bonne nouvelle : toi aussi, tu peux nous aider ! Avec tes parents, vous pouvez éteindre les lumières dehors la nuit, planter des fleurs et des haies, et jardiner sans produits chimiques. Vous pouvez aussi installer un petit gîte en bois, ou creuser une mare. Et surtout, si tu trouves une chauve-souris par terre, ne la touche jamais : préviens tout de suite un adulte. Retourne les cartes pour découvrir tous les bons gestes.',
+    histoire: 'Voici mon histoire. Elle s’appelle : Pipa et la nuit étoilée. Tout en haut d’une vieille maison, dans le grenier, vit une toute petite chauve-souris. Elle s’appelle Pipa. Le jour, Pipa dort, la tête en bas, blottie contre sa maman. Quand le soleil se couche, Pipa ouvre un œil… puis deux. Maman, j’ai faim ! C’est l’heure de partir chasser. Pipa s’envole dans la nuit. Elle pousse de petits cris : Pi ! Pi ! Pi ! Le son rebondit et revient à ses oreilles. Comme ça, même dans le noir, Pipa sait où elle va ! Miam ! Un moustique… Miam ! Un papillon de nuit… En une seule nuit, Pipa peut manger des centaines de petits insectes. Les jardiniers sont bien contents ! Mais un soir, au bout de la rue, une grande lumière s’allume. Elle brille, elle brille… si fort que Pipa est éblouie. Oh non ! Je n’ose pas passer ! Tous les papillons tournent autour de la lampe. Pipa n’ose pas aller les chercher. Son petit ventre fait grrr… Pipa est toute triste. Dans la maison, Lou regarde par la fenêtre. Papa, regarde ! La chauve-souris a peur de la lumière. Papa sourit : Alors, on n’a qu’à l’éteindre ! Clic ! Papa éteint la lampe du jardin. Les voisins font pareil : clic, clic, clic ! La nuit redevient douce et noire. Et regarde : les étoiles sont revenues ! Pipa sort de sa cachette. Pi ! Pi ! Pi ! Elle vole, elle tourne, elle danse sous la lune. Et elle mange, mange, mange… jusqu’à ce que son ventre soit tout rond ! Au petit matin, Pipa rentre au grenier, le ventre bien rempli. Elle se blottit contre sa maman et murmure : Merci, Lou… Puis elle s’endort, la tête en bas. Fin.',
     activites: 'Voici des activités à faire en famille, et des coloriages. Tu peux fabriquer un gîte, partir à ma recherche un soir d’été, jouer à la chauve-souris et aux papillons avec tes amis, ou préparer un jardin plein de fleurs. Demande à un adulte de les imprimer pour toi !'
   };
   const parle = 'speechSynthesis' in window;
@@ -1279,6 +1335,7 @@ footer a{color:#fff;font-weight:800}
     casquette: '<path d="M86 34 q14 -16 28 0 z" fill="#3B82F6"/><path d="M112 34 h14 q2 3 -2 4 h-14z" fill="#1E40AF"/>',
     coeur: '<path transform="translate(150,64)" d="M14 26s-14-8-14-18a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 10-14 18-14 18z" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>',
     crayon: '<g transform="translate(150,58) rotate(30)"><rect x="0" y="0" width="10" height="34" fill="#FF8A5B"/><path d="M0 34 l5 10 l5 -10z" fill="#F2C7A5"/><rect x="0" y="-5" width="10" height="6" fill="#EC4899"/></g>',
+    livre: '<g transform="translate(138,64)"><path d="M0 6 q12 -7 24 0 v26 q-12 -7 -24 0z" fill="#fff" stroke="#5B3FD6" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 6 q12 -7 24 0 v26 q-12 -7 -24 0z" fill="#fff" stroke="#5B3FD6" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 14 h14 M5 20 h12 M29 14 h14 M29 20 h12" stroke="#C4B5FD" stroke-width="2"/></g>',
     toque: '<g><path d="M78 30 L100 20 L122 30 L100 40Z" fill="#2A2440"/><path d="M90 34 v6 q10 6 20 0 v-6" fill="#2A2440"/><path d="M122 30 v12" stroke="#FFD166" stroke-width="2.5"/><circle cx="122" cy="44" r="3" fill="#FFD166"/></g>'
   };
   $$('.pipa-guide').forEach((sv) => { sv.innerHTML = chauveSouris(PIPA) + (ACC[sv.dataset.acc] || ''); });
@@ -1628,10 +1685,154 @@ footer a{color:#fff;font-weight:800}
     art.appendChild(texte);
     zoneAct.appendChild(art);
   });
-  const ajusterVignettes = () => document.querySelectorAll('.vignette').forEach((v) => { const k = v.clientWidth / 794; const f = v.firstChild; f.style.transform = 'scale(' + k + ')'; v.style.height = (1123 * k) + 'px'; });
+  const ajusterVignettes = () => document.querySelectorAll('.vignette').forEach((v) => { const k = v.clientWidth / 794; const f = v.firstChild; if (!f) return; f.style.transform = 'scale(' + k + ')'; v.style.height = (1123 * k) + 'px'; });
   window.addEventListener('resize', ajusterVignettes);
   ajusterVignettes();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterVignettes);
+
+
+  // ---------- Petit livre : « Pipa et la nuit étoilée » (à lire par un adulte, dès 3 ans) ----------
+  const LV = (() => {
+    const C = PIPA.corps, A = PIPA.aile, V = PIPA.ventre;
+    const POLICE = 'font-family="Baloo 2, Arial Rounded MT Bold, Arial, sans-serif" font-weight="800"';
+    const SMILE = 'M96 57 Q100 60.5 104 57';
+    const YEUX = '<circle cx="93" cy="46" r="4.2" fill="#1B1B2F"/><circle cx="107" cy="46" r="4.2" fill="#1B1B2F"/><circle cx="94.4" cy="44.5" r="1.4" fill="#fff"/><circle cx="108.4" cy="44.5" r="1.4" fill="#fff"/>';
+    function visage(etat) {
+      let s = chauveSouris(PIPA);
+      if (etat === 'triste') s = s.replace(SMILE, 'M95.5 60 Q100 55.5 104.5 60') + '<path d="M87 51 q-3.5 6 0 8.5 q3.5 -2.5 0 -8.5z" fill="#7FD1FF"/><path d="M86 38 l9 3 M114 38 l-9 3" stroke="#2A1A10" stroke-width="1.8" stroke-linecap="round"/>';
+      if (etat === 'ebloui') s = s.replace(YEUX, '<path d="M88 42.5 l7 3.5 l-7 3.5 M112 42.5 l-7 3.5 l7 3.5" stroke="#1B1B2F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>').replace(SMILE, 'M96 59 Q100 56.5 104 59');
+      if (etat === 'joie') s = s.replace(SMILE, 'M95 55.5 Q100 65 105 55.5 Z" fill="#8A2C2C') ;
+      if (etat === 'rond') s = s.replace('<ellipse cx="100" cy="76" rx="14" ry="20"', '<ellipse cx="100" cy="78" rx="19" ry="21"').replace('<ellipse cx="100" cy="80" rx="8" ry="13"', '<ellipse cx="100" cy="81" rx="12" ry="14"');
+      return s;
+    }
+    const pipa = (x, y, l, etat, miroir) => '<svg x="' + x + '" y="' + y + '" width="' + l + '" height="' + (l * 0.6) + '" viewBox="0 0 200 120" overflow="visible">' + (miroir ? '<g transform="translate(200,0) scale(-1,1)">' + visage(etat) + '</g>' : visage(etat)) + '</svg>';
+    // chauve-souris suspendue, ailes repliées (pieds en (x, y))
+    const pendue = (x, y, s, o) => {
+      o = o || {};
+      const ventre = o.rond ? '<ellipse cx="0" cy="58" rx="13" ry="24" fill="' + V + '"/>' : '<ellipse cx="0" cy="58" rx="8" ry="20" fill="' + V + '"/>';
+      const yeux = o.dort
+        ? '<path d="M-11 99 q4.5 4.5 9 0 M2 99 q4.5 4.5 9 0" stroke="#1B1B2F" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+        : '<circle cx="-6.5" cy="99" r="4.4" fill="#1B1B2F"/><circle cx="6.5" cy="99" r="4.4" fill="#1B1B2F"/><circle cx="-5" cy="97.4" r="1.5" fill="#fff"/><circle cx="8" cy="97.4" r="1.5" fill="#fff"/>';
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">'
+        + '<path d="M-7 -2 v14 M7 -2 v14" stroke="' + A + '" stroke-width="3.4" stroke-linecap="round"/>'
+        + '<ellipse cx="0" cy="54" rx="' + (o.rond ? 29 : 25) + '" ry="42" fill="' + A + '"/>' + ventre
+        + '<path d="M-3 14 C -18 40 -18 70 -9 92 M3 14 C 18 40 18 70 9 92" stroke="' + C + '" stroke-width="2.2" fill="none" opacity=".75"/>'
+        + '<path d="M-11 110 L-19 132 L-2 116Z M11 110 L19 132 L2 116Z" fill="' + C + '"/><path d="M-10 114 L-15 127 L-5 117Z M10 114 L15 127 L5 117Z" fill="#E8A3A0"/>'
+        + '<circle cx="0" cy="100" r="18" fill="' + C + '"/>' + yeux
+        + '<circle cx="-12" cy="106" r="3" fill="#F0A0A0" opacity=".6"/><circle cx="12" cy="106" r="3" fill="#F0A0A0" opacity=".6"/><ellipse cx="0" cy="104" rx="3" ry="2" fill="#F0A0A0"/>'
+        + '<path d="M-4 109 Q0 112.5 4 109" stroke="#2A1A10" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>';
+    };
+    const ciel = (id, haut, bas, h) => '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + haut + '"/><stop offset="1" stop-color="' + bas + '"/></linearGradient></defs><rect width="674" height="' + (h || 640) + '" fill="url(#' + id + ')"/>';
+    const etoiles = (n, hmax, graine) => { let r = graine || 7, s = ''; const al = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; }; for (let i = 0; i < n; i++) { const x = al() * 674, y = al() * hmax, t = al(); s += t > .85 ? '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 2) + ' ' + (y - 2) + ' L' + (x + 7) + ' ' + y + ' L' + (x + 2) + ' ' + (y + 2) + ' L' + x + ' ' + (y + 7) + ' L' + (x - 2) + ' ' + (y + 2) + ' L' + (x - 7) + ' ' + y + ' L' + (x - 2) + ' ' + (y - 2) + 'Z" fill="#FFF3C4"/>' : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (1.2 + t * 1.8).toFixed(1) + '" fill="#FFFFFF" opacity="' + (.5 + t * .5).toFixed(2) + '"/>'; } return s; };
+    const mot = (x, y, txt, taille, coul, rot) => '<text x="' + x + '" y="' + y + '" ' + POLICE + ' font-size="' + taille + '" fill="' + coul + '" text-anchor="middle"' + (rot ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : '') + ' stroke="#16213E" stroke-width="' + (taille / 9).toFixed(1) + '" paint-order="stroke" stroke-linejoin="round">' + txt + '</text>';
+    const moustique = (x, y, s) => '<g transform="translate(' + x + ',' + y + ') scale(' + (s || 1) + ')"><ellipse cx="-6" cy="-6" rx="8" ry="4" fill="#DCEBFF" opacity=".9" transform="rotate(-25 -6 -6)"/><ellipse cx="6" cy="-6" rx="8" ry="4" fill="#DCEBFF" opacity=".9" transform="rotate(25 6 -6)"/><ellipse cx="0" cy="0" rx="2.6" ry="8" fill="#3B4252"/><path d="M0 -7 l-4 -8 M-2 4 l-8 6 M2 4 l8 6" stroke="#3B4252" stroke-width="1.4" fill="none"/></g>';
+    const collines = (coul1, coul2) => '<path d="M0 520 Q140 470 300 510 T674 490 V640 H0Z" fill="' + coul1 + '"/><path d="M0 575 Q200 540 380 575 T674 565 V640 H0Z" fill="' + coul2 + '"/>';
+    const maison = (x, y, l, h, mur, toit, fen) => '<g transform="translate(' + x + ',' + y + ')"><rect x="0" y="0" width="' + l + '" height="' + h + '" fill="' + mur + '"/><path d="M-12 4 L' + (l / 2) + ' ' + (-l * .5) + ' L' + (l + 12) + ' 4Z" fill="' + toit + '"/>'
+      + '<rect x="' + (l * .18) + '" y="' + (h * .22) + '" width="' + (l * .24) + '" height="' + (l * .24) + '" rx="3" fill="' + fen + '"/><rect x="' + (l * .58) + '" y="' + (h * .22) + '" width="' + (l * .24) + '" height="' + (l * .24) + '" rx="3" fill="' + fen + '"/>'
+      + '<rect x="' + (l * .4) + '" y="' + (h * .58) + '" width="' + (l * .2) + '" height="' + (h * .42) + '" rx="3" fill="#5A3E2B"/></g>';
+    const grosseLampe = (x, y, allume) => (allume ? '<defs><radialGradient id="halo-' + x + '"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFE27A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><circle cx="' + (x + 34) + '" cy="' + (y - 248) + '" r="210" fill="url(#halo-' + x + ')"/><path d="M' + (x + 14) + ' ' + (y - 236) + ' L' + (x - 90) + ' ' + y + ' L' + (x + 160) + ' ' + y + ' L' + (x + 54) + ' ' + (y - 236) + 'Z" fill="#FFE8A3" opacity=".35"/>' : '')
+      + '<rect x="' + (x - 6) + '" y="' + (y - 250) + '" width="12" height="250" fill="#5B6378"/><path d="M' + x + ' ' + (y - 246) + ' q0 -16 22 -16 h12" stroke="#5B6378" stroke-width="10" fill="none"/><path d="M' + (x + 14) + ' ' + (y - 262) + ' h44 l-8 22 h-28z" fill="' + (allume ? '#FFE27A' : '#9AA3B8') + '" stroke="#5B6378" stroke-width="3"/>';
+    const grenier = (id, ciel1, ciel2, astre) => '<rect width="674" height="640" fill="#E9D2AE"/>'
+      + '<g stroke="#D7BC93" stroke-width="3"><path d="M0 200 h674 M0 290 h674 M0 380 h674 M0 470 h674"/></g>'
+      + '<path d="M0 0 H674 V60 L337 -40 L0 60Z" fill="#8B5E34"/><path d="M0 60 L337 -40 L674 60 V100 L337 0 L0 100Z" fill="#6E4524"/>'
+      + '<rect x="0" y="110" width="674" height="34" fill="#8B5E34"/><rect x="0" y="140" width="674" height="6" fill="#6E4524"/>'
+      + '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ciel1 + '"/><stop offset="1" stop-color="' + ciel2 + '"/></linearGradient></defs>'
+      + '<circle cx="150" cy="330" r="92" fill="#8B5E34"/><circle cx="150" cy="330" r="78" fill="url(#' + id + ')"/>' + astre
+      + '<path d="M150 252 V408 M72 330 H228" stroke="#8B5E34" stroke-width="9"/>'
+      + '<path d="M0 150 q40 10 60 50 M0 150 q20 30 20 70 M0 180 q30 6 46 34" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity=".8"/>'
+      + '<rect x="0" y="560" width="674" height="80" fill="#B9844F"/><g stroke="#9C6B3C" stroke-width="3"><path d="M0 590 h674 M0 616 h674 M120 560 v30 M330 590 v26 M520 560 v30 M220 616 v24 M460 616 v24"/></g>'
+      + '<rect x="470" y="470" width="150" height="96" rx="8" fill="#A8743F"/><rect x="470" y="470" width="150" height="26" rx="8" fill="#8B5E34"/><rect x="535" y="488" width="20" height="18" rx="3" fill="#F4B400"/>';
+    const zzz = (x, y) => mot(x, y, 'Z', 26, '#FFFFFF', -10) + mot(x + 22, y - 26, 'z', 22, '#FFFFFF', -10) + mot(x + 40, y - 48, 'z', 18, '#FFFFFF', -10);
+    const scene = (contenu) => '<svg class="lv-scene" viewBox="0 0 674 640" width="674" height="640" aria-hidden="true">' + contenu + '</svg>';
+    return { pipa, pendue, ciel, etoiles, mot, moustique, collines, maison, grosseLampe, grenier, zzz, scene };
+  })();
+
+  const lvTexte = (html) => '<div class="lv-texte"><p>' + html + '</p></div>';
+  const lvDit = (t) => '<span class="lv-dit">«&#160;' + t + '&#160;»</span>';
+  const lvNum = (n) => '<div class="lv-num"><span>' + n + '</span></div>';
+  const lvPage = (illu, texte, n) => '<div class="lv">' + LV.scene(illu) + lvTexte(texte) + lvNum(n) + '</div>';
+
+  const LIVRE_PAGES = [
+    // Couverture
+    () => '<div class="lv lv-couv"><svg viewBox="0 0 794 1123" width="794" height="1123" aria-hidden="true">'
+      + '<defs><linearGradient id="lv-couv-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16213E"/><stop offset=".65" stop-color="#3B2F7A"/><stop offset="1" stop-color="#5B3FD6"/></linearGradient></defs>'
+      + '<rect width="794" height="1123" fill="url(#lv-couv-ciel)"/>' + LV.etoiles(70, 820, 11).replace(/cx="([\d.]+)"/g, (m, v) => 'cx="' + (v * 1.18).toFixed(1) + '"')
+      + D.lune(610, 420, 120)
+      + '<path d="M0 860 Q200 800 400 850 T794 830 V1123 H0Z" fill="#2B4C7E"/><path d="M0 940 Q240 890 470 935 T794 925 V1123 H0Z" fill="#1E3A5F"/>'
+      + LV.maison(70, 760, 150, 130, '#E9D2AE', '#B5654A', '#FFE27A') + D.arbre(690, 860, 1.5, true)
+      + LV.pipa(150, 420, 460, 'joie') + LV.mot(175, 430, 'Pi !', 38, '#FFD166', -12)
+      + '</svg>'
+      + '<div class="lv-couv-titre"><span class="lv-couv-pipa">Pipa</span><span class="lv-couv-sous">et la nuit étoilée</span></div>'
+      + '<div class="lv-couv-bas"><p>Une histoire à lire avec un grand</p><p class="lv-couv-site">Pipa la chauve-souris · cdrys.github.io/chauves-souris/pipa-la-chauve-souris</p></div></div>',
+    () => lvPage(LV.grenier('lv-g1', '#8ED0FF', '#CDEBFF', D.soleil(170, 312, 26)) + LV.pendue(400, 140, 1.75, { dort: true }) + LV.pendue(520, 140, 1.15, { dort: true }) + LV.zzz(575, 330),
+      'Tout en haut d’une vieille maison, dans le grenier, vit une toute petite chauve-souris. Elle s’appelle <strong>Pipa</strong>. Le jour, Pipa dort, la tête en bas, blottie contre sa maman.', 1),
+    () => lvPage(LV.grenier('lv-g2', '#FF9A5C', '#FFD6A0', '<circle cx="150" cy="392" r="34" fill="#FF6B3D"/>') + LV.pendue(400, 140, 1.75, {}) + LV.pendue(520, 140, 1.15, {}) + D.bulle(560, 330, 'J’ai faim !', 110, '#C2410C'),
+      'Quand le soleil se couche, Pipa ouvre un œil… puis deux. ' + lvDit('Maman, j’ai faim&#160;!') + ' C’est l’heure de partir chasser.', 2),
+    () => lvPage(LV.ciel('lv-c3', '#16213E', '#2D2A6E') + LV.etoiles(40, 420, 3) + D.lune(560, 100, 50) + LV.collines('#1E3A5F', '#17304F') + D.arbre(580, 480, 1.3, true)
+      + '<g fill="none" stroke-linecap="round" stroke-width="6"><path d="M330 230 q24 50 0 100" stroke="#FFD166"/><path d="M370 210 q34 70 0 140" stroke="#FFD166" opacity=".8"/><path d="M410 192 q44 88 0 176" stroke="#FFD166" opacity=".6"/></g>'
+      + '<g fill="none" stroke-linecap="round" stroke-width="4" stroke-dasharray="4 10"><path d="M470 300 q-20 -40 0 -80" stroke="#7FD1FF"/><path d="M445 312 q-28 -52 0 -104" stroke="#7FD1FF" opacity=".7"/></g>'
+      + D.papillon(500, 262, 1.1) + LV.pipa(20, 170, 300, '') + LV.mot(150, 150, 'Pi ! Pi ! Pi !', 40, '#FFD166', -6),
+      'Pipa s’envole dans la nuit. Elle pousse de petits cris&#160;: ' + lvDit('Pi&#160;! Pi&#160;! Pi&#160;!') + ' Le son rebondit et revient à ses oreilles. Comme ça, même dans le noir, Pipa sait où elle va&#160;!', 3),
+    () => lvPage(LV.ciel('lv-c4', '#1F2E57', '#3B4F8C') + LV.etoiles(30, 300, 5) + D.lune(90, 90, 40) + '<path d="M0 470 Q170 440 337 470 T674 460 V640 H0Z" fill="#2F6B4A"/><path d="M0 540 Q200 520 380 545 T674 535 V640 H0Z" fill="#245A3D"/>'
+      + D.fleur(80, 500, 1.4, '#FF8FA8') + D.fleur(150, 520, 1.2, '#FFD166') + D.lavande(230, 500, 1.4) + D.fleur(560, 505, 1.3, '#C4B5FD') + D.lavande(620, 490, 1.2) + D.fleur(480, 530, 1.1, '#FF8A5B')
+      + D.papillon(470, 170, 1.4) + D.papillon(560, 290, 1.1) + D.papillon(250, 340, 1) + LV.moustique(400, 120, 1.6) + LV.moustique(600, 160, 1.3) + LV.moustique(160, 260, 1.4) + LV.moustique(520, 400, 1.2)
+      + LV.pipa(170, 150, 270, 'joie') + LV.mot(380, 110, 'Miam !', 44, '#FFD166', 8),
+      lvDit('Miam&#160;!') + ' Un moustique… ' + lvDit('Miam&#160;!') + ' Un papillon de nuit… En une seule nuit, Pipa peut manger des centaines de petits insectes. Les jardiniers sont bien contents&#160;!', 4),
+    () => lvPage(LV.ciel('lv-c5', '#16213E', '#2B3F72') + LV.etoiles(16, 200, 9) + LV.maison(40, 330, 150, 170, '#C9B79C', '#7E4A3A', '#3B4252') + LV.maison(220, 360, 120, 140, '#D7C3A5', '#8F5A43', '#3B4252')
+      + '<rect x="0" y="500" width="674" height="140" fill="#3B4252"/><path d="M20 575 h50 M120 575 h50 M220 575 h50 M320 575 h50 M420 575 h50 M520 575 h50 M620 575 h40" stroke="#E8E2C8" stroke-width="5"/>'
+      + LV.grosseLampe(480, 520, true) + '<rect x="370" y="250" width="34" height="260" fill="#6B4A2E"/><circle cx="387" cy="230" r="70" fill="#1E5B45"/><circle cx="345" cy="270" r="44" fill="#174A38"/>'
+      + LV.pipa(215, 372, 150, 'ebloui') + LV.mot(270, 350, 'Oh non !', 34, '#FFFFFF', -8),
+      'Mais un soir, au bout de la rue, une grande lumière s’allume. Elle brille, elle brille… si fort que Pipa est éblouie. ' + lvDit('Oh non&#160;! Je n’ose pas passer&#160;!'), 5),
+    () => lvPage(LV.ciel('lv-c6', '#16213E', '#2B3F72') + LV.grosseLampe(430, 640, true)
+      + '<ellipse cx="464" cy="392" rx="120" ry="70" fill="none" stroke="#FFF6C8" stroke-width="2" stroke-dasharray="6 9" opacity=".8"/>'
+      + D.papillon(360, 360, 1) + D.papillon(560, 400, 1.1) + D.papillon(470, 320, .9) + D.papillon(400, 450, .9) + D.papillon(530, 455, 1) + D.papillon(580, 340, .8) + LV.moustique(440, 470, 1.2) + LV.moustique(350, 410, 1.1)
+      + '<path d="M0 470 Q60 455 150 462 L170 470 L150 478 Q60 486 0 480Z" fill="#6B4A2E"/><path d="M0 470 V640 H60 V470Z" fill="#5A3E2B"/><circle cx="20" cy="420" r="70" fill="#174A38"/>'
+      + LV.pipa(40, 360, 170, 'triste') + LV.mot(120, 520, 'Grrr…', 30, '#FFD166', 0),
+      'Tous les papillons tournent autour de la lampe. Pipa n’ose pas aller les chercher. Son petit ventre fait ' + lvDit('grrr…') + ' Pipa est toute triste.', 6),
+    () => lvPage(LV.ciel('lv-c7', '#16213E', '#2B3F72') + LV.etoiles(14, 200, 13)
+      + '<rect x="0" y="40" width="360" height="600" fill="#E9D2AE"/><rect x="0" y="40" width="360" height="24" fill="#B5654A"/>'
+      + '<rect x="60" y="150" width="240" height="260" rx="10" fill="#FFE8A3" stroke="#8B5E34" stroke-width="12"/>'
+      + '<clipPath id="lv-fen"><rect x="66" y="156" width="228" height="248"/></clipPath><g clip-path="url(#lv-fen)">' + D.adulte(220, 270, 1.6, '#5B3FD6') + D.enfant(120, 320, 1.5, '#FF8A5B') + '</g>'
+      + '<rect x="60" y="400" width="240" height="22" rx="4" fill="#8B5E34"/><path d="M180 156 V404" stroke="#8B5E34" stroke-width="6"/>'
+      + '<path d="M360 560 H674 V640 H360Z" fill="#245A3D"/>' + LV.grosseLampe(560, 590, true) + D.arbre(430, 520, .9, true)
+      + LV.pipa(395, 330, 140, 'triste', true) + D.bulle(70, 70, 'Papa, regarde !', 170, '#C2410C'),
+      'Dans la maison, Lou regarde par la fenêtre. ' + lvDit('Papa, regarde&#160;! La chauve-souris a peur de la lumière.') + ' Papa sourit&#160;: ' + lvDit('Alors, on n’a qu’à l’éteindre&#160;!'), 7),
+    () => lvPage(LV.ciel('lv-c8', '#0E1530', '#24306A') + LV.etoiles(90, 380, 21) + D.lune(560, 90, 46)
+      + LV.maison(40, 360, 140, 150, '#B9A88E', '#6E4236', '#2A3350') + LV.maison(250, 330, 160, 180, '#C4B396', '#7E4A3A', '#2A3350') + LV.maison(480, 370, 130, 140, '#B9A88E', '#6E4236', '#2A3350')
+      + '<path d="M0 510 H674 V640 H0Z" fill="#1E3A5F"/>' + D.lampe(210, 560, 1.4, false) + D.lampe(440, 560, 1.4, false) + D.lampe(640, 560, 1.4, false)
+      + LV.mot(250, 360, 'Clic !', 36, '#FFD166', -10) + LV.mot(480, 330, 'Clic !', 32, '#FFD166', 8) + LV.mot(620, 300, 'Clic !', 28, '#FFD166', -6),
+      lvDit('Clic&#160;!') + ' Papa éteint la lampe du jardin. Les voisins font pareil&#160;: clic, clic, clic&#160;! La nuit redevient douce et noire. Et regarde&#160;: les étoiles sont revenues&#160;!', 8),
+    () => lvPage(LV.ciel('lv-c9', '#16213E', '#3B2F7A') + LV.etoiles(80, 640, 31) + D.lune(530, 130, 70)
+      + '<path d="M40 520 C 120 380, 220 600, 300 440 S 420 300, 470 380" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>'
+      + D.papillon(110, 200, 1.1) + D.papillon(600, 420, 1) + LV.moustique(220, 520, 1.3) + LV.moustique(80, 380, 1.2)
+      + LV.pipa(170, 190, 360, 'joie') + LV.mot(340, 150, 'Pi ! Pi ! Pi !', 42, '#FFD166', -4) + '<path d="M0 590 Q170 560 337 590 T674 580 V640 H0Z" fill="#1E3A5F"/>',
+      'Pipa sort de sa cachette. ' + lvDit('Pi&#160;! Pi&#160;! Pi&#160;!') + ' Elle vole, elle tourne, elle danse sous la lune. Et elle mange, mange, mange… jusqu’à ce que son ventre soit tout rond&#160;!', 9),
+    () => lvPage(LV.grenier('lv-g10', '#C9B6F2', '#FFD3C2', '<circle cx="190" cy="300" r="3" fill="#fff"/><circle cx="120" cy="290" r="2" fill="#fff"/><circle cx="150" cy="380" r="22" fill="#FFE9A8"/>')
+      + LV.pendue(400, 140, 1.75, { dort: true }) + LV.pendue(500, 140, 1.15, { dort: true, rond: true }) + LV.zzz(560, 340)
+      + '<path transform="translate(452,268) scale(1.3)" d="M0 10s-10-6-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 6-10 12-10 12z" fill="#EC4899"/>',
+      'Au petit matin, Pipa rentre au grenier, le ventre bien rempli. Elle se blottit contre sa maman et murmure&#160;: ' + lvDit('Merci, Lou…') + ' Puis elle s’endort, la tête en bas.<span class="lv-fin">Fin</span>', 10),
+    // Page pour les grands
+    () => '<div class="lv lv-grands"><h2>Pour les grands</h2>'
+      + '<div class="lv-encadre"><h3>Pipa existe vraiment&#160;!</h3><p>La <strong>pipistrelle commune</strong> est la plus petite chauve-souris de France&#160;: elle pèse à peine 5&#160;grammes, autant qu’un morceau de sucre et demi. Elle vit souvent tout près de nous, dans les combles, derrière un volet ou dans une fissure de mur. Comme toutes les chauves-souris de France, elle est <strong>protégée par la loi</strong>.</p></div>'
+      + '<div class="lv-encadre"><h3>Pourquoi la lumière la gêne</h3><p>Les éclairages de la nuit attirent et piègent les insectes, et beaucoup de chauves-souris évitent les zones éclairées. Une rue trop allumée peut leur barrer le chemin vers leurs terrains de chasse.</p></div>'
+      + '<div class="lv-encadre lv-gestes"><h3>Comme Lou, on peut les aider</h3><ul><li><strong>Éteindre</strong> les lumières du jardin et de la façade la nuit, ou les mettre sur détecteur.</li><li><strong>Jardiner sans pesticides</strong> et planter des fleurs, des haies, laisser un coin sauvage.</li><li><strong>Ne jamais toucher</strong> une chauve-souris trouvée au sol&#160;: on demande conseil à un réseau SOS chauves-souris.</li></ul></div>'
+      + '<div class="lv-encadre lv-questions"><h3>Pour en parler après la lecture</h3><ul><li>Où dort Pipa pendant la journée&#160;? Et comment&#160;?</li><li>Comment fait-elle pour se repérer dans le noir&#160;?</li><li>Pourquoi est-elle triste devant la grande lampe&#160;?</li><li>Qu’est-ce que Lou et son papa ont fait pour l’aider&#160;?</li></ul></div>'
+      + '<div class="lv-site"><svg viewBox="0 0 200 120" width="110" height="66" aria-hidden="true">' + chauveSouris(PIPA) + '</svg><p>Pour continuer l’aventure avec les 6-11 ans&#160;: jeux, quiz, coloriages et un diplôme à gagner sur le site de Pipa<br><strong>cdrys.github.io/chauves-souris/pipa-la-chauve-souris</strong></p></div>'
+      + '</div>'
+  ];
+  const LIVRE = { id: 'histoire', type: 'Histoire', titre: 'Pipa et la nuit étoilée', pages: LIVRE_PAGES };
+
+  (function () {
+    const v = $('#livre-vignette');
+    if (!v) return;
+    const d = document.createElement('div'); d.className = 'fiche'; d.innerHTML = LIVRE_PAGES[0]();
+    v.appendChild(d);
+    const ouvrir = () => ouvrirApercu([LIVRE], 'Pipa et la nuit étoilée');
+    v.addEventListener('click', ouvrir);
+    $('#livre-lire').addEventListener('click', ouvrir);
+    $('#livre-imprimer').addEventListener('click', () => imprimerFiches([LIVRE]));
+    ajusterVignettes();
+  })();
 
   function imprimerFiches(liste) {
     const zone = $('#zone-impression'); zone.innerHTML = '';
