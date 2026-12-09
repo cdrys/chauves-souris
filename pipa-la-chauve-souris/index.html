@@ -375,6 +375,34 @@ mark.vert{background:#BFF0D4}mark.rouge{background:#FFD0D0}
 .badges-diplome .rond{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid #2A2440}
 .badges-diplome .rond svg{width:26px;height:26px}
 @media (max-width:820px){.pipa-dit{flex-direction:column;align-items:flex-start}.pipa-guide{width:120px}.bulle-bd::before,.bulle-bd::after{display:none}.menu nav a.lien-ico{padding:4px 8px 4px 4px}}
+/* Diplôme à gagner */
+.mini-dip{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 4px 12px rgba(42,36,64,.25);margin:0 auto;flex:none;background:#FFF7E8}
+.mini-dip .verrou{position:absolute;inset:0;background:rgba(255,255,255,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--titre);font-weight:800;font-size:17px;color:#5B3FD6}
+.mini-dip .debloque{position:absolute;right:-30px;top:14px;transform:rotate(30deg);background:#2FA56B;color:#fff;font-weight:800;font-size:13px;padding:3px 34px}
+.mini-place{margin:4px 0 14px}
+#mission-panneau{max-height:calc(100vh - 120px);overflow-y:auto}
+.accroche-mission{margin-top:26px;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.1);border:3px dashed rgba(255,209,102,.8);border-radius:24px;padding:14px 18px;max-width:600px}
+.accroche-mini{flex:none}
+.accroche-mini .mini-dip{transform:rotate(-4deg)}
+.accroche-titre{font-family:"Gochi Hand",cursive;font-size:32px;line-height:1;color:var(--lune)}
+.accroche-texte p{font-size:16px;line-height:1.4}
+.accroche-badges{display:flex;gap:6px;margin-top:8px}
+.accroche-badges .rond{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.6)}
+.accroche-badges .rond svg{width:18px;height:18px;opacity:.5}
+.accroche-badges .rond.gagne{border:2px solid #fff}
+.accroche-badges .rond.gagne svg{opacity:1}
+.accroche-badges .rond:not(.gagne) svg path{fill:#fff;stroke:#fff}
+.accroche-etat{margin-top:6px;font-weight:800;color:var(--lune)}
+.fin-quiz{display:none;margin:0 auto}
+.fin-titre{font-family:"Gochi Hand",cursive;font-size:44px;color:#5B3FD6;line-height:1}
+.fin-score{font-weight:800;font-size:22px;margin:6px 0 12px}
+.fin-manque{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.fin-manque > div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.fin-manque .rond{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:3px solid #2A2440}
+.fin-manque .rond svg{width:28px;height:28px}
+.fin-manque small{color:#6B6386;font-size:13px}
+.fin-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+@media (max-width:820px){.accroche-mission{flex-direction:column;align-items:flex-start}}
 /* bouton recommencer */
 .diplome-mission{margin-top:14px;width:100%;background:var(--corail);color:#fff;border:0;border-radius:99px;padding:10px 14px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #C9603A}
 .recommencer-mission{margin-top:14px;width:100%;background:#fff;border:3px solid #2A2440;border-radius:99px;padding:8px 14px;font-weight:800;font-size:16px;color:#2A2440}
@@ -439,6 +467,15 @@ footer a{color:#fff;font-weight:800}
       <h1 class="a-lire">Viens découvrir les chauves-souris avec Pipa&#160;!</h1>
       <p class="sous a-lire">Quand tu dors, elles se réveillent ! Viens découvrir ces petites voisines qui volent dans le noir, ce qui les dérange… et comment tu peux les aider.</p>
       <a class="gros-bouton" href="#qui">C'est parti !</a>
+      <div class="accroche-mission" id="accroche-mission">
+        <div class="accroche-mini" aria-hidden="true"></div>
+        <div class="accroche-texte">
+          <p class="accroche-titre">Un diplôme à gagner&#160;!</p>
+          <p>Explore le site avec Pipa et gagne <strong>6 badges</strong>. Mission réussie&#160;? Tu reçois ton diplôme de protecteur·rice des chauves-souris, à imprimer et à garder&#160;!</p>
+          <div class="accroche-badges" aria-hidden="true"></div>
+          <p class="accroche-etat"></p>
+        </div>
+      </div>
       <p style="margin-top:22px;font-size:16px;opacity:.85;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><button class="ecouter" type="button" data-libelle="Écouter Pipa"></button><span>Tu ne sais pas encore bien lire&#160;? Pipa te raconte chaque partie avec le bouton «&#160;Écouter&#160;».</span></p>
     </div>
     <div class="mascotte">
@@ -704,6 +741,7 @@ footer a{color:#fff;font-weight:800}
       <button class="gros-bouton suivant" type="button" id="quiz-suivant">Question suivante</button>
       <div class="points" id="quiz-points" aria-hidden="true"></div>
     </div>
+    <div id="fin-quiz" class="quiz fin-quiz" aria-live="polite"></div>
     <div id="diplome">
       <p class="diplome-intro">Bravo&#160;! Voici ton diplôme. Écris ton prénom, puis télécharge-le ou imprime-le pour le garder.</p>
       <label for="prenom" class="diplome-label">Écris ton prénom&#160;:</label>
@@ -1059,6 +1097,7 @@ footer a{color:#fff;font-weight:800}
     const item = QUIZ[iq], juste = (b.dataset.rep === 'true') === item.r;
     if (juste) score++;
     resultats[iq] = juste;
+    try { sessionStorage.setItem('pipa-quiz', JSON.stringify({ score: score, total: QUIZ.length })); } catch (e) { /* stockage indisponible */ }
     if (resultats.filter((x) => x !== undefined).length >= 3) gagner('quiz');
     boutonsVF.forEach((x) => { x.disabled = true; });
     const rep = $('#quiz-rep');
@@ -1071,10 +1110,10 @@ footer a{color:#fff;font-weight:800}
   }));
   $('#quiz-suivant').addEventListener('click', () => {
     if (iq < QUIZ.length - 1) { iq++; afficherQuestion(); return; }
-    try { sessionStorage.setItem('pipa-diplome', JSON.stringify({ score: score, total: QUIZ.length })); } catch (e) { /* stockage indisponible */ }
-    afficherDiplome(score, QUIZ.length);
     dessinerMission();
-    $('#prenom').focus({ preventScroll: true });
+    const dd = diplomeDispo();
+    if (dd) { afficherDiplome(dd.score, dd.total); $('#prenom').focus({ preventScroll: true }); }
+    else afficherFinQuiz();
   });
   // ---------- Le beau diplôme (A4 paysage : 1123 x 794 px) ----------
   let etatDiplome = null;
@@ -1155,7 +1194,27 @@ footer a{color:#fff;font-weight:800}
     dessinerDiplome();
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function diplomeDispo() { try { return JSON.parse(sessionStorage.getItem('pipa-diplome') || 'null'); } catch (e) { return null; } }
+  function scoreQuiz() { try { return JSON.parse(sessionStorage.getItem('pipa-quiz') || 'null') || { score: 0, total: QUIZ.length }; } catch (e) { return { score: 0, total: QUIZ.length }; } }
+  // Le diplôme se gagne en réussissant toute la mission (les 6 badges)
+  function diplomeDispo() { return gagnes.size === BADGES.length ? scoreQuiz() : null; }
+  // Petit diplôme (aperçu), verrouillé tant que la mission n'est pas réussie
+  function miniDiplome(largeur) {
+    const box = document.createElement('div');
+    box.className = 'mini-dip'; box.style.width = largeur + 'px'; box.style.height = Math.round(largeur * 794 / 1123) + 'px';
+    const sc = scoreQuiz();
+    const el = construireDiplome(($('#prenom').value || '').trim(), sc.score, sc.total, BADGES.filter((b) => gagnes.has(b.id)));
+    el.style.transform = 'scale(' + (largeur / 1123) + ')'; el.style.transformOrigin = '0 0'; el.style.position = 'absolute'; el.style.left = '0'; el.style.top = '0';
+    box.appendChild(el);
+    const reste = BADGES.length - gagnes.size;
+    if (reste > 0) {
+      const v = document.createElement('div'); v.className = 'verrou';
+      v.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3" fill="#5B3FD6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#5B3FD6" stroke-width="2.6" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/></svg><span>Encore ' + reste + ' badge' + (reste > 1 ? 's' : '') + '</span>';
+      box.appendChild(v);
+    } else {
+      const r = document.createElement('div'); r.className = 'debloque'; r.textContent = 'Débloqué !'; box.appendChild(r);
+    }
+    return box;
+  }
   $('#prenom').addEventListener('input', (e) => { try { sessionStorage.setItem('pipa-prenom', e.target.value); } catch (er) { /* rien */ } dessinerDiplome(); });
   try { const pr = sessionStorage.getItem('pipa-prenom'); if (pr) $('#prenom').value = pr; } catch (e) { /* rien */ }
   // Télécharger le diplôme en PDF (bibliothèques chargées au premier clic)
@@ -1186,8 +1245,26 @@ footer a{color:#fff;font-weight:800}
     setTimeout(() => window.print(), 80);
   });
 
+  function afficherFinQuiz() {
+    $('#boite-quiz').style.display = 'none';
+    const f = $('#fin-quiz'); f.style.display = 'block';
+    const manque = BADGES.filter((b) => !gagnes.has(b.id));
+    if (!manque.length) {
+      f.innerHTML = '<p class="fin-titre">Mission réussie&#160;!</p><p class="fin-score">' + score + (score > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur ' + QUIZ.length + ' au quiz</p><p>Tu as gagné les ' + BADGES.length + ' badges&#160;: ton diplôme est prêt&#160;!</p><div class="fin-actions"><button type="button" class="gros-bouton" id="fin-diplome">Voir mon diplôme</button></div>';
+      $('#fin-diplome').addEventListener('click', () => { const dd = diplomeDispo(); f.style.display = 'none'; if (dd) afficherDiplome(dd.score, dd.total); });
+      return;
+    }
+    f.innerHTML = '<p class="fin-titre">Bravo, tu as fini le quiz&#160;!</p><p class="fin-score">' + score + (score > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur ' + QUIZ.length + '</p>'
+      + '<p>Pour gagner ton diplôme, il te manque encore ' + manque.length + ' badge' + (manque.length > 1 ? 's' : '') + '&#160;:</p>'
+      + '<div class="fin-manque">' + manque.map((b) => '<div><span class="rond" style="background:' + b.coul + '">' + svgBadge(b) + '</span><strong>' + b.nom + '</strong><small>' + b.aide + '</small></div>').join('') + '</div>'
+      + '<div class="fin-actions"><button type="button" class="gros-bouton" id="fin-mission">Voir ma mission</button><button type="button" class="bouton-clair" id="fin-recommencer" style="border:3px solid var(--nuit)">Recommencer le quiz</button></div>';
+    $('#fin-mission').addEventListener('click', (e) => { e.stopPropagation(); $('#mission-panneau').classList.add('ouvert'); $('#mission-bouton').setAttribute('aria-expanded', 'true'); });
+    $('#fin-recommencer').addEventListener('click', () => $('#quiz-recommencer').click());
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   $('#quiz-recommencer').addEventListener('click', () => {
     iq = 0; score = 0; resultats = [];
+    $('#fin-quiz').style.display = 'none';
     $('#diplome').style.display = 'none'; $('#boite-quiz').style.display = 'block';
     afficherQuestion();
   });
@@ -1236,15 +1313,24 @@ footer a{color:#fff;font-weight:800}
   function dessinerMission() {
     const n = gagnes.size, N = BADGES.length;
     $('#mission-bouton').innerHTML = '<svg viewBox="0 0 200 120" aria-hidden="true">' + chauveSouris(PIPA) + '</svg>Ma mission ' + n + '/' + N;
-    $('#mission-panneau').innerHTML = '<h3>Ta mission avec Pipa</h3><p style="font-size:16px">' + (n === N ? 'Bravo, tu as tous les badges&#160;! Tu es un vrai protecteur ou une vraie protectrice des chauves-souris.' : 'Gagne les ' + N + ' badges en explorant le site&#160;!') + '</p>'
-      + '<div class="barre"><span style="width:' + Math.round(100 * n / N) + '%"></span></div><div class="badges">'
+    const pnl = $('#mission-panneau');
+    pnl.innerHTML = '<h3>Ta mission avec Pipa</h3><p style="font-size:16px">' + (n === N ? 'Mission réussie&#160;! Ton diplôme est prêt.' : 'Gagne les ' + N + ' badges en explorant le site et reçois ton <strong>diplôme</strong>&#160;!') + '</p>'
+      + '<div class="barre"><span style="width:' + Math.round(100 * n / N) + '%"></span></div><div class="mini-place"></div><div class="badges">'
       + BADGES.map((b) => '<div class="badge-m' + (gagnes.has(b.id) ? ' gagne' : '') + '"><div class="rond" style="' + (gagnes.has(b.id) ? 'background:' + b.coul : '') + '">' + svgBadge(b) + '</div>' + b.nom + '<small>' + (gagnes.has(b.id) ? 'Gagné&#160;!' : b.aide) + '</small></div>').join('') + '</div>'
-      + (diplomeDispo() ? '<button type="button" class="diplome-mission" id="diplome-mission">Voir et télécharger mon diplôme</button>' : (gagnes.has('quiz') ? '<p style="font-size:14px;margin-top:10px">Termine le quiz pour obtenir ton diplôme&#160;!</p>' : ''))
+      + (n === N ? '<button type="button" class="diplome-mission" id="diplome-mission">Voir et télécharger mon diplôme</button>' : '')
       + (n ? '<button type="button" class="recommencer-mission" id="recommencer-mission">Recommencer la mission</button>' : '');
+    $('.mini-place', pnl).appendChild(miniDiplome(250));
+    // Accroche sur la page d'accueil
+    const acc = $('#accroche-mission');
+    if (acc) {
+      $('.accroche-mini', acc).innerHTML = ''; $('.accroche-mini', acc).appendChild(miniDiplome(260));
+      $('.accroche-badges', acc).innerHTML = BADGES.map((b) => '<span class="rond' + (gagnes.has(b.id) ? ' gagne' : '') + '" style="' + (gagnes.has(b.id) ? 'background:' + b.coul : '') + '" title="' + b.nom + '">' + svgBadge(b) + '</span>').join('');
+      $('.accroche-etat', acc).textContent = n === N ? 'Mission réussie ! Ton diplôme t’attend.' : n + ' badge' + (n > 1 ? 's' : '') + ' sur ' + N;
+    }
     const dm = $('#diplome-mission');
     if (dm) dm.addEventListener('click', (e) => { e.stopPropagation(); $('#mission-panneau').classList.remove('ouvert'); const dd = diplomeDispo(); if (dd) afficherDiplome(dd.score, dd.total); });
     const rm = $('#recommencer-mission');
-    if (rm) rm.addEventListener('click', (e) => { e.stopPropagation(); gagnes = new Set(); retournees.esp.clear(); retournees.ges.clear(); try { sessionStorage.removeItem('pipa-badges'); sessionStorage.removeItem('pipa-diplome'); } catch (er) { /* rien */ } dessinerMission(); });
+    if (rm) rm.addEventListener('click', (e) => { e.stopPropagation(); gagnes = new Set(); retournees.esp.clear(); retournees.ges.clear(); try { sessionStorage.removeItem('pipa-badges'); sessionStorage.removeItem('pipa-quiz'); } catch (er) { /* rien */ } dessinerMission(); });
     if ($('#diplome').style.display === 'block') dessinerDiplome();
   }
   let minuteurToast;
@@ -1257,6 +1343,12 @@ footer a{color:#fff;font-weight:800}
     t.innerHTML = '<span class="rond" style="background:' + b.coul + '">' + svgBadge(b) + '</span><span>Bravo&#160;! Badge «&#160;' + b.nom + '&#160;» gagné (' + gagnes.size + '/' + BADGES.length + ')</span>';
     t.classList.add('visible'); clearTimeout(minuteurToast); minuteurToast = setTimeout(() => t.classList.remove('visible'), 3200);
     dessinerMission();
+    if ($('#fin-quiz').style.display === 'block') afficherFinQuiz();
+    if (gagnes.size === BADGES.length) setTimeout(() => {
+      t.innerHTML = '<span class="rond" style="background:#FFD166"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z" fill="#2A2440"/></svg></span><span>Mission réussie&#160;! Ton diplôme est débloqué&#160;!</span>';
+      t.classList.add('visible'); clearTimeout(minuteurToast); minuteurToast = setTimeout(() => t.classList.remove('visible'), 4500);
+      $('#mission-panneau').classList.add('ouvert'); $('#mission-bouton').setAttribute('aria-expanded', 'true');
+    }, 1600);
   }
   $('#mission-bouton').addEventListener('click', () => {
     const pnl = $('#mission-panneau'), ouvert = pnl.classList.toggle('ouvert');
