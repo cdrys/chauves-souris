@@ -339,11 +339,46 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
     </div>
     <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3E4A5C; border: 1px solid #CDD4DE; border-radius: 10px; padding: 8px 10px">Une superposition signale un <strong>conflit potentiel</strong>, pas un impact mesuré.</p>
     <div style="display: flex; flex-direction: column; gap: 8px">
-      <button type="button" style="border: 0; border-radius: 10px; padding: 10px; background: #1E40AF; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Exporter la fiche (PDF)</button>
-      <button type="button" style="border: 1px solid #CDD4DE; border-radius: 10px; padding: 10px; background: transparent; color: #1A2230; font: inherit; font-weight: 500; cursor: pointer">Comparer avec une autre commune</button>
+      <button type="button" onClick="{{ exporterFiche }}" aria-disabled="{{ ficheVide }}" title="{{ exportTitre }}" style="border: 0; border-radius: 10px; padding: 10px; background: #1E40AF; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; opacity: {{ btnOp }}">{{ exportLabel }}</button>
+      <button type="button" onClick="{{ lancerComparaison }}" aria-disabled="{{ ficheVide }}" aria-pressed="{{ cmpAttente }}" style="border: 1px solid {{ cmpBord }}; border-radius: 10px; padding: 10px; background: {{ cmpFond }}; color: {{ cmpTexte }}; font: inherit; font-weight: 500; cursor: pointer; opacity: {{ btnOp }}">{{ cmpLabel }}</button>
+      <sc-if value="{{ cmpAttente }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; line-height: 1.45; color: #1E40AF">Cliquez sur une deuxième commune sur la carte, ou cherchez-la en haut à droite.</p></sc-if>
+      <sc-if value="{{ ficheVideAide }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; line-height: 1.45; color: #B45309">Choisissez d'abord une commune sur la carte.</p></sc-if>
     </div>
   </aside>
 </div>
+<sc-if value="{{ cmpOn }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ fermerFond }}" style="position: fixed; inset: 0; z-index: 3000; background: rgba(11, 18, 32, .5); display: flex; align-items: center; justify-content: center; padding: 20px">
+    <div role="dialog" aria-modal="true" aria-labelledby="cmp-titre" class="cmp-boite" style="background: #FFFFFF; border-radius: 14px; width: 100%; max-width: 780px; max-height: calc(100vh - 40px); overflow-y: auto; box-sizing: border-box; padding: 20px 24px; box-shadow: 0 20px 50px rgba(11, 18, 32, .3); display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div style="flex: 1">
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Comparaison de deux communes</span>
+          <h2 id="cmp-titre" style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{ cmpA.nom }} et {{ cmpB.nom }}</h2>
+        </div>
+        <button type="button" onClick="{{ fermerComparaison }}" aria-label="Fermer la comparaison" style="border: 1px solid #CDD4DE; background: #FFFFFF; border-radius: 10px; width: 40px; height: 40px; font: inherit; font-size: 20px; line-height: 1; cursor: pointer">×</button>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(150px, 1.1fr) 1fr 1fr; border: 1px solid #E1E5EB; border-radius: 10px; overflow: hidden; font-size: 13px">
+        <div style="padding: 9px 12px; background: #F1F3F6; font-weight: 600; color: #5B6577">Indicateur</div>
+        <div style="padding: 9px 12px; background: #F1F3F6; font-weight: 700"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #1E40AF; margin-right: 6px"></span>{{ cmpA.nom }}<br><span style="font-weight: 400; font-size: 11px; color: #5B6577">{{ cmpA.dep }}</span></div>
+        <div style="padding: 9px 12px; background: #F1F3F6; font-weight: 700"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #B45309; margin-right: 6px"></span>{{ cmpB.nom }}<br><span style="font-weight: 400; font-size: 11px; color: #5B6577">{{ cmpB.dep }}</span></div>
+        <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="6">
+          <div style="padding: 8px 12px; border-top: 1px solid #E1E5EB; color: {{ r.coulTitre }}; font-weight: {{ r.poids }}; background: {{ r.fond }}">{{ r.lab }}</div>
+          <div style="padding: 8px 12px; border-top: 1px solid #E1E5EB; font-weight: 600; background: {{ r.fond }}">{{ r.a }}</div>
+          <div style="padding: 8px 12px; border-top: 1px solid #E1E5EB; font-weight: 600; background: {{ r.fond }}">{{ r.b }}</div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 12px; line-height: 1.5">
+        <div style="background: #F1F3F6; border-radius: 10px; padding: 10px 12px"><strong style="display: block; color: #5B3FB8; margin-bottom: 3px">Espèces dans les deux ({{ cmpSp.nCommun }})</strong>{{ cmpSp.commun }}</div>
+        <div style="background: #F1F3F6; border-radius: 10px; padding: 10px 12px"><strong style="display: block; color: #1E40AF; margin-bottom: 3px">Seulement autour de {{ cmpA.nom }} ({{ cmpSp.nA }})</strong>{{ cmpSp.a }}</div>
+        <div style="background: #F1F3F6; border-radius: 10px; padding: 10px 12px"><strong style="display: block; color: #B45309; margin-bottom: 3px">Seulement autour de {{ cmpB.nom }} ({{ cmpSp.nB }})</strong>{{ cmpSp.b }}</div>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6577">Les espèces sont celles observées dans les mailles qui touchent chaque commune : une absence peut refléter un manque de prospection. Une superposition signale un conflit potentiel, pas un impact mesuré.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+        <button type="button" onClick="{{ changerB }}" style="border: 1px solid #CDD4DE; border-radius: 10px; padding: 10px 14px; background: transparent; color: #1A2230; font: inherit; font-weight: 500; cursor: pointer">Choisir une autre commune</button>
+        <button type="button" onClick="{{ exporterComparaison }}" style="border: 0; border-radius: 10px; padding: 10px 14px; background: #1E40AF; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{ exportCmpLabel }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
@@ -353,7 +388,7 @@ class Component extends DCLogic {
     this.state = {
       layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
-      commune: null, dataErr: null, fond: 'osm', qMsg: ''
+      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, exportEnCours: false, aideFiche: false
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
     this.mapEl = document.createElement('div');
@@ -552,6 +587,162 @@ class Component extends DCLogic {
     };
   }
 
+  // ---------- Fiche d'une commune (affichage, comparaison, export) ----------
+  ficheDe(fcP) {
+    const dn = this.data ? this.data.depNom : {};
+    const num = (v, suf) => (v == null || Number.isNaN(v) ? '-' : (Math.round(v * 10) / 10).toLocaleString('fr-FR') + suf);
+    return {
+      nom: fcP.nom || fcP.c_insee, dep: (dn[fcP.dep] || 'Département ' + fcP.dep) + ' · INSEE ' + fcP.c_insee,
+      pna: fcP.enjeu_pna ? 'Oui · enjeu ' + fcP.enjeu_pna.toLowerCase() : 'Non',
+      lum: num(fcP.radiance_moy, ' nW/cm²/sr'), bruit: num(fcP.pct_bruit_Ln50, ' % surface'),
+      eol: fcP.parcs_eoliens == null ? '-' : String(fcP.parcs_eoliens), cor: num(fcP.pct_corridors_eclaires, ' %'),
+      tn: fcP.pct_trame_noire == null ? 'Pas de corridor' : (fcP.pct_trame_noire > 0 ? 'Oui · ' + num(fcP.pct_trame_noire, ' % des corridors') : 'Non'), natura: fcP.natura2000 ? fcP.natura2000 : 'Aucun'
+    };
+  }
+  especesDe(fcP) {
+    const E = this.data && this.data.esp;
+    if (!E || !fcP) return [];
+    const LRC = { CR: 'En danger critique', EN: 'En danger', VU: 'Vulnérable', NT: 'Quasi menacée', LC: 'Préoccupation mineure', DD: 'Données insuffisantes', NE: 'Non évaluée' };
+    const ordreLR = { CR: 0, EN: 1, VU: 2, NT: 3, LC: 4, DD: 5, NE: 6 };
+    return (E.communes[fcP.c_insee] || []).map((i) => {
+      const e = E.especes[i], lr = e.lr || 'NE';
+      return { name: e.fr, sci: e.sci, lr, lrLabel: LRC[lr] || LRC.NE, light: e.lumiere, wind: e.eolien, noise: e.bruit };
+    }).sort((a, b) => (ordreLR[a.lr] - ordreLR[b.lr]) || a.name.localeCompare(b.name, 'fr'));
+  }
+  lignesComparaison(A, B) {
+    const fa = this.ficheDe(A), fb = this.ficheDe(B), sa = this.especesDe(A), sb = this.especesDe(B);
+    const menacees = (l) => l.filter((x) => ['CR', 'EN', 'VU', 'NT'].includes(x.lr)).length;
+    const titre = (lab, coul) => ({ lab, a: '', b: '', coulTitre: coul, poids: 700, fond: '#F7F8FA' });
+    const ligne = (lab, a, b) => ({ lab, a, b, coulTitre: '#3E4A5C', poids: 400, fond: '#FFFFFF' });
+    return [
+      titre('Chauves-souris observées', '#5B3FB8'),
+      ligne('Nombre d’espèces', sa.length + ' esp.', sb.length + ' esp.'),
+      ligne('Dont menacées ou quasi menacées', String(menacees(sa)), String(menacees(sb))),
+      ligne('Plan national d’actions', fa.pna, fb.pna),
+      titre('Pressions nocturnes', '#B45309'),
+      ligne('Pollution lumineuse', fa.lum, fb.lum),
+      ligne('Bruit > 50 dB', fa.bruit, fb.bruit),
+      ligne('Parcs éoliens', fa.eol, fb.eol),
+      titre('Continuités et protection', '#15803D'),
+      ligne('Corridors en zone éclairée', fa.cor, fb.cor),
+      ligne('Trame noire', fa.tn, fb.tn),
+      ligne('Site Natura 2000', fa.natura, fb.natura)
+    ];
+  }
+  especesComparees(A, B) {
+    const sa = this.especesDe(A), sb = this.especesDe(B);
+    const nb = new Set(sb.map((x) => x.sci)), na = new Set(sa.map((x) => x.sci));
+    const liste = (l) => (l.length ? l.map((x) => x.name).join(', ') : 'Aucune');
+    const commun = sa.filter((x) => nb.has(x.sci)), seulA = sa.filter((x) => !nb.has(x.sci)), seulB = sb.filter((x) => !na.has(x.sci));
+    return { commun: liste(commun), a: liste(seulA), b: liste(seulB), nCommun: commun.length, nA: seulA.length, nB: seulB.length };
+  }
+  choisirComparaison(f) {
+    if (!this.state.commune) return;
+    if (f.properties.c_insee === this.state.commune.c_insee) { this.flash('Choisissez une commune différente de ' + (this.state.commune.nom || 'la première')); return; }
+    this.setState({ cmp: f.properties, comparant: false, qMsg: '' });
+    if (!this._echap) {
+      this._echap = (e) => { if (e.key === 'Escape') { if (this.state.cmp) this.setState({ cmp: null }); else if (this.state.comparant) this.setState({ comparant: false }); } };
+      document.addEventListener('keydown', this._echap);
+    }
+  }
+  contourSVG(fcP, coul, taille) {
+    const f = this.data && this.data.com.features.find((x) => x.properties.c_insee === fcP.c_insee);
+    if (!f) return '';
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const [x0, y0, x1, y1] = f.bbox, k = Math.cos((y0 + y1) / 2 * Math.PI / 180);
+    const w = (x1 - x0) * k, h = y1 - y0, sc = (taille - 12) / Math.max(w, h);
+    const ox = (taille - w * sc) / 2, oy = (taille - h * sc) / 2;
+    const d = polys.map((p) => p.map((r) => 'M' + r.map(([x, y]) => (ox + (x - x0) * k * sc).toFixed(1) + ' ' + (oy + (y1 - y) * sc).toFixed(1)).join('L') + 'Z').join('')).join('');
+    return '<svg viewBox="0 0 ' + taille + ' ' + taille + '" width="' + taille + '" height="' + taille + '" aria-hidden="true"><path d="' + d + '" fill="' + coul + '" fill-opacity=".18" stroke="' + coul + '" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/></svg>';
+  }
+  chargerScript(url) {
+    this._scripts = this._scripts || {};
+    if (!this._scripts[url]) this._scripts[url] = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = url; sc.onload = ok; sc.onerror = () => { delete this._scripts[url]; ko(new Error(url)); }; document.head.appendChild(sc); });
+    return this._scripts[url];
+  }
+  async genererPDF(html, nomFichier) {
+    if (this.state.exportEnCours) return;
+    this.setState({ exportEnCours: true });
+    const boite = document.createElement('div');
+    boite.style.cssText = 'position: fixed; left: -10000px; top: 0; width: 794px; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; line-height: 1.45';
+    boite.innerHTML = html;
+    document.body.appendChild(boite);
+    try {
+      await this.chargerScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      await this.chargerScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const pages = Array.from(boite.querySelectorAll('.pdf-page'));
+      const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      for (let i = 0; i < pages.length; i++) {
+        const cv = await window.html2canvas(pages[i], { scale: 2, backgroundColor: '#FFFFFF', useCORS: true, logging: false, width: 794, height: 1123, windowWidth: 794 });
+        if (i) pdf.addPage();
+        pdf.addImage(cv.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297);
+      }
+      pdf.save(nomFichier);
+    } catch (e) {
+      this.flash('L’export PDF n’a pas pu se faire : vérifiez la connexion internet et réessayez.');
+    } finally {
+      boite.remove();
+      this.setState({ exportEnCours: false });
+    }
+  }
+  pdfStyles() {
+    return '<style>.pdf-page{width:794px;height:1123px;box-sizing:border-box;padding:46px 54px 40px;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}'
+      + '.pdf-page h1{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:32px;line-height:1.1}.pdf-page h2{margin:0 0 8px;font-size:15px}'
+      + '.pdf-bloc{background:#F1F3F6;border-radius:12px;padding:14px 16px}.pdf-l{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid #E1E5EB}.pdf-l:last-child{border-bottom:0}.pdf-l span{color:#3E4A5C}'
+      + '.pdf-sp{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px}.pdf-sp div{display:flex;gap:6px;align-items:baseline;justify-content:space-between;border-bottom:1px dotted #CDD4DE;padding:2px 0}'
+      + '.pdf-lr{font-size:10px;font-weight:700;padding:0 5px;border-radius:4px;color:#0B1220;flex:none}.pdf-tags{color:#5B6577;font-size:10.5px}'
+      + '.pdf-pied{margin-top:auto;border-top:1px solid #E1E5EB;padding-top:10px;font-size:10.5px;color:#5B6577;line-height:1.45}'
+      + '.pdf-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;border:1px solid #E1E5EB;border-radius:10px;overflow:hidden;font-size:12.5px}.pdf-g div{padding:7px 10px;border-top:1px solid #E1E5EB}.pdf-g .t{border-top:0;background:#F1F3F6;font-weight:700}.pdf-g .s{background:#F7F8FA;font-weight:700}</style>';
+  }
+  pdfEntete(sousTitre) {
+    const d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1E40AF;padding-bottom:10px"><div><div style="font-family:\'Space Grotesk\',Inter,sans-serif;font-weight:700;font-size:18px;color:#1E40AF">Nuits fragmentées</div><div style="font-size:12px;color:#5B6577">Chauves-souris et pressions nocturnes en Languedoc-Roussillon</div></div><div style="text-align:right;font-size:12px;color:#5B6577">' + sousTitre + '<br>Édité le ' + d + '</div></div>';
+  }
+  pdfPied() {
+    return '<div class="pdf-pied">Espèces : observations GBIF (2006-2025) dans les mailles qui touchent la commune ; une absence peut refléter un manque de prospection. Statuts : Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017). Lumière : NASA Black Marble (mesure vers 1 h 30). Bruit, éoliennes, corridors, trame noire, Natura 2000 : voir la page Données et méthode. Une superposition signale un conflit potentiel, pas un impact mesuré.<br>cdrys.github.io/chauves-souris · Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</div>';
+  }
+  exporterFicheCommune() {
+    const c = this.state.commune;
+    if (!c) { this.setState({ aideFiche: true }); clearTimeout(this._aideT); this._aideT = setTimeout(() => this.setState({ aideFiche: false }), 3500); return; }
+    const f = this.ficheDe(c), sp = this.especesDe(c);
+    const LRB = { CR: '#D81E05', EN: '#FC7F3F', VU: '#F9E814', NT: '#CCE226', LC: '#60C659', DD: '#D1D1C6', NE: '#FFFFFF' };
+    const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
+    const tags = (x) => [x.light ? 'lumière' : '', x.wind ? 'éoliennes' : '', x.noise ? 'bruit' : ''].filter(Boolean).join(', ');
+    const max = 30, visibles = sp.slice(0, max);
+    const spHtml = sp.length
+      ? '<div class="pdf-sp">' + visibles.map((x) => '<div><span><strong>' + x.name + '</strong> <span class="pdf-tags">' + (tags(x) ? 'sensible : ' + tags(x) : '') + '</span></span><span class="pdf-lr" style="background:' + (LRB[x.lr] || '#fff') + '" title="' + x.lrLabel + '">' + x.lr + '</span></div>').join('') + '</div>'
+        + (sp.length > max ? '<p style="margin:6px 0 0;font-size:11px;color:#5B6577">… et ' + (sp.length - max) + ' autres espèces (liste complète sur le site).</p>' : '')
+        + '<p style="margin:8px 0 0;font-size:10.5px;color:#5B6577">Statut Liste rouge France : CR en danger critique · EN en danger · VU vulnérable · NT quasi menacée · LC préoccupation mineure · DD données insuffisantes.</p>'
+      : '<p style="margin:0;font-size:12px;color:#5B6577">Aucune observation dans les mailles qui touchent cette commune (ce qui peut refléter un manque de prospection).</p>';
+    const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Fiche commune')
+      + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">Commune</div><h1>' + f.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + f.dep + '</div></div>' + this.contourSVG(c, '#1E40AF', 130) + '</div>'
+      + '<div class="pdf-bloc"><h2 style="color:#5B3FB8">Chauves-souris observées · ' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + '</h2>' + l('Plan national d’actions Chiroptères', f.pna) + '<div style="height:8px"></div>' + spHtml + '</div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes</h2>' + l('Pollution lumineuse', f.lum) + l('Bruit &gt; 50 dB', f.bruit) + l('Parcs éoliens', f.eol) + '</div>'
+      + '<div class="pdf-bloc"><h2 style="color:#15803D">Continuités et protection</h2>' + l('Corridors en zone éclairée', f.cor) + l('Trame noire', f.tn) + l('Site Natura 2000', f.natura) + '</div></div>'
+      + this.pdfPied() + '</div>';
+    this.genererPDF(html, 'fiche-' + this.slug(f.nom) + '.pdf');
+  }
+  exporterComparaisonPDF() {
+    const A = this.state.commune, B = this.state.cmp;
+    if (!A || !B) return;
+    const fa = this.ficheDe(A), fb = this.ficheDe(B), sc = this.especesComparees(A, B);
+    const lignes = this.lignesComparaison(A, B).map((r) => r.poids === 700
+      ? '<div class="s" style="color:' + r.coulTitre + '">' + r.lab + '</div><div class="s"></div><div class="s"></div>'
+      : '<div style="color:#3E4A5C">' + r.lab + '</div><div><strong>' + r.a + '</strong></div><div><strong>' + r.b + '</strong></div>').join('');
+    const bloc = (titre, coul, txt) => '<div class="pdf-bloc" style="font-size:12px"><h2 style="color:' + coul + ';font-size:13px">' + titre + '</h2>' + txt + '</div>';
+    const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Comparaison de deux communes')
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
+      + '<div style="display:flex;gap:12px;align-items:center">' + this.contourSVG(A, '#1E40AF', 86) + '<div><h1 style="font-size:24px">' + fa.nom + '</h1><div style="color:#5B6577;font-size:12px">' + fa.dep + '</div></div></div>'
+      + '<div style="display:flex;gap:12px;align-items:center">' + this.contourSVG(B, '#B45309', 86) + '<div><h1 style="font-size:24px">' + fb.nom + '</h1><div style="color:#5B6577;font-size:12px">' + fb.dep + '</div></div></div></div>'
+      + '<div class="pdf-g"><div class="t" style="color:#5B6577">Indicateur</div><div class="t" style="color:#1E40AF">' + fa.nom + '</div><div class="t" style="color:#B45309">' + fb.nom + '</div>' + lignes + '</div>'
+      + bloc('Espèces observées dans les deux (' + sc.nCommun + ')', '#5B3FB8', sc.commun)
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' + bloc('Seulement autour de ' + fa.nom + ' (' + sc.nA + ')', '#1E40AF', sc.a) + bloc('Seulement autour de ' + fb.nom + ' (' + sc.nB + ')', '#B45309', sc.b) + '</div>'
+      + this.pdfPied() + '</div>';
+    this.genererPDF(html, 'comparaison-' + this.slug(fa.nom) + '-' + this.slug(fb.nom) + '.pdf');
+  }
+  slug(t) { return this.norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'commune'; }
+
   // ---------- Recherche d'une commune ----------
   norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').replace(/\s+/g, ' ').trim(); }
   remplirListe() {
@@ -570,9 +761,12 @@ class Component extends DCLogic {
     const n = (f) => this.norm(f.properties.nom);
     const trouve = F.find((f) => f.properties.c_insee === brut) || F.find((f) => n(f) === q) || F.find((f) => n(f).startsWith(q)) || F.find((f) => n(f).includes(q));
     if (!trouve) { this.flash('Aucune commune du Languedoc-Roussillon ne correspond à « ' + brut + ' »'); return; }
+    // Le champ renvoie aussi « change » quand il perd le focus : on ignore la commune qu'on vient de choisir pour la comparaison
+    if (this.state.cmp && trouve.properties.c_insee === this.state.cmp.c_insee) return;
     this.choisirCommune(trouve, true);
   }
   choisirCommune(f, zoomer) {
+    if (this.state.comparant) { this.choisirComparaison(f); return; }
     if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.spScroll = 0;
     this.lyr.sel.clearLayers(); this.lyr.sel.addData(f);
     if (zoomer) { this.map.closePopup(); this.map.flyToBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40], duration: 0.6 }); }
@@ -595,6 +789,7 @@ class Component extends DCLogic {
   onMapClick(ll) {
     if (!this.data) return;
     const com = this.trouver(this.data.com, ll);
+    if (this.state.comparant) { if (com) this.choisirComparaison(com); return; }
     // Zoom sur la commune cliquée (seulement si on change de commune, pour pouvoir ensuite cliquer dans la commune sans que la carte bouge)
     if (com) this.choisirCommune(com, !this.state.commune || this.state.commune.c_insee !== com.properties.c_insee);
     const mai = this.trouver(this.data.mai, ll);
@@ -679,13 +874,7 @@ class Component extends DCLogic {
     const fcP = s.commune;
     const dn = this.data ? this.data.depNom : {};
     const num = (v, suf) => (v == null || Number.isNaN(v) ? '-' : (Math.round(v * 10) / 10).toLocaleString('fr-FR') + suf);
-    const fc = fcP ? {
-      nom: fcP.nom || fcP.c_insee, dep: (dn[fcP.dep] || 'Département ' + fcP.dep) + ' · INSEE ' + fcP.c_insee,
-      pna: fcP.enjeu_pna ? 'Oui · enjeu ' + fcP.enjeu_pna.toLowerCase() : 'Non',
-      lum: num(fcP.radiance_moy, ' nW/cm²/sr'), bruit: num(fcP.pct_bruit_Ln50, ' % surface'),
-      eol: fcP.parcs_eoliens == null ? '-' : String(fcP.parcs_eoliens), cor: num(fcP.pct_corridors_eclaires, ' %'),
-      tn: fcP.pct_trame_noire == null ? 'Pas de corridor' : (fcP.pct_trame_noire > 0 ? 'Oui · ' + num(fcP.pct_trame_noire, ' % des corridors') : 'Non'), natura: fcP.natura2000 ? fcP.natura2000 : 'Aucun'
-    } : { nom: 'Cliquez sur une commune', dep: 'La fiche se remplit au clic sur la carte', pna: '-', lum: '-', bruit: '-', eol: '-', cor: '-', tn: '-', natura: '-' };
+    const fc = fcP ? this.ficheDe(fcP) : { nom: 'Cliquez sur une commune', dep: 'La fiche se remplit au clic sur la carte', pna: '-', lum: '-', bruit: '-', eol: '-', cor: '-', tn: '-', natura: '-' };
     const notes = {
       toutes: 'Choisissez un groupe pour adapter la lecture des pressions.',
       rhinolophes: 'Lucifuges : ils évitent les zones éclairées. Très sensibles à la pollution lumineuse.',
@@ -734,6 +923,25 @@ class Component extends DCLogic {
       c: C, cvd: !!s.cvd,
       cvdBg: s.cvd ? '#0B1220' : 'transparent', cvdFg: s.cvd ? '#FFFFFF' : '#1A2230',
       toggleCvd: () => this.setState({ cvd: !this.state.cvd }),
+      ficheVide: s.commune ? 'false' : 'true', btnOp: s.commune ? 1 : 0.55, ficheVideAide: !!(s.aideFiche && !s.commune),
+      exportLabel: s.exportEnCours ? 'Préparation du PDF…' : 'Exporter la fiche (PDF)',
+      exportCmpLabel: s.exportEnCours ? 'Préparation du PDF…' : 'Exporter la comparaison (PDF)',
+      exportTitre: s.commune ? 'Télécharger la fiche de ' + (s.commune.nom || 'la commune') + ' en PDF' : 'Choisissez d’abord une commune',
+      exporterFiche: () => this.exporterFicheCommune(),
+      exporterComparaison: () => this.exporterComparaisonPDF(),
+      cmpAttente: !!s.comparant, cmpLabel: s.comparant ? 'Annuler la comparaison' : 'Comparer avec une autre commune',
+      cmpBord: s.comparant ? '#1E40AF' : '#CDD4DE', cmpFond: s.comparant ? '#E8EEFB' : 'transparent', cmpTexte: s.comparant ? '#1E40AF' : '#1A2230',
+      lancerComparaison: () => {
+        if (!this.state.commune) { this.setState({ aideFiche: true }); clearTimeout(this._aideT); this._aideT = setTimeout(() => this.setState({ aideFiche: false }), 3500); return; }
+        this.setState({ comparant: !this.state.comparant, cmp: null });
+      },
+      cmpOn: !!(s.cmp && s.commune),
+      cmpA: s.cmp && s.commune ? this.ficheDe(s.commune) : {}, cmpB: s.cmp && s.commune ? this.ficheDe(s.cmp) : {},
+      cmpRows: s.cmp && s.commune ? this.lignesComparaison(s.commune, s.cmp) : [],
+      cmpSp: s.cmp && s.commune ? this.especesComparees(s.commune, s.cmp) : {},
+      fermerComparaison: () => this.setState({ cmp: null }),
+      fermerFond: (e) => { if (e.target === e.currentTarget) this.setState({ cmp: null }); },
+      changerB: () => this.setState({ cmp: null, comparant: true }),
       tour1: s.tour === 1, tour2: s.tour === 2, tour3: s.tour === 3, tour4: s.tour === 4,
       startTour: () => this.setState({ tour: 1 }),
       nextTour: () => this.setState({ tour: Math.min(4, this.state.tour + 1) }),
