@@ -23,17 +23,30 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
 .grille{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
 @media (max-width:960px){.grille{grid-template-columns:1fr}}
 /* Carte */
-.carte-boite{position:relative;background:#BDE3F7;transition:background .6s;border:4px solid var(--nuit);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(22,33,62,.18)}
+.carte-boite{position:relative;background:#FBF3E1;transition:background .6s;border:4px solid var(--nuit);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(22,33,62,.18)}
 #carte{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#carte .com{stroke-width:.6;transition:fill .5s}
-#carte .com:hover{stroke:#fff;stroke-width:1.6}
-#carte.jour .com:hover{stroke:#2F6B3A}
-#carte .dep{fill:none;stroke-width:2.4;stroke-linejoin:round;pointer-events:none;transition:stroke .5s}
+#carte .com{stroke-width:.8;transition:fill .5s,stroke .5s;cursor:pointer}
+#carte .com:hover{stroke:#FF8A5B!important;stroke-width:3}
+#carte .dep{fill:none;stroke-width:3;stroke-linejoin:round;pointer-events:none;stroke:#FFFFFF;opacity:.9}
+#carte.nuit .dep{stroke:#B8ABEF;opacity:.7}
+#fond{fill:#FBF3E1;transition:fill .6s}#carte.nuit #fond{fill:#1B1838}
+#mer{fill:#9FD3F2;transition:fill .6s;cursor:pointer}#carte.nuit #mer{fill:#0E2350}
+.mont{fill:#B08A5F;stroke:#16213E;stroke-width:2.5;stroke-linejoin:round}.neige{fill:#FFFFFF}
+.sapin{fill:#3E8E4E;stroke:#16213E;stroke-width:2.2;stroke-linejoin:round}.tronc{fill:#7A5230}
+#carte.nuit .mont{fill:#4A3F78}#carte.nuit .neige{fill:#DCD6FF}#carte.nuit .sapin{fill:#24405A}
+#carte .pill{fill:#FFFFFF}#carte.nuit .pill{fill:#2A2554}
+#carte .etiquette{fill:#16213E}#carte.nuit .etiquette{fill:#FFFFFF}
+#carte .relief{fill:#7A5A2E}#carte.nuit .relief{fill:#C8C0E8}
+#t-mer{fill:#1F6FA8!important}#carte.nuit #t-mer{fill:#8FB4E8!important}
+#carte .pales{transform-box:view-box;animation:tourne 3s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+#carte .rayons{animation:tourne 30s linear infinite}
+@media (prefers-reduced-motion:reduce){#carte .pales,#carte .rayons{animation:none}}
 #carte .halo{pointer-events:none;transition:opacity .5s}
 #carte .ico{cursor:pointer}
 #carte .ico:focus{outline:none}
 #carte .ico:focus-visible .anneau,#carte .ico:hover .anneau{stroke:#FFD166;stroke-width:5}
-#carte .etiquette{font-family:"Baloo 2",sans-serif;font-weight:800;pointer-events:none;paint-order:stroke;stroke-linejoin:round}
+#carte .etiquette{font-family:"Baloo 2",sans-serif;font-weight:800;pointer-events:none}
 #carte .relief{font-family:"Gochi Hand",cursive;pointer-events:none}
 #pipa-carte{transition:transform 1.1s cubic-bezier(.45,.05,.3,1)}
 #pipa-carte .aile{transform-origin:100px 60px;animation:bat .35s ease-in-out infinite alternate}
@@ -261,37 +274,71 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
     };
     const centre = (g) => { let bb = [1e9, 1e9, -1e9, -1e9]; const w = (c) => { if (typeof c[0] === 'number') { const [x, y] = proj(c[0], c[1]); bb = [Math.min(bb[0], x), Math.min(bb[1], y), Math.max(bb[2], x), Math.max(bb[3], y)]; } else c.forEach(w); }; w(g.coordinates); return [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; };
 
-    let h = '<svg id="carte" class="jour" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="carte-titre" xmlns="http://www.w3.org/2000/svg"><title id="carte-titre">Carte du Languedoc-Roussillon : touche une commune, une maison de chauves-souris ou une éolienne</title>'
+    // Regroupe les points proches (grille de « pas » pixels) pour n'afficher que quelques grosses icônes
+    const regrouper = (features, pas, ok) => {
+      const cases = {};
+      (features || []).forEach((f) => {
+        if (ok && !ok(f.properties)) return;
+        const [a, c] = proj(f.geometry.coordinates[0], f.geometry.coordinates[1]);
+        const k = Math.floor(a / pas) + ':' + Math.floor(c / pas);
+        (cases[k] = cases[k] || { x: 0, y: 0, l: [] }).l.push(f.properties); cases[k].x += a; cases[k].y += c;
+      });
+      return Object.values(cases).map((g) => ({ x: g.x / g.l.length, y: g.y / g.l.length, l: g.l }));
+    };
+    const montagne = (x, y, s) => '<g transform="translate(' + x.toFixed(0) + ',' + y.toFixed(0) + ') scale(' + s + ')"><path class="mont" d="M-26 0 L-4 -34 L10 -14 L18 -24 L34 0Z"/><path class="neige" d="M-11.5 -22.5 L-4 -34 L3 -23.5 L-1 -26 L-5 -22 Z M14.5 -18.5 L18 -24 L22 -18.5 L18 -20Z"/></g>';
+    const sapin = (x, y, s) => '<g transform="translate(' + x.toFixed(0) + ',' + y.toFixed(0) + ') scale(' + s + ')"><rect class="tronc" x="-2" y="-6" width="4" height="7" rx="1"/><path class="sapin" d="M0 -30 L10 -14 L5 -14 L12 -5 L-12 -5 L-5 -14 L-10 -14Z"/></g>';
+    const decor = (lon, lat, quoi, s) => { const [a, c] = proj(lon, lat); return quoi === 'm' ? montagne(a, c, s) : sapin(a, c, s); };
+
+    let h = '<svg id="carte" class="jour" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="carte-titre" xmlns="http://www.w3.org/2000/svg"><title id="carte-titre">Carte du Languedoc-Roussillon : touche une commune, une maison de chauves-souris ou des éoliennes</title>'
       + '<defs><radialGradient id="g-halo"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset=".4" stop-color="#FFD166" stop-opacity=".55"/><stop offset="1" stop-color="#FFD166" stop-opacity="0"/></radialGradient>'
-      + '<pattern id="vagues" width="60" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 q15 -8 30 0 t30 0" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".35"/></pattern></defs>'
-      + '<rect id="mer" class="ico-mer" width="' + W + '" height="' + H + '" fill="#BDE3F7"/><rect width="' + W + '" height="' + H + '" fill="url(#vagues)" pointer-events="none"/>'
-      + '<g id="etoiles" opacity="0" style="transition:opacity .6s" pointer-events="none"></g>'
-      + '<g id="communes">';
+      + '<pattern id="vagues" width="70" height="26" patternUnits="userSpaceOnUse"><path d="M4 13 q8 -7 16 0 t16 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/></pattern></defs>'
+      + '<rect id="fond" width="' + W + '" height="' + H + '"/>'
+      + '<g id="etoiles" opacity="0" style="transition:opacity .6s" pointer-events="none"></g>';
+    // Mer : un grand morceau au sud-est, recouvert ensuite par la terre
+    const merPts = [[2.85, 41.2], [6, 41.2], [6, 43.5], [4.45, 43.47], [3.45, 43.27], [3.08, 42.9], [3.02, 42.45]].map(([x, y]) => proj(x, y).map((v) => v.toFixed(0)).join(' ')).join(' L');
+    h += '<path id="mer" d="M' + merPts + 'Z"/><path d="M' + merPts + 'Z" fill="url(#vagues)" pointer-events="none"/>';
+    // Ombre de la région, puis gros contour (le trait est recouvert à l'intérieur par les communes)
+    const depD = dep.features.map((f) => chemin(f.geometry));
+    h += '<g transform="translate(7,10)" pointer-events="none">' + depD.map((d) => '<path d="' + d + '" fill="#16213E" opacity=".22"/>').join('') + '</g>';
+    h += '<g id="contour" pointer-events="none">' + depD.map((d) => '<path d="' + d + '" fill="none" stroke="#16213E" stroke-width="12" stroke-linejoin="round"/>').join('') + '</g>';
+    h += '<g id="communes">';
     com.features.forEach((f, i) => {
       const r = f.properties.radiance_moy;
       coms.push({ p: f.properties, r: r == null ? 0 : r, c: centre(f.geometry) });
       h += '<path class="com" data-i="' + i + '" d="' + chemin(f.geometry) + '"/>';
     });
-    h += '</g><g id="halos"></g><g id="deps">' + dep.features.map((f) => '<path class="dep" d="' + chemin(f.geometry) + '"/>').join('') + '</g>';
-    // Mer et reliefs
-    const [mx, my] = proj(3.95, 43.0);
-    h += '<text class="relief" x="' + mx + '" y="' + my + '" font-size="30" fill="#2F7FB5" text-anchor="middle" id="t-mer">Mer Méditerranée</text>';
-    h += '<g id="reliefs">' + RELIEFS.map(([n, x, y]) => { const [a, c] = proj(x, y); return '<text class="relief" x="' + a + '" y="' + c + '" font-size="22" fill="#6B5B3E" text-anchor="middle" opacity=".8">' + n + '</text>'; }).join('') + '</g>';
-    // Villes
-    h += '<g id="villes">' + VILLES.map(([n, x, y]) => { const [a, c] = proj(x, y); if (a < 0 || a > W || c < 0 || c > H) return ''; return '<circle cx="' + a + '" cy="' + c + '" r="5" fill="#C2410C" stroke="#fff" stroke-width="2" pointer-events="none"/><text class="etiquette" x="' + (a + 9) + '" y="' + (c - 7) + '" font-size="20" fill="#16213E" stroke="#fff" stroke-width="4">' + n + '</text>'; }).join('') + '</g>';
-    // Éoliennes (parcs construits)
-    h += '<g id="eoliennes">';
-    if (eol) eol.features.forEach((f, i) => {
-      if (!f.properties.construit) return;
-      const [a, c] = proj(f.geometry.coordinates[0], f.geometry.coordinates[1]);
-      h += '<g class="ico" data-eol="' + i + '" tabindex="0" role="button" aria-label="Des éoliennes" transform="translate(' + a.toFixed(1) + ',' + c.toFixed(1) + ') scale(.8)"><circle class="anneau" r="13" fill="#fff" stroke="#16213E" stroke-width="2"/><path d="M0 -1v11" stroke="#16213E" stroke-width="2"/><path d="M0 -1L0 -10M0 -1l7.8 4.5M0 -1l-7.8 4.5" stroke="#16213E" stroke-width="2.4" stroke-linecap="round"/><circle cy="-1" r="2" fill="#FFD166"/></g>';
-    });
-    h += '</g><g id="gites">';
-    if (gites) gites.features.forEach((f, i) => {
-      const [a, c] = proj(f.geometry.coordinates[0], f.geometry.coordinates[1]);
-      h += '<g class="ico" data-gite="' + i + '" tabindex="0" role="button" aria-label="Une maison de chauves-souris" transform="translate(' + a.toFixed(1) + ',' + c.toFixed(1) + ') scale(.85)"><circle class="anneau" r="14" fill="#5B3FD6" stroke="#fff" stroke-width="2.5"/><path d="M0 -3c-2-3-6-3-9-2 1 1 1 2 1 3 1-.5 2-.3 2.5.5 1-.7 2-.6 3 .5.7-.7 1.6-.8 2.5-.5.9-.3 1.8-.2 2.5.5 1-1.1 2-1.2 3-.5.5-.8 1.5-1 2.5-.5 0-1 0-2 1-3-3-1-7-1-9 2z" fill="#fff"/></g>';
-    });
-    h += '</g><g id="cibles"></g><g id="pipa-carte" style="transform:translate(' + (W / 2) + 'px,' + (H / 2) + 'px)" pointer-events="none"><g transform="translate(-55,-33) scale(.55)">' + chauveSouris() + '</g></g></svg>';
+    h += '</g><g id="halos"></g><g id="deps">' + depD.map((d) => '<path class="dep" d="' + d + '" stroke-dasharray="2 9" stroke-linecap="round"/>').join('') + '</g>';
+    // Décor dessiné : montagnes et forêts
+    h += '<g id="decor" pointer-events="none">'
+      + [[1.95, 42.5, 'm', 1.25], [2.3, 42.47, 'm', 1.5], [2.62, 42.5, 'm', 1.2], [2.05, 42.65, 't', 1.1], [2.45, 42.62, 't', 1],
+        [3.65, 44.26, 'm', 1.2], [3.9, 44.18, 'm', 1], [3.75, 44.08, 't', 1.1], [3.55, 44.15, 't', 1], [3.95, 44.05, 't', .9],
+        [3.2, 44.68, 'm', 1.1], [3.45, 44.42, 'm', .9], [3.05, 44.55, 't', 1], [3.65, 44.6, 't', 1],
+        [2.3, 43.45, 't', 1], [2.45, 43.47, 't', .9], [2.15, 43.42, 't', .9], [3.0, 43.7, 'm', .9], [2.85, 43.65, 't', .9]]
+        .map(([x, y, q, s]) => decor(x, y, q, s)).join('')
+      + '</g>';
+    // Bateau et poisson dans la mer, soleil ou lune
+    const [bx, by] = proj(3.95, 43.12), [px, py] = proj(4.4, 42.85), [sx, sy] = proj(4.55, 44.55);
+    h += '<g id="mer-deco" pointer-events="none"><g transform="translate(' + bx.toFixed(0) + ',' + by.toFixed(0) + ')"><path d="M-26 0 h52 l-10 12 h-32z" fill="#C2410C" stroke="#16213E" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 0 V-40" stroke="#16213E" stroke-width="2.5"/><path d="M2 -38 L24 -6 H2z" fill="#FFFFFF" stroke="#16213E" stroke-width="2.5" stroke-linejoin="round"/></g>'
+      + '<g transform="translate(' + px.toFixed(0) + ',' + py.toFixed(0) + ')"><path d="M-16 0 q14 -12 28 0 q-14 12 -28 0z M12 0 l10 -8 v16z" fill="#FF8A5B" stroke="#16213E" stroke-width="2"/><circle cx="-8" cy="-1" r="1.8" fill="#16213E"/></g></g>';
+    h += '<g id="astre" transform="translate(' + sx.toFixed(0) + ',' + sy.toFixed(0) + ')" pointer-events="none"></g>';
+    // Villes : étiquettes arrondies
+    h += '<g id="villes" pointer-events="none">' + VILLES.map(([n, x, y]) => { const [a, c] = proj(x, y); const lg = n.length * 10.5 + 22; return '<g transform="translate(' + a.toFixed(0) + ',' + c.toFixed(0) + ')"><path d="M-7 0 l-4 -10 a7 7 0 1 1 22 0 l-4 10" fill="none"/><circle r="6" fill="#FF8A5B" stroke="#16213E" stroke-width="2.5"/><rect class="pill" x="10" y="-30" width="' + lg + '" height="28" rx="14" stroke="#16213E" stroke-width="2.5"/><text class="etiquette" x="' + (10 + lg / 2) + '" y="-10" font-size="18" text-anchor="middle">' + n + '</text></g>'; }).join('') + '</g>';
+    // Noms des reliefs et de la mer
+    const [mx, my] = proj(4.05, 42.62);
+    h += '<text class="relief" x="' + mx + '" y="' + my + '" font-size="34" text-anchor="middle" id="t-mer">la mer Méditerranée</text>';
+    h += '<g id="reliefs">' + RELIEFS.map(([n, x, y]) => { const [a, c] = proj(x, y); return '<text class="relief" x="' + a + '" y="' + c + '" font-size="24" text-anchor="middle">' + n + '</text>'; }).join('') + '</g>';
+    // Éoliennes : une grosse éolienne qui tourne par groupe de parcs proches
+    const grEol = regrouper(eol && eol.features, 150, (p) => p.construit);
+    h += '<g id="eoliennes">' + grEol.map((g, i) => '<g class="ico" data-eol="' + i + '" tabindex="0" role="button" aria-label="Des éoliennes" transform="translate(' + g.x.toFixed(1) + ',' + g.y.toFixed(1) + ')">'
+      + '<circle class="anneau" r="22" fill="#FFFFFF" stroke="#16213E" stroke-width="3"/><path d="M0 -4 L-2 17 H2Z" fill="#16213E"/>'
+      + '<g transform="translate(0,-4)"><g class="pales"><path d="M0 0 L-2.5 -15 Q0 -18 2.5 -15Z M0 0 L14.5 7.5 Q15 11 11 11Z M0 0 L-14.5 7.5 Q-15 11 -11 11Z" fill="#7AA7D9" stroke="#16213E" stroke-width="1.8" stroke-linejoin="round"/></g></g><circle cy="-4" r="3.2" fill="#FFD166" stroke="#16213E" stroke-width="1.8"/>'
+      + (g.l.length > 1 ? '<circle cx="17" cy="-16" r="10" fill="#FF8A5B" stroke="#16213E" stroke-width="2"/><text x="17" y="-11.5" text-anchor="middle" font-size="12" font-weight="800" font-family="Baloo 2,sans-serif" fill="#16213E">' + g.l.length + '</text>' : '') + '</g>').join('') + '</g>';
+    // Gîtes : une maison de chauves-souris par groupe proche
+    const grGites = regrouper(gites && gites.features, 125);
+    h += '<g id="gites">' + grGites.map((g, i) => '<g class="ico" data-gite="' + i + '" tabindex="0" role="button" aria-label="Une maison de chauves-souris" transform="translate(' + g.x.toFixed(1) + ',' + g.y.toFixed(1) + ')">'
+      + '<path class="anneau" d="M-20 16 V-4 Q-20 -22 0 -22 Q20 -22 20 -4 V16Z" fill="#8B5E34" stroke="#16213E" stroke-width="3" stroke-linejoin="round"/><path d="M-11 16 V2 Q-11 -10 0 -10 Q11 -10 11 2 V16Z" fill="#2A1A10"/>'
+      + '<g transform="translate(-14,-6) scale(.14)">' + chauveSouris() + '</g></g>').join('') + '</g>';
+    h += '<g id="cibles"></g><g id="pipa-carte" style="transform:translate(' + (W / 2) + 'px,' + (H / 2) + 'px)" pointer-events="none"><g transform="translate(-80,-48) scale(.8)">' + chauveSouris() + '</g></g></svg>';
 
     const boite = $('#carte-boite');
     $('#chargement').remove();
@@ -299,10 +346,9 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
     svg = $('#carte');
     // Étoiles pour la nuit
     let e = '', r = 9; const al = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-    for (let i = 0; i < 70; i++) e += '<circle cx="' + (al() * W).toFixed(0) + '" cy="' + (al() * H).toFixed(0) + '" r="' + (1 + al() * 1.6).toFixed(1) + '" fill="#fff" opacity="' + (.4 + al() * .6).toFixed(2) + '"/>';
+    for (let i = 0; i < 80; i++) { const x = (al() * W).toFixed(0), y = (al() * H).toFixed(0), t = al(); e += t > .8 ? '<path transform="translate(' + x + ',' + y + ')" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#FFF3C4"/>' : '<circle cx="' + x + '" cy="' + y + '" r="' + (1 + t * 1.8).toFixed(1) + '" fill="#fff" opacity="' + (.4 + t * .6).toFixed(2) + '"/>'; }
     $('#etoiles').innerHTML = e;
-    // Gîtes et éoliennes : données gardées pour les messages
-    svg._eol = eol; svg._gites = gites;
+    svg._eol = grEol; svg._gites = grGites;
     brancher();
     peindre();
   }
@@ -310,29 +356,28 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
   // ---------- Peinture selon le jour, la nuit et le curseur ----------
   function peindre() {
     const nuit = etat.nuit, f = 1 - etat.eteint / 100;
-    svg.classList.toggle('jour', !nuit);
-    $('#mer').setAttribute('fill', nuit ? '#0A1A3A' : '#BDE3F7'); $('#carte-boite').style.background = nuit ? '#0A1A3A' : '#BDE3F7';
+    svg.classList.toggle('jour', !nuit); svg.classList.toggle('nuit', nuit);
+    $('#carte-boite').style.background = nuit ? '#1B1838' : '#FBF3E1';
     $('#etoiles').style.opacity = nuit ? 1 : 0;
-    $('#t-mer').setAttribute('fill', nuit ? '#7FA8D8' : '#2F7FB5');
-    document.querySelectorAll('#reliefs text').forEach((t) => t.setAttribute('fill', nuit ? '#C8C0E8' : '#6B5B3E'));
-    document.querySelectorAll('#deps .dep').forEach((d) => d.setAttribute('stroke', nuit ? '#9C8FD6' : '#FFFFFF'));
+    $('#astre').innerHTML = nuit
+      ? '<circle r="46" fill="#FFF3C4" opacity=".25"/><path d="M-6 -36 A36 36 0 1 0 30 14 A28 28 0 1 1 -6 -36Z" fill="#FFE9A8" stroke="#16213E" stroke-width="3"/><path d="M4 4 q4 4 8 0" stroke="#16213E" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="2" cy="-6" r="2.4" fill="#16213E"/><circle cx="-2" cy="10" r="4" fill="#F0A0A0" opacity=".6"/>'
+      : '<g class="rayons">' + Array.from({ length: 10 }, (_, i) => '<path d="M0 -50 V-38" stroke="#F4B400" stroke-width="6" stroke-linecap="round" transform="rotate(' + i * 36 + ')"/>').join('') + '</g><circle r="30" fill="#FFD166" stroke="#16213E" stroke-width="3"/><circle cx="-10" cy="-4" r="3" fill="#16213E"/><circle cx="10" cy="-4" r="3" fill="#16213E"/><path d="M-10 8 q10 9 20 0" stroke="#16213E" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-18" cy="6" r="4.5" fill="#F0A0A0" opacity=".7"/><circle cx="18" cy="6" r="4.5" fill="#F0A0A0" opacity=".7"/>';
     const paths = document.querySelectorAll('#communes .com');
     let halos = '';
     paths.forEach((pth) => {
       const c = coms[+pth.dataset.i], re = c.r * f;
       if (nuit) {
         const nv = NIVEAUX[niveau(re)];
-        pth.setAttribute('fill', nv.coul); pth.setAttribute('stroke', '#0B1230');
+        pth.setAttribute('fill', nv.coul); pth.setAttribute('stroke', nv.coul);
         if (re >= 5) { const rr = Math.min(60, 6 + Math.sqrt(re) * 5); halos += '<circle cx="' + c.c[0].toFixed(1) + '" cy="' + c.c[1].toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="url(#g-halo)"/>'; }
       } else {
-        pth.setAttribute('fill', ['#CDE8B5', '#C4E2A9', '#D3EBBE'][+pth.dataset.i % 3]); pth.setAttribute('stroke', '#B3D69A');
+        pth.setAttribute('fill', '#BFE3A0'); pth.setAttribute('stroke', '#BFE3A0');
       }
     });
     $('#halos').innerHTML = halos;
     $('#eoliennes').style.display = etat.eol ? '' : 'none';
     $('#gites').style.display = etat.gites ? '' : 'none';
     $('#villes').style.display = etat.villes ? '' : 'none';
-    document.querySelectorAll('#villes text').forEach((t) => { t.setAttribute('fill', nuit ? '#FFFFFF' : '#16213E'); t.setAttribute('stroke', nuit ? '#16213E' : '#FFFFFF'); });
     // Titre de coin et légende
     const ct = $('#coin-titre'); ct.hidden = false;
     ct.textContent = nuit ? 'La nuit' : 'Le jour';
@@ -384,15 +429,18 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
         nom + ' est très éclairée la nuit. Pour la plupart d’entre nous, c’est comme un grand mur de lumière : impossible de passer !'
       ][nv] + (etat.eteint > 0 && nv <= 1 && c.r >= 2 ? ' Merci d’avoir éteint des lumières !' : '')];
   }
-  function messageGite(p) {
+  function messageGite(g) {
     reussir('gite');
+    const sps = new Set(); g.l.forEach((x) => (x.especes || '').split(/\s*;\s*/).forEach((e) => e && sps.add(e)));
+    const p = { n_sites: g.l.reduce((a, x) => a + (x.n_sites || 0), 0), n_especes: Math.max(sps.size, ...g.l.map((x) => x.n_especes || 0)), especes: Array.from(sps).join(' ; '), hiver: g.l.some((x) => x.hiver), ete: g.l.some((x) => x.ete) };
     const sp = (p.especes || '').split(/\s*;\s*/).filter((x) => x && !/^[A-Z][a-z]+ [a-z]+$/.test(x));
     const quand = p.hiver && p.ete ? 'On y vient en hiver pour dormir, et en été pour avoir nos bébés.' : p.hiver ? 'L’hiver, on y dort tout l’hiver bien au frais : c’est l’hibernation. Chut !' : p.ete ? 'L’été, les mamans s’y retrouvent pour avoir leurs bébés.' : '';
     return ['Une maison de chauves-souris !', 'Par ici, les naturalistes surveillent ' + p.n_sites + ' abri' + (p.n_sites > 1 ? 's' : '') + ' de chauves-souris' + (p.n_especes > 1 ? ', où vivent ' + p.n_especes + ' espèces différentes' : '') + '. ' + (sp.length ? 'Par exemple : ' + sp.slice(0, 2).join(' et ') + '. ' : '') + quand + ' Si tu en vois, on ne les dérange pas !'];
   }
-  function messageEol() {
+  function messageEol(g) {
     reussir('eol');
-    return ['Des éoliennes', 'Ici, il y a des éoliennes. Elles fabriquent de l’électricité avec le vent. Mais leurs grandes pales tournent vite, et certaines de mes cousines, comme les noctules, peuvent se cogner dedans. Une bonne idée : les arrêter les soirs d’été où il y a peu de vent.'];
+    const n = g ? g.l.length : 1;
+    return [n > 1 ? n + ' parcs d’éoliennes' : 'Des éoliennes', (n > 1 ? 'Par ici, il y a ' + n + ' parcs d’éoliennes.' : 'Ici, il y a des éoliennes.') + ' Elles fabriquent de l’électricité avec le vent. Mais leurs grandes pales tournent vite, et certaines de mes cousines, comme les noctules, peuvent se cogner dedans. Une bonne idée : les arrêter les soirs d’été où il y a peu de vent.'];
   }
   function messageMer() {
     return ['La mer Méditerranée', etat.nuit ? 'La nuit, la mer est toute noire. Mon cousin le Murin de Capaccini adore chasser les insectes au ras de l’eau, sur les rivières et les étangs !' : 'C’est la mer Méditerranée. Le jour, je dors… Appuie sur la lune pour partir en balade avec moi !'];
@@ -406,7 +454,7 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
       let m = null, x = pt.x, y = pt.y;
       if (ico) {
         const tr = ico.transform.baseVal.consolidate().matrix; x = tr.e; y = tr.f;
-        m = ico.dataset.gite != null ? messageGite(svg._gites.features[+ico.dataset.gite].properties) : messageEol();
+        m = ico.dataset.gite != null ? messageGite(svg._gites[+ico.dataset.gite]) : messageEol(svg._eol[+ico.dataset.eol]);
       } else if (pth) m = messageCommune(coms[+pth.dataset.i]);
       else if (ev.target.id === 'mer') m = messageMer();
       if (!m) return;
@@ -417,7 +465,7 @@ h1{font-family:"Gochi Hand",cursive;font-weight:400;font-size:clamp(38px,5vw,58p
       const ico = ev.target.closest('.ico'); if (!ico) return;
       ev.preventDefault();
       const tr = ico.transform.baseVal.consolidate().matrix;
-      const m = ico.dataset.gite != null ? messageGite(svg._gites.features[+ico.dataset.gite].properties) : messageEol();
+      const m = ico.dataset.gite != null ? messageGite(svg._gites[+ico.dataset.gite]) : messageEol(svg._eol[+ico.dataset.eol]);
       voler(tr.e, tr.f); dit(m[0], m[1]);
     });
     $('#bt-jour').addEventListener('click', () => { etat.nuit = false; peindre(); dit('Bonne nuit… euh, bonjour !', 'Le jour, je dors au fond de mon abri. Tout est vert et calme. Appuie sur la lune quand tu veux partir en balade avec moi.'); });
