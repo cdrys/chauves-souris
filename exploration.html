@@ -185,7 +185,11 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       <div style="position: absolute; right: 12px; bottom: 12px; width: 220px; display: flex; flex-direction: column; gap: 6px">
       <sc-if value="{{ obsOn }}" hint-placeholder-val="{{ true }}">
         <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
-          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Espèces observées par maille de 10 km</span>
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Espèces observées par maille de 10 km · {{ obsPeriode }}</span>
+          <sc-if value="{{ obsAnnees }}" hint-placeholder-val="{{ true }}"><span role="group" aria-label="Période des observations" style="display: flex; border: 1px solid #CDD4DE; border-radius: 8px; overflow: hidden; font-size: 11px">
+            <button type="button" onClick="{{ setObsCumul }}" aria-pressed="{{ obsCumulOn }}" style="flex: 1; border: 0; padding: 4px 6px; font: inherit; cursor: pointer; background: {{ obsCumulBg }}; color: #1A2230">Cumul depuis 2006</button>
+            <button type="button" onClick="{{ setObsAnnee }}" aria-pressed="{{ obsAnneeOn }}" style="flex: 1; border: 0; border-left: 1px solid #CDD4DE; padding: 4px 6px; font: inherit; cursor: pointer; background: {{ obsAnneeBg }}; color: #1A2230">Année seule</button>
+          </span></sc-if>
           <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ obsBar }}" as="c" hint-placeholder-count="4"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ obsTicks }}" as="t" hint-placeholder-count="5"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
         </div>
       </sc-if>
@@ -388,7 +392,7 @@ class Component extends DCLogic {
     this.state = {
       layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
-      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, exportEnCours: false, aideFiche: false
+      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'cumul', exportEnCours: false, aideFiche: false
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
     this.mapEl = document.createElement('div');
@@ -447,10 +451,11 @@ class Component extends DCLogic {
       const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const gites = await fetch('data/gites.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bruitV = await fetch('data/bruit_lnight.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const obsAn = await fetch('data/observations_annees.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, bruitV, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, bruitV, obsAn, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.remplirListe();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
@@ -469,11 +474,12 @@ class Component extends DCLogic {
     this.lyr.dep = L.geoJSON(d.dep, { pane: 'dep', renderer: cv('dep'), interactive: false, style: { color: '#475569', weight: 1.6, fill: false } }).addTo(m);
     this.lyr.pna = L.geoJSON(d.com, { pane: 'pna', renderer: cv('pna'), interactive: false, filter: (f) => !!f.properties.enjeu_pna });
     // Centre de chaque maille avec observations (pour les cercles proportionnels)
-    this.lyr.obs = L.geoJSON(d.mai, { pane: 'obs', renderer: cv('obs'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 });
+    this.lyr.obs = L.geoJSON(d.mai, { pane: 'obs', renderer: cv('obs'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 || !!(d.obsAn && d.obsAn.mailles[f.properties.id_maille]) });
     this.lyr.tvb = L.geoJSON(d.cor, { pane: 'tvb', renderer: cv('tvb'), interactive: false });
     this.lyr.natura = L.geoJSON(d.nat, { pane: 'natura', renderer: cv('natura'), interactive: false });
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
-    this.lyr.conflit = L.geoJSON(d.mai, { pane: 'conflit', renderer: L.svg({ pane: 'conflit' }), interactive: false, style: { className: 'conflit-hach' }, filter: (f) => (f.properties.n_especes || 0) > 0 && nbP(f.properties) >= 2 });
+    this.lyr.conflit = L.layerGroup();
+    this.nbPressions = nbP;
     this.lyr.eol = L.layerGroup();
     this.lyr.tnoire = d.tnoire ? L.geoJSON(d.tnoire, { pane: 'tnoire', renderer: cv('tnoire'), interactive: false }) : null;
     this.gitesParMaille = {};
@@ -496,10 +502,10 @@ class Component extends DCLogic {
     this.lyr.pna.setStyle((f) => ({ color: C.pna, weight: ep[f.properties.enjeu_pna] || 1, opacity: 0.9, fill: false }));
     // Mailles en 4 classes de nombre d'espèces (violet clair → foncé)
     const cl = this.classesObs();
-    this.lyr.obs.setStyle((f) => ({ stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(f.properties.n_especes || 0), fillOpacity: 0.6 }));
+    this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
     this.lyr.tvb.setStyle({ stroke: false, fillColor: C.tvb, fillOpacity: 0.55 });
     this.lyr.natura.setStyle({ color: C.natura, weight: 1.8, dashArray: '5 4', fill: false });
-    this.lyr.conflit.setStyle({ color: C.conflict, weight: 1.6, opacity: 0.95, fill: true, fillOpacity: 1 });
+    this.styleConflit = { color: C.conflict, weight: 1.6, opacity: 0.95, fill: true, fillOpacity: 1 };
     document.querySelectorAll('#hach-conflit line').forEach((l) => l.setAttribute('stroke', C.conflict));
     if (this.lyr.tnoire) this.lyr.tnoire.setStyle({ stroke: false, fillColor: C.tnoire, fillOpacity: 0.9 });
   }
@@ -514,6 +520,15 @@ class Component extends DCLogic {
     const s = this.state, L_ = s.layers, m = this.map, C = this.C, man = this.data.man;
     const show = (lyr, on) => { if (!lyr) return; if (on && !m.hasLayer(lyr)) lyr.addTo(m); if (!on && m.hasLayer(lyr)) m.removeLayer(lyr); };
     if (this.memo.cvd !== s.cvd) { this.restyle(C); this.memo.cvd = s.cvd; this.memo.eolKey = null; this.memo.lumKey = null; }
+    const obsKey = (this.data.obsAn ? s.year + '|' + s.obsMode : 'fixe') + '|' + s.cvd;
+    if (this.memo.obsKey !== obsKey) {
+      const cl = this.classesObs();
+      this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
+      this.lyr.conflit.clearLayers();
+      L.geoJSON({ type: 'FeatureCollection', features: this.data.mai.features.filter((f) => this.obsMaille(f.properties).n > 0 && this.nbPressions(f.properties) >= 2) },
+        { pane: 'conflit', renderer: this._rendConflit || (this._rendConflit = L.svg({ pane: 'conflit' })), interactive: false, style: Object.assign({ className: 'conflit-hach' }, this.styleConflit) }).addTo(this.lyr.conflit);
+      this.memo.obsKey = obsKey;
+    }
     show(this.lyr.pna, L_.pna); show(this.lyr.obs, L_.obs); show(this.lyr.tvb, L_.tvb); show(this.lyr.natura, L_.natura);
     show(this.lyr.bruit, L_.routes); show(this.lyr.conflit, s.conflict); show(this.lyr.tnoire, L_.tnoire);
     // Parcs éoliens construits à l'année choisie (les parcs sans date n'apparaissent qu'en 2025)
@@ -574,6 +589,24 @@ class Component extends DCLogic {
       ticks: reperes.map((v, k) => ({ txt: v === '' || v == null ? '' : String(v),
         st: 'left: ' + (100 * k / n) + '%; transform: translateX(' + (k === 0 ? '0' : k === n ? '-100%' : '-50%') + ')' }))
     };
+  }
+
+  // Espèces d'une maille pour l'année du curseur : cumul depuis 2006, ou année seule
+  obsMaille(p) {
+    const d = this.data, oa = d && d.obsAn;
+    if (!oa) return { n: p.n_especes || 0, menacees: p.n_sp_menacees_fr || 0, nt: p.n_sp_nt_ou_plus_fr || 0, fixe: true };
+    const l = oa.mailles[p.id_maille] || [];
+    const j = Math.min(Math.max(this.state.year, oa.annee_min), oa.annee_max) - oa.annee_min;
+    const masque = this.state.obsMode === 'annee' ? (1 << j) : ((1 << (j + 1)) - 1);
+    let n = 0, menacees = 0, nt = 0;
+    l.forEach(([i, m]) => {
+      if (!(m & masque)) return;
+      n++;
+      const lr = d.esp && d.esp.especes[i] ? d.esp.especes[i].lr : '';
+      if (['CR', 'EN', 'VU'].includes(lr)) menacees++;
+      if (['CR', 'EN', 'VU', 'NT'].includes(lr)) nt++;
+    });
+    return { n, menacees, nt, fixe: false };
   }
 
   classesObs() {
@@ -795,10 +828,12 @@ class Component extends DCLogic {
     const mai = this.trouver(this.data.mai, ll);
     if (!mai || !this.state.layers.obs) return;
     const p = mai.properties;
+    const om = this.obsMaille(p);
+    const periode = om.fixe ? '2006-2025' : (this.state.obsMode === 'annee' || this.state.year <= 2006 ? 'en ' + this.state.year : 'de 2006 à ' + this.state.year);
     const oui = (v) => (v ? 'Oui' : 'Non');
-    const nb = (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
+    const nb = om.n > 0 ? (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0) : 0;
     const html = '<strong style="font-size:13px">Maille</strong>'
-      + '<div class="pp-k">Présence</div><div>' + (p.n_especes || 0) + ' espèces, dont ' + (p.n_sp_menacees_fr || 0) + ' menacées et ' + (p.n_sp_nt_ou_plus_fr || 0) + ' au moins quasi menacées en France</div>'
+      + '<div class="pp-k">Espèces observées ' + periode + '</div><div>' + om.n + ' espèce' + (om.n > 1 ? 's' : '') + ', dont ' + om.menacees + ' menacée' + (om.menacees > 1 ? 's' : '') + ' et ' + om.nt + ' au moins quasi menacée' + (om.nt > 1 ? 's' : '') + ' en France</div>'
       + '<div class="pp-k">Pressions dans la maille (2025)</div>'
       + '<div class="pp-r"><span>Zone éclairée</span><strong>' + oui(p.p_lumiere) + '</strong></div>'
       + '<div class="pp-r"><span>Parc éolien &lt; 5 km</span><strong>' + oui(p.p_eolien) + '</strong></div>'
@@ -913,6 +948,11 @@ class Component extends DCLogic {
       dataErr: !!s.dataErr, dataErrMsg: s.dataErr || '',
       setFond: (e) => this.setState({ fond: e.target.value }),
       obsOn: !!L.obs,
+      obsAnnees: !!(this.data && this.data.obsAn),
+      obsPeriode: this.data && this.data.obsAn ? (s.obsMode === 'annee' || s.year <= 2006 ? 'en ' + s.year : '2006 à ' + s.year) : '2006-2025',
+      obsCumulOn: s.obsMode !== 'annee' ? 'true' : 'false', obsAnneeOn: s.obsMode === 'annee' ? 'true' : 'false',
+      obsCumulBg: s.obsMode !== 'annee' ? '#DDE3EC' : '#FFFFFF', obsAnneeBg: s.obsMode === 'annee' ? '#DDE3EC' : '#FFFFFF',
+      setObsCumul: () => this.setState({ obsMode: 'cumul' }), setObsAnnee: () => this.setState({ obsMode: 'annee' }),
       obsLeg: this.classesObs().legende, obsBar: this.classesObs().legende.bar, obsTicks: this.classesObs().legende.ticks,
       lumBar: lumLeg.bar, lumTicks: lumLeg.ticks, bruitBar: bruitLeg.bar, bruitTicks: bruitLeg.ticks,
       chercher: (e) => this.chercherCommune(e.target.value),
