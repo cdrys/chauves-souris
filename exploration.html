@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exploration – Nuits fragmentées</title>
+<title>Exploration - Nuits fragmentées</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -379,7 +379,7 @@ class Component extends DCLogic {
     const map = this.map = L.map(this.mapEl, { zoomControl: false, preferCanvas: true, closePopupOnClick: false, minZoom: 6, maxZoom: 15 }).setView([43.65, 3.2], 8);
     this.fonds = {
       osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'fond-osm', attribution: '© <a href="https://www.openstreetmap.org/copyright">les contributeurs d\'OpenStreetMap</a>' }),
-      ortho: L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 19, className: 'fond-ortho', attribution: '© <a href="https://www.ign.fr">IGN</a> – BD ORTHO®' })
+      ortho: L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 19, className: 'fond-ortho', attribution: '© <a href="https://www.ign.fr">IGN</a> - BD ORTHO®' })
     };
     this.fonds[this.state.fond].addTo(map); this.fondActif = this.state.fond;
     map.attributionControl.setPosition('bottomleft');
@@ -503,7 +503,7 @@ class Component extends DCLogic {
         const icon = L.divIcon({ className: 'icone-gite', iconSize: [10, 10], iconAnchor: [5, 5],
           html: '<span style="display:block;width:6px;height:6px;margin:1px;transform:rotate(45deg);background:' + C.gites + ';border:1px solid #FFFFFF;box-shadow:0 0 0 1px ' + C.gites + '"></span>' });
         L.marker([y, x], { pane: 'gites', icon, keyboard: false })
-          .bindTooltip('<strong>Gîtes suivis</strong> · ' + p.type + '<br>' + p.n_sites + ' site' + (p.n_sites > 1 ? 's' : '') + ' dans la maille · ' + p.n_especes + ' espèce' + (p.n_especes > 1 ? 's' : '') + ' · ' + p.annee_min + '–' + p.annee_max, { direction: 'top', offset: [0, -6] })
+          .bindTooltip('<strong>Gîtes suivis</strong> · ' + p.type + '<br>' + p.n_sites + ' site' + (p.n_sites > 1 ? 's' : '') + ' dans la maille · ' + p.n_especes + ' espèce' + (p.n_especes > 1 ? 's' : '') + ' · ' + p.annee_min + '-' + p.annee_max, { direction: 'top', offset: [0, -6] })
           .addTo(this.lyr.gites);
       });
       this.memo.gitesCvd = s.cvd;
@@ -607,7 +607,7 @@ class Component extends DCLogic {
       + '<div class="pp-k">Pressions dans la maille (2025)</div>'
       + '<div class="pp-r"><span>Zone éclairée</span><strong>' + oui(p.p_lumiere) + '</strong></div>'
       + '<div class="pp-r"><span>Parc éolien &lt; 5 km</span><strong>' + oui(p.p_eolien) + '</strong></div>'
-      + '<div class="pp-r"><span>Bruit nocturne &gt; 50 dB</span><strong>' + (p.bruit_Ln50_pct != null ? p.bruit_Ln50_pct + ' % de la surface' : '—') + '</strong></div>'
+      + '<div class="pp-r"><span>Bruit nocturne &gt; 50 dB</span><strong>' + (p.bruit_Ln50_pct != null ? p.bruit_Ln50_pct + ' % de la surface' : '-') + '</strong></div>'
       + (this.gitesParMaille[p.id_maille] ? '<div class="pp-k">Gîtes suivis (PRAC)</div><div>' + this.gitesParMaille[p.id_maille].n_sites + ' site(s) · ' + this.gitesParMaille[p.id_maille].type.toLowerCase() + '<br><span style="color:#5B6577">' + this.gitesParMaille[p.id_maille].especes + '</span></div>' : '')
       + (nb >= 2 ? '<div class="pp-c">Conflit potentiel · ' + nb + ' pressions</div>' : '');
     L.popup({ maxWidth: 240 }).setLatLng(ll).setContent(html).openOn(this.map);
@@ -678,14 +678,14 @@ class Component extends DCLogic {
     const bruitLeg = this.legendeBarre(['#7CB8FF', '#3D8BFF', '#1F6BFF', '#0B4FE0', '#0A2FA8'], [50, 55, 60, 65, 70, '']);
     const fcP = s.commune;
     const dn = this.data ? this.data.depNom : {};
-    const num = (v, suf) => (v == null || Number.isNaN(v) ? '—' : (Math.round(v * 10) / 10).toLocaleString('fr-FR') + suf);
+    const num = (v, suf) => (v == null || Number.isNaN(v) ? '-' : (Math.round(v * 10) / 10).toLocaleString('fr-FR') + suf);
     const fc = fcP ? {
       nom: fcP.nom || fcP.c_insee, dep: (dn[fcP.dep] || 'Département ' + fcP.dep) + ' · INSEE ' + fcP.c_insee,
       pna: fcP.enjeu_pna ? 'Oui · enjeu ' + fcP.enjeu_pna.toLowerCase() : 'Non',
       lum: num(fcP.radiance_moy, ' nW/cm²/sr'), bruit: num(fcP.pct_bruit_Ln50, ' % surface'),
-      eol: fcP.parcs_eoliens == null ? '—' : String(fcP.parcs_eoliens), cor: num(fcP.pct_corridors_eclaires, ' %'),
+      eol: fcP.parcs_eoliens == null ? '-' : String(fcP.parcs_eoliens), cor: num(fcP.pct_corridors_eclaires, ' %'),
       tn: fcP.pct_trame_noire == null ? 'Pas de corridor' : (fcP.pct_trame_noire > 0 ? 'Oui · ' + num(fcP.pct_trame_noire, ' % des corridors') : 'Non'), natura: fcP.natura2000 ? fcP.natura2000 : 'Aucun'
-    } : { nom: 'Cliquez sur une commune', dep: 'La fiche se remplit au clic sur la carte', pna: '—', lum: '—', bruit: '—', eol: '—', cor: '—', tn: '—', natura: '—' };
+    } : { nom: 'Cliquez sur une commune', dep: 'La fiche se remplit au clic sur la carte', pna: '-', lum: '-', bruit: '-', eol: '-', cor: '-', tn: '-', natura: '-' };
     const notes = {
       toutes: 'Choisissez un groupe pour adapter la lecture des pressions.',
       rhinolophes: 'Lucifuges : ils évitent les zones éclairées. Très sensibles à la pollution lumineuse.',

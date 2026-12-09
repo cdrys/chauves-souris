@@ -1,9 +1,9 @@
-# Nuits fragmentées – maquette interactive
+# Nuits fragmentées - maquette interactive
 
 Maquette cliquable d'une application de webmapping sur les **chauves-souris et les pressions nocturnes en Languedoc-Roussillon** (pollution lumineuse, bruit nocturne, éoliennes), destinée aux élus et aux aménageurs.
 
-Projet de l'UE Webmapping – Master 2 OTG, Université de Strasbourg.
-Auteurs : CHADRYS Camille, [nom du binôme].
+Projet de l'UE Webmapping - Master 2 OTG, Université de Strasbourg.
+Auteures : CHADRYS Camille et OSTERMANN Hélène.
 
 > **Problématique** : dans quelle mesure la pollution lumineuse, le bruit nocturne et le développement de l'éolien depuis 2006 affectent-ils les territoires des chauves-souris en Languedoc-Roussillon, et quelles continuités nocturnes faut-il préserver en priorité ?
 
@@ -54,7 +54,8 @@ produit par la cellule 15 du notebook de nettoyage :
 - `manifeste.json` : limites des images, légendes et séries des graphiques ;
 - `departements.geojson`, `communes.geojson`, `natura2000.geojson`, `corridors.geojson`,
   `parcs_eoliens.geojson`, `mailles.geojson` ;
-- `lumiere_<année>_normal.png` et `lumiere_<année>_cvd.png` (2012–2025), `bruit_lnight.png`.
+- `lumiere_<année>_normal.png` et `lumiere_<année>_cvd.png` (2012-2025) ;
+- `bruit_lnight.geojson` : zones de bruit nocturne par seuil de 5 dB (cellule 15 bis ; à défaut, le site affiche l’ancienne image `bruit_lnight.png`).
 
 La carte ne fonctionne qu'en ligne (GitHub Pages) ou via un petit serveur local
 (`python3 -m http.server` dans le dossier du site, puis http://localhost:8000) :

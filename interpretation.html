@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interprétation – Nuits fragmentées</title>
+<title>Interprétation - Nuits fragmentées</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
@@ -145,7 +145,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
   </div>
 </div>
 
-<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Sources : INPN ; Liste rouge France (UICN France, MNHN, SFEPM &amp; ONCFS, 2017) ; PNA Chiroptères 2016-2025 ; GBIF ; photos : Wikimedia Commons (auteur et licence sous chaque photo) · Projet UE Webmapping — M2 OTG, Université de Strasbourg</footer>
+<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Sources : INPN ; Liste rouge France (UICN France, MNHN, SFEPM &amp; ONCFS, 2017) ; PNA Chiroptères 2016-2025 ; GBIF ; photos : Wikimedia Commons (auteur et licence sous chaque photo) · Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</footer>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
@@ -233,7 +233,7 @@ class Component extends DCLogic {
     const SP = noms.map((sci) => {
       const i = INFO[sci], e = obs ? obs.find((x) => x.sci === sci) : null, genre = sci.split(' ')[0];
       const lr = i ? i[2] : (e && e.lr) || 'NE';
-      return { latin: sci, name: i ? i[0] : (e && e.fr) || sci, g: i ? i[1] : 'autres', lr, lrText: LR[lr] || lr, dh: i ? i[3] : IV, pna: i ? i[4] : '—', cd: i ? i[5] : null,
+      return { latin: sci, name: i ? i[0] : (e && e.fr) || sci, g: i ? i[1] : 'autres', lr, lrText: LR[lr] || lr, dh: i ? i[3] : IV, pna: i ? i[4] : '-', cd: i ? i[5] : null,
         ete: i ? i[6] : 'à compléter', hiver: i ? i[7] : 'à compléter', chasse: i ? i[8] : 'à compléter', note: i ? i[9] : '',
         light: LUM.includes(genre), wind: EOL.includes(genre), noise: BRUIT.includes(sci), nm: e ? e.nm : null };
     }).sort((a, b) => (ORDRE_G.indexOf(a.g) - ORDRE_G.indexOf(b.g)) || a.name.localeCompare(b.name, 'fr'));
