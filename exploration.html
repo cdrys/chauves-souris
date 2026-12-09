@@ -187,7 +187,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
         <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
           <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Espèces observées par maille de 10 km · {{ obsPeriode }}</span>
           <sc-if value="{{ obsAnnees }}" hint-placeholder-val="{{ true }}"><span role="group" aria-label="Période des observations" style="display: flex; border: 1px solid #CDD4DE; border-radius: 8px; overflow: hidden; font-size: 11px">
-            <button type="button" onClick="{{ setObsCumul }}" aria-pressed="{{ obsCumulOn }}" style="flex: 1; border: 0; padding: 4px 6px; font: inherit; cursor: pointer; background: {{ obsCumulBg }}; color: #1A2230">Cumul depuis 2006</button>
+            <button type="button" onClick="{{ setObsCumul }}" aria-pressed="{{ obsCumulOn }}" style="flex: 1; border: 0; padding: 4px 6px; font: inherit; cursor: pointer; background: {{ obsCumulBg }}; color: #1A2230">Sur 5 ans</button>
             <button type="button" onClick="{{ setObsAnnee }}" aria-pressed="{{ obsAnneeOn }}" style="flex: 1; border: 0; border-left: 1px solid #CDD4DE; padding: 4px 6px; font: inherit; cursor: pointer; background: {{ obsAnneeBg }}; color: #1A2230">Année seule</button>
           </span></sc-if>
           <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ obsBar }}" as="c" hint-placeholder-count="4"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ obsTicks }}" as="t" hint-placeholder-count="5"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
@@ -198,6 +198,14 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Pollution lumineuse · radiance vers 1 h 30 (nW/cm²/sr)</span>
           <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ lumBar }}" as="c" hint-placeholder-count="5"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ lumTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
           <sc-if value="{{ noLight }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #92400E">Pas de donnée avant 2012 (début de la mesure).</span></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ evolOn }}" hint-placeholder-val="{{ false }}">
+        <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Évolution de la lumière par commune · {{ evolPeriode }}</span>
+          <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ evolBar }}" as="c" hint-placeholder-count="5"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ evolTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
+          <span style="display: flex; justify-content: space-between; font-size: 10.5px; color: #5B6577"><span>baisse</span><span>stable</span><span>hausse</span></span>
+          <sc-if value="{{ evolAvant }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #92400E">Choisissez une année après 2012 (début de la mesure).</span></sc-if>
         </div>
       </sc-if>
       <sc-if value="{{ conflict }}" hint-placeholder-val="{{ false }}">
@@ -255,45 +263,79 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <button type="button" onClick="{{ setComm }}" aria-pressed="{{ isComm }}" style="border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; background: {{ commBg }}; color: #1A2230">Commune sélectionnée</button>
         </div>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px">
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
-          <h3 style="margin: 0; font-size: 14px">Parcs éoliens en service</h3>
-          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · {{ nParcs }} parc{{ nParcsS }} en {{ year }}</span>
-          <svg viewBox="0 0 240 92" width="100%" height="74" preserveAspectRatio="none" role="img" aria-label="Courbe du nombre cumulé de parcs éoliens construits de 2006 à 2025">
-            <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
-            <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
-            <polyline points="{{ linePts }}" fill="none" stroke="#1A2230" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
-            <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
-          </svg>
-          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>Source : PICTO</span><span>2025</span></div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
-          <h3 style="margin: 0; font-size: 14px">Mailles exposées, par pression</h3>
-          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · {{ maillesTxt }} · {{ year }}</span>
-          <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 2px">
-            <sc-for list="{{ press }}" as="p" hint-placeholder-count="4">
-              <div style="display: grid; grid-template-columns: 128px minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-size: 12px">
-                <span style="color: #3E4A5C">{{ p.label }}</span>
-                <span style="height: 10px; background: #FFFFFF; border-radius: 99px; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{ p.w }}; background: {{ p.color }}; border-radius: 99px"></span></span>
-                <span style="color: #5B6577; text-align: right">{{ p.txt }}</span>
-              </div>
-            </sc-for>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h3 style="margin: 0; font-size: 14px">Lumière moyenne</h3>
+            <sc-if value="{{ gLum.delta }}" hint-placeholder-val="{{ true }}"><span title="Variation depuis {{ gLum.a0 }}" style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: {{ gLum.bg }}; color: {{ gLum.fg }}; white-space: nowrap">{{ gLum.delta }}</span></sc-if>
           </div>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · <strong style="color: #1A2230">{{ gLum.val }}</strong></span>
+          <svg viewBox="0 0 240 92" width="100%" height="80" preserveAspectRatio="none" role="img" aria-label="Courbe de la lumière moyenne la nuit, de 2012 à 2025">
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="10" x2="230" y2="10" stroke="#EEF1F5" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"></line>
+            <polyline points="{{ gLum.pts }}" fill="none" stroke="{{ c.light }}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>max. {{ gLum.max }}</span><span>2025</span></div>
+          <span class="ex-note" style="font-size: 11px; color: #5B6577">Radiance moyenne vers 1 h 30 (nW/cm²/sr), mesurée depuis 2012.</span>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
-          <h3 style="margin: 0; font-size: 14px">Corridors éclairés</h3>
-          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · part de la surface des corridors en zone éclairée</span>
-          <svg viewBox="0 0 240 92" width="100%" height="74" preserveAspectRatio="none" role="img" aria-label="Courbe de la part des corridors éclairés de 2012 à 2025">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h3 style="margin: 0; font-size: 14px">Corridors éclairés</h3>
+            <sc-if value="{{ gCor.delta }}" hint-placeholder-val="{{ true }}"><span title="Variation depuis {{ gCor.a0 }}" style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: {{ gCor.bg }}; color: {{ gCor.fg }}; white-space: nowrap">{{ gCor.delta }}</span></sc-if>
+          </div>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · <strong style="color: #1A2230">{{ gCor.val }}</strong></span>
+          <svg viewBox="0 0 240 92" width="100%" height="80" preserveAspectRatio="none" role="img" aria-label="Courbe de la part des corridors écologiques en zone éclairée, de 2012 à 2025">
             <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
             <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
-            <polyline points="{{ corPts }}" fill="none" stroke="{{ c.light }}" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline>
+            <line x1="10" y1="10" x2="230" y2="10" stroke="#EEF1F5" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"></line>
+            <polyline points="{{ gCor.pts }}" fill="none" stroke="{{ c.light }}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
             <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
           </svg>
-          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><strong style="color: #1A2230">{{ corTxt }}</strong><span>2025</span></div>
-          <span class="ex-note" style="font-size: 11px; color: #5B6577">Mesure vers 1 h 30 (cœur de nuit), disponible depuis 2012.</span>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>max. {{ gCor.max }}</span><span>2025</span></div>
+          <span class="ex-note" style="font-size: 11px; color: #5B6577">Part de la surface des corridors en zone éclairée.</span>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h3 style="margin: 0; font-size: 14px">Parcs éoliens en service</h3>
+            <sc-if value="{{ gParc.delta }}" hint-placeholder-val="{{ true }}"><span title="Variation depuis {{ gParc.a0 }}" style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: {{ gParc.bg }}; color: {{ gParc.fg }}; white-space: nowrap">{{ gParc.delta }}</span></sc-if>
+          </div>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · <strong style="color: #1A2230">{{ gParc.val }}</strong></span>
+          <svg viewBox="0 0 240 92" width="100%" height="80" preserveAspectRatio="none" role="img" aria-label="Courbe du nombre de parcs éoliens construits de 2006 à 2025">
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="10" x2="230" y2="10" stroke="#EEF1F5" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"></line>
+            <polyline points="{{ gParc.pts }}" fill="none" stroke="#1A2230" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>max. {{ gParc.max }}</span><span>2025</span></div>
+          <span class="ex-note" style="font-size: 11px; color: #5B6577">Parcs construits (source : PICTO).</span>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h3 style="margin: 0; font-size: 14px">Mailles exposées, par pression</h3>
+            <sc-if value="{{ gExp.delta }}" hint-placeholder-val="{{ true }}"><span title="Variation depuis {{ gExp.a0 }}" style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: {{ gExp.bg }}; color: {{ gExp.fg }}; white-space: nowrap">{{ gExp.delta }}</span></sc-if>
+          </div>
+          <span style="font-size: 12px; color: #5B6577">{{ lieu }} · <strong style="color: #1A2230">{{ gExp.val }}</strong></span>
+          <svg viewBox="0 0 240 92" width="100%" height="80" preserveAspectRatio="none" role="img" aria-label="Courbes de la part des mailles avec chauves-souris exposées à chaque pression, de 2006 à 2025">
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="6" x2="10" y2="80" stroke="#CDD4DE"></line>
+            <line x1="10" y1="10" x2="230" y2="10" stroke="#EEF1F5" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"></line>
+            <polyline points="{{ gExp.ptsE }}" fill="none" stroke="{{ c.wind }}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <polyline points="{{ gExp.ptsL }}" fill="none" stroke="{{ c.light }}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <polyline points="{{ gExp.ptsB }}" fill="none" stroke="{{ c.routes }}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <polyline points="{{ gExp.ptsD }}" fill="none" stroke="{{ c.multi }}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+            <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>max. {{ gExp.max }}</span><span>2025</span></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 11px; color: #3E4A5C">
+            <sc-for list="{{ gExp.leg }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: {{ l.h }}; background: {{ l.coul }}; border-radius: 2px; flex: none"></span><span style="flex: 1">{{ l.lab }}</span><strong>{{ l.v }}</strong></span></sc-for>
+          </div>
         </div>
 
       </div>
@@ -306,6 +348,71 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       <h2 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{ fc.nom }}</h2>
       <p style="margin: 2px 0 0; color: #5B6577; font-size: 12px">{{ fc.dep }}</p>
     </div>
+    <sc-if value="{{ evoOn }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h3 style="margin: 0; font-size: 13px; color: #1E40AF">Ce qui a changé</h3>
+        <span style="font-size: 11px; color: #5B6577">jusqu'en {{ year }} · curseur</span>
+      </div>
+      <sc-for list="{{ evoRows }}" as="e" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; align-items: center; font-size: 12px; border-top: 1px solid #EEF1F5; padding-top: 6px">
+          <span style="color: #3E4A5C">{{ e.lab }}</span>
+          <span style="grid-row: span 2; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: {{ e.bg }}; color: {{ e.fg }}; white-space: nowrap">{{ e.delta }}</span>
+          <span style="color: #1A2230; font-weight: 600">{{ e.txt }} <span style="font-weight: 400; color: #5B6577; font-size: 11px">({{ e.per }})</span></span>
+        </div>
+      </sc-for>
+      <p style="margin: 0; font-size: 11px; line-height: 1.45; color: #5B6577">Orange : la pression augmente. Vert : elle diminue. Les espèces observées dépendent aussi de l'effort de prospection.</p>
+    </div>
+    </sc-if>
+    <sc-if value="{{ simDispo }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #FFFFFF; border: 2px solid #7C3AED; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div>
+        <h3 style="margin: 0; font-size: 13px; color: #6D28D9">Et si… ? Simuler une décision</h3>
+        <p style="margin: 3px 0 0; font-size: 12px; line-height: 1.45; color: #3E4A5C">Estimez l'effet d'une mesure sur les chauves-souris autour de {{ fc.nom }}.</p>
+      </div>
+      <div role="group" aria-label="Mesure à simuler" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px">
+        <sc-for list="{{ simTypes }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.choisir }}" aria-pressed="{{ t.on }}" style="border: 1px solid {{ t.bord }}; background: {{ t.fond }}; color: {{ t.coul }}; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.2">{{ t.lab }}</button></sc-for>
+      </div>
+      <sc-if value="{{ simIsLum }}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Horaire d'extinction" style="display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{ simLums }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.choisir }}" aria-pressed="{{ o.on }}" style="text-align: left; border: 1px solid {{ o.bord }}; background: {{ o.fond }}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #1A2230">{{ o.lab }}</button></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ simIsEol }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <button type="button" onClick="{{ simPlacerEol }}" style="border: 0; border-radius: 8px; padding: 8px; background: {{ simPlaceEolFond }}; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ simPlaceEolLab }}</button>
+          <button type="button" onClick="{{ simToggleBridage }}" aria-pressed="{{ simBridageOn }}" style="text-align: left; border: 1px solid {{ simBridageBord }}; background: {{ simBridageFond }}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #1A2230">{{ simBridageLab }}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ simIsRoute }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 6px">
+          <button type="button" onClick="{{ simTracer }}" style="flex: 1; border: 0; border-radius: 8px; padding: 8px; background: {{ simTraceFond }}; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ simTraceLab }}</button>
+          <button type="button" onClick="{{ simEffacerRoute }}" style="border: 1px solid #CDD4DE; background: #FFFFFF; border-radius: 8px; padding: 8px; font: inherit; font-size: 12px; cursor: pointer">Effacer</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ simAttente }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; color: #6D28D9">{{ simAttenteTxt }}</p></sc-if>
+      <sc-if value="{{ simOk }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ simLignes }}" as="l" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; border-top: 1px solid #EEF1F5; padding-top: 5px"><span style="color: #3E4A5C">{{ l.lab }}</span><span style="display: flex; gap: 6px; align-items: center; white-space: nowrap"><strong>{{ l.v }}</strong><sc-if value="{{ l.delta }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: {{ l.bg }}; color: {{ l.fg }}">{{ l.delta }}</span></sc-if></span></div>
+          </sc-for>
+          <sc-for list="{{ simEffets }}" as="e" hint-placeholder-count="2">
+            <div style="background: #F5F3FF; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45">
+              <strong style="display: block; color: #4C1D95">{{ e.titre }}</strong>
+              <span style="color: #1A2230">{{ e.txt }}</span>
+              <sc-if value="{{ e.sp }}" hint-placeholder-val="{{ true }}"><span style="display: block; margin-top: 3px; color: #5B6577">Présentes dans la zone : {{ e.sp }}</span></sc-if>
+              <span style="display: block; margin-top: 3px; color: #6D28D9; font-size: 11px">Source : {{ e.src }}</span>
+            </div>
+          </sc-for>
+          <p style="margin: 0; font-size: 11px; line-height: 1.45; color: #5B6577">Estimation à l'échelle des mailles de 10 km, à partir d'études publiées. Elle ne remplace pas une étude d'impact.</p>
+          <details style="font-size: 11px; color: #3E4A5C"><summary style="cursor: pointer; color: #6D28D9; font-weight: 600">Références</summary>
+            <sc-for list="{{ simSourcesL }}" as="r" hint-placeholder-count="2"><p style="margin: 4px 0 0; line-height: 1.4">{{ r.court }}. {{ r.titre }}. <a href="{{ r.url }}" target="_blank" rel="noopener" style="color: #1E40AF">{{ r.url }}</a></p></sc-for>
+          </details>
+        </div>
+      </sc-if>
+      <sc-if value="{{ simActive }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ simReset }}" style="align-self: flex-end; border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer">Effacer la simulation</button></sc-if>
+    </div>
+    </sc-if>
     <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <h3 style="margin: 0; font-size: 13px; color: #5B3FB8; white-space: nowrap">Chauves-souris observées</h3>
@@ -390,9 +497,9 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {
-      layers: { pna: false, obs: true, gites: true, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
+      layers: { pna: false, obs: true, gites: true, evol: false, lumiere: true, eoliennes: true, routes: true, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
-      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'cumul', exportEnCours: false, aideFiche: false
+      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'fenetre', sim: null, simLum: 'nuit', simEol: null, simBridage: false, simRoute: [], simPlace: null, exportEnCours: false, aideFiche: false
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
     this.mapEl = document.createElement('div');
@@ -425,7 +532,7 @@ class Component extends DCLogic {
     map.attributionControl.setPrefix(false);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     // Ordre d'empilement des couches (du bas vers le haut)
-    [['obs', 403], ['lumiere', 405], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['eol', 450], ['gites', 455]]
+    [['obs', 403], ['evol', 404], ['lumiere', 405], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['sim', 445], ['eol', 450], ['gites', 455]]
       .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
     map.getPane('lumiere').style.pointerEvents = 'none';
     map.getPane('bruit').style.pointerEvents = 'none';
@@ -479,6 +586,7 @@ class Component extends DCLogic {
     this.lyr.natura = L.geoJSON(d.nat, { pane: 'natura', renderer: cv('natura'), interactive: false });
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
     this.lyr.conflit = L.layerGroup();
+    this.lyr.evol = d.icom && this.aEvolution() ? L.geoJSON(d.com, { pane: 'evol', renderer: cv('evol'), interactive: false }) : null;
     this.nbPressions = nbP;
     this.lyr.eol = L.layerGroup();
     this.lyr.tnoire = d.tnoire ? L.geoJSON(d.tnoire, { pane: 'tnoire', renderer: cv('tnoire'), interactive: false }) : null;
@@ -486,6 +594,7 @@ class Component extends DCLogic {
     if (d.gites) d.gites.features.forEach((f) => { this.gitesParMaille[f.properties.id_maille] = f.properties; });
     this.lyr.gites = L.layerGroup();
     this.lyr.sel = L.geoJSON(null, { pane: 'sel', interactive: false, style: { color: '#1E40AF', weight: 3, fill: false } }).addTo(m);
+    this.lyr.sim = L.layerGroup().addTo(m);
     // Bruit : couche vectorielle (cellule 15 bis), sinon ancienne image PNG
     if (d.bruitV) {
       const PB = { 50: '#7CB8FF', 55: '#3D8BFF', 60: '#1F6BFF', 65: '#0B4FE0', 70: '#0A2FA8' };
@@ -502,7 +611,7 @@ class Component extends DCLogic {
     this.lyr.pna.setStyle((f) => ({ color: C.pna, weight: ep[f.properties.enjeu_pna] || 1, opacity: 0.9, fill: false }));
     // Mailles en 4 classes de nombre d'espèces (violet clair → foncé)
     const cl = this.classesObs();
-    this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
+    this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, fill: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
     this.lyr.tvb.setStyle({ stroke: false, fillColor: C.tvb, fillOpacity: 0.55 });
     this.lyr.natura.setStyle({ color: C.natura, weight: 1.8, dashArray: '5 4', fill: false });
     this.styleConflit = { color: C.conflict, weight: 1.6, opacity: 0.95, fill: true, fillOpacity: 1 };
@@ -523,7 +632,7 @@ class Component extends DCLogic {
     const obsKey = (this.data.obsAn ? s.year + '|' + s.obsMode : 'fixe') + '|' + s.cvd;
     if (this.memo.obsKey !== obsKey) {
       const cl = this.classesObs();
-      this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
+      this.lyr.obs.setStyle((f) => { const n = this.obsMaille(f.properties).n; return n > 0 ? { stroke: true, fill: true, color: '#FFFFFF', weight: 0.6, opacity: 0.8, fillColor: cl.couleur(n), fillOpacity: 0.6 } : { stroke: false, fill: false }; });
       this.lyr.conflit.clearLayers();
       L.geoJSON({ type: 'FeatureCollection', features: this.data.mai.features.filter((f) => this.obsMaille(f.properties).n > 0 && this.nbPressions(f.properties) >= 2) },
         { pane: 'conflit', renderer: this._rendConflit || (this._rendConflit = L.svg({ pane: 'conflit' })), interactive: false, style: Object.assign({ className: 'conflit-hach' }, this.styleConflit) }).addTo(this.lyr.conflit);
@@ -568,6 +677,17 @@ class Component extends DCLogic {
       this.memo.lumKey = lumKey;
     }
     show(this.lyr.lum, L_.lumiere);
+    // Évolution de la lumière par commune, de la première année Black Marble à l'année choisie
+    if (this.lyr.evol) {
+      const evKey = s.year + '|' + s.cvd;
+      if (this.memo.evKey !== evKey) {
+        const cl = this.classesEvol();
+        this.lyr.evol.setStyle((f) => { const v = this.varLumiere(f.properties.c_insee, s.year); return v ? { stroke: true, color: '#FFFFFF', weight: 0.3, opacity: 0.6, fill: true, fillColor: cl.couleur(v), fillOpacity: 0.85 } : { stroke: false, fill: false }; });
+        this.memo.evKey = evKey;
+      }
+    }
+    show(this.lyr.evol, L_.evol);
+    this.dessinerSim();
   }
 
   iconeEol(coul) {
@@ -591,13 +711,23 @@ class Component extends DCLogic {
     };
   }
 
-  // Espèces d'une maille pour l'année du curseur : cumul depuis 2006, ou année seule
+  // Années prises en compte : les 5 années qui finissent à l'année du curseur, ou l'année seule
+  masqueObs(j) {
+    if (this.state.obsMode === 'annee') return 1 << j;
+    const deb = Math.max(0, j - 4);
+    return ((1 << (j + 1)) - 1) & ~((1 << deb) - 1);
+  }
+  periodeObs() {
+    const y = this.state.year, y0 = Math.max(2006, y - 4);
+    return this.state.obsMode === 'annee' || y0 === y ? 'en ' + y : 'de ' + y0 + ' à ' + y;
+  }
+  // Espèces d'une maille pour l'année du curseur
   obsMaille(p) {
     const d = this.data, oa = d && d.obsAn;
     if (!oa) return { n: p.n_especes || 0, menacees: p.n_sp_menacees_fr || 0, nt: p.n_sp_nt_ou_plus_fr || 0, fixe: true };
     const l = oa.mailles[p.id_maille] || [];
     const j = Math.min(Math.max(this.state.year, oa.annee_min), oa.annee_max) - oa.annee_min;
-    const masque = this.state.obsMode === 'annee' ? (1 << j) : ((1 << (j + 1)) - 1);
+    const masque = this.masqueObs(j);
     let n = 0, menacees = 0, nt = 0;
     l.forEach(([i, m]) => {
       if (!(m & masque)) return;
@@ -609,6 +739,67 @@ class Component extends DCLogic {
     return { n, menacees, nt, fixe: false };
   }
 
+  // ---------- Évolution (indicateurs_communes.json, séries par année) ----------
+  aEvolution() {
+    const IC = this.data && this.data.icom;
+    return !!(IC && Object.values(IC.communes).some((c) => c.r));
+  }
+  // Valeur d'une série au début (première année renseignée) et à l'année choisie (ou la dernière renseignée avant)
+  bornesSerie(serie, annees, an, debutMin) {
+    if (!serie) return null;
+    let i0 = annees.findIndex((a, i) => serie[i] != null && (!debutMin || a >= debutMin));
+    let i1 = -1;
+    annees.forEach((a, i) => { if (a <= an && serie[i] != null) i1 = i; });
+    if (i0 < 0 || i1 < 0 || i1 <= i0) return null;
+    return { a0: annees[i0], a1: annees[i1], v0: serie[i0], v1: serie[i1] };
+  }
+  varLumiere(insee, an) {
+    const IC = this.data.icom, c = IC.communes[insee];
+    const b = c && this.bornesSerie(c.r, IC.annees, an);
+    if (!b) return null;
+    return { pct: b.v0 > 0.05 ? 100 * (b.v1 - b.v0) / b.v0 : 0, abs: b.v1 - b.v0 };
+  }
+  classesEvol() {
+    const coul = ['#2166AC', '#92C5DE', '#EDEDED', '#F4A582', '#B2182B'];
+    const cls = (v) => (Math.abs(v.abs) < 0.2 || (v.pct > -5 && v.pct < 5) ? 2 : v.pct <= -25 ? 0 : v.pct < 0 ? 1 : v.pct >= 25 ? 4 : 3);
+    return { couleur: (v) => coul[cls(v)], legende: this.legendeBarre(coul, ['', '-25 %', '-5 %', '+5 %', '+25 %', '']) };
+  }
+  especesFenetre(ic, deb, fin) {
+    const oa = this.data.obsAn;
+    if (!oa || !ic || !ic.m) return null;
+    let masque = 0;
+    for (let a = Math.max(deb, oa.annee_min); a <= Math.min(fin, oa.annee_max); a++) masque |= 1 << (a - oa.annee_min);
+    const sp = new Set();
+    ic.m.forEach((id) => (oa.mailles[id] || []).forEach(([i, m]) => { if (m & masque) sp.add(i); }));
+    return sp.size;
+  }
+  evolutionDe(insee, an) {
+    const IC = this.data && this.data.icom, ic = IC && IC.communes[insee];
+    if (!ic) return [];
+    const A = IC.annees, f1 = (v) => (Math.round(v * 10) / 10).toLocaleString('fr-FR');
+    const lignes = [];
+    const ligne = (lab, b, txt, delta, sens) => {
+      const couleurs = { pire: ['#FDE7D8', '#9A3412'], mieux: ['#DCF2E3', '#166534'], neutre: ['#E6EBF2', '#3E4A5C'] };
+      const [bg, fg] = couleurs[sens];
+      lignes.push({ lab, per: b.a0 + ' → ' + b.a1, txt, delta, bg, fg });
+    };
+    const sensDe = (d, seuil) => (Math.abs(d) < seuil ? 'neutre' : d > 0 ? 'pire' : 'mieux');
+    const bR = this.bornesSerie(ic.r, A, an);
+    if (bR) {
+      const d = bR.v1 - bR.v0, pct = bR.v0 > 0.05 ? 100 * d / bR.v0 : null;
+      ligne('Lumière moyenne', bR, f1(bR.v0) + ' → ' + f1(bR.v1) + ' nW', pct == null ? (d >= 0 ? '+' : '') + f1(d) : (pct >= 0 ? '+' : '') + Math.round(pct) + ' %', Math.abs(d) < 0.2 ? 'neutre' : sensDe(pct == null ? d : pct, 5));
+    }
+    const bC = this.bornesSerie(ic.c, A, an);
+    if (bC) { const d = bC.v1 - bC.v0; ligne('Corridors en zone éclairée', bC, f1(bC.v0) + ' → ' + f1(bC.v1) + ' %', (d >= 0 ? '+' : '') + f1(d) + ' pt', sensDe(d, 1)); }
+    const bP = this.bornesSerie(ic.p, A, an, 2012);
+    if (bP) { const d = bP.v1 - bP.v0; ligne('Parcs éoliens construits', bP, bP.v0 + ' → ' + bP.v1, (d > 0 ? '+' : '') + d, d > 0 ? 'pire' : 'neutre'); }
+    const bD = ic.n ? this.bornesSerie(ic.d, A, an) : null;
+    if (bD) { const d = bD.v1 - bD.v0; ligne('Mailles en conflit potentiel', bD, bD.v0 + ' → ' + bD.v1 + ' sur ' + ic.n, (d > 0 ? '+' : '') + d, sensDe(d, 1)); }
+    const e0 = this.especesFenetre(ic, 2006, 2010), e1 = this.especesFenetre(ic, an - 4, an);
+    if (e0 != null && an >= 2015) lignes.push({ lab: 'Espèces observées (sur 5 ans)', per: '2006-2010 → ' + (an - 4) + '-' + an, txt: e0 + ' → ' + e1, delta: (e1 - e0 > 0 ? '+' : '') + (e1 - e0), bg: '#E6EBF2', fg: '#3E4A5C' });
+    return lignes;
+  }
+
   classesObs() {
     const mx = this.data ? this.data.maxEsp : 20;
     const b = [1, Math.max(2, Math.round(mx * 0.25)), Math.max(3, Math.round(mx * 0.5)), Math.max(4, Math.round(mx * 0.75))];
@@ -618,6 +809,156 @@ class Component extends DCLogic {
       couleur: (n) => coul[n >= b[3] ? 3 : n >= b[2] ? 2 : n >= b[1] ? 1 : 0],
       legende: this.legendeBarre(coul, [b[0], b[1], b[2], b[3], Math.max(mx, b[3] + 1)])
     };
+  }
+
+  // ---------- Simulation « Et si… ? » (estimations tirées de la littérature) ----------
+  valeursSim() {
+    const s = this.state, r = s.commune && s.sim ? this.simResultat() : null;
+    const bt = (on) => ({ on: on ? 'true' : 'false', bord: on ? '#7C3AED' : '#CDD4DE', fond: on ? '#F5F3FF' : '#FFFFFF' });
+    const types = [['lum', 'Éteindre l’éclairage'], ['eol', 'Parc éolien'], ['route', 'Nouvelle route']];
+    return {
+      simDispo: !!(s.commune && this.data), simActive: !!s.sim,
+      simTypes: types.map(([k, lab]) => Object.assign({ lab, coul: s.sim === k ? '#4C1D95' : '#1A2230', choisir: () => this.setState({ sim: s.sim === k ? null : k, simPlace: k === 'eol' && !s.simEol ? 'eol' : k === 'route' && s.simRoute.length < 2 ? 'route' : null }) }, bt(s.sim === k))),
+      simIsLum: s.sim === 'lum', simIsEol: s.sim === 'eol', simIsRoute: s.sim === 'route',
+      simLums: [['coeur', 'Éteint en cœur de nuit (ex. 23 h - 5 h)'], ['nuit', 'Éteint toute la nuit']].map(([k, lab]) => Object.assign({ lab, choisir: () => this.setState({ simLum: k }) }, bt(s.simLum === k))),
+      simPlacerEol: () => this.setState({ simPlace: s.simPlace === 'eol' ? null : 'eol' }),
+      simPlaceEolLab: s.simPlace === 'eol' ? 'Cliquez sur la carte… (annuler)' : (s.simEol ? 'Déplacer le parc' : 'Placer le parc sur la carte'),
+      simPlaceEolFond: s.simPlace === 'eol' ? '#4C1D95' : '#7C3AED',
+      simToggleBridage: () => this.setState({ simBridage: !s.simBridage }), simBridageOn: s.simBridage ? 'true' : 'false',
+      simBridageLab: (s.simBridage ? '✓ ' : '') + 'Avec bridage nocturne (arrêt par vent faible)', simBridageBord: s.simBridage ? '#7C3AED' : '#CDD4DE', simBridageFond: s.simBridage ? '#F5F3FF' : '#FFFFFF',
+      simTracer: () => this.setState({ simPlace: s.simPlace === 'route' ? null : 'route' }),
+      simTraceLab: s.simPlace === 'route' ? 'Terminer la route' : (s.simRoute.length ? 'Continuer la route' : 'Tracer la route sur la carte'),
+      simTraceFond: s.simPlace === 'route' ? '#4C1D95' : '#7C3AED',
+      simEffacerRoute: () => this.setState({ simRoute: [], simPlace: 'route' }),
+      simAttente: !!(r && r.attente), simAttenteTxt: r && r.attente ? r.attente : '',
+      simOk: !!(r && r.lignes), simLignes: r && r.lignes ? r.lignes : [], simEffets: r && r.effets ? r.effets : [], simSourcesL: r && r.sources ? r.sources : [],
+      simReset: () => this.setState({ sim: null, simEol: null, simRoute: [], simPlace: null })
+    };
+  }
+  simSources() {
+    return {
+      pauwels: { court: 'Pauwels et al. 2021', titre: 'Adapting street lighting to limit light pollution’s impacts on bats. Global Ecology and Conservation 28, e01648', url: 'https://doi.org/10.1016/j.gecco.2021.e01648' },
+      azam: { court: 'Azam et al. 2015', titre: 'Is part-night lighting an effective measure to limit the impacts of artificial lighting on bats? Global Change Biology 21, 4333-4341', url: 'https://doi.org/10.1111/gcb.13036' },
+      stone: { court: 'Stone et al. 2009', titre: 'Street lighting disturbs commuting bats. Current Biology 19, 1123-1127', url: 'https://doi.org/10.1016/j.cub.2009.05.058' },
+      barre: { court: 'Barré et al. 2018', titre: 'Estimating habitat loss due to wind turbine avoidance by bats: implications for European siting guidance. Biological Conservation 226, 205-214', url: 'https://doi.org/10.1016/j.biocon.2018.07.011' },
+      arnett: { court: 'Arnett et al. 2011', titre: 'Altering turbine speed reduces bat mortality at wind-energy facilities. Frontiers in Ecology and the Environment 9, 209-214', url: 'https://doi.org/10.1890/100103' },
+      claireau: { court: 'Claireau et al. 2019', titre: 'Major roads have important negative effects on insectivorous bat activity. Biological Conservation 235, 53-62', url: 'https://doi.org/10.1016/j.biocon.2019.04.002' },
+      berthinussen: { court: 'Berthinussen & Altringham 2012', titre: 'The effect of a major road on bat activity and diversity. Journal of Applied Ecology 49, 82-89', url: 'https://doi.org/10.1111/j.1365-2664.2011.02068.x' },
+      siemers: { court: 'Siemers & Schaub 2011', titre: 'Hunting at the highway: traffic noise reduces foraging efficiency in acoustic predators. Proceedings of the Royal Society B 278, 1646-1652', url: 'https://doi.org/10.1098/rspb.2010.2262' }
+    };
+  }
+  // Distances en km (approximation locale, suffisante à l'échelle de mailles de 10 km)
+  kmXY(lat, lng) { return [lng * 111.32 * Math.cos(43.5 * Math.PI / 180), lat * 110.57]; }
+  distBbox(lat, lng, b) {
+    const [x, y] = this.kmXY(lat, lng), [x0, y0] = this.kmXY(b[1], b[0]), [x1, y1] = this.kmXY(b[3], b[2]);
+    const dx = Math.max(x0 - x, 0, x - x1), dy = Math.max(y0 - y, 0, y - y1);
+    return Math.hypot(dx, dy);
+  }
+  longueurRoute(pts) { let l = 0; for (let i = 1; i < pts.length; i++) { const a = this.kmXY(pts[i - 1][0], pts[i - 1][1]), b = this.kmXY(pts[i][0], pts[i][1]); l += Math.hypot(a[0] - b[0], a[1] - b[1]); } return l; }
+  pointsRoute(pts) { // un point tous les 250 m le long du tracé
+    const out = [];
+    for (let i = 1; i < pts.length; i++) {
+      const n = Math.max(1, Math.ceil(this.longueurRoute([pts[i - 1], pts[i]]) / 0.25));
+      for (let k = 0; k <= n; k++) out.push([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k / n, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k / n]);
+    }
+    return out;
+  }
+  maillesCommune(c) {
+    const d = this.data, ic = d.icom && d.icom.communes[c.c_insee];
+    if (ic && ic.m) { const ids = new Set(ic.m.map(String)); return d.mai.features.filter((f) => ids.has(String(f.properties.id_maille))); }
+    const f = d.com.features.find((x) => x.properties.c_insee === c.c_insee); if (!f) return [];
+    const b = f.bbox;
+    return d.mai.features.filter((m) => m.bbox[0] <= b[2] && m.bbox[2] >= b[0] && m.bbox[1] <= b[3] && m.bbox[3] >= b[1]);
+  }
+  surfaceCommune(c) {
+    const f = this.data.com.features.find((x) => x.properties.c_insee === c.c_insee); if (!f) return 0;
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const aire = (r) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = this.kmXY(r[i][1], r[i][0]), [xj, yj] = this.kmXY(r[j][1], r[j][0]); a += (xj + xi) * (yj - yi); } return Math.abs(a / 2); };
+    return polys.reduce((t, p) => t + aire(p[0]) - p.slice(1).reduce((u, h) => u + aire(h), 0), 0);
+  }
+  especesZone(mailles, c) {
+    const d = this.data, E = d.esp; if (!E) return [];
+    let idx = new Set();
+    if (d.obsAn) mailles.forEach((m) => (d.obsAn.mailles[m.properties.id_maille] || []).forEach(([i]) => idx.add(i)));
+    else if (c) idx = new Set(E.communes[c.c_insee] || []);
+    return Array.from(idx).map((i) => E.especes[i]).filter(Boolean);
+  }
+  simResultat() {
+    const s = this.state, d = this.data, c = s.commune;
+    if (!d || !c || !s.sim) return null;
+    const S = this.simSources(), f1 = (v) => (Math.round(v * 10) / 10).toLocaleString('fr-FR');
+    const genre = (e) => String(e.sci).split(' ')[0];
+    const noms = (l) => (l.length ? l.map((e) => e.fr).join(', ') : 'aucune observée dans la zone');
+    const LUCI = ['Rhinolophus', 'Myotis', 'Plecotus', 'Barbastella'], GLAN = ['Myotis', 'Plecotus'];
+    const HAUT = ['Nyctalus', 'Eptesicus', 'Vespertilio', 'Pipistrellus', 'Hypsugo', 'Tadarida', 'Miniopterus'];
+    const ROUTE = (e) => ['Myotis', 'Plecotus', 'Rhinolophus', 'Barbastella'].includes(genre(e)) || ['Eptesicus serotinus', 'Pipistrellus pipistrellus'].includes(e.sci);
+    let zone = [], flag = null, surf = null, surfLab = '', effets = [], attente = '';
+    if (s.sim === 'lum') {
+      zone = this.maillesCommune(c);
+      if (s.simLum === 'aucune') return { attente: 'Choisissez un horaire d’extinction.' };
+      const sp = this.especesZone(zone, c), luci = sp.filter((e) => LUCI.includes(genre(e)));
+      const sc = this.surfaceCommune(c), pe = c.pct_eclaire;
+      if (sc && pe != null) { surf = sc * pe / 100; surfLab = 'Surface éclairée de la commune rendue sombre' + (s.simLum === 'coeur' ? ' en cœur de nuit' : ''); }
+      flag = (p) => Object.assign({}, p, { p_lumiere: false });
+      effets.push({ titre: 'Espèces qui fuient la lumière (' + luci.length + ')', txt: 'En zone éclairée, l’activité des espèces de milieu encombré (rhinolophes, murins, oreillards…) chute d’environ 90 %. Éteindre leur rend ces espaces.', sp: noms(luci), src: S.pauwels.court });
+      if (s.simLum === 'coeur') effets.push({ titre: 'Extinction en cœur de nuit seulement', txt: 'Avec une extinction en milieu de nuit, l’activité des oreillards, qui sortent tard, était environ 4 fois plus forte qu’avec un éclairage toute la nuit (2,3 contre 0,6 passages par nuit). Les espèces qui sortent tôt, comme la Pipistrelle commune, n’en profitaient pas : elles restent exposées en début de soirée.', sp: '', src: S.azam.court });
+      else effets.push({ titre: 'Extinction toute la nuit', txt: 'C’est la mesure la plus efficace : les routes de vol redeviennent sombres dès le crépuscule. Un éclairage le long d’une haie peut à lui seul détourner les petits rhinolophes de leur trajet habituel.', sp: '', src: S.stone.court });
+    } else if (s.sim === 'eol') {
+      if (!s.simEol) return { attente: s.simPlace === 'eol' ? 'Cliquez sur la carte à l’endroit du futur parc.' : 'Placez le parc sur la carte.' };
+      const [la, lo] = s.simEol;
+      zone = d.mai.features.filter((m) => this.distBbox(la, lo, m.bbox) <= 1);
+      const proche = zone;
+      surf = Math.PI; surfLab = 'Zone à moins de 1 km du parc (activité en baisse)';
+      flag = (p) => Object.assign({}, p, { p_eolien: true });
+      const sp = this.especesZone(proche.length ? proche : zone), gl = sp.filter((e) => GLAN.includes(genre(e))), ha = sp.filter((e) => HAUT.includes(genre(e)));
+      effets.push({ titre: 'Perte d’habitat à moins de 1 km', txt: 'Près des éoliennes, l’activité baisse de 54 % pour les espèces qui glanent leurs proies (murins, oreillards) et de 20 % pour les espèces de vol rapide. La recommandation européenne de 200 m des lisières boisées sous-estimerait fortement cette perte.', sp: noms(gl.concat(ha.filter((e) => !gl.includes(e)))), src: S.barre.court });
+      effets.push({ titre: 'Risque de collision (' + ha.length + ' espèce' + (ha.length > 1 ? 's' : '') + ' de haut vol)', txt: s.simBridage ? 'Avec un bridage (les pales ne tournent qu’à partir d’un vent plus fort, la nuit), la mortalité des chauves-souris baisse de 44 à 93 %, pour moins de 1 % de production perdue sur l’année.' : 'Noctules, pipistrelles, minioptère, molosse… volent à hauteur de pales. Un bridage nocturne réduirait la mortalité de 44 à 93 %, pour moins de 1 % de production perdue sur l’année.', sp: noms(ha), src: S.arnett.court });
+    } else if (s.sim === 'route') {
+      const pts = s.simRoute;
+      if (pts.length < 2) return { attente: s.simPlace === 'route' ? 'Cliquez sur la carte pour placer les points de la route (' + pts.length + ' placé' + (pts.length > 1 ? 's' : '') + ').' : 'Tracez la route sur la carte.' };
+      const ech = this.pointsRoute(pts), L_ = this.longueurRoute(pts);
+      zone = d.mai.features.filter((m) => ech.some(([a, b]) => this.distBbox(a, b, m.bbox) <= 1));
+      surf = L_ * 2; surfLab = 'Bande de 1 km de chaque côté (' + f1(L_) + ' km de route)';
+      flag = (p) => Object.assign({}, p, { p_bruit: true });
+      const sp = this.especesZone(zone), sens = sp.filter(ROUTE);
+      effets.push({ titre: 'Baisse d’activité le long de la route (' + sens.length + ' espèce' + (sens.length > 1 ? 's' : '') + ' sensibles)', txt: 'Au bord d’une grande route, l’activité des chauves-souris est trois fois plus faible qu’à 1,6 km. L’effet reste mesurable jusqu’à 5 km, et il est le plus fort dans le premier kilomètre pour les murins.', sp: noms(sens), src: S.berthinussen.court + ' ; ' + S.claireau.court });
+      effets.push({ titre: 'Le bruit gêne la chasse', txt: 'Le Grand murin, qui chasse à l’écoute, ne réussit plus que 55 % de ses captures à 7,5 m d’une autoroute simulée (contre presque 100 % au calme) et met 5 fois plus de temps à trouver ses proies.', sp: '', src: S.siemers.court });
+    }
+    if (!zone.length) return { attente: 'Aucune maille avec chauves-souris dans la zone touchée.' };
+    const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
+    const avecCs = zone.filter((m) => this.obsMaille(m.properties).n > 0 || (m.properties.n_especes || 0) > 0);
+    const av = avecCs.filter((m) => nbP(m.properties) >= 2).length, ap = avecCs.filter((m) => nbP(flag(m.properties)) >= 2).length;
+    const touchees = avecCs.filter((m) => nbP(flag(m.properties)) !== nbP(m.properties)).length;
+    const dC = ap - av, coul = dC > 0 ? ['#FDE7D8', '#9A3412'] : dC < 0 ? ['#DCF2E3', '#166534'] : ['#E6EBF2', '#3E4A5C'];
+    const sourcesUtilisees = Object.values(S).filter((x) => effets.some((e) => e.src.includes(x.court)));
+    return {
+      lignes: [
+        { lab: 'Mailles avec chauves-souris dans la zone', v: String(avecCs.length) },
+        { lab: 'Mailles dont la pression change', v: String(touchees) },
+        { lab: 'Mailles en conflit potentiel', v: av + ' → ' + ap, delta: dC === 0 ? 'inchangé' : (dC > 0 ? '+' : '') + dC, bg: coul[0], fg: coul[1] }
+      ].concat(surf != null ? [{ lab: surfLab, v: '≈ ' + f1(surf) + ' km²' }] : []),
+      effets, sources: sourcesUtilisees, zone
+    };
+  }
+  dessinerSim() {
+    if (!this.lyr || !this.lyr.sim) return;
+    const s = this.state, g = this.lyr.sim;
+    if (this.map) this.map.getContainer().style.cursor = s.simPlace ? 'crosshair' : '';
+    const cle = JSON.stringify([s.sim, s.simLum, s.simEol, s.simRoute, s.commune && s.commune.c_insee]);
+    if (this._simCle === cle) return; this._simCle = cle;
+    g.clearLayers();
+    if (!s.sim || !s.commune) return;
+    const r = this.simResultat(), zone = r && r.zone ? r.zone : [];
+    if (zone.length) L.geoJSON({ type: 'FeatureCollection', features: zone }, { pane: 'sim', interactive: false, style: { color: '#7C3AED', weight: 2, dashArray: '5 4', fill: true, fillColor: '#7C3AED', fillOpacity: 0.06 } }).addTo(g);
+    if (s.sim === 'eol' && s.simEol) {
+      L.circle(s.simEol, { radius: 1000, pane: 'sim', color: '#B91C1C', weight: 2, fillColor: '#B91C1C', fillOpacity: 0.18, interactive: false }).addTo(g);
+      L.marker(s.simEol, { pane: 'sim', icon: this.iconeEol('#111827'), interactive: false }).addTo(g);
+    }
+    if (s.sim === 'route' && s.simRoute.length) {
+      L.polyline(s.simRoute, { pane: 'sim', color: '#FFFFFF', weight: 9, opacity: 0.9, interactive: false }).addTo(g);
+      L.polyline(s.simRoute, { pane: 'sim', color: '#B91C1C', weight: 4, interactive: false }).addTo(g);
+      s.simRoute.forEach((p) => L.circleMarker(p, { pane: 'sim', radius: 4, color: '#B91C1C', fillColor: '#FFFFFF', fillOpacity: 1, weight: 2, interactive: false }).addTo(g));
+    }
   }
 
   // ---------- Fiche d'une commune (affichage, comparaison, export) ----------
@@ -660,7 +1001,15 @@ class Component extends DCLogic {
       ligne('Corridors en zone éclairée', fa.cor, fb.cor),
       ligne('Trame noire', fa.tn, fb.tn),
       ligne('Site Natura 2000', fa.natura, fb.natura)
-    ];
+    ].concat(this.lignesEvolutionComparees(A, B));
+  }
+  lignesEvolutionComparees(A, B) {
+    const ea = this.evolutionDe(A.c_insee, this.state.year), eb = this.evolutionDe(B.c_insee, this.state.year);
+    const labs = Array.from(new Set(ea.map((e) => e.lab).concat(eb.map((e) => e.lab))));
+    if (!labs.length) return [];
+    const txt = (l, lab) => { const e = l.find((x) => x.lab === lab); return e ? e.delta + ' (' + e.txt + ')' : '-'; };
+    return [{ lab: 'Ce qui a changé, jusqu’en ' + this.state.year, a: '', b: '', coulTitre: '#1E40AF', poids: 700, fond: '#F7F8FA' }]
+      .concat(labs.map((lab) => ({ lab, a: txt(ea, lab), b: txt(eb, lab), coulTitre: '#3E4A5C', poids: 400, fond: '#FFFFFF' })));
   }
   especesComparees(A, B) {
     const sa = this.especesDe(A), sb = this.especesDe(B);
@@ -738,11 +1087,11 @@ class Component extends DCLogic {
   exporterFicheCommune() {
     const c = this.state.commune;
     if (!c) { this.setState({ aideFiche: true }); clearTimeout(this._aideT); this._aideT = setTimeout(() => this.setState({ aideFiche: false }), 3500); return; }
-    const f = this.ficheDe(c), sp = this.especesDe(c);
+    const f = this.ficheDe(c), sp = this.especesDe(c), evo = this.evolutionDe(c.c_insee, this.state.year);
     const LRB = { CR: '#D81E05', EN: '#FC7F3F', VU: '#F9E814', NT: '#CCE226', LC: '#60C659', DD: '#D1D1C6', NE: '#FFFFFF' };
     const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
     const tags = (x) => [x.light ? 'lumière' : '', x.wind ? 'éoliennes' : '', x.noise ? 'bruit' : ''].filter(Boolean).join(', ');
-    const max = 30, visibles = sp.slice(0, max);
+    const max = evo.length ? 20 : 30, visibles = sp.slice(0, max);
     const spHtml = sp.length
       ? '<div class="pdf-sp">' + visibles.map((x) => '<div><span><strong>' + x.name + '</strong> <span class="pdf-tags">' + (tags(x) ? 'sensible : ' + tags(x) : '') + '</span></span><span class="pdf-lr" style="background:' + (LRB[x.lr] || '#fff') + '" title="' + x.lrLabel + '">' + x.lr + '</span></div>').join('') + '</div>'
         + (sp.length > max ? '<p style="margin:6px 0 0;font-size:11px;color:#5B6577">… et ' + (sp.length - max) + ' autres espèces (liste complète sur le site).</p>' : '')
@@ -751,6 +1100,7 @@ class Component extends DCLogic {
     const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Fiche commune')
       + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">Commune</div><h1>' + f.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + f.dep + '</div></div>' + this.contourSVG(c, '#1E40AF', 130) + '</div>'
       + '<div class="pdf-bloc"><h2 style="color:#5B3FB8">Chauves-souris observées · ' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + '</h2>' + l('Plan national d’actions Chiroptères', f.pna) + '<div style="height:8px"></div>' + spHtml + '</div>'
+      + (evo.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1E40AF">Ce qui a changé, jusqu’en ' + this.state.year + '</h2>' + evo.map((e) => '<div class="pdf-l"><span>' + e.lab + ' <span style="color:#5B6577;font-size:11px">(' + e.per + ')</span></span><span style="display:flex;gap:10px;align-items:center"><strong>' + e.txt + '</strong><span style="font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:' + e.bg + ';color:' + e.fg + '">' + e.delta + '</span></span></div>').join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Orange : la pression augmente. Vert : elle diminue. Les espèces observées dépendent aussi de l’effort de prospection.</p></div>' : '')
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes</h2>' + l('Pollution lumineuse', f.lum) + l('Bruit &gt; 50 dB', f.bruit) + l('Parcs éoliens', f.eol) + '</div>'
       + '<div class="pdf-bloc"><h2 style="color:#15803D">Continuités et protection</h2>' + l('Corridors en zone éclairée', f.cor) + l('Trame noire', f.tn) + l('Site Natura 2000', f.natura) + '</div></div>'
       + this.pdfPied() + '</div>';
@@ -799,9 +1149,11 @@ class Component extends DCLogic {
     this.choisirCommune(trouve, true);
   }
   choisirCommune(f, zoomer) {
+    if (this.state.simPlace) return;
     if (this.state.comparant) { this.choisirComparaison(f); return; }
     if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.spScroll = 0;
     this.lyr.sel.clearLayers(); this.lyr.sel.addData(f);
+    if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.state.sim = null, this.state.simEol = null, this.state.simRoute = [];
     if (zoomer) { this.map.closePopup(); this.map.flyToBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40], duration: 0.6 }); }
     this.setState({ commune: f.properties, scope: 'commune', qMsg: '' });
   }
@@ -823,20 +1175,22 @@ class Component extends DCLogic {
     if (!this.data) return;
     const com = this.trouver(this.data.com, ll);
     if (this.state.comparant) { if (com) this.choisirComparaison(com); return; }
+    if (this.state.simPlace === 'eol') { this.setState({ simEol: [ll.lat, ll.lng], simPlace: null }); return; }
+    if (this.state.simPlace === 'route') { this.setState({ simRoute: this.state.simRoute.concat([[ll.lat, ll.lng]]) }); return; }
     // Zoom sur la commune cliquée (seulement si on change de commune, pour pouvoir ensuite cliquer dans la commune sans que la carte bouge)
     if (com) this.choisirCommune(com, !this.state.commune || this.state.commune.c_insee !== com.properties.c_insee);
     const mai = this.trouver(this.data.mai, ll);
     if (!mai || !this.state.layers.obs) return;
     const p = mai.properties;
     const om = this.obsMaille(p);
-    const periode = om.fixe ? '2006-2025' : (this.state.obsMode === 'annee' || this.state.year <= 2006 ? 'en ' + this.state.year : 'de 2006 à ' + this.state.year);
+    const periode = om.fixe ? '2006-2025' : this.periodeObs();
     const oui = (v) => (v ? 'Oui' : 'Non');
     const nb = om.n > 0 ? (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0) : 0;
     const html = '<strong style="font-size:13px">Maille</strong>'
       + '<div class="pp-k">Espèces observées ' + periode + '</div><div>' + om.n + ' espèce' + (om.n > 1 ? 's' : '') + ', dont ' + om.menacees + ' menacée' + (om.menacees > 1 ? 's' : '') + ' et ' + om.nt + ' au moins quasi menacée' + (om.nt > 1 ? 's' : '') + ' en France</div>'
       + '<div class="pp-k">Pressions dans la maille (2025)</div>'
       + '<div class="pp-r"><span>Zone éclairée</span><strong>' + oui(p.p_lumiere) + '</strong></div>'
-      + '<div class="pp-r"><span>Parc éolien &lt; 5 km</span><strong>' + oui(p.p_eolien) + '</strong></div>'
+      + '<div class="pp-r"><span>Parc éolien &lt; 1 km</span><strong>' + oui(p.p_eolien) + '</strong></div>'
       + '<div class="pp-r"><span>Bruit nocturne &gt; 50 dB</span><strong>' + (p.bruit_Ln50_pct != null ? p.bruit_Ln50_pct + ' % de la surface' : '-') + '</strong></div>'
       + (this.gitesParMaille[p.id_maille] ? '<div class="pp-k">Gîtes suivis (PRAC)</div><div>' + this.gitesParMaille[p.id_maille].n_sites + ' site(s) · ' + this.gitesParMaille[p.id_maille].type.toLowerCase() + '<br><span style="color:#5B6577">' + this.gitesParMaille[p.id_maille].especes + '</span></div>' : '')
       + (nb >= 2 ? '<div class="pp-c">Conflit potentiel · ' + nb + ' pressions</div>' : '');
@@ -858,11 +1212,13 @@ class Component extends DCLogic {
     const man = this.data ? this.data.man : null;
     const defs = [
       { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO · communes à enjeu', C.pna], ['obs', 'Observations', 'GBIF · espèces par maille', C.obs], ['gites', 'Gîtes suivis', 'PRAC · GCLR', C.gites]] },
-      { title: 'Pressions nocturnes', items: [['lumiere', 'Pollution lumineuse', 'NASA', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO', C.wind], ['routes', 'Bruit nocturne', 'PICTO', C.routes]] },
+      { title: 'Pressions nocturnes', items: [['lumiere', 'Pollution lumineuse', 'NASA', C.light], ['evol', 'Évolution de la lumière', 'depuis 2012 · par commune', '#D6604D'], ['eoliennes', 'Parcs éoliens', 'PICTO', C.wind], ['routes', 'Bruit nocturne', 'PICTO', C.routes]] },
       { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'corridors non éclairés · calcul du projet', C.tnoire]] },
       { title: 'Contexte', items: [['natura', 'Sites Natura 2000', 'PICTO', C.natura]] }
     ];
     const toggle = (k) => () => this.setState({ layers: Object.assign({}, this.state.layers, { [k]: !this.state.layers[k] }) });
+    // La couche « Évolution de la lumière » n'apparaît que si indicateurs_communes.json contient la série r (cellule 15 à jour)
+    if (!(this.data && this.aEvolution())) defs.forEach((g) => { g.items = g.items.filter((it) => it[0] !== 'evol'); });
     const groups = defs.map((g) => ({
       title: g.title,
       items: g.items.map(([k, label, src, color]) => {
@@ -896,13 +1252,48 @@ class Component extends DCLogic {
       : (man ? man.indicateurs.mailles_exposees.find((r) => r.annee === s.year) : null);
     const bar = (label, v, color) => ({ label, color, w: v == null ? '0%' : v + '%', txt: v == null ? 'n.d.' : Math.round(v) + ' %' });
     const press = [
-      bar('Éoliennes (< 5 km)', rowI && rowI.pct_eolien, C.wind),
+      bar('Éoliennes (< 1 km)', rowI && rowI.pct_eolien, C.wind),
       bar('Pollution lumineuse', rowI && rowI.pct_lumiere, C.light),
       bar('Bruit (> 50 dB)', rowI && rowI.pct_bruit, C.routes),
       bar('Au moins 2 pressions', rowI && rowI.pct_2_pressions_ou_plus, C.multi)
     ];
     const lieu = icC ? s.commune.nom : 'Languedoc-Roussillon';
     const maillesTxt = icC ? (icC.n ? icC.n + ' maille' + (icC.n > 1 ? 's' : '') + ' avec chauves-souris autour de la commune' : 'aucune maille avec chauves-souris autour de la commune') : 'mailles avec chauves-souris';
+    // ---------- Courbes d'évolution (2006-2025) ----------
+    const ANS = IC ? IC.annees : Array.from({ length: 20 }, (_, i) => 2006 + i);
+    const f1 = (v) => (Math.round(v * 10) / 10).toLocaleString('fr-FR');
+    const courbe = (vals, max) => vals.map((v, i) => (v == null ? null : px(ANS[i]).toFixed(1) + ',' + (80 - v / max * 70).toFixed(1))).filter(Boolean).join(' ');
+    const valA = (vals) => { let v = null; ANS.forEach((a, i) => { if (a <= s.year && vals[i] != null) v = vals[i]; }); return v; };
+    const chip = (vals, fmt, unite, seuil, neutreSiHausse) => {
+      const b = this.bornesSerie(vals, ANS, s.year, 2012);
+      if (!b) return { delta: '', bg: '', fg: '', a0: '' };
+      const d = b.v1 - b.v0, rel = unite === '%rel' ? (b.v0 > 0.05 ? 100 * d / b.v0 : null) : null;
+      const sens = Math.abs(rel != null ? rel : d) < seuil ? 'neutre' : (d > 0 ? (neutreSiHausse ? 'neutre' : 'pire') : 'mieux');
+      const C2 = { pire: ['#FDE7D8', '#9A3412'], mieux: ['#DCF2E3', '#166534'], neutre: ['#E6EBF2', '#3E4A5C'] }[sens];
+      const txt = rel != null ? (rel >= 0 ? '+' : '') + Math.round(rel) + ' %' : (d >= 0 ? '+' : '') + fmt(d) + (unite === '%rel' ? '' : unite);
+      return { delta: txt + ' depuis ' + b.a0, bg: C2[0], fg: C2[1], a0: b.a0 };
+    };
+    // Lumière moyenne : la commune, ou la moyenne des communes de la région
+    let lumV = ANS.map(() => null);
+    if (icC && icC.r) lumV = icC.r;
+    else if (IC && this.aEvolution()) {
+      if (!this._lumReg) this._lumReg = ANS.map((a, i) => { let t = 0, n = 0; Object.values(IC.communes).forEach((c) => { if (c.r && c.r[i] != null) { t += c.r[i]; n++; } }); return n ? t / n : null; });
+      lumV = this._lumReg;
+    }
+    const lumMax = Math.max(0.1, ...lumV.filter((v) => v != null)) * 1.1, vL = valA(lumV);
+    const gLum = Object.assign({ pts: courbe(lumV, lumMax), val: vL == null ? (s.year < 2012 ? 'pas de mesure avant 2012' : 'donnée à venir (cellule 15)') : f1(vL) + ' nW/cm²/sr en ' + s.year, max: f1(lumMax / 1.1) }, chip(lumV, f1, '%rel', 5));
+    const corV = ANS.map((a) => { const r = corS.find((x) => x.annee === a); return r ? r.pct_corridors_eclaires : null; }), vC = valA(corV);
+    const gCor = Object.assign({ pts: courbe(corV, 100), val: vC == null ? (s.year < 2012 ? 'pas de mesure avant 2012' : (icC ? 'pas de corridor' : 'n.d.')) : f1(vC) + ' % en ' + s.year, max: '100 %' }, chip(corV, f1, ' pt', 1));
+    const parcV = ANS.map((a) => { const r = serie.find((x) => x.annee === a); return r ? r.parcs_construits_cumul : null; }), vP = valA(parcV);
+    const gParc = Object.assign({ pts: courbe(parcV, maxP * 1.1), val: (vP == null ? 0 : vP) + ' parc' + (vP > 1 ? 's' : '') + ' en ' + s.year, max: String(maxP) }, chip(parcV, String, '', 1));
+    const expS = (k, kc) => ANS.map((a, i) => { if (icC) { const v = icC[kc][i]; return v == null || !icC.n ? null : 100 * v / icC.n; } const r = man && man.indicateurs.mailles_exposees.find((x) => x.annee === a); return r ? r[k] : null; });
+    const eE = expS('pct_eolien', 'e'), eL = expS('pct_lumiere', 'l'), eB = expS('pct_bruit', 'b'), eD = expS('pct_2_pressions_ou_plus', 'd');
+    const pc = (v) => (v == null ? 'n.d.' : Math.round(v) + ' %');
+    const maxDonnee = Math.max(5, ...[].concat(eE, eL, eB, eD).filter((v) => v != null)), maxExp = Math.min(100, maxDonnee * 1.15);
+    const gExp = Object.assign({ ptsE: courbe(eE, maxExp), ptsL: courbe(eL, maxExp), ptsB: courbe(eB, maxExp), ptsD: courbe(eD, maxExp), max: Math.round(Math.min(100, maxDonnee)) + ' %',
+      val: (icC ? maillesTxt : 'mailles avec chauves-souris') + ' · ' + s.year,
+      leg: [{ lab: 'Éoliennes (< 1 km)', coul: C.wind, h: '2px', v: pc(valA(eE)) }, { lab: 'Lumière', coul: C.light, h: '2px', v: pc(valA(eL)) },
+        { lab: 'Bruit (> 50 dB)', coul: C.routes, h: '2px', v: pc(valA(eB)) }, { lab: '2 pressions ou +', coul: C.multi, h: '4px', v: pc(valA(eD)) }] }, chip(eD, (v) => String(Math.round(v)), ' pt', 1));
     const lumLeg = this.legendeBarre(man ? man.lumiere.palettes[s.cvd ? 'cvd' : 'normal'] : [C.n2, C.light, C.light, C.lightCore, C.lightCore],
       (man ? man.lumiere.bornes : [1, 3, 10, 30, 50]).slice(0, 5).concat(['']));
     const bruitLeg = this.legendeBarre(['#7CB8FF', '#3D8BFF', '#1F6BFF', '#0B4FE0', '#0A2FA8'], [50, 55, 60, 65, 70, '']);
@@ -948,11 +1339,17 @@ class Component extends DCLogic {
       dataErr: !!s.dataErr, dataErrMsg: s.dataErr || '',
       setFond: (e) => this.setState({ fond: e.target.value }),
       obsOn: !!L.obs,
+      ...this.valeursSim(),
+      evoRows: s.commune && this.data ? this.evolutionDe(s.commune.c_insee, s.year) : [],
+      evoOn: !!(s.commune && this.data && this.evolutionDe(s.commune.c_insee, s.year).length),
+      evolOn: !!(L.evol && this.lyr && this.lyr.evol), evolAvant: s.year <= 2012,
+      evolPeriode: '2012 → ' + Math.max(2012, s.year),
+      evolBar: this.classesEvol().legende.bar, evolTicks: this.classesEvol().legende.ticks,
       obsAnnees: !!(this.data && this.data.obsAn),
-      obsPeriode: this.data && this.data.obsAn ? (s.obsMode === 'annee' || s.year <= 2006 ? 'en ' + s.year : '2006 à ' + s.year) : '2006-2025',
+      obsPeriode: this.data && this.data.obsAn ? this.periodeObs() : '2006-2025',
       obsCumulOn: s.obsMode !== 'annee' ? 'true' : 'false', obsAnneeOn: s.obsMode === 'annee' ? 'true' : 'false',
       obsCumulBg: s.obsMode !== 'annee' ? '#DDE3EC' : '#FFFFFF', obsAnneeBg: s.obsMode === 'annee' ? '#DDE3EC' : '#FFFFFF',
-      setObsCumul: () => this.setState({ obsMode: 'cumul' }), setObsAnnee: () => this.setState({ obsMode: 'annee' }),
+      setObsCumul: () => this.setState({ obsMode: 'fenetre' }), setObsAnnee: () => this.setState({ obsMode: 'annee' }),
       obsLeg: this.classesObs().legende, obsBar: this.classesObs().legende.bar, obsTicks: this.classesObs().legende.ticks,
       lumBar: lumLeg.bar, lumTicks: lumLeg.ticks, bruitBar: bruitLeg.bar, bruitTicks: bruitLeg.ticks,
       chercher: (e) => this.chercherCommune(e.target.value),
@@ -992,7 +1389,7 @@ class Component extends DCLogic {
       spList: spCom.filter((x) => s.species === 'toutes' || x.g === s.species),
       nEsp: s.commune ? spCom.length + ' esp.' : '', spVide: !!(s.commune && spCom.length === 0), spInvite: !s.commune,
       closePopup: () => this.setState({ popup: false }),
-      linePts: pts.join(' '), markX: px(s.year),
+      gLum, gCor, gParc, gExp, markX: px(s.year),
       speciesLabel: spLabels[s.species],
       modeLabel: s.mode === 'coeur' ? 'Cœur de nuit' : 'Extrémités de nuit',
       scopeLabel: comm && s.commune ? s.commune.nom : 'Languedoc-Roussillon',
