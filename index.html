@@ -5,160 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Présentation - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
 a{color:#1D4E89}a:hover{color:#163D6B}
 
-/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
-.nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
-.nf-bandeau a{color:#FFFFFF}
-.nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
-.nf-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#14213D;flex:none}
-.nf-brand-t{display:flex;flex-direction:column;line-height:1.15}
-.nf-brand-t strong{font-size:18px;font-weight:700;letter-spacing:-.2px}
-.nf-brand-t span{font-size:12px;color:#5B6577}
-.nf-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-.nf-link{padding:10px 14px;border-radius:8px;color:#3E4A5C;text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
-.nf-link:hover{background:#F1F4F8;color:#14213D}
-.nf-link[aria-current=page]{color:#14213D;font-weight:600;border-radius:8px 8px 0 0;border-bottom-color:#1D4E89}
-@media (max-width:760px){.nf-h1{font-size:30px !important}.nf-brand-t span{display:none}}
-.nf-footer{background:#F6F7F9;border-top:1px solid #DDE2E8;padding:28px 24px 18px;color:#3E4A5C;font-size:13px;line-height:1.55}
-.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
-.nf-footer h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;margin:0 0 6px;font-weight:600}
-.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:12px;border-top:1px solid #DDE2E8;font-size:12px;color:#5B6577}
+/* Charte Atlas des pressions nocturnes v6 : sobre, éditoriale, proche des portails publics de données (sans reprendre l'identité de l'État) */
+body{font-family:"Source Sans 3",Arial,Helvetica,sans-serif;color:#1E1E1E}
+#app,#app button,#app input,#app select{font-family:"Source Sans 3",Arial,Helvetica,sans-serif}
+a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
+/* angles presque droits partout, cercles conservés */
+#app [style*="border-radius"]{border-radius:2px !important}
+#app [style*="border-radius: 50%"],#app [style*="border-radius:50%"]{border-radius:50% !important}
+#app [style*="text-transform: uppercase"]{text-transform:none !important;letter-spacing:0 !important}
+#app [style*="box-shadow"]{box-shadow:none !important}
+.nf-bandeau{background:#F0F0F0;color:#3A3A3A;font-size:13px;line-height:1.4;padding:6px 24px;border-bottom:1px solid #DDDDDD}
+.nf-header{background:#FFFFFF;border-bottom:1px solid #CCCCCC}
+.nf-header-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 24px 10px}
+.nf-brand{display:flex;flex-direction:column;text-decoration:none;color:#1E1E1E;border-left:4px solid #1D4E89;padding-left:12px}
+.nf-brand strong{font-size:22px;font-weight:700;line-height:1.15}
+.nf-brand span{font-size:14px;color:#555555}
+.nf-nav{display:flex;flex-wrap:wrap;gap:0;padding:0 14px;border-top:1px solid #E5E5E5}
+.nf-link{padding:11px 12px 9px;color:#1E1E1E;text-decoration:none;font-size:16px;white-space:nowrap;border-bottom:3px solid transparent}
+.nf-link:hover{background:#F5F5F5;text-decoration:underline}
+.nf-link[aria-current=page]{border-bottom-color:#1D4E89;color:#1D4E89;font-weight:600}
+.nf-ariane{font-size:14px;color:#555555;padding:12px 24px 0;max-width:1120px;margin:0 auto}
+.nf-ariane a{color:#555555}
+.nf-footer{background:#FFFFFF;border-top:3px solid #1D4E89;padding:26px 24px 16px;color:#3A3A3A;font-size:14px;line-height:1.5}
+.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px 40px}
+.nf-footer h2{font-size:16px;color:#1E1E1E;margin:0 0 6px;font-weight:700}
+.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.nf-footer a{color:#3A3A3A}
+.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:10px;border-top:1px solid #DDDDDD;font-size:13px;color:#555555;display:flex;flex-wrap:wrap;gap:6px 18px}
 @media (max-width:760px){
-  .nf-header{padding:10px 14px;gap:6px}
-  .nf-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .nf-link{padding:8px 10px;font-size:14px}
-  .nf-bandeau{padding:6px 14px;font-size:11.5px}
+  .nf-header-in{padding:10px 14px 8px}.nf-brand strong{font-size:19px}.nf-brand span{display:none}
+  .nf-nav{flex-wrap:nowrap;overflow-x:auto;padding:0 4px;scrollbar-width:none}
+  .nf-link{padding:9px 9px 7px;font-size:15px}
+  .nf-footer-in{grid-template-columns:1fr}
+  .nf-bandeau{padding:5px 14px;font-size:12px}
 }
+
+.nf-page{max-width:1120px;margin:0 auto;padding:28px 24px 48px;color:#1E1E1E}
+.nf-intro{border-bottom:1px solid #DDDDDD;padding-bottom:26px;margin-bottom:28px}
+.nf-intro h1{font-size:34px;line-height:1.2;margin:0 0 12px;max-width:820px}
+.nf-chapo{font-size:19px;line-height:1.55;margin:0 0 20px;max-width:820px;color:#2A2A2A}
+.nf-recherche{background:#F5F5F5;border-left:4px solid #1D4E89;padding:14px 16px;max-width:680px}
+.nf-recherche label{display:block;font-weight:600;margin-bottom:8px}
+.nf-recherche div{display:flex}
+.nf-recherche input{flex:1;min-width:0;border:1px solid #666666;border-right:0;padding:10px 12px;font:inherit;font-size:16px;background:#FFFFFF}
+.nf-recherche button{border:0;background:#1D4E89;color:#FFFFFF;font:inherit;font-weight:600;padding:10px 18px;cursor:pointer}
+.nf-colonnes{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:40px}
+.nf-principal h2{font-size:24px;margin:32px 0 12px}
+.nf-principal h2:first-child{margin-top:0}
+.nf-principal p,.nf-principal li{font-size:17px;line-height:1.6}
+.nf-chiffres{border-collapse:collapse;width:100%}
+.nf-chiffres th{text-align:left;vertical-align:top;font-size:24px;white-space:nowrap;padding:12px 20px 12px 0;border-top:1px solid #DDDDDD;color:#1D4E89}
+.nf-chiffres td{padding:12px 0;border-top:1px solid #DDDDDD;line-height:1.5}
+.nf-chiffres td a{font-size:14px;color:#555555}
+.nf-etapes{padding-left:22px;margin:0}
+.nf-etapes li{margin-bottom:8px}
+.nf-faq{border-top:1px solid #DDDDDD}
+.nf-faq:last-of-type{border-bottom:1px solid #DDDDDD}
+.nf-faq summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:17px;color:#1D4E89}
+.nf-faq p{margin:0 0 14px}
+.nf-lateral{display:flex;flex-direction:column;gap:18px}
+.nf-encadre{border-top:3px solid #1D4E89;background:#FFFFFF;padding:12px 0 0}
+.nf-encadre h2{font-size:18px;margin:0 0 8px}
+.nf-encadre ul{list-style:none;margin:0;padding:0}
+.nf-encadre li{padding:7px 0;border-bottom:1px solid #EEEEEE;line-height:1.4}
+.nf-encadre li span{display:block;font-size:13px;color:#555555}
+.nf-encadre p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.nf-encadre-gris{background:#F5F5F5;border-top-color:#888888;padding:12px 14px}
+@media (max-width:860px){.nf-colonnes{grid-template-columns:1fr}.nf-intro h1{font-size:27px}.nf-chapo{font-size:17px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 15px">
+<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 15px">
 
-<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
+<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg). Ce site n'est pas un site officiel : ses résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l'avis des services de l'État.</div>
 <header class="nf-header" style="position: relative">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
+  <div class="nf-header-in">
+    <a class="nf-brand" href="index.html"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire en Languedoc-Roussillon</span></a>
+  </div>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html" aria-current="page">Présentation</a>
     <a class="nf-link" href="exploration.html">Exploration</a>
     <a class="nf-link" href="interpretation.html">Interprétation</a>
     <a class="nf-link" href="donnees.html">Données et méthode</a>
-    <a class="nf-link" href="pour-les-petits.html"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
+    <a class="nf-link" href="pour-les-petits.html">Sensibiliser les habitants</a>
   </nav>
 </header>
+<main id="contenu" class="nf-page">
+  <div class="nf-intro">
+    <h1>Chauves-souris et nuit : où et comment agir dans votre commune ?</h1>
+    <p class="nf-chapo">Toutes les chauves-souris sont protégées, et les espèces les plus communes ont reculé de 43 % en France entre 2006 et 2021. Pour chaque commune et chaque intercommunalité du Languedoc-Roussillon, l'atlas montre les pressions nocturnes (lumière, éoliennes, bruit), indique où agir en priorité sur l'éclairage public et permet de simuler l'effet d'une décision.</p>
+    <form class="nf-recherche" role="search" onsubmit="return false">
+      <label for="q2">Rechercher une commune ou une intercommunalité</label>
+      <div><input id="q2" type="search" onChange="{{ aller }}" placeholder="Exemple : Lodève, CA Carcassonne Agglo"><button type="button" onClick="{{ aller }}">Rechercher</button></div>
+    </form>
+  </div>
 
-<section style="padding: 56px 24px 48px; background: #F6F7F9; border-bottom: 1px solid #DDE2E8">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-    <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px">
-      <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #1D4E89; font-weight: 600">Outil d'aide à la décision · élus, services techniques, aménageurs</span>
-      <h1 class="nf-h1" style="margin: 0; font-family: Inter, sans-serif; font-size: 40px; line-height: 1.12; letter-spacing: -0.5px; color: #14213D">Chauves-souris et nuit : où et comment agir dans votre commune ?</h1>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3E4A5C; max-width: 620px">Toutes les chauves-souris sont protégées, et les espèces les plus communes ont reculé de 43 % en France entre 2006 et 2021. Pour chaque commune du Languedoc-Roussillon, l'outil montre les pressions nocturnes (lumière, éoliennes, bruit), indique où agir en priorité sur l'éclairage public et <strong>simule l'effet d'une décision</strong>.</p>
-      <p style="margin: 0; font-size: 13px; color: #5B6577">Problématique du projet : dans quelle mesure nos infrastructures fragmentent-elles la nuit des chauves-souris ?</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <a href="exploration.html" style="padding: 13px 20px; border-radius: 8px; background: #1D4E89; color: #FFFFFF; font-weight: 600; text-decoration: none">Ouvrir la carte</a>
-        <a href="#questions" style="padding: 13px 20px; border-radius: 8px; border: 1px solid #CDD4DE; color: #14213D; font-weight: 500; text-decoration: none; background: #FFFFFF">Questions fréquentes des élus</a>
-      </div>
+  <div class="nf-colonnes">
+    <div class="nf-principal">
+      <h2>Chiffres clés</h2>
+      <table class="nf-chiffres">
+        <tbody>
+          <tr><th scope="row">-43 %</th><td>Évolution des effectifs des chauves-souris les plus communes en France métropolitaine entre 2006 et 2021.<br><a href="https://www.statistiques.developpement-durable.gouv.fr/la-biodiversite-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener">SDES, La biodiversité en France, 2025</a></td></tr>
+          <tr><th scope="row">41 %</th><td>Part de l'éclairage public dans la consommation d'électricité des collectivités françaises en 2023.<br><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ADEME 2023, cité par l'ARB Occitanie</a></td></tr>
+          <tr><th scope="row">Plus de 40 %</th><td>Part des communes d'Occitanie qui ont probablement adopté une extinction totale en cœur de nuit entre 2014 et 2024.<br><a href="https://www.banquedesterritoires.fr/eclairage-public-les-extinctions-nocturnes-ont-progresse-entre-2014-et-2024" target="_blank" rel="noopener">Cerema 2025, présenté par la Banque des Territoires</a></td></tr>
+          <tr><th scope="row">Toutes</th><td>Les espèces de chauves-souris, ainsi que leurs sites de reproduction et de repos, sont protégées en France (arrêté du 23 avril 2007).</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Connaître, décider, expliquer</h2>
+      <p>La fiche de chaque commune répond à trois questions, dans trois onglets, puis aide à partager la décision.</p>
+      <ol class="nf-etapes">
+        <li>Pour savoir quelles pressions pèsent sur la commune, l'onglet <em>Diagnostic</em> indique où agir en priorité sur l'éclairage, les espèces observées, les pressions et les continuités, avec des pistes d'action et le levier juridique correspondant.</li>
+        <li>Pour voir ce qui a changé, l'onglet <em>Évolution</em> donne la lumière, les corridors éclairés, les parcs éoliens et les conflits potentiels depuis 2012.</li>
+        <li>Pour tester une décision, l'onglet <em>Simuler</em> estime l'effet d'une extinction de l'éclairage, d'un parc éolien ou d'une route, à partir d'études publiées.</li>
+        <li>Pour expliquer la décision, la fiche s'exporte en note d'aide à la décision (PDF), se compare à une autre commune, et des outils permettent de <a href="pour-les-petits.html">sensibiliser les habitants</a>.</li>
+      </ol>
+
+      <h2 id="questions">Questions fréquentes des élus</h2>
+      <details class="nf-faq"><summary>La commune est-elle obligée d'éclairer la nuit ?</summary><p>Non. Aucune obligation légale n'impose d'éclairer toute la nuit : le maire fixe les horaires par arrêté, au titre de son pouvoir de police (CGCT, art. L2212-2). Un éclairage installé doit en revanche être entretenu, et les habitants doivent être informés des horaires retenus (ARB Occitanie). L'OFB propose un <a href="https://www.trameverteetbleue.fr/sites/default/files/references_bibliographiques/modele_arrete_extinction_mars2021_0.doc" target="_blank" rel="noopener">modèle d'arrêté relatif aux horaires d'éclairage public</a>.</p></details>
+      <details class="nf-faq"><summary>Éteindre l'éclairage, est-ce un risque pour la sécurité ?</summary><p>C'est souvent la première inquiétude. L'ARB Occitanie indique que 80 % des vols et agressions ont lieu entre 8 h et 18 h, et qu'aucune hausse des délits n'est constatée après l'extinction de l'éclairage public. Le maire peut maintenir un éclairage sur les points qu'il juge dangereux, ou recourir à la détection de présence : l'arrêté du 27 décembre 2018 permet alors d'éclairer le temps du passage des personnes.</p></details>
+      <details class="nf-faq"><summary>Éteindre en cœur de nuit suffit-il pour les chauves-souris ?</summary><p>Pas toujours. Une étude menée en France montre que l'extinction en cours de nuit profite aux espèces qui sortent tard, comme les oreillards, mais pas à celles qui chassent dès le crépuscule (Azam et al. 2015). Avancer l'heure d'extinction, ou éteindre toute la nuit le long des haies, des cours d'eau et des lisières, est plus efficace. La fiche de chaque commune indique les corridors concernés.</p></details>
+      <details class="nf-faq"><summary>Que peut faire la commune face à un projet éolien ?</summary><p>Le préfet délivre l'autorisation environnementale, mais il demande l'avis du conseil municipal pendant la consultation du public (Code de l'environnement, art. R181-38). Cet avis peut demander d'éloigner les éoliennes des haies et des lisières (200 m au moins selon les lignes directrices EUROBATS, alors qu'une étude française mesure encore un effet jusqu'à 1 km) et de prévoir un bridage nocturne, qui a réduit la mortalité de 44 à 93 % dans l'étude d'Arnett et al. (2011).</p></details>
+      <details class="nf-faq"><summary>Les données sont-elles fiables pour ma commune ?</summary><p>Elles donnent une tendance, pas un inventaire. Les observations sont regroupées par maille de 10 km, et l'absence d'observation peut refléter un manque de prospection. La lumière est mesurée par satellite vers 1 h 30, sans distinguer l'éclairage public de l'éclairage privé (Cerema). Pour un projet précis, un inventaire de terrain et l'avis du réseau naturaliste restent nécessaires. Le détail est sur la page <a href="donnees.html">Données et méthode</a>.</p></details>
+      <details class="nf-faq"><summary>Qui peut accompagner la commune ?</summary><p>Le Groupe Chiroptères Languedoc-Roussillon connaît les espèces et les gîtes du territoire. L'ARB Occitanie a publié un guide pour mener une démarche d'extinction avec les habitants. Le syndicat départemental d'énergie peut accompagner la commune lorsqu'il exerce la compétence éclairage public. L'OFB et le Cerema publient des guides techniques. Les liens sont ci-dessous.</p></details>
     </div>
-    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 20px">
-      <label for="q2" style="font-family: Inter, sans-serif; font-size: 18px; font-weight: 600">Votre commune ou intercommunalité est-elle concernée ?</label>
-      <input id="q2" type="search" onChange="{{ aller }}" placeholder="Commune ou intercommunalité…" style="background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; color: #1A2230; font: inherit; padding: 13px 14px">
-      <button type="button" onClick="{{ aller }}" style="text-align: center; padding: 13px; border-radius: 10px; border: 0; background: #1D4E89; color: #FFFFFF; font: inherit; cursor: pointer; font-weight: 600">Voir la fiche</button>
-      <p style="margin: 0; font-size: 12px; color: #5B6577">Priorité pour l'éclairage, pistes d'action et leviers juridiques, évolution depuis 2012, simulation d'une décision, note PDF à transmettre. Pour une intercommunalité : priorités de toutes ses communes.</p>
-    </div>
-  </div>
-</section>
 
-<section aria-labelledby="pourquoi" style="padding: 48px 24px 8px">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
-    <h2 id="pourquoi" style="margin: 0; font-family: Inter, sans-serif; font-size: 26px; color: #14213D">Pourquoi agir ?</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
-      <div style="border: 1px solid #DDE2E8; border-left: 4px solid #B91C1C; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-        <strong style="font-size: 30px; color: #14213D">-43 %</strong>
-        <span style="color: #3E4A5C; line-height: 1.5">d'effectifs pour les chauves-souris les plus communes en France métropolitaine, entre 2006 et 2021.</span>
-        <a href="https://www.statistiques.developpement-durable.gouv.fr/la-biodiversite-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener" style="font-size: 12px">Source : SDES, La biodiversité en France, 2025</a>
+    <aside class="nf-lateral" aria-label="Accès rapide">
+      <div class="nf-encadre">
+        <h2>Accès rapide</h2>
+        <ul>
+          <li><a href="exploration.html">Ouvrir la carte et les fiches communes</a></li>
+          <li><a href="interpretation.html">Comprendre les résultats</a></li>
+          <li><a href="donnees.html#priorite">Règle de classement des priorités</a></li>
+          <li><a href="donnees.html">Sources et limites des données</a></li>
+        </ul>
       </div>
-      <div style="border: 1px solid #DDE2E8; border-left: 4px solid #D97706; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-        <strong style="font-size: 30px; color: #14213D">41 %</strong>
-        <span style="color: #3E4A5C; line-height: 1.5">de la consommation d'électricité des collectivités françaises est due à l'éclairage public (2023).</span>
-        <a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener" style="font-size: 12px">Source : ADEME 2023, cité par l'ARB Occitanie</a>
+      <div class="nf-encadre">
+        <h2>Être accompagné</h2>
+        <ul>
+          <li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">Et si votre commune redécouvrait la nuit</a><span>ARB Occitanie, plaquette pour les élus</span></li>
+          <li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-2-web.pdf" target="_blank" rel="noopener">Mener une démarche d'extinction</a><span>ARB Occitanie</span></li>
+          <li><a href="https://www.trameverteetbleue.fr/sites/default/files/references_bibliographiques/modele_arrete_extinction_mars2021_0.doc" target="_blank" rel="noopener">Modèle d'arrêté sur les horaires d'éclairage</a><span>OFB, document Word</span></li>
+          <li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">Trame noire : méthodes et outils</a><span>OFB, 2021</span></li>
+          <li><a href="https://www.cerema.fr/fr/actualites/amenagement-urbanisme-biodiversite-eclairage-serie-fiches" target="_blank" rel="noopener">Aménagement, biodiversité et éclairage</a><span>Cerema, série de fiches</span></li>
+          <li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a><span>Espèces et gîtes du territoire</span></li>
+        </ul>
       </div>
-      <div style="border: 1px solid #DDE2E8; border-left: 4px solid #1D4E89; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-        <strong style="font-size: 30px; color: #14213D">Plus de 40 %</strong>
-        <span style="color: #3E4A5C; line-height: 1.5">des communes d'Occitanie ont probablement adopté une extinction totale en cœur de nuit entre 2014 et 2024.</span>
-        <a href="https://www.banquedesterritoires.fr/eclairage-public-les-extinctions-nocturnes-ont-progresse-entre-2014-et-2024" target="_blank" rel="noopener" style="font-size: 12px">Source : Cerema 2025, via Banque des Territoires</a>
+      <div class="nf-encadre nf-encadre-gris">
+        <h2>Le projet</h2>
+        <p>Problématique : dans quelle mesure nos infrastructures fragmentent-elles la nuit des chauves-souris ?</p>
+        <p>Projet de l'UE Webmapping, Master Géomatique, Université de Strasbourg, 2026.</p>
       </div>
-      <div style="border: 1px solid #DDE2E8; border-left: 4px solid #15803D; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-        <strong style="font-size: 30px; color: #14213D">Toutes</strong>
-        <span style="color: #3E4A5C; line-height: 1.5">les espèces de chauves-souris, ainsi que leurs sites de reproduction et de repos, sont protégées en France.</span>
-        <span style="font-size: 12px; color: #5B6577">Source : arrêté du 23 avril 2007</span>
-      </div>
-    </div>
+    </aside>
   </div>
-</section>
-
-
-
-<section style="padding: 40px 24px 40px">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 28px">Connaître, décider, expliquer</h2>
-    <p style="margin: 0; color: #3E4A5C; line-height: 1.6; max-width: 760px">Cherchez votre commune : sa fiche répond à trois questions, en trois onglets, puis vous aide à partager la décision.</p>
-    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-      <li style="border-top: 2px solid #1D4E89; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; color: #1D4E89">1</span><strong>Quelles pressions chez moi ?</strong><span style="color: #3E4A5C; line-height: 1.5">Onglet <em>Diagnostic</em> : où agir en priorité sur l'éclairage, espèces observées, pressions, continuités, et des pistes d'action avec le levier juridique de la commune.</span></li>
-      <li style="border-top: 2px solid #1D4E89; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; color: #1D4E89">2</span><strong>Qu'est-ce qui a changé ?</strong><span style="color: #3E4A5C; line-height: 1.5">Onglet <em>Évolution</em> : lumière, corridors éclairés, parcs éoliens et conflits potentiels depuis 2012, en chiffres et en courbes.</span></li>
-      <li style="border-top: 2px solid #1D4E89; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; color: #1D4E89">3</span><strong>Que se passerait-il si… ?</strong><span style="color: #3E4A5C; line-height: 1.5">Onglet <em>Simuler</em> : éteindre l'éclairage, placer un parc éolien ou tracer une route, avec un effet estimé à partir d'études publiées.</span></li>
-      <li style="border-top: 2px solid #1D4E89; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; color: #1D4E89">4</span><strong>Expliquer la décision</strong><span style="color: #3E4A5C; line-height: 1.5">Exportez la note d’aide à la décision (PDF), comparez deux communes, et utilisez les outils pour <a href="pour-les-petits.html">sensibiliser les habitants</a>.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="questions" aria-labelledby="faq" style="padding: 8px 24px 48px; scroll-margin-top: 16px">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
-    <h2 id="faq" style="margin: 0; font-family: Inter, sans-serif; font-size: 26px; color: #14213D">Questions fréquentes des élus</h2>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">La commune est-elle obligée d'éclairer la nuit ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">Non. Aucune obligation légale n'impose d'éclairer toute la nuit : le maire fixe les horaires par arrêté, au titre de son pouvoir de police (CGCT, art. L2212-2). Un éclairage installé doit en revanche être entretenu, et les habitants doivent être informés des horaires retenus (ARB Occitanie). L'OFB propose un <a href="https://www.trameverteetbleue.fr/sites/default/files/references_bibliographiques/modele_arrete_extinction_mars2021_0.doc" target="_blank" rel="noopener">modèle d'arrêté relatif aux horaires d'éclairage public</a>.</p></details>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">Éteindre l'éclairage, est-ce un risque pour la sécurité ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">C'est souvent la première inquiétude. L'ARB Occitanie indique que 80 % des vols et agressions ont lieu entre 8 h et 18 h, et qu'aucune hausse des délits n'est constatée après l'extinction de l'éclairage public. Le maire peut maintenir un éclairage sur les points qu'il juge dangereux, ou recourir à la détection de présence : l'arrêté du 27 décembre 2018 permet alors d'éclairer le temps du passage des personnes.</p></details>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">Éteindre en cœur de nuit suffit-il pour les chauves-souris ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">Pas toujours. Une étude menée en France montre que l'extinction en cours de nuit profite aux espèces qui sortent tard, comme les oreillards, mais pas à celles qui chassent dès le crépuscule (Azam et al. 2015). Avancer l'heure d'extinction, ou éteindre toute la nuit le long des haies, des cours d'eau et des lisières, est plus efficace. La fiche de chaque commune indique les corridors concernés.</p></details>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">Que peut faire la commune face à un projet éolien ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">Le préfet délivre l'autorisation environnementale, mais il demande l'avis du conseil municipal pendant la consultation du public (Code de l'environnement, art. R181-38). Cet avis peut demander d'éloigner les éoliennes des haies et des lisières (200 m au moins selon les lignes directrices EUROBATS, alors qu'une étude française mesure encore un effet jusqu'à 1 km) et de prévoir un bridage nocturne, qui a réduit la mortalité de 44 à 93 % dans l'étude d'Arnett et al. (2011).</p></details>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">Les données sont-elles fiables pour ma commune ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">Elles donnent une tendance, pas un inventaire. Les observations sont regroupées par maille de 10 km, et l'absence d'observation peut refléter un manque de prospection. La lumière est mesurée par satellite vers 1 h 30, sans distinguer l'éclairage public de l'éclairage privé (Cerema). Pour un projet précis, un inventaire de terrain et l'avis du réseau naturaliste restent nécessaires. Le détail est sur la page <a href="donnees.html">Données et méthode</a>.</p></details>
-    <details style="border: 1px solid #DDE2E8; border-radius: 8px; padding: 0 16px; background: #FFFFFF"><summary style="cursor: pointer; padding: 14px 0; font-weight: 600; color: #14213D">Qui peut accompagner la commune ?</summary>
-      <p style="margin: 0 0 14px; color: #3E4A5C; line-height: 1.6">Le Groupe Chiroptères Languedoc-Roussillon connaît les espèces et les gîtes du territoire. L'ARB Occitanie a publié un guide pour mener une démarche d'extinction avec les habitants. Le syndicat départemental d'énergie peut accompagner la commune lorsqu'il exerce la compétence éclairage public. L'OFB et le Cerema publient des guides techniques. Les liens sont ci-dessous.</p></details>
-  </div>
-</section>
-
-<section aria-labelledby="ressources" style="padding: 40px 24px 48px; background: #F6F7F9; border-top: 1px solid #DDE2E8">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
-    <h2 id="ressources" style="margin: 0; font-family: Inter, sans-serif; font-size: 26px; color: #14213D">Ressources pour passer à l'action</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
-      <a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">ARB Occitanie · plaquette</span><strong style="color: #1D4E89">Et si votre commune redécouvrait la nuit</strong><span style="font-size: 13px; color: #3E4A5C">Enjeux, économies, sécurité et cadre réglementaire, à destination des élus.</span></a>
-      <a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-2-web.pdf" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">ARB Occitanie · plaquette</span><strong style="color: #1D4E89">Mener une démarche d'extinction</strong><span style="font-size: 13px; color: #3E4A5C">Concertation avec les habitants, délibération, arrêté, communication.</span></a>
-      <a href="https://www.trameverteetbleue.fr/sites/default/files/references_bibliographiques/modele_arrete_extinction_mars2021_0.doc" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">OFB · document Word</span><strong style="color: #1D4E89">Modèle d'arrêté sur les horaires d'éclairage</strong><span style="font-size: 13px; color: #3E4A5C">Trame à adapter, fondée sur l'arrêté du 27 décembre 2018.</span></a>
-      <a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">OFB · guide, 2021</span><strong style="color: #1D4E89">Trame noire : méthodes et outils</strong><span style="font-size: 13px; color: #3E4A5C">Identifier la trame noire, cahier des charges type, gestion de l'éclairage.</span></a>
-      <a href="https://www.cerema.fr/fr/actualites/amenagement-urbanisme-biodiversite-eclairage-serie-fiches" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Cerema · fiches</span><strong style="color: #1D4E89">Aménagement, biodiversité et éclairage</strong><span style="font-size: 13px; color: #3E4A5C">Décryptage de la réglementation et intégration dans la planification.</span></a>
-      <a href="https://asso-gclr.fr" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Association naturaliste</span><strong style="color: #1D4E89">Groupe Chiroptères Languedoc-Roussillon</strong><span style="font-size: 13px; color: #3E4A5C">Connaissance des espèces et des gîtes, co-animation du plan régional d'actions.</span></a>
-      
-      
-    </div>
-  </div>
-</section>
-
-
+</main>
 
 <footer class="nf-footer">
   <div class="nf-footer-in">
-    <div><h2>Le projet</h2><p style="margin: 0">L’« Atlas des pressions nocturnes » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
-    <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
-    <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
+    <div><h2>Atlas des pressions nocturnes</h2><p style="margin: 0">Projet de l'UE Webmapping, Master Géomatique de l'Université de Strasbourg, réalisé en 2026 par CHADRYS Camille et OSTERMANN Hélène. L'atlas croise les observations de chauves-souris avec la pollution lumineuse, les éoliennes et le bruit en Languedoc-Roussillon.</p></div>
+    <div><h2>Plan du site</h2><ul><li><a href="index.html">Présentation</a></li><li><a href="exploration.html">Exploration</a></li><li><a href="interpretation.html">Interprétation</a></li><li><a href="donnees.html">Données et méthode</a></li><li><a href="pour-les-petits.html">Sensibiliser les habitants</a></li></ul></div>
+    <div><h2>Informations</h2><ul><li><a href="donnees.html#telecharger">Licence et téléchargement</a></li><li><a href="donnees.html">Sources des données</a></li><li>Accessibilité : non évaluée</li></ul></div>
   </div>
-  <div class="nf-footer-bas">Indicateurs du projet sous licence CC BY 4.0 · chaque donnée source garde sa licence (voir Données et méthode) · Dernière mise à jour du site : décembre 2026</div>
+  <div class="nf-footer-bas"><span>Mise à jour : 14 décembre 2026</span><span>Indicateurs du projet sous licence CC BY 4.0, chaque donnée source garde sa licence</span></div>
 </footer>
 </div>
 </template>

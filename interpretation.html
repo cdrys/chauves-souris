@@ -5,104 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interprétation - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
 a{color:#1D4E89}a:hover{color:#163D6B}
 tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB}
 
-/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
-.nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
-.nf-bandeau a{color:#FFFFFF}
-.nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
-.nf-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#14213D;flex:none}
-.nf-brand-t{display:flex;flex-direction:column;line-height:1.15}
-.nf-brand-t strong{font-size:18px;font-weight:700;letter-spacing:-.2px}
-.nf-brand-t span{font-size:12px;color:#5B6577}
-.nf-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-.nf-link{padding:10px 14px;border-radius:8px;color:#3E4A5C;text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
-.nf-link:hover{background:#F1F4F8;color:#14213D}
-.nf-link[aria-current=page]{color:#14213D;font-weight:600;border-radius:8px 8px 0 0;border-bottom-color:#1D4E89}
-@media (max-width:760px){.nf-brand-t span{display:none}}
-.nf-footer{background:#F6F7F9;border-top:1px solid #DDE2E8;padding:28px 24px 18px;color:#3E4A5C;font-size:13px;line-height:1.55}
-.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
-.nf-footer h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;margin:0 0 6px;font-weight:600}
-.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:12px;border-top:1px solid #DDE2E8;font-size:12px;color:#5B6577}
+/* Charte Atlas des pressions nocturnes v6 : sobre, éditoriale, proche des portails publics de données (sans reprendre l'identité de l'État) */
+body{font-family:"Source Sans 3",Arial,Helvetica,sans-serif;color:#1E1E1E}
+#app,#app button,#app input,#app select{font-family:"Source Sans 3",Arial,Helvetica,sans-serif}
+a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
+/* angles presque droits partout, cercles conservés */
+#app [style*="border-radius"]{border-radius:2px !important}
+#app [style*="border-radius: 50%"],#app [style*="border-radius:50%"]{border-radius:50% !important}
+#app [style*="text-transform: uppercase"]{text-transform:none !important;letter-spacing:0 !important}
+#app [style*="box-shadow"]{box-shadow:none !important}
+.nf-bandeau{background:#F0F0F0;color:#3A3A3A;font-size:13px;line-height:1.4;padding:6px 24px;border-bottom:1px solid #DDDDDD}
+.nf-header{background:#FFFFFF;border-bottom:1px solid #CCCCCC}
+.nf-header-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 24px 10px}
+.nf-brand{display:flex;flex-direction:column;text-decoration:none;color:#1E1E1E;border-left:4px solid #1D4E89;padding-left:12px}
+.nf-brand strong{font-size:22px;font-weight:700;line-height:1.15}
+.nf-brand span{font-size:14px;color:#555555}
+.nf-nav{display:flex;flex-wrap:wrap;gap:0;padding:0 14px;border-top:1px solid #E5E5E5}
+.nf-link{padding:11px 12px 9px;color:#1E1E1E;text-decoration:none;font-size:16px;white-space:nowrap;border-bottom:3px solid transparent}
+.nf-link:hover{background:#F5F5F5;text-decoration:underline}
+.nf-link[aria-current=page]{border-bottom-color:#1D4E89;color:#1D4E89;font-weight:600}
+.nf-ariane{font-size:14px;color:#555555;padding:12px 24px 0;max-width:1120px;margin:0 auto}
+.nf-ariane a{color:#555555}
+.nf-footer{background:#FFFFFF;border-top:3px solid #1D4E89;padding:26px 24px 16px;color:#3A3A3A;font-size:14px;line-height:1.5}
+.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px 40px}
+.nf-footer h2{font-size:16px;color:#1E1E1E;margin:0 0 6px;font-weight:700}
+.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.nf-footer a{color:#3A3A3A}
+.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:10px;border-top:1px solid #DDDDDD;font-size:13px;color:#555555;display:flex;flex-wrap:wrap;gap:6px 18px}
 @media (max-width:760px){
-  .nf-header{padding:10px 14px;gap:6px}
-  .nf-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .nf-link{padding:8px 10px;font-size:14px}
-  .nf-bandeau{padding:6px 14px;font-size:11.5px}
+  .nf-header-in{padding:10px 14px 8px}.nf-brand strong{font-size:19px}.nf-brand span{display:none}
+  .nf-nav{flex-wrap:nowrap;overflow-x:auto;padding:0 4px;scrollbar-width:none}
+  .nf-link{padding:9px 9px 7px;font-size:15px}
+  .nf-footer-in{grid-template-columns:1fr}
+  .nf-bandeau{padding:5px 14px;font-size:12px}
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
-<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
+<template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 14px">
 
-<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
+<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg). Ce site n'est pas un site officiel : ses résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l'avis des services de l'État.</div>
 <header class="nf-header" style="position: relative">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
+  <div class="nf-header-in">
+    <a class="nf-brand" href="index.html"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire en Languedoc-Roussillon</span></a>
+  </div>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html">Présentation</a>
     <a class="nf-link" href="exploration.html">Exploration</a>
     <a class="nf-link" href="interpretation.html" aria-current="page">Interprétation</a>
     <a class="nf-link" href="donnees.html">Données et méthode</a>
-    <a class="nf-link" href="pour-les-petits.html"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
+    <a class="nf-link" href="pour-les-petits.html">Sensibiliser les habitants</a>
   </nav>
 </header>
+<nav aria-label="Fil d'Ariane" class="nf-ariane" style="max-width: 1240px"><a href="index.html">Accueil</a> › <span aria-current="page">Interprétation</span></nav>
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 48px; display: flex; flex-direction: column; gap: 24px">
   <div style="display: flex; flex-direction: column; gap: 6px">
-    <h1 style="margin: 0; font-family: Inter, sans-serif; font-size: 32px">Interprétation</h1>
+    <h1 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 32px">Interprétation</h1>
     <p style="margin: 0; color: #3E4A5C; max-width: 720px; line-height: 1.55">Comment lire la carte et les fiches, qui peut agir, et pourquoi chaque espèce ne réagit pas de la même façon aux pressions nocturnes. Les sources et les calculs sont détaillés sur la page <a href="donnees.html">Données et méthode</a>.</p>
   </div>
 
   <section style="display: flex; flex-direction: column; gap: 14px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 22px">Clés de lecture</h2>
+    <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 22px">Clés de lecture</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-        <h3 style="margin: 0; font-size: 16px">Un conflit potentiel n'est pas un impact mesuré</h3>
+      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 17px">Un conflit potentiel n'est pas un impact mesuré</h3>
         <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Une zone signalée croise une présence de chauves-souris et une ou plusieurs pressions. Elle indique où regarder de plus près, pas un effet démontré sur les populations.</p>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-        <h3 style="margin: 0; font-size: 16px">Lire une maille</h3>
+      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 17px">Lire une maille</h3>
         <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les observations (GBIF) sont regroupées par maille de 10 km : cela lisse les imprécisions de localisation et protège les espèces sensibles. L'absence d'observation ne signifie pas l'absence d'espèce : elle peut refléter un manque de prospection.</p>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-        <h3 style="margin: 0; font-size: 16px">Une lumière mesurée en cœur de nuit</h3>
+      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 17px">Une lumière mesurée en cœur de nuit</h3>
         <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Le satellite mesure la lumière vers 1 h 30 : une commune qui éteint au milieu de la nuit paraît sombre, même si elle reste éclairée en début de soirée, quand les chauves-souris sortent. Il ne distingue pas non plus l'éclairage public de l'éclairage privé.</p>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-        <h3 style="margin: 0; font-size: 16px">Lire les indicateurs</h3>
+      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 17px">Lire les indicateurs</h3>
         <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les éoliennes évoluent depuis 2006 (dates de mise en service), la pollution lumineuse depuis 2012 (mesures satellite annuelles) et les observations sur les 5 années qui précèdent l'année choisie : ce sont elles qui changent avec le curseur, comme l'onglet Évolution de la fiche. Le bruit n'est connu qu'à une seule date.</p>
       </div>
-          <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-        <h3 style="margin: 0; font-size: 16px">Lire « Où agir en priorité ? »</h3>
+          <div style="border-top: 2px solid #1D4E89; padding: 10px 0 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 17px">Lire « Où agir en priorité ? »</h3>
         <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Une commune est classée quand des espèces qui fuient la lumière y ont été observées et que ses corridors écologiques sont éclairés la nuit. La priorité 1 regroupe le tiers des communes où cette part est la plus forte. C'est un ordre d'intervention, pas un seuil écologique. <a href="donnees.html#priorite">La règle complète</a></p>
       </div>
     </div>
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 14px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 22px">Sensibilité des groupes aux pressions</h2>
+    <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 22px">Sensibilité des groupes aux pressions</h2>
     <div style="overflow-x: auto; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
       <table style="width: 100%; border-collapse: collapse; min-width: 640px">
         <thead><tr style="color: #5B6577; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px"><th style="text-align: left; padding: 12px 16px">Groupe</th><th style="text-align: left; padding: 12px 16px">Pollution lumineuse</th><th style="text-align: left; padding: 12px 16px">Éoliennes</th><th style="text-align: left; padding: 12px 16px">Bruit</th></tr></thead>
         <tbody>
-          <tr><th scope="row" style="font-weight: 600">Rhinolophes</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Modérée</span></td></tr>
-          <tr><th scope="row" style="font-weight: 600">Murins</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Modérée</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td></tr>
-          <tr><th scope="row" style="font-weight: 600">Noctules</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #E6EBF2; color: #3E4A5C">Faible</span></td></tr>
-          <tr><th scope="row" style="font-weight: 600">Pipistrelles</th><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Attirées</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #991B1B">Forte</span></td><td><span style="display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #FEF3C7; color: #92400E">Modérée</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Rhinolophes</th><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEE2E2; border: 1px solid #991B1B"></span>Forte</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #E6EBF2; border: 1px solid #3E4A5C"></span>Faible</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEF3C7; border: 1px solid #92400E"></span>Modérée</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Murins</th><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEE2E2; border: 1px solid #991B1B"></span>Forte</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEF3C7; border: 1px solid #92400E"></span>Modérée</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEE2E2; border: 1px solid #991B1B"></span>Forte</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Noctules</th><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #E6EBF2; border: 1px solid #3E4A5C"></span>Faible</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEE2E2; border: 1px solid #991B1B"></span>Forte</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #E6EBF2; border: 1px solid #3E4A5C"></span>Faible</span></td></tr>
+          <tr><th scope="row" style="font-weight: 600">Pipistrelles</th><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEF3C7; border: 1px solid #92400E"></span>Attirées</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEE2E2; border: 1px solid #991B1B"></span>Forte</span></td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; background: #FEF3C7; border: 1px solid #92400E"></span>Modérée</span></td></tr>
         </tbody>
       </table>
     </div>
     <p style="margin: 0; font-size: 12px; color: #5B6577">Synthèse à l'échelle du groupe, appuyée sur des études menées pour la plupart en France. Lumière : -90 % d'activité des espèces de milieu encombré en zone éclairée (Pauwels et al. 2021) ; un éclairage le long d'une haie détourne le Petit rhinolophe (Stone et al. 2009). Éoliennes : à moins de 1 km, -54 % d'activité pour les espèces qui glanent (murins, oreillards) et -20 % pour les espèces de vol rapide (Barré et al. 2018), auxquelles s'ajoute le risque de collision pour les espèces de haut vol. Bruit : l'activité baisse jusqu'à 5 km des grandes routes, notamment pour les murins, le Petit rhinolophe et la Pipistrelle commune (Claireau et al. 2019) ; en expérience, le Grand murin évite les bruits forts et met cinq fois plus de temps à trouver ses proies avec le bruit d’une autoroute à 7,5 m (Schaub et al. 2008 ; Siemers et Schaub 2011). « Attirées » : elles chassent autour des lampadaires, ce qui ne les protège pas des autres risques.</p>
   </section>
 
-  <section id="reglementation" style="background: #FFFFFF; border: 1px solid #1D4E89; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 22px">Qui décide quoi ?</h2>
+  <section id="reglementation" style="border-top: 1px solid #BBBBBB; padding: 20px 0 0; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
+    <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 22px">Qui décide quoi ?</h2>
     <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
       <li>Pour l'éclairage public, c'est le maire qui décide : au titre de son pouvoir de police (Code général des collectivités territoriales, art. L2212-2), il fixe par arrêté les horaires d'extinction. Aucune obligation légale n'impose d'éclairer toute la nuit. L'arrêté du 27 décembre 2018 relatif à la prévention, à la réduction et à la limitation des nuisances lumineuses encadre les horaires et les caractéristiques techniques (Code de l'environnement, art. L583-1 à L583-4 et R583-1 à R583-7). L'OFB met à disposition un modèle d'arrêté d'extinction.</li>
       <li>En urbanisme, la commune ou l'intercommunalité décide : le PLU doit comporter une orientation d'aménagement et de programmation (OAP) sur les continuités écologiques (Code de l'urbanisme, art. L151-6-2, issu de la loi Climat et résilience du 22 août 2021) ; elle peut intégrer une trame noire. L'art. L151-23 permet de protéger des haies, boisements et alignements.</li>
@@ -114,7 +127,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
   </section>
 
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 22px">Fiches espèces <span style="font-size: 14px; font-weight: 500; color: #5B6577">· {{ nbEsp }} espèces observées en Languedoc-Roussillon</span></h2>
+    <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 22px">Fiches espèces <span style="font-size: 14px; font-weight: 500; color: #5B6577">{{ nbEsp }} espèces observées en Languedoc-Roussillon</span></h2>
     <div role="group" aria-label="Filtrer par groupe" style="display: flex; flex-wrap: wrap; gap: 6px">
       <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
         <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="border: 1px solid #CDD4DE; border-radius: 99px; padding: 9px 14px; font: inherit; font-size: 13px; cursor: pointer; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
@@ -140,7 +153,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
         <figure style="flex: 0 0 260px; margin: 0; display: flex; flex-direction: column; gap: 5px">
           <sc-if value="{{ cur.hasPhoto }}" hint-placeholder-val="{{ false }}">
             <img src="{{ cur.photo }}" alt="Photo : {{ cur.name }}" style="width: 260px; height: 190px; object-fit: cover; border-radius: 12px; background: #F1F3F6">
-            <figcaption style="font-size: 10.5px; color: #5B6577; line-height: 1.35">Photo : {{ cur.credit }} · <a href="{{ cur.photoLien }}" target="_blank" rel="noopener" style="color: #5B6577">Wikimedia Commons</a></figcaption>
+            <figcaption style="font-size: 10.5px; color: #5B6577; line-height: 1.35">Photo : {{ cur.credit }}, <a href="{{ cur.photoLien }}" target="_blank" rel="noopener" style="color: #5B6577">Wikimedia Commons</a></figcaption>
           </sc-if>
           <sc-if value="{{ cur.noPhoto }}" hint-placeholder-val="{{ true }}">
             <div style="width: 260px; height: 190px; border-radius: 12px; background: #F1F3F6; display: flex; align-items: center; justify-content: center; color: #5B6577; font-size: 12px; text-align: center; padding: 12px; box-sizing: border-box">{{ cur.photoMsg }}</div>
@@ -148,7 +161,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
         </figure>
         <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #5B21B6; font-weight: 600">{{ cur.groupLabel }}</span>
-          <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 28px">{{ cur.name }}</h2>
+          <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 28px">{{ cur.name }}</h2>
           <span style="color: #5B6577; font-style: italic">{{ cur.latin }}</span>
           <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
             <sc-if value="{{ cur.light }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 4px 10px; border-radius: 99px; background: #FEF3C7; color: #92400E">Sensible à la lumière</span></sc-if>
@@ -176,7 +189,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
         <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
           <h3 style="margin: 0; font-size: 15px">Répartition en Languedoc-Roussillon</h3>
           <p style="margin: 0; color: #3E4A5C; line-height: 1.55">{{ cur.repart }}</p>
-          <span style="font-size: 12px; color: #5B6577">Mailles de 10 km avec au moins une observation entre 2006 et 2025 · Source : GBIF</span>
+          <span style="font-size: 12px; color: #5B6577">Mailles de 10 km avec au moins une observation entre 2006 et 2025, Source : GBIF</span>
         </div>
       </div>
 
@@ -191,11 +204,11 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
 <p style="max-width: 1120px; margin: 0 auto; padding: 12px 24px; font-size: 12px; color: #5B6577">Sources des fiches : INPN ; Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017) ; PNA Chiroptères 2016-2025 ; GBIF ; photos : Wikimedia Commons (auteur et licence sous chaque photo).</p>
 <footer class="nf-footer">
   <div class="nf-footer-in">
-    <div><h2>Le projet</h2><p style="margin: 0">L’« Atlas des pressions nocturnes » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
-    <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
-    <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
+    <div><h2>Atlas des pressions nocturnes</h2><p style="margin: 0">Projet de l'UE Webmapping, Master Géomatique de l'Université de Strasbourg, réalisé en 2026 par CHADRYS Camille et OSTERMANN Hélène. L'atlas croise les observations de chauves-souris avec la pollution lumineuse, les éoliennes et le bruit en Languedoc-Roussillon.</p></div>
+    <div><h2>Plan du site</h2><ul><li><a href="index.html">Présentation</a></li><li><a href="exploration.html">Exploration</a></li><li><a href="interpretation.html">Interprétation</a></li><li><a href="donnees.html">Données et méthode</a></li><li><a href="pour-les-petits.html">Sensibiliser les habitants</a></li></ul></div>
+    <div><h2>Informations</h2><ul><li><a href="donnees.html#telecharger">Licence et téléchargement</a></li><li><a href="donnees.html">Sources des données</a></li><li>Accessibilité : non évaluée</li></ul></div>
   </div>
-  <div class="nf-footer-bas">Indicateurs du projet sous licence CC BY 4.0 · chaque donnée source garde sa licence (voir Données et méthode) · Dernière mise à jour du site : décembre 2026</div>
+  <div class="nf-footer-bas"><span>Mise à jour : 14 décembre 2026</span><span>Indicateurs du projet sous licence CC BY 4.0, chaque donnée source garde sa licence</span></div>
 </footer>
 </div>
 </template>
@@ -238,7 +251,7 @@ class Component extends DCLogic {
     const s = this.state;
     const GL = { rhinolophes: 'Rhinolophes', murins: 'Murins', noctules: 'Noctules et sérotines', pipistrelles: 'Pipistrelles et vespère', autres: 'Oreillards, barbastelle, minioptère, molosse' };
     const ORDRE_G = ['rhinolophes', 'murins', 'noctules', 'pipistrelles', 'autres'];
-    const LR = { CR: 'CR · En danger critique', EN: 'EN · En danger', VU: 'VU · Vulnérable', NT: 'NT · Quasi menacée', LC: 'LC · Préoccupation mineure', DD: 'DD · Données insuffisantes', NE: 'NE · Non évaluée (espèce décrite en 2019)' };
+    const LR = { CR: 'En danger critique (CR)', EN: 'En danger (EN)', VU: 'Vulnérable (VU)', NT: 'Quasi menacée (NT)', LC: 'Préoccupation mineure (LC)', DD: 'Données insuffisantes (DD)', NE: 'Non évaluée (NE), espèce décrite en 2019' };
     // Fiches : statuts (Liste rouge France 2017, directive Habitats, PNA 2016-2025) et écologie résumée
     const II = 'Annexes II et IV', IV = 'Annexe IV';
     const INFO = {
@@ -309,7 +322,7 @@ class Component extends DCLogic {
     const ph = (this.photos || {})[cur.latin] || { etat: 'chargement' };
     cur.hasPhoto = ph.etat === 'ok'; cur.noPhoto = ph.etat !== 'ok';
     cur.photo = ph.src || ''; cur.photoLien = ph.lien || '#';
-    cur.credit = ph.etat === 'ok' ? ph.auteur + ' · ' + ph.licence : '';
+    cur.credit = ph.etat === 'ok' ? ph.auteur + ', ' + ph.licence : '';
     cur.photoMsg = ph.etat === 'chargement' ? 'Chargement de la photo…' : 'Pas de photo libre de droits disponible';
     return { chips, list, cur, nbEsp: SP.length };
   }
