@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Présentation - Nuits fragmentées</title>
+<title>Présentation - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
 a{color:#1D4E89}a:hover{color:#163D6B}
 
-/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
 .nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
 .nf-bandeau a{color:#FFFFFF}
 .nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
@@ -40,9 +40,9 @@ a{color:#1D4E89}a:hover{color:#163D6B}
 <div id="app"></div>
 <template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 15px">
 
-<div class="nf-bandeau" role="note">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
 <header class="nf-header" style="position: relative">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html" aria-current="page">Présentation</a>
     <a class="nf-link" href="exploration.html">Carte des communes</a>
@@ -65,10 +65,10 @@ a{color:#1D4E89}a:hover{color:#163D6B}
       </div>
     </div>
     <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 20px">
-      <label for="q2" style="font-family: Inter, sans-serif; font-size: 18px; font-weight: 600">Votre commune est-elle concernée ?</label>
-      <input id="q2" type="search" onChange="{{ aller }}" placeholder="Nom de la commune…" style="background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; color: #1A2230; font: inherit; padding: 13px 14px">
-      <button type="button" onClick="{{ aller }}" style="text-align: center; padding: 13px; border-radius: 10px; border: 0; background: #1D4E89; color: #FFFFFF; font: inherit; cursor: pointer; font-weight: 600">Voir la fiche de la commune</button>
-      <p style="margin: 0; font-size: 12px; color: #5B6577">Priorité pour l'éclairage, pistes d'action et leviers juridiques, évolution depuis 2012, simulation d'une décision, note PDF à transmettre.</p>
+      <label for="q2" style="font-family: Inter, sans-serif; font-size: 18px; font-weight: 600">Votre commune ou intercommunalité est-elle concernée ?</label>
+      <input id="q2" type="search" onChange="{{ aller }}" placeholder="Commune ou intercommunalité…" style="background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; color: #1A2230; font: inherit; padding: 13px 14px">
+      <button type="button" onClick="{{ aller }}" style="text-align: center; padding: 13px; border-radius: 10px; border: 0; background: #1D4E89; color: #FFFFFF; font: inherit; cursor: pointer; font-weight: 600">Voir la fiche</button>
+      <p style="margin: 0; font-size: 12px; color: #5B6577">Priorité pour l'éclairage, pistes d'action et leviers juridiques, évolution depuis 2012, simulation d'une décision, note PDF à transmettre. Pour une intercommunalité : priorités de toutes ses communes.</p>
     </div>
   </div>
 </section>
@@ -101,32 +101,11 @@ a{color:#1D4E89}a:hover{color:#163D6B}
   </div>
 </section>
 
-<section style="padding: 56px 24px">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 28px">Trois pressions sur la vie nocturne</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>
-        <h3 style="margin: 0; font-size: 18px">La lumière artificielle</h3>
-        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Elle fait barrière aux espèces lucifuges et désorganise leurs déplacements entre gîtes et terrains de chasse.</p>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 10v11M12 10V3M12 10l7 4M12 10l-7 4"></path></svg>
-        <h3 style="margin: 0; font-size: 18px">Les éoliennes</h3>
-        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Elles exposent les espèces de haut vol aux collisions, et l'activité des chauves-souris baisse jusqu'à 1 km autour d'elles. Le curseur montre leur expansion depuis 2006.</p>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F6BFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg>
-        <h3 style="margin: 0; font-size: 18px">Le bruit nocturne</h3>
-        <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Le trafic des grands axes masque les sons des proies : les espèces qui chassent à l'écoute, comme le Grand murin, y chassent moins efficacement.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section style="padding: 0 24px 56px">
+
+<section style="padding: 40px 24px 40px">
   <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 28px">Connaître, décider, expliquer</h2>
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 28px">Comment utiliser l’outil</h2>
     <p style="margin: 0; color: #3E4A5C; line-height: 1.6; max-width: 760px">Cherchez votre commune : sa fiche répond à trois questions, en trois onglets, puis vous aide à partager la décision.</p>
     <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
       <li style="border-top: 2px solid #1D4E89; padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; color: #1D4E89">1</span><strong>Quelles pressions chez moi ?</strong><span style="color: #3E4A5C; line-height: 1.5">Onglet <em>Diagnostic</em> : où agir en priorité sur l'éclairage, espèces observées, pressions, continuités, et des pistes d'action avec le levier juridique de la commune.</span></li>
@@ -158,32 +137,24 @@ a{color:#1D4E89}a:hover{color:#163D6B}
 <section aria-labelledby="ressources" style="padding: 40px 24px 48px; background: #F6F7F9; border-top: 1px solid #DDE2E8">
   <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
     <h2 id="ressources" style="margin: 0; font-family: Inter, sans-serif; font-size: 26px; color: #14213D">Ressources pour passer à l'action</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
       <a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">ARB Occitanie · plaquette</span><strong style="color: #1D4E89">Et si votre commune redécouvrait la nuit</strong><span style="font-size: 13px; color: #3E4A5C">Enjeux, économies, sécurité et cadre réglementaire, à destination des élus.</span></a>
       <a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-2-web.pdf" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">ARB Occitanie · plaquette</span><strong style="color: #1D4E89">Mener une démarche d'extinction</strong><span style="font-size: 13px; color: #3E4A5C">Concertation avec les habitants, délibération, arrêté, communication.</span></a>
       <a href="https://www.trameverteetbleue.fr/sites/default/files/references_bibliographiques/modele_arrete_extinction_mars2021_0.doc" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">OFB · document Word</span><strong style="color: #1D4E89">Modèle d'arrêté sur les horaires d'éclairage</strong><span style="font-size: 13px; color: #3E4A5C">Trame à adapter, fondée sur l'arrêté du 27 décembre 2018.</span></a>
       <a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">OFB · guide, 2021</span><strong style="color: #1D4E89">Trame noire : méthodes et outils</strong><span style="font-size: 13px; color: #3E4A5C">Identifier la trame noire, cahier des charges type, gestion de l'éclairage.</span></a>
       <a href="https://www.cerema.fr/fr/actualites/amenagement-urbanisme-biodiversite-eclairage-serie-fiches" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Cerema · fiches</span><strong style="color: #1D4E89">Aménagement, biodiversité et éclairage</strong><span style="font-size: 13px; color: #3E4A5C">Décryptage de la réglementation et intégration dans la planification.</span></a>
       <a href="https://asso-gclr.fr" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Association naturaliste</span><strong style="color: #1D4E89">Groupe Chiroptères Languedoc-Roussillon</strong><span style="font-size: 13px; color: #3E4A5C">Connaissance des espèces et des gîtes, co-animation du plan régional d'actions.</span></a>
-      <a href="https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/prac_occitanie_vf.pdf" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">DREAL Occitanie · PDF</span><strong style="color: #1D4E89">Plan régional d'actions Chiroptères 2018-2027</strong><span style="font-size: 13px; color: #3E4A5C">Espèces prioritaires de la région et actions prévues.</span></a>
-      <a href="https://www.data.gouv.fr/datasets/modelisation-de-la-trame-noire-en-occitanie" target="_blank" rel="noopener" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 8px; padding: 14px 16px; text-decoration: none; color: #1A2230; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6577">Région Occitanie · données ouvertes</span><strong style="color: #1D4E89">Modélisation de la trame noire en Occitanie</strong><span style="font-size: 13px; color: #3E4A5C">Réservoirs et corridors nocturnes issus de l'étude régionale sur la pollution lumineuse.</span></a>
+      
+      
     </div>
   </div>
 </section>
 
-<section style="padding: 28px 24px; background: #FFFFFF; border-top: 1px solid #DDE2E8">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center">
-    <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #5B6577; font-weight: 600">Cadre de référence</span>
-    <span style="color: #3E4A5C">PNA en faveur des Chiroptères 2016-2025</span>
-    <span style="color: #3E4A5C">PRAC Occitanie 2018-2027</span>
-    <span style="color: #3E4A5C">Trame verte et bleue (SRCE)</span>
-    <span style="color: #3E4A5C">Stratégie régionale pour la biodiversité (trame noire)</span>
-  </div>
-</section>
+
 
 <footer class="nf-footer">
   <div class="nf-footer-in">
-    <div><h2>Le projet</h2><p style="margin: 0">« Nuits fragmentées » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
+    <div><h2>Le projet</h2><p style="margin: 0">L’« Atlas des pressions nocturnes » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
     <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
     <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
   </div>

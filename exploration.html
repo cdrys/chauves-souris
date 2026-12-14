@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exploration - Nuits fragmentées</title>
+<title>Exploration - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -48,7 +48,7 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
   .ex-ind h3 + span{display:none !important}
 }
 
-/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
 .nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
 .nf-bandeau a{color:#FFFFFF}
 .nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
@@ -81,9 +81,9 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
 <div id="app"></div>
 <template id="dc-template"><div class="ex-root" style="height: 100vh; min-height: 560px; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
 
-<div class="nf-bandeau" role="note" style="flex: none">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<div class="nf-bandeau" role="note" style="flex: none">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
 <header class="nf-header ex-head" style="position: relative; flex: none">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html">Présentation</a>
     <a class="nf-link" href="exploration.html" aria-current="page">Carte des communes</a>
@@ -98,8 +98,8 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
     </button>
     <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CDD4DE; border-radius: 10px; padding: 0 12px; min-width: 190px">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6577" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
-      <label for="q" class="sr">Rechercher une commune</label>
-      <input id="q" type="search" list="communes-liste" autocomplete="off" onChange="{{ chercher }}" onInput="{{ chercherSuggestion }}" placeholder="Rechercher une commune…" aria-invalid="{{ qErr }}" style="background: transparent; border: 0; color: #1A2230; font: inherit; padding: 11px 0; width: 100%; outline: none">
+      <label for="q" class="sr">Rechercher une commune ou une intercommunalité</label>
+      <input id="q" type="search" list="communes-liste" autocomplete="off" onChange="{{ chercher }}" onInput="{{ chercherSuggestion }}" placeholder="Commune ou intercommunalité…" aria-invalid="{{ qErr }}" style="background: transparent; border: 0; color: #1A2230; font: inherit; padding: 11px 0; width: 100%; outline: none">
     </div>
   </div>
 </header>
@@ -305,10 +305,46 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
   </main>
 
   <aside class="ex-fiche" aria-label="Fiche de la commune" style="flex: 0 1 340px; max-width: 360px; max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 12px 18px; border-left: 1px solid #E1E5EB; background: #F7F8FA; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ epciOn }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">{{ ep.type }}</span><button type="button" onClick="{{ fermerEpci }}" style="border: 0; background: transparent; padding: 0; color: #5B6577; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer">Fermer</button></div>
+        <h2 style="margin: 4px 0 0; font-family: Inter, sans-serif; font-size: 21px; line-height: 1.2">{{ ep.nom }}</h2>
+        <p style="margin: 3px 0 0; color: #5B6577; font-size: 12px; line-height: 1.4">{{ ep.sous }}</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EA580C; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 13px; color: #1A2230">Où agir en priorité ? · éclairage</h3><a href="donnees.html#priorite" style="font-size: 11px; color: #5B6577">Méthode</a></div>
+        <sc-for list="{{ ep.rows }}" as="r" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 1fr 28px; gap: 2px 8px; align-items: center; font-size: 12px"><span style="color: #3E4A5C">{{ r.t }}</span><strong style="text-align: right">{{ r.n }}</strong><span style="grid-column: 1 / 3; height: 6px; background: #EEF1F5; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{ r.w }}; background: {{ r.c }}"></span></span></div></sc-for>
+        <sc-if value="{{ ep.p1On }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 5px; border-top: 1px solid #EEF1F5; padding-top: 7px"><span style="font-size: 12px; font-weight: 600; color: #9A3412">Communes en priorité 1 (part de corridors éclairés)</span><div style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ ep.p1 }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.ouvrir }}" style="border: 1px solid #FDBA74; background: #FFF7ED; color: #7C2D12; border-radius: 99px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer">{{ c.nom }} · {{ c.v }}</button></sc-for></div></div></sc-if>
+        <sc-if value="{{ ep.p1Vide }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5B6577">Aucune commune de l’intercommunalité n’est en priorité 1.</span></sc-if>
+      </div>
+      <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+        <h3 style="margin: 0; font-size: 13px; color: #B45309">Pressions nocturnes <span style="font-weight: 400; color: #5B6577">· 2025</span></h3>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Lumière moyenne</span><strong>{{ ep.rad }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Surface éclairée</span><strong>{{ ep.ecl }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Parcs éoliens</span><strong>{{ ep.parcs }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Communes avec un grand axe bruyant</span><strong>{{ ep.bruit }}</strong></div>
+      </div>
+      <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+        <h3 style="margin: 0; font-size: 13px; color: #5B3FB8">Chauves-souris et protection</h3>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Espèces observées</span><strong>{{ ep.esp }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">dont qui fuient la lumière</span><strong>{{ ep.lum }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">dont menacées (Liste rouge)</span><strong>{{ ep.men }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Communes en Natura 2000</span><strong>{{ ep.natura }}</strong></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Communes à enjeu fort du PNA</span><strong>{{ ep.pna }}</strong></div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #1D4E89; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; color: #3E4A5C"><strong style="display: block; color: #1D4E89; margin-bottom: 3px">Ce que l’intercommunalité peut faire</strong>Si elle est compétente pour le PLU, le PLUi doit comporter une OAP « continuités écologiques » : c’est l’outil pour inscrire une trame noire cohérente entre communes, en commençant par la priorité 1. Les horaires d’extinction restent fixés par chaque maire.</div>
+      <sc-if value="{{ ep.approxOn }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 11px; color: #5B6577">Rattachement estimé par proximité pour : {{ ep.approx }}.</p></sc-if>
+      <button type="button" onClick="{{ exporterEpci }}" style="border: 0; border-radius: 10px; padding: 10px; background: #1D4E89; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Note intercommunale (PDF)</button>
+      <p style="margin: 0; font-size: 11px; color: #5B6577">Cliquez sur une commune de la carte pour ouvrir sa fiche.</p>
+    </div>
+    </sc-if>
+    <sc-if value="{{ ficheComOn }}" hint-placeholder-val="{{ true }}">
     <div>
       <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Commune sélectionnée</span>
       <h2 style="margin: 4px 0 0; font-family: Inter, sans-serif; font-size: 22px">{{ fc.nom }}</h2>
       <p style="margin: 2px 0 0; color: #5B6577; font-size: 12px">{{ fc.dep }}</p>
+      <sc-if value="{{ epciLienOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ ouvrirEpciCom }}" style="margin-top: 4px; border: 0; background: transparent; padding: 0; color: #1D4E89; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; text-align: left">Voir l’intercommunalité : {{ epciNomCom }}</button></sc-if>
     </div>
     <div role="tablist" aria-label="Contenu de la fiche" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: #E6EBF2; border-radius: 10px; padding: 3px; position: sticky; top: -12px; z-index: 2">
       <sc-for list="{{ onglets }}" as="o" hint-placeholder-count="3"><button type="button" role="tab" id="{{ o.id }}" aria-selected="{{ o.on }}" onClick="{{ o.choisir }}" style="border: 0; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; background: {{ o.fond }}; color: {{ o.coul }}; box-shadow: {{ o.ombre }}">{{ o.lab }}</button></sc-for>
@@ -365,7 +401,7 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
     <sc-if value="{{ pistesOn }}" hint-placeholder-val="{{ false }}">
     <div style="background: #FFFFFF; border: 1px solid #15803D; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
       <h3 style="margin: 0; font-size: 13px; color: #15803D">Pistes d'action</h3>
-      <sc-for list="{{ pistes }}" as="a" hint-placeholder-count="3">
+      <sc-for list="{{ pistesVis }}" as="a" hint-placeholder-count="3">
         <div style="font-size: 12px; line-height: 1.45; border-top: 1px solid #EEF1F5; padding-top: 6px">
           <strong style="display: block; color: #1A2230">{{ a.titre }}</strong>
           <span style="color: #3E4A5C">{{ a.txt }}</span>
@@ -373,6 +409,7 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
           <sc-if value="{{ a.src }}" hint-placeholder-val="{{ true }}"><span style="display: block; color: #15803D; font-size: 11px; margin-top: 2px">Source : {{ a.src }}</span></sc-if>
         </div>
       </sc-for>
+      <sc-if value="{{ pistesPlusOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pistesBascule }}" style="align-self: flex-start; border: 1px solid #CDD4DE; background: #FFFFFF; border-radius: 8px; padding: 5px 10px; color: #1A2230; font: inherit; font-size: 12px; cursor: pointer">{{ pistesPlusLab }}</button></sc-if>
       <button type="button" onClick="{{ allerSimuler }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; color: #6D28D9; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer">Tester une mesure dans l'onglet Simuler →</button>
     </div>
     </sc-if>
@@ -534,6 +571,7 @@ input[type=checkbox]{accent-color:#1D4E89;width:18px;height:18px;margin:0}
       <sc-if value="{{ cmpAttente }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; line-height: 1.45; color: #1D4E89">Cliquez sur une deuxième commune sur la carte, ou cherchez-la en haut à droite.</p></sc-if>
       <sc-if value="{{ ficheVideAide }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; line-height: 1.45; color: #B45309">Choisissez d'abord une commune sur la carte.</p></sc-if>
     </div>
+    </sc-if>
   </aside>
 </div>
 <sc-if value="{{ cmpOn }}" hint-placeholder-val="{{ false }}">
@@ -578,7 +616,7 @@ class Component extends DCLogic {
     this.state = {
       layers: { prio: false, pna: false, obs: true, gites: false, evol: false, lumiere: true, eoliennes: true, routes: false, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
-      commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'fenetre', ficheTab: 'diag', plusCouches: false, sim: null, simLum: 'nuit', simEol: null, simBridage: false, simRoute: [], simPlace: null, exportEnCours: false, aideFiche: false
+      commune: null, epci: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'fenetre', ficheTab: 'diag', plusCouches: false, sim: null, simLum: 'nuit', simEol: null, simBridage: false, simRoute: [], simPlace: null, exportEnCours: false, aideFiche: false
     };
     // La carte Leaflet est créée une seule fois puis replacée dans #map-slot à chaque affichage
     this.mapEl = document.createElement('div');
@@ -637,11 +675,14 @@ class Component extends DCLogic {
       const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const gites = await fetch('data/gites.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bruitV = await fetch('data/bruit_lnight.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const interco = await fetch('data/intercommunalites.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (interco && interco.noms_manquants) com.features.forEach((f) => { if (!f.properties.nom && interco.noms_manquants[f.properties.c_insee]) f.properties.nom = interco.noms_manquants[f.properties.c_insee]; });
+      com.features.forEach((f) => { if (!f.properties.nom) f.properties.nom = 'Commune ' + f.properties.c_insee; });
       const obsAn = await fetch('data/observations_annees.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bbox = (f) => { let b = [180, 90, -180, -90]; const walk = (c) => { if (typeof c[0] === 'number') { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; } else c.forEach(walk); }; walk(f.geometry.coordinates); f.bbox = b; };
       com.features.forEach(bbox); mai.features.forEach(bbox);
       const depNom = {}; dep.features.forEach((f) => { depNom[f.properties.code] = f.properties.nom; });
-      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, bruitV, obsAn, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
+      this.data = { man, dep, com, nat, cor, eol, mai, esp, icom, tnoire, gites, bruitV, obsAn, interco, depNom, maxEsp: Math.max(1, ...mai.features.map((f) => f.properties.n_especes || 0)) };
       this.buildLayers();
       this.remplirListe();
       this.map.fitBounds(L.geoJSON(dep).getBounds(), { padding: [10, 10] });
@@ -649,6 +690,8 @@ class Component extends DCLogic {
       // Arrivée depuis la page d'accueil : exploration.html#commune=…
       const h = decodeURIComponent((location.hash.match(/commune=([^&]+)/) || [])[1] || '');
       if (h) { const q = document.getElementById('q'); if (q) q.value = h; this.chercherCommune(h); }
+      const he = decodeURIComponent((location.hash.match(/epci=([^&]+)/) || [])[1] || '');
+      if (he && interco && interco.epci[he]) this.choisirEpci(he);
     } catch (err) {
       this.setState({ dataErr: 'Le fichier ' + err.message + '. Vérifiez que le dossier « data » est bien à la racine du site, et ouvrez le site depuis GitHub Pages (ou un serveur local) : un fichier ouvert directement depuis l\'ordinateur ne peut pas lire les données.' });
     }
@@ -992,12 +1035,12 @@ class Component extends DCLogic {
     if (c.pct_trame_noire > 0) P.push({ titre: 'Protéger la trame noire existante', txt: 'Une partie des corridors reste dans le noir : l’inscrire dans le PLU pour éviter tout nouvel éclairage.', levier: R.oap, src: 'OFB, Trame verte et bleue' });
     // 3. Éoliennes : la commune donne un avis
     if ((c.parcs_eoliens > 0 || mc.some((m) => m.properties.p_eolien)) && haut.length) P.push({ titre: 'Demander un bridage nocturne des éoliennes', txt: 'Des parcs éoliens sont présents dans la commune ou à moins de 1 km des mailles qui la touchent, et ' + haut.length + ' espèce' + (haut.length > 1 ? 's' : '') + ' de haut vol fréquentent le secteur. Arrêter les pales par vent faible la nuit a réduit la mortalité de 44 à 93 %, pour moins de 1 % de production annuelle perdue.', levier: R.eolien + ' Cet avis peut demander un bridage nocturne.', src: S.arnett.court });
-    if (haut.length || luci.length) P.push({ titre: 'Pour un futur parc éolien', txt: 'La recommandation européenne est de placer les éoliennes à 200 m au moins des haies et lisières. Une étude française montre pourtant une activité encore réduite jusqu’à 1 km : -54 % pour les espèces qui chassent près de la végétation (glaneuses), -20 % pour les espèces de vol rapide.', levier: R.eolien, src: S.eurobats.court + ' ; ' + S.barre.court });
     // 4. Routes
     if (c.pct_bruit_Ln50 > 0) P.push({ titre: 'Limiter l’effet des grands axes', txt: 'Un grand axe bruyant traverse la commune. Près des grandes routes, l’activité de plusieurs espèces baisse, et l’effet a été mesuré jusqu’à 5 km. Éviter d’y ajouter de l’éclairage et conserver les haies qui les longent.', levier: R.oap, src: S.claireau.court });
     // 5. Cadre de protection
     if (c.enjeu_pna && /fort/i.test(c.enjeu_pna)) P.push({ titre: 'Commune à enjeu ' + c.enjeu_pna.toLowerCase() + ' du Plan national d’actions', txt: 'Associer le réseau chiroptères local (GCLR) aux projets et tenir compte des gîtes connus dans les documents d’urbanisme.', levier: R.protection, src: 'PNA Chiroptères, DREAL Occitanie (PICTO)' });
     if (c.natura2000) P.push({ titre: 'Site Natura 2000', txt: 'Un projet susceptible d’affecter le site de façon notable doit faire l’objet d’une évaluation de ses incidences.', levier: R.natura, src: '' });
+    if (haut.length || luci.length) P.push({ titre: 'Pour un futur parc éolien', txt: 'La recommandation européenne est de placer les éoliennes à 200 m au moins des haies et lisières. Une étude française montre pourtant une activité encore réduite jusqu’à 1 km : -54 % pour les espèces qui chassent près de la végétation (glaneuses), -20 % pour les espèces de vol rapide.', levier: R.eolien, src: S.eurobats.court + ' ; ' + S.barre.court });
     return P;
   }
   kmVersLatLng(x, y) { return [y / 110.57, x / (111.32 * Math.cos(43.5 * Math.PI / 180))]; }
@@ -1273,7 +1316,7 @@ class Component extends DCLogic {
   }
   pdfEntete(sousTitre) {
     const d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1D4E89;padding-bottom:10px"><div><div style="font-family:Inter,sans-serif;font-weight:700;font-size:18px;color:#1D4E89">Nuits fragmentées</div><div style="font-size:12px;color:#5B6577">Chauves-souris et pressions nocturnes en Languedoc-Roussillon</div></div><div style="text-align:right;font-size:12px;color:#5B6577">' + sousTitre + '<br>Édité le ' + d + '</div></div>';
+    return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1D4E89;padding-bottom:10px"><div><div style="font-family:Inter,sans-serif;font-weight:700;font-size:18px;color:#1D4E89">Atlas des pressions nocturnes</div><div style="font-size:12px;color:#5B6577">Chauves-souris et aménagement du territoire en Languedoc-Roussillon</div></div><div style="text-align:right;font-size:12px;color:#5B6577">' + sousTitre + '<br>Édité le ' + d + '</div></div>';
   }
   pdfPied() {
     return '<div class="pdf-pied">Espèces : observations GBIF (2006-2025) dans les mailles qui touchent la commune ; une absence peut refléter un manque de prospection. Statuts : Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017). Lumière : NASA Black Marble (mesure vers 1 h 30). Bruit, éoliennes, corridors, trame noire, Natura 2000 : voir la page Données et méthode. Une superposition signale un conflit potentiel, pas un impact mesuré.<br>cdrys.github.io/chauves-souris · Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</div>';
@@ -1354,17 +1397,25 @@ class Component extends DCLogic {
     let dl = document.getElementById('communes-liste');
     if (!dl) { dl = document.createElement('datalist'); dl.id = 'communes-liste'; document.body.appendChild(dl); }
     const noms = this.data.com.features.map((f) => f.properties.nom + ' (' + f.properties.c_insee.slice(0, 2) + ')').sort((a, b) => a.localeCompare(b, 'fr'));
-    dl.innerHTML = noms.map((n) => '<option value="' + n.replace(/"/g, '&quot;') + '"></option>').join('');
+    const I = this.data.interco, ep = I ? Object.values(I.epci).map((e) => e.nom + ' (intercommunalité)').sort((a, b) => a.localeCompare(b, 'fr')) : [];
+    dl.innerHTML = ep.concat(noms).map((n) => '<option value="' + n.replace(/"/g, '&quot;') + '"></option>').join('');
   }
   chercherCommune(texte) {
     if (!this.data) return;
     const brut = String(texte || '').trim();
     if (!brut) return;
+    const I = this.data.interco;
+    if (I && !this.state.comparant) {
+      const qe = this.norm(brut.replace(/\s*\(intercommunalit[ée]\)\s*$/i, ''));
+      const cle = Object.keys(I.epci).find((k) => k === brut || this.norm(I.epci[k].nom) === qe);
+      if (cle) { this.choisirEpci(cle); return; }
+    }
     const q = this.norm(brut.replace(/\s*\(\d{2}\)\s*$/, ''));
     const dept = (brut.match(/\((\d{2})\)\s*$/) || [])[1];
     const F = this.data.com.features.filter((f) => !dept || f.properties.c_insee.startsWith(dept));
     const n = (f) => this.norm(f.properties.nom);
     const trouve = F.find((f) => f.properties.c_insee === brut) || F.find((f) => n(f) === q) || F.find((f) => n(f).startsWith(q)) || F.find((f) => n(f).includes(q));
+    if (!trouve && I) { const qe = this.norm(brut); const cle = Object.keys(I.epci).find((k) => this.norm(I.epci[k].nom).includes(qe)); if (cle && qe.length >= 4) { this.choisirEpci(cle); return; } }
     if (!trouve) { this.flash('Aucune commune du Languedoc-Roussillon ne correspond à « ' + brut + ' »'); return; }
     // Le champ renvoie aussi « change » quand il perd le focus : on ignore la commune qu'on vient de choisir pour la comparaison
     if (this.state.cmp && trouve.properties.c_insee === this.state.cmp.c_insee) return;
@@ -1377,7 +1428,89 @@ class Component extends DCLogic {
     this.lyr.sel.clearLayers(); this.lyr.sel.addData(f);
     if (!this.state.commune || this.state.commune.c_insee !== f.properties.c_insee) this.state.sim = null, this.state.simEol = null, this.state.simRoute = [];
     if (zoomer) { this.map.closePopup(); this.map.flyToBounds(this.lyr.sel.getBounds(), { maxZoom: 12, padding: [40, 40], duration: 0.6 }); }
-    this.setState({ commune: f.properties, scope: 'commune', qMsg: '' });
+    this.setState({ commune: f.properties, epci: null, scope: 'commune', qMsg: '', pistesTout: this.state.commune && this.state.commune.c_insee === f.properties.c_insee ? this.state.pistesTout : false });
+  }
+  // ---- Échelle intercommunale ----
+  epciDe(c) { const I = this.data && this.data.interco; return I && c ? I.communes[c.c_insee] || null : null; }
+  membresEpci(code) { return this.data.com.features.filter((f) => this.data.interco.communes[f.properties.c_insee] === code); }
+  choisirEpci(code) {
+    const F = this.membresEpci(code); if (!F.length) return;
+    this.lyr.sel.clearLayers(); F.forEach((f) => this.lyr.sel.addData(f));
+    this.map.closePopup(); this.map.flyToBounds(this.lyr.sel.getBounds(), { padding: [30, 30], duration: 0.6 });
+    const q = document.getElementById('q'); if (q) q.value = this.data.interco.epci[code].nom;
+    this.setState({ epci: code, commune: null, sim: null, simEol: null, simRoute: [], qMsg: '', comparant: false, cmp: null });
+  }
+  epciResume(code) {
+    const I = this.data.interco, E = I.epci[code], F = this.membresEpci(code), P = F.map((f) => f.properties), esp = this.data.esp;
+    const classes = { p1: 0, p2: 0, p3: 0, sombre: 0, ncor: 0, nobs: 0 };
+    const prioList = [];
+    let aireTot = 0, radA = 0, aireRad = 0, eclaire = 0, parcs = 0, bruit = 0, natura = 0, pnaFort = 0;
+    const sp = new Set();
+    P.forEach((p) => {
+      const q = this.prioDe(p); classes[q.k]++;
+      if (q.rang) prioList.push({ p, rang: q.rang, cor: p.pct_corridors_eclaires });
+      const a = this.surfaceCommune(p); aireTot += a;
+      if (p.radiance_moy != null) { radA += p.radiance_moy * a; aireRad += a; }
+      if (p.pct_eclaire != null) eclaire += a * p.pct_eclaire / 100;
+      parcs += p.parcs_eoliens || 0; if (p.pct_bruit_Ln50 > 0) bruit++; if (p.natura2000) natura++; if (p.enjeu_pna && /fort/i.test(p.enjeu_pna)) pnaFort++;
+      ((esp && esp.communes[p.c_insee]) || []).forEach((i) => sp.add(i));
+    });
+    prioList.sort((a, b) => a.rang - b.rang || b.cor - a.cor || a.p.nom.localeCompare(b.p.nom, 'fr'));
+    const spL = [...sp].map((i) => esp.especes[i]);
+    return { E, F, P, n: P.length, classes, prioList, aireTot, rad: aireRad ? radA / aireRad : null, eclaire, parcs, bruit, natura, pnaFort,
+      nEsp: spL.length, nLum: spL.filter((x) => x.lumiere).length, nMen: spL.filter((x) => ['VU', 'EN', 'CR'].includes(x.lr)).length,
+      approx: P.filter((p) => (I.rattachement_approche || []).includes(p.c_insee)).map((p) => p.nom) };
+  }
+  valeursEpci(s) {
+    if (!s.epci || !this.data || !this.data.interco) return { epciOn: false, ficheComOn: true, fermerEpci: () => {}, exporterEpci: () => {}, ep: { nom: '', type: '', sous: '', rows: [], p1: [], p1On: false, p1Vide: false, autres: 0, rad: '', ecl: '', parcs: '', bruit: '', esp: '', lum: '', men: '', natura: '', pna: '', approxOn: false, approx: '' } };
+    const R = this.epciResume(s.epci), f1 = (x) => (x == null ? '-' : x.toFixed(1).replace('.', ','));
+    const typ = { CA: 'Communauté d’agglomération', CC: 'Communauté de communes', CU: 'Communauté urbaine', METRO: 'Métropole' }[R.E.type] || 'Intercommunalité';
+    const lab = { p1: ['Priorité 1', '#9A3412'], p2: ['Priorité 2', '#EA580C'], p3: ['Priorité 3', '#FDBA74'], sombre: ['Corridors déjà dans le noir', '#BFDBFE'], ncor: ['Pas de corridor cartographié', '#E5E7EB'], nobs: ['Pas d’espèce sensible observée', '#F3F4F6'] };
+    const rows = Object.keys(lab).filter((k) => R.classes[k]).map((k) => ({ t: lab[k][0], c: lab[k][1], n: R.classes[k], w: Math.max(4, Math.round(100 * R.classes[k] / R.n)) + '%' }));
+    const p1 = R.prioList.filter((x) => x.rang === 1);
+    const ouvrir = (p) => () => { const f = this.data.com.features.find((x) => x.properties.c_insee === p.c_insee); if (f) this.choisirCommune(f, true); };
+    return {
+      epciOn: true, ficheComOn: false,
+      ep: { nom: R.E.nom, type: typ,
+        sous: R.n + ' commune' + (R.n > 1 ? 's' : '') + ' étudiée' + (R.n > 1 ? 's' : '') + (R.E.nb_communes_total !== R.n ? ' (l’intercommunalité en compte ' + R.E.nb_communes_total + ' en 2026, certaines hors Languedoc-Roussillon ou issues de fusions)' : ''),
+        rows, p1: p1.map((x) => ({ nom: x.p.nom, v: Math.round(x.cor) + ' %', ouvrir: ouvrir(x.p) })), p1On: p1.length > 0, p1Vide: p1.length === 0,
+        autres: R.prioList.filter((x) => x.rang > 1).length,
+        rad: f1(R.rad) + ' nW/cm²/sr', ecl: f1(R.eclaire) + ' km² (' + Math.round(100 * R.eclaire / (R.aireTot || 1)) + ' %)', parcs: String(R.parcs), bruit: R.bruit + ' sur ' + R.n,
+        esp: R.nEsp + ' espèces', lum: String(R.nLum), men: String(R.nMen), natura: R.natura + ' sur ' + R.n, pna: R.pnaFort + ' sur ' + R.n,
+        approxOn: R.approx.length > 0, approx: R.approx.join(', ') },
+      fermerEpci: () => { this.lyr.sel.clearLayers(); this.setState({ epci: null }); },
+      exporterEpci: () => this.exporterNoteEpci()
+    };
+  }
+  exporterNoteEpci() {
+    const code = this.state.epci; if (!code) return;
+    const R = this.epciResume(code), V = this.valeursEpci(this.state).ep, f1 = (x) => (x == null ? '-' : x.toFixed(1).replace('.', ','));
+    const lab = { p1: 'Priorité 1', p2: 'Priorité 2', p3: 'Priorité 3', sombre: 'Déjà dans le noir', ncor: 'Pas de corridor', nobs: 'Pas d’espèce sensible' };
+    const ordre = { p1: 0, p2: 1, p3: 2, sombre: 3, ncor: 4, nobs: 5 };
+    const lignes = R.P.map((p) => ({ p, q: this.prioDe(p) })).sort((a, b) => ordre[a.q.k] - ordre[b.q.k] || (b.p.pct_corridors_eclaires || 0) - (a.p.pct_corridors_eclaires || 0) || a.p.nom.localeCompare(b.p.nom, 'fr'));
+    const tr = (x) => '<div>' + x.p.nom + '</div><div>' + lab[x.q.k] + '</div><div>' + (x.p.pct_corridors_eclaires == null ? '-' : Math.round(x.p.pct_corridors_eclaires) + ' %') + '</div><div>' + f1(x.p.radiance_moy) + '</div><div>' + (x.p.parcs_eoliens || 0) + '</div><div>' + (x.p.natura2000 ? 'Oui' : 'Non') + '</div>';
+    const tete = '<div class="t">Commune</div><div class="t">Éclairage</div><div class="t">Corridors éclairés</div><div class="t">Lumière (nW)</div><div class="t">Parcs éoliens</div><div class="t">Natura 2000</div>';
+    const grille = (rows) => '<div style="display:grid;grid-template-columns:1.6fr 1.2fr 0.9fr 0.8fr 0.8fr 0.8fr;border:1px solid #E1E5EB;border-radius:10px;overflow:hidden;font-size:10.5px" class="pdf-tab">' + tete + rows.map(tr).join('') + '</div>';
+    const st = '<style>.pdf-tab div{padding:4px 8px;border-top:1px solid #E1E5EB}.pdf-tab .t{border-top:0;background:#F1F3F6;font-weight:700}</style>';
+    const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
+    const page1n = 16, parPage = 34, pages = [lignes.slice(0, page1n)];
+    for (let i = page1n; i < lignes.length; i += parPage) pages.push(lignes.slice(i, i + parPage));
+    const NP = pages.length + 1;
+    let html = this.pdfStyles() + st + '<div class="pdf-page">' + this.pdfEntete('Note intercommunale')
+      + '<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">' + V.type + '</div><h1>' + V.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + V.sous + '</div></div>'
+      + '<div class="pdf-bloc" style="background:#FFF7ED;border:1px solid #EA580C"><h2 style="color:#1A2230">En bref</h2><div style="font-size:12px;line-height:1.5;color:#3E4A5C">'
+      + R.classes.p1 + ' commune' + (R.classes.p1 > 1 ? 's' : '') + ' en priorité 1, ' + R.classes.p2 + ' en priorité 2 et ' + R.classes.p3 + ' en priorité 3 pour l’éclairage. ' + R.classes.sombre + ' commune' + (R.classes.sombre > 1 ? 's ont' : ' a') + ' des corridors déjà dans le noir, à préserver. '
+      + R.nEsp + ' espèces de chauves-souris observées sur le territoire, dont ' + R.nLum + ' qui fuient la lumière et ' + R.nMen + ' menacées en France (Liste rouge).</div></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes (2025)</h2>' + l('Lumière moyenne', V.rad) + l('Surface éclairée', V.ecl) + l('Parcs éoliens', V.parcs) + l('Communes avec un grand axe bruyant', V.bruit) + '</div>'
+      + '<div class="pdf-bloc"><h2 style="color:#15803D">Protection</h2>' + l('Communes en site Natura 2000', V.natura) + l('Communes à enjeu fort du PNA', V.pna) + l('Espèces menacées observées', V.men) + '</div></div>'
+      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1A2230">Communes, de la plus prioritaire à la moins prioritaire</h2>' + grille(pages[0]) + '</div>'
+      + '<div class="pdf-pied">Page 1 sur ' + NP + '.</div></div>';
+    pages.slice(1).forEach((pg, i) => { html += '<div class="pdf-page">' + this.pdfEntete('Note intercommunale · ' + V.nom + ' (' + (i + 2) + '/' + NP + ')') + grille(pg) + '<div class="pdf-pied">Page ' + (i + 2) + ' sur ' + NP + '.</div></div>'; });
+    html += '<div class="pdf-page">' + this.pdfEntete('Note intercommunale · ' + V.nom + ' (' + NP + '/' + NP + ')')
+      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1D4E89">Ce que l’intercommunalité peut faire</h2><div style="font-size:11.5px;line-height:1.5;color:#3E4A5C">Si l’intercommunalité est compétente en matière de plan local d’urbanisme, le PLUi doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2) : c’est l’outil pour inscrire une trame noire cohérente entre communes, en commençant par les communes en priorité 1. Les horaires d’extinction restent fixés par chaque maire (CGCT, art. L2212-2) : une démarche coordonnée entre communes voisines évite de laisser des corridors éclairés d’une commune à l’autre. Pour un projet éolien, chaque commune concernée rend un avis (Code de l’environnement, art. R181-38).</div></div>'
+      + '<div class="pdf-bloc"><h2 style="color:#1A2230">Comment lire cette note</h2><div style="font-size:11px;line-height:1.45;color:#3E4A5C">Composition des intercommunalités au 1er janvier 2026 (DGCL). Le classement des communes suit la règle « Où agir en priorité ? » décrite sur la page Données et méthode : présence d’espèces qui fuient la lumière, puis part des corridors écologiques éclairés vers 1&nbsp;h&nbsp;30, en trois tiers à l’échelle du Languedoc-Roussillon. La lumière moyenne est pondérée par la surface des communes. La mesure satellite ne distingue pas l’éclairage public de l’éclairage privé.' + (R.approx.length ? ' Rattachement estimé par proximité pour : ' + R.approx.join(', ') + '.' : '') + '</div></div>'
+      + this.pdfPied() + '</div>';
+    this.genererPDF(html, 'note-intercommunale-' + this.slug(V.nom) + '.pdf');
   }
   flash(msg) {
     this.setState({ qMsg: msg });
@@ -1567,13 +1700,16 @@ class Component extends DCLogic {
       setFond: (e) => this.setState({ fond: e.target.value }),
       obsOn: !!L.obs,
       ...this.valeursSim(),
+      ...this.valeursEpci(s),
+      epciLienOn: !!(s.commune && this.epciDe(s.commune)), epciNomCom: s.commune && this.epciDe(s.commune) ? this.data.interco.epci[this.epciDe(s.commune)].nom : '', ouvrirEpciCom: () => { const c = this.epciDe(this.state.commune); if (c) this.choisirEpci(c); },
       onglets: [['diag', 'Diagnostic'], ['evo', 'Évolution'], ['sim', 'Simuler']].map(([k, lab]) => ({ id: 'ong-' + k, lab, on: s.ficheTab === k ? 'true' : 'false', fond: s.ficheTab === k ? '#FFFFFF' : 'transparent', coul: s.ficheTab === k ? (k === 'sim' ? '#6D28D9' : '#1A2230') : '#5B6577', ombre: s.ficheTab === k ? '0 1px 3px rgba(15,23,42,.15)' : 'none', choisir: () => this.setState({ ficheTab: k }) })),
       tabDiag: s.ficheTab === 'diag', tabEvo: s.ficheTab === 'evo', tabSim: s.ficheTab === 'sim',
       simInvite: !s.commune,
       evoIntro: s.commune ? 'Évolution de ' + (s.commune.nom || 'la commune') + ' jusqu\'à l\'année du curseur (' + s.year + ').' : 'Évolution du Languedoc-Roussillon jusqu\'à l\'année du curseur (' + s.year + '). Choisissez une commune pour voir la sienne.',
       prio: (s.commune && this.data && this.prioDe(s.commune)) || { label: '', detail: '', fond: '#FFF', bord: '#FFF', texte: '#000' }, prioOn: !!(s.commune && this.data && this.prioBornes),
       prioLeg: this.data && this.prioBornes ? this.prioLegende() : [], prioLegOn: !!(L.prio && this.data && this.prioBornes),
-      pistes: s.commune && this.data ? this.pistesDe(s.commune) : [], pistesOn: !!(s.commune && this.data && this.pistesDe(s.commune).length),
+      pistes: s.commune && this.data ? this.pistesDe(s.commune) : [],
+      ...(() => { const P = s.commune && this.data ? this.pistesDe(s.commune) : []; return { pistesVis: s.pistesTout ? P : P.slice(0, 3), pistesPlusOn: P.length > 3, pistesPlusLab: s.pistesTout ? 'Afficher seulement les 3 premières' : 'Afficher les ' + (P.length - 3) + ' autres pistes', pistesBascule: () => this.setState({ pistesTout: !this.state.pistesTout }) }; })(), pistesOn: !!(s.commune && this.data && this.pistesDe(s.commune).length),
       allerSimuler: () => this.setState({ ficheTab: 'sim' }),
       evoRows: s.commune && this.data ? this.evolutionDe(s.commune.c_insee, s.year) : [],
       evoOn: !!(s.commune && this.data && this.evolutionDe(s.commune.c_insee, s.year).length),

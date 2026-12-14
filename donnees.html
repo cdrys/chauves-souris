@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Données et méthode - Nuits fragmentées</title>
+<title>Données et méthode - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
@@ -11,7 +11,7 @@ body{margin:0;background:#FFFFFF}
 a{color:#1D4E89}a:hover{color:#163D6B}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical-align:top}
 
-/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
 .nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
 .nf-bandeau a{color:#FFFFFF}
 .nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
@@ -41,9 +41,9 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
 <div id="app"></div>
 <template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
 
-<div class="nf-bandeau" role="note">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
 <header class="nf-header" style="position: relative">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html">Présentation</a>
     <a class="nf-link" href="exploration.html">Carte des communes</a>
@@ -87,7 +87,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
     <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
       <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Télécharger les indicateurs</h2>
       <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les indicateurs calculés par l'application, agrégés par commune : enjeu du Plan national d'actions, radiance moyenne, part de surface bruyante, part des corridors en zone éclairée, nombre de parcs éoliens et sites Natura 2000. Les couches sources se téléchargent auprès de leurs producteurs (colonne « Accès »).</p>
-      <span style="font-size: 12px; color: #3E4A5C">Licence : indicateurs diffusés sous licence CC BY 4.0, dans le respect des licences de chaque source (colonne « Accès ») · À citer : CHADRYS C. et OSTERMANN H. (2026). <em>Nuits fragmentées : chauves-souris et pressions nocturnes en Languedoc-Roussillon</em>. Projet UE Webmapping, M2 OTG, Université de Strasbourg</span>
+      <span style="font-size: 12px; color: #3E4A5C">Licence : indicateurs diffusés sous licence CC BY 4.0, dans le respect des licences de chaque source (colonne « Accès ») · À citer : CHADRYS C. et OSTERMANN H. (2026). <em>Atlas des pressions nocturnes : chauves-souris et aménagement du territoire en Languedoc-Roussillon</em>. Projet UE Webmapping, M2 OTG, Université de Strasbourg</span>
     </div>
     <a href="data/indicateurs_par_commune.csv" download style="padding: 13px 18px; border-radius: 10px; background: #1D4E89; color: #FFFFFF; font-weight: 600; text-decoration: none; flex: none">Indicateurs par commune (CSV)</a>
   </section>
@@ -96,6 +96,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
     <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
       <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Traitements</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+        <li>Intercommunalités : composition des EPCI à fiscalité propre au 1er janvier 2026 (DGCL, via le paquet @etalab/decoupage-administratif) ; les communes fusionnées depuis le découpage des données sont rattachées à l'EPCI de leur commune nouvelle, et deux communes sans correspondance (codes 30157 et 30190) à l'EPCI de la commune voisine la plus proche</li>
         <li>Observations GBIF filtrées (chauves-souris identifiées à l'espèce, présences, hors spécimens de musée, incertitude ≤ 10 km, 2006-2025, Languedoc-Roussillon, doublons retirés), puis regroupées par maille de 10 km</li>
         <li>Statut de chaque espèce repris de la Liste rouge France (2017) au lieu de la liste mondiale fournie par GBIF</li>
         <li>Pollution lumineuse : composites annuels Black Marble reprojetés à 500 m ; un pixel est « éclairé » au-delà de 1 nW/cm²/sr</li>
@@ -121,6 +122,17 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
         <li>À l'échelle d'une commune, les pourcentages portent souvent sur très peu de mailles</li>
       </ul>
     </div>
+  </section>
+
+  <section id="outils-existants" style="background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Outils existants et place de cet atlas</h2>
+    <p style="margin: 0; color: #3E4A5C; line-height: 1.6">D'autres outils traitent de l'éclairage nocturne dans la région. L'atlas ne les remplace pas : il couvre l'ensemble du Languedoc-Roussillon, croise la lumière avec les éoliennes et le bruit, et s'appuie sur les observations de chauves-souris pour proposer, commune par commune et par intercommunalité, des priorités et des leviers d'action.</p>
+    <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+      <li><a href="https://www.inrae.fr/en/news/reducing-urban-lighting-balancing-needs-biodiversity-and-urban-residents" target="_blank" rel="noopener">SustainLight</a>, application web issue d'une étude de l'INRAE, du MNHN, d'AgroParisTech et de La TeleScop sur la métropole de Montpellier. Elle croise les besoins de six groupes d'espèces avec les attentes des habitants, à l'échelle de la rue et du lampadaire (Tardieu et al. 2025, Nature Cities). Elle est plus fine que l'atlas, mais limitée à la métropole et à l'éclairage.</li>
+      <li>La cartographie des extinctions de l'éclairage public 2014-2024 du Cerema, publiée en juillet 2025, qui indique les communes pratiquant probablement l'extinction en cœur de nuit (<a href="https://www.banquedesterritoires.fr/eclairage-public-les-extinctions-nocturnes-ont-progresse-entre-2014-et-2024" target="_blank" rel="noopener">présentation</a>).</li>
+      <li>La <a href="https://www.data.gouv.fr/datasets/modelisation-de-la-trame-noire-en-occitanie" target="_blank" rel="noopener">modélisation de la trame noire en Occitanie</a> (Région Occitanie, La TeleScop et DarkSkyLab), plus précise que le calcul de trame noire du projet.</li>
+      <li>Le <a href="https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/prac_occitanie_vf.pdf" target="_blank" rel="noopener">plan régional d'actions Chiroptères Occitanie 2018-2027</a> et les données de la DREAL sur <a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie</a>.</li>
+    </ul>
   </section>
 
   <section id="priorite" style="background: #FFFFFF; border: 1px solid #EA580C; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
@@ -173,7 +185,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
 
 <footer class="nf-footer">
   <div class="nf-footer-in">
-    <div><h2>Le projet</h2><p style="margin: 0">« Nuits fragmentées » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
+    <div><h2>Le projet</h2><p style="margin: 0">L’« Atlas des pressions nocturnes » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
     <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
     <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
   </div>

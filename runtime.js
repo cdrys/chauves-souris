@@ -1,5 +1,5 @@
 /*
- * Moteur minimal de la maquette « Nuits fragmentées ».
+ * Moteur minimal de la maquette « Atlas des pressions nocturnes ».
  * Chaque page contient un modèle (<template id="dc-template">) et sa logique
  * (<script type="text/x-dc" id="dc-logic">, une classe Component).
  * Ce script affiche le modèle, remplit les {{ valeurs }}, répète les <sc-for>,

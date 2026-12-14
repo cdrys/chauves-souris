@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comprendre - Nuits fragmentées</title>
+<title>Comprendre - Atlas des pressions nocturnes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
@@ -11,7 +11,7 @@ body{margin:0;background:#FFFFFF}
 a{color:#1D4E89}a:hover{color:#163D6B}
 tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB}
 
-/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+/* Charte Atlas des pressions nocturnes : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
 .nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
 .nf-bandeau a{color:#FFFFFF}
 .nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
@@ -41,9 +41,9 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
 <div id="app"></div>
 <template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
 
-<div class="nf-bandeau" role="note">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<div class="nf-bandeau" role="note">Projet universitaire (Université de Strasbourg), non officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l’avis des services de l’État.</div>
 <header class="nf-header" style="position: relative">
-  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html">Présentation</a>
     <a class="nf-link" href="exploration.html">Carte des communes</a>
@@ -175,7 +175,7 @@ tbody th,tbody td{text-align:left;padding:12px 16px;border-top:1px solid #E1E5EB
 <p style="max-width: 1120px; margin: 0 auto; padding: 12px 24px; font-size: 12px; color: #5B6577">Sources des fiches : INPN ; Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017) ; PNA Chiroptères 2016-2025 ; GBIF ; photos : Wikimedia Commons (auteur et licence sous chaque photo).</p>
 <footer class="nf-footer">
   <div class="nf-footer-in">
-    <div><h2>Le projet</h2><p style="margin: 0">« Nuits fragmentées » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
+    <div><h2>Le projet</h2><p style="margin: 0">L’« Atlas des pressions nocturnes » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
     <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
     <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
   </div>
