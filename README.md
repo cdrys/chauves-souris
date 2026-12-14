@@ -1,61 +1,50 @@
-# Atlas des pressions nocturnes - chauves-souris et aménagement du territoire en Languedoc-Roussillon
+# Atlas des pressions nocturnes
 
-Maquette cliquable d'une application de webmapping sur les **chauves-souris et les pressions nocturnes en Languedoc-Roussillon** (pollution lumineuse, bruit nocturne, éoliennes), destinée aux élus et aux aménageurs.
+Chauves-souris et aménagement du territoire en Languedoc-Roussillon : un outil d'aide à la décision pour les élus, les services techniques et les aménageurs.
 
-Projet de l'UE Webmapping - Master 2 OTG, Université de Strasbourg.
-Auteures : CHADRYS Camille et OSTERMANN Hélène.
+Projet de l'UE Webmapping, Master Géomatique, Université de Strasbourg (2026).
+Auteures : CHADRYS Camille et OSTERMANN Hélène. Site en ligne : https://cdrys.github.io/chauves-souris/
 
-> **Problématique** : dans quelle mesure la pollution lumineuse, le bruit nocturne et le développement de l'éolien depuis 2006 affectent-ils les territoires des chauves-souris en Languedoc-Roussillon, et quelles continuités nocturnes faut-il préserver en priorité ?
+> **Problématique** : dans quelle mesure nos infrastructures fragmentent-elles la nuit des chauves-souris ?
 
-⚠️ Il s'agit d'une **maquette** : la carte est un fond schématique et les valeurs entre crochets (`[N]`, `[valeur]`…) sont des emplacements réservés. Elle ne contient aucune donnée réelle.
+Ce n'est pas un site officiel : les résultats sont indicatifs et ne remplacent ni un inventaire de terrain, ni l'avis des services de l'État.
 
 ## Pages
 
 | Fichier | Onglet | Contenu |
 |---|---|---|
-| `index.html` | Présentation | Problématique, recherche de commune, pressions étudiées, mode d'emploi |
-| `exploration.html` | Exploration | Carte interactive, gestionnaire de couches, curseur temporel, indicateurs, fiche commune, visite guidée, mode daltonisme |
-| `interpretation.html` | Interprétation | Clés de lecture, sensibilité des groupes aux pressions, fiches espèces |
-| `donnees.html` | Données et méthode | Sources, accès aux données, téléchargement des indicateurs, traitements, précautions |
+| `index.html` | Présentation | Recherche d'une commune ou d'une intercommunalité, chiffres clés, mode d'emploi, questions fréquentes des élus, ressources |
+| `exploration.html` | Exploration | Carte interactive, couches, curseur 2006-2025, fiche commune (diagnostic, évolution, simulation), fiche intercommunale, comparaison, notes PDF |
+| `interpretation.html` | Interprétation | Clés de lecture, sensibilité des groupes d'espèces, « Qui décide quoi ? », fiches espèces |
+| `donnees.html` | Données et méthode | Sources, traitements, limites, règle de classement des priorités, hypothèses du simulateur, téléchargement, outils existants |
+| `pour-les-petits.html` | Sensibiliser les habitants | Outils pour expliquer la décision aux habitants, lien vers le site pour enfants `pipa-la-chauve-souris/` |
 
 `runtime.js` est un petit script commun (sans bibliothèque externe) qui affiche chaque page et gère les interactions.
 
-## Voir la maquette
+## Voir le site
 
-- **En local** : les pages s'ouvrent dans un navigateur. Si un navigateur bloque l'ouverture directe des fichiers, lancer un petit serveur dans le dossier :
-  ```bash
-  python3 -m http.server 8000
-  ```
-  puis ouvrir http://localhost:8000.
-- **En ligne avec GitHub Pages** : dans le dépôt, *Settings → Pages → Build and deployment*, choisir *Deploy from a branch*, la branche `main` et le dossier `/ (root)`. La maquette sera publiée à l'adresse `https://<utilisateur>.github.io/<nom-du-depot>/`.
-
-## Choix de conception
-
-- Couches regroupées par thème selon la problématique : chauves-souris, pressions nocturnes, continuités, contexte.
-- Code couleur repris des conventions (trame verte, trame noire, Natura 2000, pollution lumineuse en couleurs chaudes, conflits en rouge) et identique entre la carte et les graphiques.
-- Palette adaptée au daltonisme (Okabe-Ito) activable en un clic ; chaque couche se distingue aussi par sa forme.
-- Données sensibles (gîtes, observations) diffusées uniquement de façon agrégée (mailles de 10 km, centroïdes).
+- **En local** : lancer `python3 -m http.server 8000` dans le dossier, puis ouvrir http://localhost:8000 (un fichier ouvert directement ne peut pas lire le dossier `data`).
+- **En ligne** : GitHub Pages, branche `main`, dossier `/ (root)`.
 
 ## Aide à la décision
 
 - La couche « Où agir en priorité ? » classe les communes pour l'éclairage public. Une commune est classée si au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) y a été observée et si une partie de ses corridors SRCE est éclairée vers 1 h 30. Les communes classées sont réparties en trois tiers selon cette part (priorité 1 à 3). Règle détaillée sur `donnees.html#priorite`.
-- Chaque piste d'action de la fiche indique le levier juridique de la commune (pouvoir de police du maire, OAP du PLU, avis sur l'autorisation environnementale, évaluation des incidences Natura 2000) et sa source scientifique.
-- Le bouton « Note d'aide à la décision (PDF) » produit une note de 3 pages (4 avec une simulation) : synthèse, diagnostic, évolution, pistes et leviers, cadre réglementaire, méthode et références.
+- Chaque piste d'action de la fiche indique le levier juridique (pouvoir de police du maire, OAP du PLU, avis sur l'autorisation environnementale, évaluation des incidences Natura 2000) et sa source scientifique.
+- La fiche commune s'exporte en note d'aide à la décision de 3 pages (4 avec une simulation) ; la fiche intercommunale s'exporte en note intercommunale avec le classement de toutes ses communes.
 
 ## Charte graphique
 
-- Charte sobre inspirée des portails publics de données (bandeau d'information, en-tête avec nom du projet, navigation soulignée, pied de page à trois colonnes), sans reprendre l'identité de l'État : ni Marianne, ni bloc-marque, ni police Marianne, réservés aux services de l'État.
-- Couleurs : bleu nuit `#14213D` (bandeau, titres), bleu `#1D4E89` (liens, boutons), fonds neutres `#F6F7F9`, bordures `#DDE2E8`. Les couleurs des couches (lumière, corridors, éoliennes) ne changent pas.
-- Typographie unique : Inter.
+- Charte sobre, proche des portails publics de données (bandeau d'information, nom du site en toutes lettres, menu souligné, fil d'Ariane, pied de page avec plan du site), sans reprendre l'identité de l'État : ni Marianne, ni bloc-marque, ni police Marianne, réservés aux services de l'État.
+- Police : Source Sans 3. Bleu `#1D4E89` pour les liens, boutons et filets ; textes `#1E1E1E` ; angles droits ; sections séparées par des filets plutôt que des cadres.
+- Les couleurs des couches (lumière, corridors, éoliennes) et la palette pour daltoniens (Okabe-Ito) ne changent pas. Le site pour enfants garde son propre style.
 
-## Sources des données prévues
+## Sources des données
 
-GBIF (observations), GCLR (gîtes), PICTO-Occitanie (Plan national d'actions, pollution lumineuse, parcs éoliens, bruit nocturne, trame noire, Natura 2000), SRCE Languedoc-Roussillon (trame verte et bleue), INPN (fiches espèces), IGN Admin Express (limites communales).
+GBIF (observations 2006-2025), NASA Black Marble (lumière 2012-2025), PICTO-Occitanie (parcs éoliens, bruit nocturne, Plan national d'actions, Natura 2000, limites communales), SRCE Languedoc-Roussillon (corridors), GCLR et INPN (gîtes suivis), INPN et Liste rouge France 2017 (espèces), DGCL via Etalab (intercommunalités au 1er janvier 2026). Détail et licences sur la page Données et méthode.
 
 ## Outils
 
-Maquette conçue avec l'aide d'un outil d'IA (Claude, Anthropic), puis relue et ajustée par les auteurs.
-
+Site conçu avec l'aide d'un outil d'IA (Claude, Anthropic), puis relu et ajusté par les auteures.
 
 ## Données de la carte (dossier `data`)
 
@@ -67,7 +56,8 @@ produit par la cellule 15 du notebook de nettoyage :
 - `departements.geojson`, `communes.geojson`, `natura2000.geojson`, `corridors.geojson`,
   `parcs_eoliens.geojson`, `mailles.geojson` ;
 - `lumiere_<année>_normal.png` et `lumiere_<année>_cvd.png` (2012-2025) ;
-- `bruit_lnight.geojson` : zones de bruit nocturne par seuil de 5 dB (cellule 15 bis ; à défaut, le site affiche l’ancienne image `bruit_lnight.png`).
+- `bruit_lnight.geojson` : zones de bruit nocturne par seuil de 5 dB (cellule 15 bis ; à défaut, le site affiche l’ancienne image `bruit_lnight.png`) ;
+- `intercommunalites.json` : rattachement de chaque commune à son intercommunalité (cellule 15 ter).
 
 La carte ne fonctionne qu'en ligne (GitHub Pages) ou via un petit serveur local
 (`python3 -m http.server` dans le dossier du site, puis http://localhost:8000) :
