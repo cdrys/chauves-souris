@@ -46,8 +46,8 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
   <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Atlas des pressions nocturnes</strong><span>Chauves-souris et aménagement du territoire · Languedoc-Roussillon</span></span></a>
   <nav aria-label="Navigation principale" class="nf-nav">
     <a class="nf-link" href="index.html">Présentation</a>
-    <a class="nf-link" href="exploration.html">Carte des communes</a>
-    <a class="nf-link" href="interpretation.html">Comprendre</a>
+    <a class="nf-link" href="exploration.html">Exploration</a>
+    <a class="nf-link" href="interpretation.html">Interprétation</a>
     <a class="nf-link" href="donnees.html" aria-current="page">Données et méthode</a>
     <a class="nf-link" href="pour-les-petits.html"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
   </nav>
@@ -96,7 +96,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
     <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
       <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Traitements</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
-        <li>Intercommunalités : composition des EPCI à fiscalité propre au 1er janvier 2026 (DGCL, via le paquet @etalab/decoupage-administratif) ; les communes fusionnées depuis le découpage des données sont rattachées à l'EPCI de leur commune nouvelle, et deux communes sans correspondance (codes 30157 et 30190) à l'EPCI de la commune voisine la plus proche</li>
+        <li>Intercommunalités : composition des EPCI à fiscalité propre au 1er janvier 2026 (DGCL, via le paquet @etalab/decoupage-administratif) ; les communes fusionnées depuis le découpage des données sont rattachées à l'EPCI de leur commune nouvelle, y compris Mars (30157) et Notre-Dame-de-la-Rouvière (30190), absentes du référentiel et rattachées à la main à Bréau-Mars et Val-d'Aigoual (fusions du 1er janvier 2019)</li>
         <li>Observations GBIF filtrées (chauves-souris identifiées à l'espèce, présences, hors spécimens de musée, incertitude ≤ 10 km, 2006-2025, Languedoc-Roussillon, doublons retirés), puis regroupées par maille de 10 km</li>
         <li>Statut de chaque espèce repris de la Liste rouge France (2017) au lieu de la liste mondiale fournie par GBIF</li>
         <li>Pollution lumineuse : composites annuels Black Marble reprojetés à 500 m ; un pixel est « éclairé » au-delà de 1 nW/cm²/sr</li>
