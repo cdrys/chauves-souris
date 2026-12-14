@@ -30,7 +30,7 @@ Ce n'est pas un site officiel : les résultats sont indicatifs et ne remplacent 
 
 - La couche « Où agir en priorité ? » classe les communes pour l'éclairage public. Une commune est classée si au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) y a été observée et si une partie de ses corridors SRCE est éclairée vers 1 h 30. Les communes classées sont réparties en trois tiers selon cette part (priorité 1 à 3). Règle détaillée sur `donnees.html#priorite`.
 - Chaque piste d'action de la fiche indique le levier juridique (pouvoir de police du maire, OAP du PLU, avis sur l'autorisation environnementale, évaluation des incidences Natura 2000) et sa source scientifique.
-- La fiche commune s'exporte en note d'aide à la décision de 3 pages (4 avec une simulation) ; la fiche intercommunale s'exporte en note intercommunale avec le classement de toutes ses communes.
+- La fiche commune s'exporte en note communale de 3 pages (4 avec une simulation) ; la fiche intercommunale s'exporte en note intercommunale avec le classement de toutes ses communes. Les notes suivent une mise en page de note technique : titres numérotés, tableaux à filets, texte en noir et une seule couleur d'accent.
 
 ## Charte graphique
 

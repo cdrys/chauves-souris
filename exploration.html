@@ -347,7 +347,7 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
         <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Communes en Natura 2000</span><strong>{{ ep.natura }}</strong></div>
         <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #3E4A5C">Communes à enjeu fort du PNA</span><strong>{{ ep.pna }}</strong></div>
       </div>
-      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 2px; font-size: 12.5px; line-height: 1.5; color: #3A3A3A"><strong style="display: block; color: #1D4E89; margin-bottom: 3px">Ce que l’intercommunalité peut faire</strong>Si elle est compétente pour le PLU, le PLUi doit comporter une OAP « continuités écologiques » : c’est l’outil pour inscrire une trame noire cohérente entre communes, en commençant par la priorité 1. Les horaires d’extinction restent fixés par chaque maire.</div>
+      <div style="border-top: 2px solid #1D4E89; padding: 10px 0 2px; font-size: 12.5px; line-height: 1.5; color: #3A3A3A"><strong style="display: block; color: #1D4E89; margin-bottom: 3px">Ce que l’intercommunalité peut faire</strong>Si elle est compétente pour le PLU, le PLUi doit comporter une OAP « continuités écologiques » : elle permet d’inscrire une trame noire cohérente entre communes, en commençant par celles en priorité 1. Les horaires d’extinction restent fixés par chaque maire.</div>
       <sc-if value="{{ ep.approxOn }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 11px; color: #5B6577">Rattachement estimé par proximité pour : {{ ep.approx }}.</p></sc-if>
       <button type="button" onClick="{{ exporterEpci }}" style="border: 0; border-radius: 10px; padding: 10px; background: #1D4E89; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Note intercommunale (PDF)</button>
       <p style="margin: 0; font-size: 11px; color: #5B6577">Cliquez sur une commune de la carte pour ouvrir sa fiche.</p>
@@ -942,23 +942,23 @@ class Component extends DCLogic {
     if (!ic) return [];
     const A = IC.annees, f1 = (v) => (Math.round(v * 10) / 10).toLocaleString('fr-FR');
     const lignes = [];
-    const ligne = (lab, b, txt, delta, sens) => {
+    const ligne = (lab, b, v0, v1, u, delta, sens) => {
       const couleurs = { pire: ['#FDE7D8', '#9A3412'], mieux: ['#DCF2E3', '#166534'], neutre: ['#E6EBF2', '#3E4A5C'] };
       const [bg, fg] = couleurs[sens];
-      lignes.push({ lab, per: b.a0 + ' → ' + b.a1, txt, delta, bg, fg });
+      lignes.push({ lab, per: b.a0 + '-' + b.a1, txt: 'de ' + v0 + ' à ' + v1 + u, v0: v0 + u, v1: v1 + u, delta, bg, fg });
     };
     const sensDe = (d, seuil) => (Math.abs(d) < seuil ? 'neutre' : d > 0 ? 'pire' : 'mieux');
     const bR = this.bornesSerie(ic.r, A, an);
     if (bR) {
       const d = bR.v1 - bR.v0, pct = bR.v0 > 0.05 ? 100 * d / bR.v0 : null;
-      ligne('Lumière moyenne', bR, f1(bR.v0) + ' → ' + f1(bR.v1) + ' nW', pct == null ? (d >= 0 ? '+' : '') + f1(d) : (pct >= 0 ? '+' : '') + Math.round(pct) + ' %', Math.abs(d) < 0.2 ? 'neutre' : sensDe(pct == null ? d : pct, 5));
+      ligne('Lumière moyenne', bR, f1(bR.v0), f1(bR.v1), ' nW', pct == null ? (d >= 0 ? '+' : '') + f1(d) : (pct >= 0 ? '+' : '') + Math.round(pct) + ' %', Math.abs(d) < 0.2 ? 'neutre' : sensDe(pct == null ? d : pct, 5));
     }
     const bC = this.bornesSerie(ic.c, A, an);
-    if (bC) { const d = bC.v1 - bC.v0; ligne('Corridors en zone éclairée', bC, f1(bC.v0) + ' → ' + f1(bC.v1) + ' %', (d >= 0 ? '+' : '') + f1(d) + ' pt', sensDe(d, 1)); }
+    if (bC) { const d = bC.v1 - bC.v0; ligne('Corridors en zone éclairée', bC, f1(bC.v0), f1(bC.v1), ' %', (d >= 0 ? '+' : '') + f1(d) + ' pt', sensDe(d, 1)); }
     const bP = this.bornesSerie(ic.p, A, an, 2012);
-    if (bP) { const d = bP.v1 - bP.v0; ligne('Parcs éoliens construits', bP, bP.v0 + ' → ' + bP.v1, (d > 0 ? '+' : '') + d, d > 0 ? 'pire' : 'neutre'); }
+    if (bP) { const d = bP.v1 - bP.v0; ligne('Parcs éoliens construits', bP, String(bP.v0), String(bP.v1), '', (d > 0 ? '+' : '') + d, d > 0 ? 'pire' : 'neutre'); }
     const bD = ic.n ? this.bornesSerie(ic.d, A, an) : null;
-    if (bD) { const d = bD.v1 - bD.v0; ligne('Mailles en conflit potentiel', bD, bD.v0 + ' → ' + bD.v1 + ' sur ' + ic.n, (d > 0 ? '+' : '') + d, sensDe(d, 1)); }
+    if (bD) { const d = bD.v1 - bD.v0; ligne('Mailles en conflit potentiel', bD, String(bD.v0), String(bD.v1), ' sur ' + ic.n, (d > 0 ? '+' : '') + d, sensDe(d, 1)); }
     return lignes;
   }
 
@@ -1163,7 +1163,7 @@ class Component extends DCLogic {
       const sc = this.surfaceCommune(c), pe = c.pct_eclaire;
       if (sc && pe != null) { surf = sc * pe / 100; surfLab = 'Surface éclairée de la commune rendue sombre' + (s.simLum === 'coeur' ? ' en cœur de nuit' : ''); }
       flag = (p) => Object.assign({}, p, { p_lumiere: false });
-      if (c.pct_corridors_eclaires != null) lignesCom.push({ lab: 'Corridors en zone éclairée (vers 1 h 30)', v: f1(c.pct_corridors_eclaires) + ' % → 0 %', delta: c.pct_corridors_eclaires > 0 ? '-' + f1(c.pct_corridors_eclaires) + ' pt' : '', bg: '#DCF2E3', fg: '#166534' });
+      if (c.pct_corridors_eclaires != null) lignesCom.push({ lab: 'Corridors en zone éclairée (vers 1 h 30)', v: 'de ' + f1(c.pct_corridors_eclaires) + ' % à 0 %', delta: c.pct_corridors_eclaires > 0 ? '-' + f1(c.pct_corridors_eclaires) + ' pt' : '', bg: '#DCF2E3', fg: '#166534' });
       if (c.radiance_moy != null && c.radiance_moy < 0.5) effets.push({ titre: 'La commune paraît déjà sombre vers 1 h 30', txt: 'La mesure satellite est prise vers 1 h 30 : la commune éteint peut-être déjà en cœur de nuit. L’effet de la mesure se joue alors surtout en début de soirée, que la carte ne montre pas.', sp: '', src: S.azam.court });
       effets.push({ titre: 'Espèces qui fuient la lumière (' + luci.length + ')', txt: 'En zone éclairée, l’activité des espèces de milieu encombré (rhinolophes, murins, oreillards…) chute d’environ 90 %. Éteindre leur rend ces espaces.', sp: noms(luci), src: S.pauwels.court });
       if (s.simLum === 'coeur') effets.push({ titre: 'Extinction en cœur de nuit seulement', txt: 'Avec une extinction en milieu de nuit, l’activité des oreillards, qui sortent tard, était environ 4 fois plus forte qu’avec un éclairage toute la nuit (2,3 contre 0,6 passages par nuit). Les espèces qui sortent tôt, comme la Pipistrelle commune, n’en profitaient pas : elles restent exposées en début de soirée.', sp: '', src: S.azam.court });
@@ -1205,7 +1205,7 @@ class Component extends DCLogic {
     return {
       lignes: lignesCom.concat(surf != null ? [{ lab: surfLab, v: '≈ ' + f1(surf) + ' km²' }] : []).concat([
         { lab: 'Mailles de 10 km avec chauves-souris touchées', v: touchees + ' sur ' + avecCs.length },
-        { lab: 'Mailles de 10 km en conflit potentiel', v: av + ' → ' + ap, delta: dC === 0 ? 'inchangé' : (dC > 0 ? '+' : '') + dC, bg: coul[0], fg: coul[1] }
+        { lab: 'Mailles de 10 km en conflit potentiel', v: 'de ' + av + ' à ' + ap, delta: dC === 0 ? 'inchangé' : (dC > 0 ? '+' : '') + dC, bg: coul[0], fg: coul[1] }
       ]),
       effets, sources: sourcesUtilisees, zone
     };
@@ -1262,7 +1262,7 @@ class Component extends DCLogic {
     const ligne = (lab, a, b) => ({ lab, a, b, coulTitre: '#3E4A5C', poids: 400, fond: '#FFFFFF' });
     return [
       titre('Chauves-souris observées', '#5B3FB8'),
-      ligne('Nombre d’espèces', sa.length + ' esp.', sb.length + ' esp.'),
+      ligne('Nombre d’espèces', String(sa.length), String(sb.length)),
       ligne('Dont menacées ou quasi menacées', String(menacees(sa)), String(menacees(sb))),
       ligne('Plan national d’actions', fa.pna, fb.pna),
       titre('Pressions nocturnes', '#B45309'),
@@ -1342,87 +1342,89 @@ class Component extends DCLogic {
     }
   }
   pdfStyles() {
-    return '<style>.pdf-page{width:794px;height:1123px;box-sizing:border-box;padding:46px 54px 40px;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}'
-      + '.pdf-page h1{margin:0;font-family:\'Source Sans 3\',Arial,sans-serif;font-size:32px;line-height:1.1}.pdf-page h2{margin:0 0 8px;font-size:15px}'
-      + '.pdf-bloc{background:#F1F3F6;border-radius:12px;padding:14px 16px}.pdf-l{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid #E1E5EB}.pdf-l:last-child{border-bottom:0}.pdf-l span{color:#3E4A5C}'
-      + '.pdf-sp{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px}.pdf-sp div{display:flex;gap:6px;align-items:baseline;justify-content:space-between;border-bottom:1px dotted #CDD4DE;padding:2px 0}'
-      + '.pdf-lr{font-size:10px;font-weight:700;padding:0 5px;border-radius:4px;color:#0B1220;flex:none}.pdf-tags{color:#5B6577;font-size:10.5px}'
-      + '.pdf-pied{margin-top:auto;border-top:1px solid #E1E5EB;padding-top:10px;font-size:10.5px;color:#5B6577;line-height:1.45}'
-      + '.pdf-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;border:1px solid #E1E5EB;border-radius:10px;overflow:hidden;font-size:12.5px}.pdf-g div{padding:7px 10px;border-top:1px solid #E1E5EB}.pdf-g .t{border-top:0;background:#F1F3F6;font-weight:700}.pdf-g .s{background:#F7F8FA;font-weight:700}</style>';
+    return '<style>.pdf-page{width:794px;height:1123px;box-sizing:border-box;padding:50px 66px 38px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative;color:#1E1E1E;font-size:12px;line-height:1.45}'
+      + '.pdf-page h1{margin:0;font-size:26px;line-height:1.15;font-weight:700}'
+      + '.pdf-page h2{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#1D4E89;border-bottom:1px solid #1D4E89;padding-bottom:3px}'
+      + '.pdf-page p{margin:0 0 5px}.pdf-page ol,.pdf-page ul{margin:0;padding-left:18px}'
+      + '.pdf-t{width:100%;border-collapse:collapse;font-size:11.5px}.pdf-t th{text-align:left;font-weight:700;border-bottom:1px solid #1E1E1E;padding:3px 8px 3px 0;vertical-align:bottom}'
+      + '.pdf-t td{border-bottom:1px solid #D9D9D9;padding:3px 8px 3px 0;vertical-align:top}.pdf-t .n{text-align:right;padding-right:0}.pdf-t .g{font-weight:700;padding-top:7px;border-bottom:1px solid #1E1E1E}'
+      + '.pdf-note{font-size:10px;color:#555;margin:4px 0 0}.pdf-src{font-size:9.5px;color:#555;line-height:1.4;margin-top:auto}'
+      + '.pdf-pied{margin-top:auto;border-top:1px solid #1E1E1E;padding-top:5px;font-size:9.5px;color:#555;display:flex;justify-content:space-between;gap:20px}.pdf-src + .pdf-pied{margin-top:8px}</style>';
   }
   pdfEntete(sousTitre) {
     const d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1D4E89;padding-bottom:10px"><div><div style="font-family:\'Source Sans 3\',Arial,sans-serif;font-weight:700;font-size:18px;color:#1D4E89">Atlas des pressions nocturnes</div><div style="font-size:12px;color:#5B6577">Chauves-souris et aménagement du territoire en Languedoc-Roussillon</div></div><div style="text-align:right;font-size:12px;color:#5B6577">' + sousTitre + '<br>Édité le ' + d + '</div></div>';
+    return '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #1E1E1E;padding-bottom:6px;font-size:10px;color:#555"><div style="border-left:3px solid #1D4E89;padding-left:8px"><div style="font-weight:700;color:#1E1E1E;font-size:12px">Atlas des pressions nocturnes</div>Chauves-souris et aménagement du territoire en Languedoc-Roussillon</div><div style="text-align:right">' + sousTitre + '<br>' + d + '</div></div>';
   }
+  pdfBas(label, i, n) { return '<div class="pdf-pied"><span>' + label + '</span><span>Page ' + i + ' sur ' + n + '</span></div>'; }
   pdfPied() {
-    return '<div class="pdf-pied">Espèces : observations GBIF (2006-2025) dans les mailles qui touchent la commune ; une absence peut refléter un manque de prospection. Statuts : Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017). Lumière : NASA Black Marble (mesure vers 1 h 30). Bruit, éoliennes, corridors, trame noire, Natura 2000 : voir la page Données et méthode. Une superposition signale un conflit potentiel, pas un impact mesuré.<br>cdrys.github.io/chauves-souris, Projet UE Webmapping, M2 OTG, Université de Strasbourg, CHADRYS Camille et OSTERMANN Hélène, 2026</div>';
+    return '<div class="pdf-src">Les observations de chauves-souris proviennent du GBIF (2006-2025) et portent sur les mailles de 10 km qui touchent la commune ; une absence d’observation peut venir d’un manque de prospection. Les statuts sont ceux de la Liste rouge des mammifères de France (UICN France, MNHN, SFEPM et ONCFS, 2017). La lumière est mesurée vers 1 h 30 par le satellite NASA Black Marble. Les sources du bruit, des parcs éoliens, des corridors, de la trame noire et de Natura 2000 sont détaillées sur la page Données et méthode du site. La superposition de ces données signale un conflit potentiel et non un impact mesuré sur place.<br>Document produit à partir de l’Atlas des pressions nocturnes (cdrys.github.io/chauves-souris), projet de l’UE Webmapping, M2 OTG, Université de Strasbourg. CHADRYS Camille et OSTERMANN Hélène, 2026.</div>';
+  }
+  pdfTable(tete, lignes, cls) {
+    return '<table class="pdf-t">' + (tete ? '<tr>' + tete.map((t, i) => '<th' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + t + '</th>').join('') + '</tr>' : '')
+      + lignes.map((l) => '<tr>' + l.map((t, i) => '<td' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + t + '</td>').join('') + '</tr>').join('') + '</table>';
   }
   exporterFicheCommune() {
     const c = this.state.commune;
     if (!c) { this.setState({ aideFiche: true }); clearTimeout(this._aideT); this._aideT = setTimeout(() => this.setState({ aideFiche: false }), 3500); return; }
     const f = this.ficheDe(c), sp = this.especesDe(c), evo = this.evolutionDe(c.c_insee, this.state.year), pistes = this.pistesDe(c), simR = this.state.sim ? this.simResultat() : null;
-    const LRB = { CR: '#D81E05', EN: '#FC7F3F', VU: '#F9E814', NT: '#CCE226', LC: '#60C659', DD: '#D1D1C6', NE: '#FFFFFF' };
-    const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
-    const tags = (x) => [x.light ? 'lumière' : '', x.wind ? 'éoliennes' : '', x.noise ? 'bruit' : ''].filter(Boolean).join(', ');
-    const max = 10, visibles = sp.slice(0, max);
+    const q = this.prioDe(c), S = this.simSources(), I = this.data.interco, ep = this.epciDe(c);
+    const sens = (x) => [x.light ? 'lumière' : '', x.wind ? 'éoliennes' : '', x.noise ? 'bruit' : ''].filter(Boolean).join(', ') || '-';
+    const max = 12, visibles = sp.slice(0, max);
     const spHtml = sp.length
-      ? '<div class="pdf-sp">' + visibles.map((x) => '<div><span><strong>' + x.name + '</strong> <span class="pdf-tags">' + (tags(x) ? 'sensible : ' + tags(x) : '') + '</span></span><span class="pdf-lr" style="background:' + (LRB[x.lr] || '#fff') + '" title="' + x.lrLabel + '">' + x.lr + '</span></div>').join('') + '</div>'
-        + (sp.length > max ? '<p style="margin:6px 0 0;font-size:11px;color:#5B6577">… et ' + (sp.length - max) + ' autres espèces (liste complète sur le site).</p>' : '')
-        + '<p style="margin:8px 0 0;font-size:10.5px;color:#5B6577">Statut Liste rouge France : CR en danger critique, EN en danger, VU vulnérable, NT quasi menacée, LC préoccupation mineure, DD données insuffisantes.</p>'
-      : '<p style="margin:0;font-size:12px;color:#5B6577">Aucune observation dans les mailles qui touchent cette commune (ce qui peut refléter un manque de prospection).</p>';
-    const q = this.prioDe(c), R = this.reglementation(), S = this.simSources();
-    const enBref = '<div class="pdf-bloc" style="background:' + q.fond + ';border:1px solid ' + q.bord + '"><h2 style="color:#1A2230">En bref</h2>'
-      + '<div style="font-size:15px;font-weight:700;color:' + q.texte + ';margin-bottom:4px">Éclairage : ' + q.label + '</div>'
-      + '<p style="margin:0 0 8px;font-size:12px;line-height:1.45;color:#3E4A5C">' + q.detail + '</p>'
-      + (pistes.length ? '<div style="font-size:12px;font-weight:700;margin-bottom:3px">Ce que la commune peut faire</div><ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.5">' + pistes.slice(0, 4).map((x) => '<li>' + x.titre + '</li>').join('') + '</ol>' : '')
-      + '</div>';
+      ? this.pdfTable(['Espèce', 'Liste rouge France', 'Sensible à'], visibles.map((x) => [x.name, x.lrLabel + ' (' + x.lr + ')', sens(x)]))
+        + (sp.length > max ? '<p class="pdf-note">Et ' + (sp.length - max) + ' autres espèces, dont la liste complète figure sur le site.</p>' : '')
+      : '<p>Aucune observation dans les mailles qui touchent la commune, ce qui peut aussi refléter un manque de prospection.</p>';
     const regl = [
-      'Pour l’éclairage public, c’est le maire qui décide : il fixe par arrêté les horaires d’extinction (CGCT, art. L2212-2). Aucune obligation légale n’impose d’éclairer toute la nuit. L’arrêté du 27 décembre 2018 encadre les horaires et les caractéristiques des installations (Code de l’environnement, art. L583-1 et suivants, R583-1 et suivants).',
-      'En urbanisme, le PLU doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2, loi Climat et résilience du 22 août 2021), qui peut intégrer une trame noire. L’art. L151-23 permet de protéger haies, alignements et boisements.',
-      'Un parc éolien relève d’une autorisation environnementale délivrée par le préfet, qui demande l’avis du conseil municipal pendant la consultation du public (Code de l’environnement, art. R181-38).',
+      'Le maire fixe par arrêté les horaires d’extinction de l’éclairage public (CGCT, art. L2212-2). Aucune obligation légale n’impose d’éclairer toute la nuit. L’arrêté du 27 décembre 2018 encadre les horaires et les caractéristiques des installations (Code de l’environnement, art. L583-1 et suivants, R583-1 et suivants).',
+      'Le PLU doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2, issu de la loi Climat et résilience du 22 août 2021), qui peut intégrer une trame noire. L’article L151-23 permet de protéger haies, alignements et boisements.',
+      'Un parc éolien relève d’une autorisation environnementale délivrée par le préfet, qui sollicite l’avis du conseil municipal pendant la consultation du public (Code de l’environnement, art. R181-38).',
       'Toutes les chauves-souris, ainsi que leurs sites de reproduction et de repos, sont protégées (arrêté du 23 avril 2007, Code de l’environnement, art. L411-1).',
-      'Un plan ou projet susceptible d’affecter de manière significative un site Natura 2000 fait l’objet d’une évaluation des incidences (Code de l’environnement, art. L414-4).'
-    ].map((b) => '<div style="font-size:10.6px;line-height:1.4;padding:3px 0;border-bottom:1px solid #E1E5EB">' + b + '</div>').join('');
+      'Un plan ou un projet susceptible d’affecter de manière significative un site Natura 2000 fait l’objet d’une évaluation des incidences (Code de l’environnement, art. L414-4).'
+    ].map((b) => '<li style="margin-bottom:3px">' + b + '</li>').join('');
     const refs = Object.values(S).map((x) => '<li>' + x.court.replace(/ \(EUROBATS\)$/, '') + '. ' + x.titre + '. ' + x.url.replace('https://', '') + '</li>').join('');
-    const NP = simR && simR.lignes ? 4 : 3;
-    const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision')
-      + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">Commune</div><h1>' + f.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + f.dep + '</div></div>' + this.contourSVG(c, '#1D4E89', 110) + '</div>'
-      + enBref
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes (2025)</h2>' + l('Lumière moyenne', f.lum) + l('Surface éclairée', f.surfEcl) + l('Bruit &gt; 50 dB', f.bruit) + l('Parcs éoliens', f.eol) + '</div>'
-      + '<div class="pdf-bloc"><h2 style="color:#15803D">Continuités et protection</h2>' + l('Corridors en zone éclairée', f.cor) + l('Trame noire', f.tn) + l('Site Natura 2000', f.natura) + l('Plan national d’actions', f.pna) + '</div></div>'
-      + '<div class="pdf-bloc"><h2 style="color:#5B3FB8">Chauves-souris observées, ' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + '</h2>' + spHtml + '</div>'
-      + '<div class="pdf-pied">Page 1 sur ' + NP + '. Page 2 : évolution, pistes d’action et leviers' + (simR && simR.lignes ? ' ; page 3 : simulation' : '') + ' ; page ' + NP + ' : cadre réglementaire, méthode et références.</div></div>'
-      + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision, ' + f.nom + ' (2/' + NP + ')')
-      + (evo.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1D4E89">Ce qui a changé, jusqu’en ' + this.state.year + '</h2>' + evo.map((e) => '<div class="pdf-l"><span>' + e.lab + ' <span style="color:#5B6577;font-size:11px">(' + e.per + ')</span></span><span style="display:flex;gap:10px;align-items:center"><strong>' + e.txt + '</strong><span style="font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:' + e.bg + ';color:' + e.fg + '">' + e.delta + '</span></span></div>').join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Orange : la pression augmente. Vert : elle diminue.</p></div>' : '')
-      + (pistes.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #15803D"><h2 style="color:#15803D">Pistes d’action et leviers</h2>' + pistes.map((x) => '<div style="font-size:10.8px;line-height:1.35;padding:3px 0;border-bottom:1px solid #EEF1F5"><div style="font-weight:700;color:#1A2230">' + x.titre + '</div>' + x.txt + (x.levier ? '<div style="color:#1D4E89;margin-top:2px">' + x.levier + '</div>' : '') + (x.src ? ' <span style="color:#15803D">(' + x.src + ')</span>' : '') + '</div>').join('') + '</div>' : '')
-      + '<div class="pdf-pied">Page 2 sur ' + NP + '.</div></div>'
-      + (simR && simR.lignes ? '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision, ' + f.nom + ' (3/4)')
-        + ('<div class="pdf-bloc" style="background:#F5F3FF"><h2 style="color:#6D28D9">Simulation : ' + ({ lum: 'extinction de l’éclairage', eol: 'nouveau parc éolien', route: 'nouvelle route' })[this.state.sim] + '</h2>' + simR.lignes.map((x) => l(x.lab, x.v + (x.delta ? ' (' + x.delta + ')' : ''))).join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Estimation à partir d’études publiées (' + simR.sources.map((x) => x.court).join(', ') + ') ; elle ne remplace pas une étude d’impact.</p></div>')
-        + '<div class="pdf-pied">Page 3 sur 4.</div></div>' : '')
-      + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision, ' + f.nom + ' (' + NP + '/' + NP + ')')
-      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1D4E89">Cadre réglementaire</h2>' + regl + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Références vérifiées en décembre 2026. Ce rappel ne remplace pas l’avis d’un juriste ou des services de l’État (DREAL, DDT).</p></div>'
-      + '<div class="pdf-bloc"><h2 style="color:#1A2230">Comment lire cette note</h2><div style="font-size:10.6px;line-height:1.4;color:#3E4A5C">Le classement « Où agir en priorité ? » retient les communes où au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) a été observée, puis les range en trois tiers égaux selon la part de leurs corridors écologiques éclairés vers 1&nbsp;h&nbsp;30. C’est un classement relatif entre communes du territoire, pas un seuil écologique. La mesure satellite ne distingue pas l’éclairage public de l’éclairage privé. Les données décrivent une exposition, pas un impact mesuré sur place : elles servent à cibler un diagnostic local (inventaire, avis du réseau chiroptères), pas à le remplacer.</div></div>'
-      + '<div class="pdf-bloc"><h2 style="color:#1A2230">Être accompagné</h2><div style="font-size:10.6px;line-height:1.4;color:#3E4A5C">Groupe Chiroptères Languedoc-Roussillon : connaissance des espèces et des gîtes (asso-gclr.fr). ARB Occitanie : plaquettes « Et si votre commune redécouvrait la nuit » et démarche d’extinction. OFB : modèle d’arrêté relatif aux horaires d’éclairage public et guide Trame noire (2021). Cerema : fiches aménagement, biodiversité et éclairage. Syndicat départemental d’énergie, lorsqu’il exerce la compétence éclairage public.</div></div>'
-      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1A2230">Références scientifiques</h2><ol style="margin:0;padding-left:18px;font-size:9.6px;line-height:1.35">' + refs + '</ol></div>'
-      + this.pdfPied() + '</div>';
-    this.genererPDF(html, 'note-decision-' + this.slug(f.nom) + '.pdf');
+    const aSim = !!(simR && simR.lignes), NP = aSim ? 4 : 3, bas = (i) => this.pdfBas('Note communale, ' + f.nom, i, NP);
+    const ent = this.pdfEntete('Note communale d’aide à la décision');
+    const meta = f.dep.replace(', INSEE ', ', code INSEE ') + (ep && I.epci[ep] ? '. Intercommunalité : ' + I.epci[ep].nom : '') + '.';
+    let n = 0; const h2 = (t) => '<h2>' + (++n) + '. ' + t + '</h2>';
+    let html = this.pdfStyles() + '<div class="pdf-page">' + ent
+      + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><h1>' + f.nom + '</h1><div style="color:#555;margin-top:4px">' + meta + '</div></div>' + this.contourSVG(c, '#1D4E89', 96) + '</div>'
+      + '<div>' + h2('Synthèse') + this.pdfTable(null, [['Classement pour l’éclairage', '<strong>' + q.label + '</strong>']])
+      + '<p style="margin-top:6px">' + q.detail + '</p>'
+      + (pistes.length ? '<p style="margin-top:6px">Pistes d’action proposées, détaillées en page 2 :</p><ol>' + pistes.slice(0, 4).map((x) => '<li>' + x.titre + '</li>').join('') + '</ol>' : '') + '</div>'
+      + '<div>' + h2('Pressions nocturnes et continuités écologiques (2025)') + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">'
+      + this.pdfTable(['Pression', 'Valeur'], [['Lumière moyenne', f.lum], ['Surface éclairée', f.surfEcl], ['Bruit nocturne > 50 dB', f.bruit], ['Parcs éoliens', f.eol]], ['', 'n'])
+      + this.pdfTable(['Continuité et protection', 'Valeur'], [['Corridors en zone éclairée', f.cor], ['Trame noire', f.tn], ['Site Natura 2000', f.natura], ['Enjeu du Plan national d’actions', f.pna]], ['', 'n']) + '</div></div>'
+      + '<div>' + h2('Chauves-souris observées autour de la commune (' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + ')') + spHtml + '</div>'
+      + bas(1) + '</div>';
+    html += '<div class="pdf-page">' + ent
+      + (evo.length ? '<div>' + h2('Évolution jusqu’en ' + this.state.year) + this.pdfTable(['Indicateur', 'Période', 'Début', 'Fin', 'Évolution'], evo.map((e) => [e.lab, e.per, e.v0, e.v1, e.delta]), ['', '', 'n', 'n', 'n'])
+        + '<p class="pdf-note">Une valeur en hausse correspond à une pression plus forte sur les chauves-souris.</p></div>' : '')
+      + (pistes.length ? '<div>' + h2('Pistes d’action') + '<ol style="font-size:11px;line-height:1.4">' + pistes.map((x) => '<li style="margin-bottom:6px"><strong>' + x.titre + '</strong><br>' + x.txt + (x.levier ? '<br>' + x.levier : '') + (x.src ? ' <span style="color:#555">(' + x.src + ')</span>' : '') + '</li>').join('') + '</ol></div>' : '')
+      + bas(2) + '</div>';
+    if (aSim) html += '<div class="pdf-page">' + ent
+      + '<div>' + h2('Simulation : ' + ({ lum: 'extinction de l’éclairage', eol: 'nouveau parc éolien', route: 'nouvelle route' })[this.state.sim]) + this.pdfTable(['Indicateur', 'Résultat estimé'], simR.lignes.map((x) => [x.lab, x.v + (x.delta ? ' (' + x.delta + ')' : '')]), ['', 'n'])
+      + '<p class="pdf-note">Estimation tirée d’études publiées (' + simR.sources.map((x) => x.court).join(', ') + '). Elle ne remplace pas une étude d’impact.</p></div>'
+      + bas(3) + '</div>';
+    html += '<div class="pdf-page">' + ent
+      + '<div>' + h2('Cadre réglementaire') + '<ul style="font-size:11px;line-height:1.4">' + regl + '</ul><p class="pdf-note">Références vérifiées en décembre 2026. Ce rappel ne remplace pas l’avis d’un juriste ou des services de l’État (DREAL, DDT).</p></div>'
+      + '<div>' + h2('Méthode et limites') + '<p style="font-size:11px">Le classement retient les communes où au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) a été observée. Elles sont ensuite réparties en trois groupes de même effectif selon la part de leurs corridors écologiques éclairés vers 1 h 30. Il s’agit d’un classement relatif entre communes du Languedoc-Roussillon et non d’un seuil écologique. La mesure satellite ne distingue pas l’éclairage public de l’éclairage privé. Les données décrivent une exposition et non un impact mesuré : elles aident à cibler un diagnostic local (inventaire, avis du réseau chiroptères) sans le remplacer.</p></div>'
+      + '<div>' + h2('Interlocuteurs utiles') + '<p style="font-size:11px">Le Groupe Chiroptères Languedoc-Roussillon (asso-gclr.fr) connaît les espèces et les gîtes du territoire. L’ARB Occitanie diffuse les plaquettes « Et si votre commune redécouvrait la nuit » et accompagne les démarches d’extinction. L’OFB propose un modèle d’arrêté sur les horaires d’éclairage public et le guide Trame noire (2021). Le Cerema publie des fiches sur l’aménagement, la biodiversité et l’éclairage. Le syndicat départemental d’énergie intervient lorsqu’il exerce la compétence éclairage public.</p></div>'
+      + '<div>' + h2('Références scientifiques') + '<ol style="font-size:9.6px;line-height:1.35">' + refs + '</ol></div>'
+      + this.pdfPied() + bas(NP) + '</div>';
+    this.genererPDF(html, 'note-communale-' + this.slug(f.nom) + '.pdf');
   }
   exporterComparaisonPDF() {
     const A = this.state.commune, B = this.state.cmp;
     if (!A || !B) return;
     const fa = this.ficheDe(A), fb = this.ficheDe(B), sc = this.especesComparees(A, B);
     const lignes = this.lignesComparaison(A, B).map((r) => r.poids === 700
-      ? '<div class="s" style="color:' + r.coulTitre + '">' + r.lab + '</div><div class="s"></div><div class="s"></div>'
-      : '<div style="color:#3E4A5C">' + r.lab + '</div><div><strong>' + r.a + '</strong></div><div><strong>' + r.b + '</strong></div>').join('');
-    const bloc = (titre, coul, txt) => '<div class="pdf-bloc" style="font-size:12px"><h2 style="color:' + coul + ';font-size:13px">' + titre + '</h2>' + txt + '</div>';
+      ? '<tr><td class="g" colspan="3">' + r.lab + '</td></tr>'
+      : '<tr><td>' + r.lab + '</td><td>' + r.a + '</td><td>' + r.b + '</td></tr>').join('');
     const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Comparaison de deux communes')
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
-      + '<div style="display:flex;gap:12px;align-items:center">' + this.contourSVG(A, '#1D4E89', 86) + '<div><h1 style="font-size:24px">' + fa.nom + '</h1><div style="color:#5B6577;font-size:12px">' + fa.dep + '</div></div></div>'
-      + '<div style="display:flex;gap:12px;align-items:center">' + this.contourSVG(B, '#B45309', 86) + '<div><h1 style="font-size:24px">' + fb.nom + '</h1><div style="color:#5B6577;font-size:12px">' + fb.dep + '</div></div></div></div>'
-      + '<div class="pdf-g"><div class="t" style="color:#5B6577">Indicateur</div><div class="t" style="color:#1D4E89">' + fa.nom + '</div><div class="t" style="color:#B45309">' + fb.nom + '</div>' + lignes + '</div>'
-      + bloc('Espèces observées dans les deux (' + sc.nCommun + ')', '#5B3FB8', sc.commun)
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' + bloc('Seulement autour de ' + fa.nom + ' (' + sc.nA + ')', '#1D4E89', sc.a) + bloc('Seulement autour de ' + fb.nom + ' (' + sc.nB + ')', '#B45309', sc.b) + '</div>'
-      + this.pdfPied() + '</div>';
+      + '<div style="display:flex;gap:16px;align-items:center">' + this.contourSVG(A, '#1D4E89', 70) + this.contourSVG(B, '#B45309', 70) + '<div><h1 style="font-size:23px">' + fa.nom + ' et ' + fb.nom + '</h1><div style="color:#555;margin-top:3px">' + fa.dep.replace(', INSEE ', ', code INSEE ') + ' ; ' + fb.dep.replace(', INSEE ', ', code INSEE ') + '</div></div></div>'
+      + '<div><h2>1. Indicateurs</h2><table class="pdf-t" style="table-layout:fixed"><col style="width:38%"><col style="width:31%"><col style="width:31%"><tr><th>Indicateur</th><th style="color:#1D4E89">' + fa.nom + '</th><th style="color:#B45309">' + fb.nom + '</th></tr>' + lignes + '</table></div>'
+      + '<div><h2>2. Espèces observées</h2>' + this.pdfTable(['Présence', 'Nombre', 'Espèces'], [['Autour des deux communes', String(sc.nCommun), sc.commun], ['Seulement autour de ' + fa.nom, String(sc.nA), sc.a], ['Seulement autour de ' + fb.nom, String(sc.nB), sc.b]]) + '</div>'
+      + this.pdfPied() + this.pdfBas('Comparaison ' + fa.nom + ' et ' + fb.nom, 1, 1) + '</div>';
     this.genererPDF(html, 'comparaison-' + this.slug(fa.nom) + '-' + this.slug(fb.nom) + '.pdf');
   }
   slug(t) { return this.norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'commune'; }
@@ -1524,28 +1526,32 @@ class Component extends DCLogic {
     const lab = { p1: 'Priorité 1', p2: 'Priorité 2', p3: 'Priorité 3', sombre: 'Déjà dans le noir', ncor: 'Pas de corridor', nobs: 'Pas d’espèce sensible' };
     const ordre = { p1: 0, p2: 1, p3: 2, sombre: 3, ncor: 4, nobs: 5 };
     const lignes = R.P.map((p) => ({ p, q: this.prioDe(p) })).sort((a, b) => ordre[a.q.k] - ordre[b.q.k] || (b.p.pct_corridors_eclaires || 0) - (a.p.pct_corridors_eclaires || 0) || a.p.nom.localeCompare(b.p.nom, 'fr'));
-    const tr = (x) => '<div>' + x.p.nom + '</div><div>' + lab[x.q.k] + '</div><div>' + (x.p.pct_corridors_eclaires == null ? '-' : Math.round(x.p.pct_corridors_eclaires) + ' %') + '</div><div>' + f1(x.p.radiance_moy) + '</div><div>' + (x.p.parcs_eoliens || 0) + '</div><div>' + (x.p.natura2000 ? 'Oui' : 'Non') + '</div>';
-    const tete = '<div class="t">Commune</div><div class="t">Éclairage</div><div class="t">Corridors éclairés</div><div class="t">Lumière (nW)</div><div class="t">Parcs éoliens</div><div class="t">Natura 2000</div>';
-    const grille = (rows) => '<div style="display:grid;grid-template-columns:1.6fr 1.2fr 0.9fr 0.8fr 0.8fr 0.8fr;border:1px solid #E1E5EB;border-radius:10px;overflow:hidden;font-size:10.5px" class="pdf-tab">' + tete + rows.map(tr).join('') + '</div>';
-    const st = '<style>.pdf-tab div{padding:4px 8px;border-top:1px solid #E1E5EB}.pdf-tab .t{border-top:0;background:#F1F3F6;font-weight:700}</style>';
-    const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
-    const page1n = 16, parPage = 34, pages = [lignes.slice(0, page1n)];
+    const tr = (x) => [x.p.nom, lab[x.q.k], x.p.pct_corridors_eclaires == null ? '-' : Math.round(x.p.pct_corridors_eclaires) + ' %', f1(x.p.radiance_moy), String(x.p.parcs_eoliens || 0), x.p.natura2000 ? 'Oui' : 'Non'];
+    const grille = (rows) => '<div style="font-size:10.5px">' + this.pdfTable(['Commune', 'Classement éclairage', 'Corridors éclairés', 'Lumière (nW/cm²/sr)', 'Parcs éoliens', 'Natura 2000'], rows.map(tr), ['', '', 'n', 'n', 'n', 'n']).replace('font-size:11.5px', '') + '</div>';
+    const page1n = 15, parPage = 38, pages = [lignes.slice(0, page1n)];
     for (let i = page1n; i < lignes.length; i += parPage) pages.push(lignes.slice(i, i + parPage));
-    const NP = pages.length + 1;
-    let html = this.pdfStyles() + st + '<div class="pdf-page">' + this.pdfEntete('Note intercommunale')
-      + '<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">' + V.type + '</div><h1>' + V.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + V.sous + '</div></div>'
-      + '<div class="pdf-bloc" style="background:#FFF7ED;border:1px solid #EA580C"><h2 style="color:#1A2230">En bref</h2><div style="font-size:12px;line-height:1.5;color:#3E4A5C">'
-      + R.classes.p1 + ' commune' + (R.classes.p1 > 1 ? 's' : '') + ' en priorité 1, ' + R.classes.p2 + ' en priorité 2 et ' + R.classes.p3 + ' en priorité 3 pour l’éclairage. ' + R.classes.sombre + ' commune' + (R.classes.sombre > 1 ? 's ont' : ' a') + ' des corridors déjà dans le noir, à préserver. '
-      + R.nEsp + ' espèces de chauves-souris observées sur le territoire, dont ' + R.nLum + ' qui fuient la lumière et ' + R.nMen + ' menacées en France (Liste rouge).</div></div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes (2025)</h2>' + l('Lumière moyenne', V.rad) + l('Surface éclairée', V.ecl) + l('Parcs éoliens', V.parcs) + l('Communes avec un grand axe bruyant', V.bruit) + '</div>'
-      + '<div class="pdf-bloc"><h2 style="color:#15803D">Protection</h2>' + l('Communes en site Natura 2000', V.natura) + l('Communes à enjeu fort du PNA', V.pna) + l('Espèces menacées observées', V.men) + '</div></div>'
-      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1A2230">Communes, de la plus prioritaire à la moins prioritaire</h2>' + grille(pages[0]) + '</div>'
-      + '<div class="pdf-pied">Page 1 sur ' + NP + '.</div></div>';
-    pages.slice(1).forEach((pg, i) => { html += '<div class="pdf-page">' + this.pdfEntete('Note intercommunale, ' + V.nom + ' (' + (i + 2) + '/' + NP + ')') + grille(pg) + '<div class="pdf-pied">Page ' + (i + 2) + ' sur ' + NP + '.</div></div>'; });
-    html += '<div class="pdf-page">' + this.pdfEntete('Note intercommunale, ' + V.nom + ' (' + NP + '/' + NP + ')')
-      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1D4E89">Ce que l’intercommunalité peut faire</h2><div style="font-size:11.5px;line-height:1.5;color:#3E4A5C">Si l’intercommunalité est compétente en matière de plan local d’urbanisme, le PLUi doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2) : c’est l’outil pour inscrire une trame noire cohérente entre communes, en commençant par les communes en priorité 1. Les horaires d’extinction restent fixés par chaque maire (CGCT, art. L2212-2) : une démarche coordonnée entre communes voisines évite de laisser des corridors éclairés d’une commune à l’autre. Pour un projet éolien, chaque commune concernée rend un avis (Code de l’environnement, art. R181-38).</div></div>'
-      + '<div class="pdf-bloc"><h2 style="color:#1A2230">Comment lire cette note</h2><div style="font-size:11px;line-height:1.45;color:#3E4A5C">Composition des intercommunalités au 1er janvier 2026 (DGCL). Le classement des communes suit la règle « Où agir en priorité ? » décrite sur la page Données et méthode : présence d’espèces qui fuient la lumière, puis part des corridors écologiques éclairés vers 1&nbsp;h&nbsp;30, en trois tiers à l’échelle du Languedoc-Roussillon. La lumière moyenne est pondérée par la surface des communes. La mesure satellite ne distingue pas l’éclairage public de l’éclairage privé.' + (R.approx.length ? ' Rattachement estimé par proximité pour : ' + R.approx.join(', ') + '.' : '') + '</div></div>'
-      + this.pdfPied() + '</div>';
+    const fusion = pages.length > 1 && pages[pages.length - 1].length <= 16;
+    const NP = pages.length + (fusion ? 0 : 1), ent = this.pdfEntete('Note intercommunale d’aide à la décision'), bas = (i) => this.pdfBas('Note intercommunale, ' + V.nom, i, NP);
+    const pl = (k, s, p) => R.classes[k] + ' ' + (R.classes[k] > 1 ? p : s);
+    let html = this.pdfStyles() + '<div class="pdf-page">' + ent
+      + '<div><h1>' + V.nom + '</h1><div style="color:#555;margin-top:4px">' + V.type + ', ' + V.sous + '.</div></div>'
+      + '<div><h2>1. Synthèse</h2><p>Pour l’éclairage, le territoire compte ' + pl('p1', 'commune', 'communes') + ' en priorité 1, ' + R.classes.p2 + ' en priorité 2 et ' + R.classes.p3 + ' en priorité 3. '
+      + (R.classes.sombre ? pl('sombre', 'commune a', 'communes ont') + ' des corridors encore dans le noir, à préserver. ' : '')
+      + R.nEsp + ' espèces de chauves-souris y ont été observées, dont ' + R.nLum + ' qui fuient la lumière et ' + R.nMen + ' menacées en France selon la Liste rouge.</p></div>'
+      + '<div><h2>2. Indicateurs du territoire (2025)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">'
+      + this.pdfTable(['Pression', 'Valeur'], [['Lumière moyenne', V.rad], ['Surface éclairée', V.ecl], ['Parcs éoliens', V.parcs], ['Communes traversées par un axe bruyant', V.bruit]], ['', 'n'])
+      + this.pdfTable(['Protection', 'Valeur'], [['Communes en site Natura 2000', V.natura], ['Communes à enjeu fort du PNA', V.pna], ['Espèces menacées observées', V.men]], ['', 'n']) + '</div></div>'
+      + '<div><h2>3. Communes, de la plus prioritaire à la moins prioritaire</h2>' + grille(pages[0]) + (pages.length > 1 ? '<p class="pdf-note">Suite du tableau page suivante.</p>' : '') + '</div>'
+      + bas(1) + '</div>';
+    const fin = ''
+      + '<div><h2>4. Leviers de l’intercommunalité</h2><p>Lorsque l’intercommunalité est compétente en matière de plan local d’urbanisme, le PLUi doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2). Cette OAP permet d’inscrire une trame noire cohérente entre communes, en commençant par celles classées en priorité 1.</p><p>Les horaires d’extinction restent fixés par chaque maire (CGCT, art. L2212-2). Une démarche coordonnée entre communes voisines évite qu’un corridor éteint d’un côté de la limite communale reste éclairé de l’autre.</p><p>Pour un projet éolien, chaque commune concernée rend un avis pendant la consultation du public (Code de l’environnement, art. R181-38).</p></div>'
+      + '<div><h2>5. Méthode et limites</h2><p>Composition des intercommunalités au 1er janvier 2026 (DGCL). Le classement des communes suit la règle décrite sur la page Données et méthode du site : présence d’espèces qui fuient la lumière, puis part des corridors écologiques éclairés vers 1 h 30, répartie en trois groupes de même effectif à l’échelle du Languedoc-Roussillon. La lumière moyenne est pondérée par la surface des communes. La mesure satellite ne distingue pas l’éclairage public de l’éclairage privé.' + (R.approx.length ? ' Rattachement estimé par proximité pour : ' + R.approx.join(', ') + '.' : '') + '</p></div>'
+      + this.pdfPied();
+    pages.slice(1).forEach((pg, i) => {
+      const der = fusion && i === pages.length - 2;
+      html += '<div class="pdf-page">' + ent + '<div><h2>3. Communes (suite)</h2>' + grille(pg) + '</div>' + (der ? fin : '') + bas(i + 2) + '</div>';
+    });
+    if (!fusion) html += '<div class="pdf-page">' + ent + fin + bas(NP) + '</div>';
     this.genererPDF(html, 'note-intercommunale-' + this.slug(V.nom) + '.pdf');
   }
   flash(msg) {
@@ -1761,7 +1767,7 @@ class Component extends DCLogic {
       evoRows: s.commune && this.data ? this.evolutionDe(s.commune.c_insee, s.year) : [],
       evoOn: !!(s.commune && this.data && this.evolutionDe(s.commune.c_insee, s.year).length),
       evolOn: !!(L.evol && this.lyr && this.lyr.evol), evolAvant: s.year <= 2012,
-      evolPeriode: '2012 → ' + Math.max(2012, s.year),
+      evolPeriode: '2012-' + Math.max(2012, s.year),
       evolBar: this.classesEvol().legende.bar, evolTicks: this.classesEvol().legende.ticks,
       obsAnnees: !!(this.data && this.data.obsAn),
       obsPeriode: this.data && this.data.obsAn ? this.periodeObs() : '2006-2025',
