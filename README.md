@@ -42,6 +42,12 @@ Auteures : CHADRYS Camille et OSTERMANN Hélène.
 - Chaque piste d'action de la fiche indique le levier juridique de la commune (pouvoir de police du maire, OAP du PLU, avis sur l'autorisation environnementale, évaluation des incidences Natura 2000) et sa source scientifique.
 - Le bouton « Note d'aide à la décision (PDF) » produit une note de 3 pages (4 avec une simulation) : synthèse, diagnostic, évolution, pistes et leviers, cadre réglementaire, méthode et références.
 
+## Charte graphique
+
+- Charte sobre inspirée des portails publics de données (bandeau d'information, en-tête avec nom du projet, navigation soulignée, pied de page à trois colonnes), sans reprendre l'identité de l'État : ni Marianne, ni bloc-marque, ni police Marianne, réservés aux services de l'État.
+- Couleurs : bleu nuit `#14213D` (bandeau, titres), bleu `#1D4E89` (liens, boutons), fonds neutres `#F6F7F9`, bordures `#DDE2E8`. Les couleurs des couches (lumière, corridors, éoliennes) ne changent pas.
+- Typographie unique : Inter.
+
 ## Sources des données prévues
 
 GBIF (observations), GCLR (gîtes), PICTO-Occitanie (Plan national d'actions, pollution lumineuse, parcs éoliens, bruit nocturne, trame noire, Natura 2000), SRCE Languedoc-Roussillon (trame verte et bleue), INPN (fiches espèces), IGN Admin Express (limites communales).

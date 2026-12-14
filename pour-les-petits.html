@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;family=Baloo+2:wght@600;800&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF;color:#1A2230;font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:15px}
-a{color:#1E40AF}a:hover{color:#1E3A8A}
+a{color:#1D4E89}a:hover{color:#163D6B}
 *{box-sizing:border-box}
 .lien-petits{font-family:"Gochi Hand",cursive;font-size:21px;line-height:1;color:#6D28D9;background:#F4EEFF;padding:10px 16px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .lien-petits:hover{color:#5B21B6;background:#EDE4FF}
@@ -23,7 +23,7 @@ p{margin:0;line-height:1.6}
 .boite{border:1px solid #E1E5EB;border-radius:14px;padding:20px;background:#F7F8FA}
 .boite ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
 .bouton{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-.bouton.plein{background:#1E40AF;color:#FFFFFF}.bouton.plein:hover{background:#1E3A8A;color:#FFFFFF}
+.bouton.plein{background:#1D4E89;color:#FFFFFF}.bouton.plein:hover{background:#163D6B;color:#FFFFFF}
 .bouton.clair{background:#FFFFFF;color:#1A2230;border:1px solid #CDD4DE}
 .bouton:disabled{opacity:.6;cursor:wait}
 section{margin-top:44px}
@@ -62,17 +62,44 @@ input[type=text],select{font:inherit;font-weight:400;padding:10px 12px;border:1p
   #impression{position:absolute;left:0;top:0}
   #impression .page{page-break-after:always;break-after:page}
 }
+/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+.nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
+.nf-bandeau a{color:#FFFFFF}
+.nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
+.nf-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#14213D;flex:none}
+.nf-brand-t{display:flex;flex-direction:column;line-height:1.15}
+.nf-brand-t strong{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.nf-brand-t span{font-size:12px;color:#5B6577}
+.nf-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.nf-link{padding:10px 14px;border-radius:8px;color:#3E4A5C;text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
+.nf-link:hover{background:#F1F4F8;color:#14213D}
+.nf-link[aria-current=page]{color:#14213D;font-weight:600;border-radius:8px 8px 0 0;border-bottom-color:#1D4E89}
+@media (max-width:760px){.nf-brand-t span{display:none}}
+.nf-footer{background:#F6F7F9;border-top:1px solid #DDE2E8;padding:28px 24px 18px;color:#3E4A5C;font-size:13px;line-height:1.55}
+.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+.nf-footer h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;margin:0 0 6px;font-weight:600}
+.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:12px;border-top:1px solid #DDE2E8;font-size:12px;color:#5B6577}
+@media (max-width:760px){
+  .nf-header{padding:10px 14px;gap:6px}
+  .nf-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nf-link{padding:8px 10px;font-size:14px}
+  .nf-bandeau{padding:6px 14px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA">
-  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
-    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
-    <a href="exploration.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Exploration</a>
-    <a href="interpretation.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Interprétation</a>
-    <a href="donnees.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Données et méthode</a>
-    <a href="pour-les-petits.html" aria-current="page" style="padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; background: #E6EBF2; color: #0B1220; font-weight: 600"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
+<div class="nf-bandeau" role="note">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<header class="nf-header" style="position: relative">
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <nav aria-label="Navigation principale" class="nf-nav">
+    <a class="nf-link" href="index.html">Présentation</a>
+    <a class="nf-link" href="exploration.html">Carte des communes</a>
+    <a class="nf-link" href="interpretation.html">Comprendre</a>
+    <a class="nf-link" href="donnees.html">Données et méthode</a>
+    <a class="nf-link" href="pour-les-petits.html" aria-current="page"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
   </nav>
+
 </header>
 
 <main>
@@ -164,7 +191,14 @@ input[type=text],select{font:inherit;font-weight:400;padding:10px 12px;border:1p
   </section>
 </main>
 
-<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</footer>
+<footer class="nf-footer">
+  <div class="nf-footer-in">
+    <div><h2>Le projet</h2><p style="margin: 0">« Nuits fragmentées » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
+    <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
+    <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
+  </div>
+  <div class="nf-footer-bas">Indicateurs du projet sous licence CC BY 4.0 · chaque donnée source garde sa licence (voir Données et méthode) · Dernière mise à jour du site : décembre 2026</div>
+</footer>
 
 <!-- Modèle du prospectus : recto et verso -->
 <template id="modele">

@@ -8,32 +8,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
-a{color:#1E40AF}a:hover{color:#1E3A8A}
+a{color:#1D4E89}a:hover{color:#163D6B}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical-align:top}
+
+/* Charte Nuits fragmentées : sobre, lisible, inspirée des portails publics de données (sans reprendre l'identité de l'État) */
+.nf-bandeau{background:#14213D;color:#E8ECF3;font-size:12.5px;line-height:1.45;padding:7px 24px}
+.nf-bandeau a{color:#FFFFFF}
+.nf-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;border-bottom:1px solid #DDE2E8;background:#FFFFFF}
+.nf-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#14213D;flex:none}
+.nf-brand-t{display:flex;flex-direction:column;line-height:1.15}
+.nf-brand-t strong{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.nf-brand-t span{font-size:12px;color:#5B6577}
+.nf-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.nf-link{padding:10px 14px;border-radius:8px;color:#3E4A5C;text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
+.nf-link:hover{background:#F1F4F8;color:#14213D}
+.nf-link[aria-current=page]{color:#14213D;font-weight:600;border-radius:8px 8px 0 0;border-bottom-color:#1D4E89}
+@media (max-width:760px){.nf-brand-t span{display:none}}
+.nf-footer{background:#F6F7F9;border-top:1px solid #DDE2E8;padding:28px 24px 18px;color:#3E4A5C;font-size:13px;line-height:1.55}
+.nf-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+.nf-footer h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;margin:0 0 6px;font-weight:600}
+.nf-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nf-footer-bas{max-width:1120px;margin:18px auto 0;padding-top:12px;border-top:1px solid #DDE2E8;font-size:12px;color:#5B6577}
+@media (max-width:760px){
+  .nf-header{padding:10px 14px;gap:6px}
+  .nf-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nf-link{padding:8px 10px;font-size:14px}
+  .nf-bandeau{padding:6px 14px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="dc-template"><div style="min-height: 100vh; background: #FFFFFF; color: #1A2230; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 24px; border-bottom: 1px solid #E1E5EB; background: #F7F8FA">
-  <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
-    <a href="index.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Présentation</a>
-    <a href="exploration.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Exploration</a>
-    <a href="interpretation.html" style="padding: 12px 22px; border-radius: 10px; color: #3E4A5C; text-decoration: none; font-size: 17px; font-weight: 500">Interprétation</a>
-    <a href="#" aria-current="page" style="padding: 12px 22px; border-radius: 10px; background: #E6EBF2; color: #0B1220; text-decoration: none; font-size: 17px; font-weight: 600">Données et méthode</a>
-    <a href="pour-les-petits.html" style="padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; color: #3E4A5C; font-weight: 500"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
+<div class="nf-bandeau" role="note">Projet universitaire (Master Géomatique, Université de Strasbourg). Outil d'aide à la décision indicatif : il ne remplace ni un inventaire de terrain, ni l'avis des services de l'État ou des associations naturalistes.</div>
+<header class="nf-header" style="position: relative">
+  <a class="nf-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"></rect><path d="M21 7a10 10 0 1 0 6 17A9 9 0 0 1 21 7z" fill="#F2C94C"></path><path d="M6 23c3-3 6-3 8-1 1-2 3-2 4 0 2-2 5-2 8 1-3-1-5 0-6 2-1-1-3-1-4 1-1-2-3-2-4-1-1-2-3-3-6-2z" fill="#E8ECF3"></path></svg><span class="nf-brand-t"><strong>Nuits fragmentées</strong><span>Chauves-souris et pressions nocturnes · Languedoc-Roussillon</span></span></a>
+  <nav aria-label="Navigation principale" class="nf-nav">
+    <a class="nf-link" href="index.html">Présentation</a>
+    <a class="nf-link" href="exploration.html">Carte des communes</a>
+    <a class="nf-link" href="interpretation.html">Comprendre</a>
+    <a class="nf-link" href="donnees.html" aria-current="page">Données et méthode</a>
+    <a class="nf-link" href="pour-les-petits.html"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFD166; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 200 120" width="20" height="12" style="display: block"><path d="M100 58 C 84 34, 48 22, 8 36 C 18 46, 20 56, 16 66 C 28 60, 38 63, 42 72 C 52 64, 62 66, 70 75 C 80 67, 90 68, 98 74 Z M100 58 C 116 34, 152 22, 192 36 C 182 46, 180 56, 184 66 C 172 60, 162 63, 158 72 C 148 64, 138 66, 130 75 C 120 67, 110 68, 102 74 Z" fill="#4E3524"></path><path d="M88 40 L80 16 L99 33 Z M112 40 L120 16 L101 33 Z" fill="#7A5230"></path><ellipse cx="100" cy="76" rx="14" ry="20" fill="#7A5230"></ellipse><circle cx="100" cy="48" r="16" fill="#7A5230"></circle></svg></span>Sensibiliser les habitants</a>
   </nav>
 </header>
 
 <div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 36px">
   <div style="display: flex; flex-direction: column; gap: 10px">
-    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Données et méthode</h1>
+    <h1 style="margin: 0; font-family: Inter, sans-serif; font-size: 36px">Données et méthode</h1>
     <p style="margin: 0; color: #3E4A5C; font-size: 16px; line-height: 1.6; max-width: 760px">Les sources mobilisées, leurs traitements et leurs limites, pour lire la carte en connaissance de cause.</p>
   </div>
 
   <section style="display: flex; flex-direction: column; gap: 14px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Sources</h2>
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 22px">Sources</h2>
     <div style="overflow-x: auto; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
       <table style="width: 100%; border-collapse: collapse; min-width: 860px">
         <thead><tr style="color: #5B6577; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px"><th>Thème</th><th>Donnée</th><th>Producteur</th><th>Limites</th><th>Accès</th></tr></thead>
@@ -58,16 +85,16 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
 
   <section style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
     <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Télécharger les indicateurs</h2>
+      <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Télécharger les indicateurs</h2>
       <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les indicateurs calculés par l'application, agrégés par commune : enjeu du Plan national d'actions, radiance moyenne, part de surface bruyante, part des corridors en zone éclairée, nombre de parcs éoliens et sites Natura 2000. Les couches sources se téléchargent auprès de leurs producteurs (colonne « Accès »).</p>
       <span style="font-size: 12px; color: #3E4A5C">Licence : indicateurs diffusés sous licence CC BY 4.0, dans le respect des licences de chaque source (colonne « Accès ») · À citer : CHADRYS C. et OSTERMANN H. (2026). <em>Nuits fragmentées : chauves-souris et pressions nocturnes en Languedoc-Roussillon</em>. Projet UE Webmapping, M2 OTG, Université de Strasbourg</span>
     </div>
-    <a href="data/indicateurs_par_commune.csv" download style="padding: 13px 18px; border-radius: 10px; background: #1E40AF; color: #FFFFFF; font-weight: 600; text-decoration: none; flex: none">Indicateurs par commune (CSV)</a>
+    <a href="data/indicateurs_par_commune.csv" download style="padding: 13px 18px; border-radius: 10px; background: #1D4E89; color: #FFFFFF; font-weight: 600; text-decoration: none; flex: none">Indicateurs par commune (CSV)</a>
   </section>
 
   <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
     <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Traitements</h2>
+      <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Traitements</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
         <li>Observations GBIF filtrées (chauves-souris identifiées à l'espèce, présences, hors spécimens de musée, incertitude ≤ 10 km, 2006-2025, Languedoc-Roussillon, doublons retirés), puis regroupées par maille de 10 km</li>
         <li>Statut de chaque espèce repris de la Liste rouge France (2017) au lieu de la liste mondiale fournie par GBIF</li>
@@ -80,9 +107,11 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
         <li>Fiche commune : espèces des mailles qui touchent la commune ; sensibilités attribuées par genre</li>
       </ul>
     </div>
-    <div style="background: #FFFFFF; border: 1px solid #1E40AF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Précautions de lecture</h2>
+    <div style="background: #FFFFFF; border: 1px solid #1D4E89; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Précautions de lecture</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
+        <li>Le satellite ne distingue pas l'éclairage public de l'éclairage privé (usines, commerces, restaurants) : une commune qui éteint son éclairage public peut rester lumineuse (Cerema)</li>
+        <li>Les observations GBIF proviennent de jeux de données dont le niveau de validation varie : une espèce présente dans une seule maille, comme le Murin des marais, est une donnée isolée à faire confirmer</li>
         <li>Une superposition indique un conflit potentiel, pas un impact mesuré</li>
         <li>L'absence d'observation ne signifie pas l'absence d'espèce</li>
         <li>Les observations sont agrégées à la maille de 10 km, sans localisation précise</li>
@@ -95,7 +124,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
   </section>
 
   <section id="priorite" style="background: #FFFFFF; border: 1px solid #EA580C; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">« Où agir en priorité ? » : la règle de classement</h2>
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">« Où agir en priorité ? » : la règle de classement</h2>
     <p style="margin: 0; color: #3E4A5C; line-height: 1.6">Ce classement répond à une question d'élu : sur quelles communes une action sur l'éclairage public est-elle la plus utile aux chauves-souris ? Il suit deux étapes, sans pondération ni score inventés.</p>
     <ol style="margin: 0; padding-left: 20px; color: #3E4A5C; line-height: 1.7">
       <li>La commune doit d'abord compter au moins une espèce de rhinolophe, de murin, d'oreillard ou la Barbastelle observée (GBIF, 2006-2025) dans une maille qui la touche. Ces espèces évitent les zones éclairées : l'activité des espèces de milieu encombré baisse d'environ 90 % près des lampadaires (Pauwels et al. 2021), et le Petit rhinolophe abandonne ses routes de vol éclairées (Stone et al. 2009).</li>
@@ -105,8 +134,8 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
     <p style="margin: 0; padding: 10px 12px; background: #FFF7ED; border-radius: 10px; color: #7C2D12; line-height: 1.55; font-size: 14px">Ce classement est relatif entre les communes du territoire : ce n'est pas un seuil écologique. La mesure satellite vers 1&nbsp;h&nbsp;30 ne voit pas l'éclairage du début de soirée, ni les petits corridors locaux (haies, ruisseaux) absents du SRCE. Le classement sert à cibler un diagnostic local, pas à le remplacer.</p>
   </section>
 
-  <section id="reglementation" style="background: #FFFFFF; border: 1px solid #1E40AF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Cadre réglementaire : qui décide quoi ?</h2>
+  <section id="reglementation" style="background: #FFFFFF; border: 1px solid #1D4E89; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px">
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Cadre réglementaire : qui décide quoi ?</h2>
     <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
       <li>Pour l'éclairage public, c'est le maire qui décide : au titre de son pouvoir de police (Code général des collectivités territoriales, art. L2212-2), il fixe par arrêté les horaires d'extinction. Aucune obligation légale n'impose d'éclairer toute la nuit. L'arrêté du 27 décembre 2018 relatif à la prévention, à la réduction et à la limitation des nuisances lumineuses encadre les horaires et les caractéristiques techniques (Code de l'environnement, art. L583-1 à L583-4 et R583-1 à R583-7). L'OFB met à disposition un modèle d'arrêté d'extinction.</li>
       <li>En urbanisme, la commune ou l'intercommunalité décide : le PLU doit comporter une orientation d'aménagement et de programmation (OAP) sur les continuités écologiques (Code de l'urbanisme, art. L151-6-2, issu de la loi Climat et résilience du 22 août 2021) ; elle peut intégrer une trame noire. L'art. L151-23 permet de protéger des haies, boisements et alignements.</li>
@@ -118,7 +147,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
   </section>
 
   <section style="background: #FFFFFF; border: 1px solid #6D28D9; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Hypothèses du simulateur « Et si… ? »</h2>
+    <h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Hypothèses du simulateur « Et si… ? »</h2>
     <p style="margin: 0; color: #3E4A5C; line-height: 1.6">Le simulateur de la fiche commune n'est pas un modèle de population : il croise vos données (mailles, corridors, communes) avec des effets mesurés dans des études publiées, pour donner un ordre de grandeur.</p>
     <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
       <li><strong>Extinction de l'éclairage</strong> : la pression « lumière » est retirée des mailles de la commune et ses corridors ne sont plus éclairés à 1 h 30. En zone éclairée, l'activité des espèces de milieu encombré chute d'environ 90 % (Pauwels et al. 2021). Une extinction seulement en cœur de nuit profite aux espèces qui sortent tard, comme les oreillards, pas à celles qui sortent tôt (Azam et al. 2015).</li>
@@ -142,7 +171,14 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E1E5EB;vertical
   </section>
 </div>
 
-<footer style="padding: 16px 24px; border-top: 1px solid #E1E5EB; font-size: 12px; color: #5B6577">Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</footer>
+<footer class="nf-footer">
+  <div class="nf-footer-in">
+    <div><h2>Le projet</h2><p style="margin: 0">« Nuits fragmentées » est un projet de l'UE Webmapping (M2 Géomatique, Université de Strasbourg), réalisé par CHADRYS Camille et OSTERMANN Hélène en 2026. Ce n'est pas un site officiel.</p></div>
+    <div><h2>Données</h2><ul><li>Observations GBIF 2006-2025, mailles de 10 km</li><li>Lumière NASA Black Marble 2012-2025</li><li>Éoliennes, bruit, PNA, Natura 2000 : PICTO-Occitanie</li><li><a href="donnees.html">Sources, méthode et limites</a></li></ul></div>
+    <div><h2>Être accompagné</h2><ul><li><a href="https://asso-gclr.fr" target="_blank" rel="noopener">Groupe Chiroptères Languedoc-Roussillon</a></li><li><a href="https://trameverteetbleue.fr/sites/default/files/references_bibliographiques/plaquette-1-web.pdf" target="_blank" rel="noopener">ARB Occitanie : « Et si votre commune redécouvrait la nuit »</a></li><li><a href="https://ofb.gouv.fr/doc/trame-noire-methodes-elaboration-et-outils-pour-sa-mise-en-oeuvre" target="_blank" rel="noopener">OFB : guide Trame noire</a></li><li><a href="https://www.picto-occitanie.fr/accueil" target="_blank" rel="noopener">PICTO-Occitanie (données de la DREAL)</a></li></ul></div>
+  </div>
+  <div class="nf-footer-bas">Indicateurs du projet sous licence CC BY 4.0 · chaque donnée source garde sa licence (voir Données et méthode) · Dernière mise à jour du site : décembre 2026</div>
+</footer>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
