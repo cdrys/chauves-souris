@@ -83,6 +83,7 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
   .nf-footer-in{grid-template-columns:1fr}
   .nf-bandeau{padding:5px 14px;font-size:12px}
 }
+.ex-fiche [style*="font-size: 11px"]{font-size:12px !important}.ex-fiche [style*="font-size: 12px"]{font-size:13px !important}.ex-fiche [style*="font-size: 13px"]{font-size:14px !important}
 @media (min-width:1101px){.ex-head .nf-header-in{flex-wrap:nowrap;padding-top:8px;padding-bottom:6px}.ex-head .nf-header-in > div{flex-wrap:nowrap !important}.ex-head button{white-space:nowrap}.ex-head .nf-header-in > div > div{min-width:0 !important;width:240px}.ex-head .nf-brand strong{font-size:19px}}
 </style>
 </head>
@@ -196,7 +197,7 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
           <span aria-hidden="true" style="position: absolute; left: -7px; top: 26px; border-left: 1.5px solid #1D4E89; border-bottom: 1.5px solid #1D4E89; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1D4E89; font-weight: 600">Étape 1 / 4</span>
           <strong style="font-size: 15px">Choisissez les couches</strong>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Commencez par « Où agir en priorité ? » : il classe les communes pour l'éclairage. Chauves-souris, lumière et éoliennes sont affichées par défaut ; les autres couches sont dans « Plus de couches ». Vous pouvez aussi n'afficher qu'un groupe d'espèces.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">La carte s’ouvre sur « Où agir en priorité ? », qui classe les communes pour l’éclairage, avec les parcs éoliens. Cochez « Chauves-souris observées » ou « Pollution lumineuse » pour voir les données d’origine ; les autres couches sont dans « Plus de couches ». Vous pouvez aussi n'afficher qu'un groupe d'espèces.</p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
             <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
             <div style="display: flex; gap: 6px">
@@ -352,6 +353,18 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
       <p style="margin: 0; font-size: 11px; color: #5B6577">Cliquez sur une commune de la carte pour ouvrir sa fiche.</p>
     </div>
     </sc-if>
+    <sc-if value="{{ accueilOn }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; color: #1E1E1E">
+      <h2 style="margin: 0; font-size: 20px">Choisissez un territoire</h2>
+      <p style="margin: 0">Cliquez sur une commune de la carte, ou tapez le nom d’une commune ou d’une intercommunalité dans la recherche en haut de page. Sa fiche s’affichera ici.</p>
+      <div style="border-top: 2px solid #9A3412; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 15px; color: #9A3412">Où agir en priorité pour l’éclairage ?</h3>
+        <p style="margin: 0; font-size: 14px; color: #3A3A3A">{{ accTxt }}</p>
+        <sc-if value="{{ accPrioOff }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ afficherPrio }}" style="align-self: flex-start; border: 1px solid #1D4E89; background: #FFFFFF; color: #1D4E89; padding: 6px 10px; font: inherit; font-size: 14px; cursor: pointer">Afficher la carte des priorités</button></sc-if>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #555555">Pour une première découverte, la <strong>visite guidée</strong> présente la carte en quatre étapes.</p>
+    </div>
+    </sc-if>
     <sc-if value="{{ ficheComOn }}" hint-placeholder-val="{{ true }}">
     <div>
       <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5B6577; font-weight: 600">Commune sélectionnée</span>
@@ -374,14 +387,47 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
       <span style="font-size: 12px; line-height: 1.45; color: #3E4A5C">{{ prio.detail }}</span>
     </div>
     </sc-if>
+    <sc-if value="{{ pistesOn }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top: 2px solid #15803D; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
+      <h3 style="margin: 0; font-size: 15px; color: #15803D">Que peut faire la commune ?</h3>
+      <sc-for list="{{ pistesVis }}" as="a" hint-placeholder-count="3">
+        <div style="font-size: 12px; line-height: 1.45; border-top: 1px solid #EEF1F5; padding-top: 6px">
+          <strong style="display: block; color: #1A2230">{{ a.titre }}</strong>
+          <span style="color: #3E4A5C">{{ a.txt }}</span>
+          <sc-if value="{{ a.levier }}" hint-placeholder-val="{{ false }}"><span style="display: block; color: #1D4E89; font-size: 11px; margin-top: 3px">{{ a.levier }}</span></sc-if>
+          <sc-if value="{{ a.src }}" hint-placeholder-val="{{ true }}"><span style="display: block; color: #15803D; font-size: 11px; margin-top: 2px">Source : {{ a.src }}</span></sc-if>
+        </div>
+      </sc-for>
+      <sc-if value="{{ pistesPlusOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pistesBascule }}" style="align-self: flex-start; border: 1px solid #CDD4DE; background: #FFFFFF; border-radius: 8px; padding: 5px 10px; color: #1A2230; font: inherit; font-size: 12px; cursor: pointer">{{ pistesPlusLab }}</button></sc-if>
+      <button type="button" onClick="{{ allerSimuler }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; color: #6D28D9; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer">Tester une mesure dans l'onglet Simuler</button>
+    </div>
+    </sc-if>
+    <div style="border-top: 1px solid #BBBBBB; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
+      <h3 style="margin: 0; font-size: 13px; color: #B45309">Pressions nocturnes <span style="font-weight: 400; color: #5B6577">en 2025</span></h3>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Lumière moyenne</span><strong style="text-align: right">{{ fc.lum }}</strong></div>
+      <sc-if value="{{ lumRangOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #555555; margin-top: -4px">{{ lumRang }}</span></sc-if>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Surface éclairée</span><strong style="text-align: right">{{ fc.surfEcl }}</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Bruit nocturne &gt; 50 dB</span><strong style="text-align: right">{{ fc.bruit }}</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Parcs éoliens</span><strong style="text-align: right">{{ fc.eol }}</strong></div>
+      <p style="margin: 0; font-size: 11px; line-height: 1.4; color: #5B6577">Lumière mesurée par satellite vers 1 h 30 : l'éclairage du début de soirée n'est pas visible, et l'éclairage public n'est pas distingué de l'éclairage privé (Cerema).</p>
+    </div>
+    <div style="border-top: 1px solid #BBBBBB; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
+      <h3 style="margin: 0; font-size: 13px; color: #15803D">Continuités et protection</h3>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Corridors en zone éclairée</span><strong style="text-align: right">{{ fc.cor }}</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Trame noire</span><strong style="text-align: right">{{ fc.tn }}</strong></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Site Natura 2000</span><strong style="text-align: right">{{ fc.natura }}</strong></div>
+    </div>
     <div style="border-top: 1px solid #BBBBBB; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <h3 style="margin: 0; font-size: 13px; color: #5B3FB8; white-space: nowrap">Chauves-souris observées</h3>
         <span style="font-size: 12px; color: #5B6577; white-space: nowrap">{{ nEsp }}</span>
       </div>
-      <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="color: #3E4A5C">Plan national d'actions</span><strong>{{ fc.pna }}</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="color: #3E4A5C">Enjeu du Plan national d'actions</span><strong>{{ fc.pna }}</strong></div>
       <sc-if value="{{ spInvite }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 12px; color: #5B6577">Les espèces observées autour de la commune s'affichent ici.</p></sc-if>
       <sc-if value="{{ spVide }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 12px; color: #5B6577">Aucune observation dans les mailles qui touchent cette commune (ce qui peut refléter un manque de prospection).</p></sc-if>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3A3A3A">{{ spResume }}</p>
+      <sc-if value="{{ spBoutonOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ spBascule }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; color: #1D4E89; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">{{ spBoutonLab }}</button></sc-if>
+      <sc-if value="{{ spListeOn }}" hint-placeholder-val="{{ false }}">
       <ul id="sp-list" tabindex="0" aria-label="Espèces observées" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 5px; max-height: 236px; overflow-y: auto; scrollbar-gutter: stable">
         <sc-for list="{{ spList }}" as="sp" hint-placeholder-count="4">
           <li style="border-bottom: 1px solid #EEEEEE; padding: 6px 0; display: flex; flex-direction: column; gap: 2px">
@@ -396,36 +442,8 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
           </li>
         </sc-for>
       </ul>
+      </sc-if>
     </div>
-    <div style="border-top: 1px solid #BBBBBB; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
-      <h3 style="margin: 0; font-size: 13px; color: #B45309">Pressions nocturnes <span style="font-weight: 400; color: #5B6577">en 2025</span></h3>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Lumière moyenne</span><strong style="text-align: right">{{ fc.lum }}</strong></div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Surface éclairée</span><strong style="text-align: right">{{ fc.surfEcl }}</strong></div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Bruit &gt; 50 dB</span><strong style="text-align: right">{{ fc.bruit }}</strong></div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Parcs éoliens</span><strong style="text-align: right">{{ fc.eol }}</strong></div>
-      <p style="margin: 0; font-size: 11px; line-height: 1.4; color: #5B6577">Lumière mesurée par satellite vers 1 h 30 : l'éclairage du début de soirée n'est pas visible, et l'éclairage public n'est pas distingué de l'éclairage privé (Cerema).</p>
-    </div>
-    <div style="border-top: 1px solid #BBBBBB; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
-      <h3 style="margin: 0; font-size: 13px; color: #15803D">Continuités et protection</h3>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Corridors en zone éclairée</span><strong style="text-align: right">{{ fc.cor }}</strong></div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Trame noire</span><strong style="text-align: right">{{ fc.tn }}</strong></div>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Site Natura 2000</span><strong style="text-align: right">{{ fc.natura }}</strong></div>
-    </div>
-    <sc-if value="{{ pistesOn }}" hint-placeholder-val="{{ false }}">
-    <div style="border-top: 2px solid #15803D; padding: 10px 0 2px; display: flex; flex-direction: column; gap: 7px">
-      <h3 style="margin: 0; font-size: 13px; color: #15803D">Pistes d'action</h3>
-      <sc-for list="{{ pistesVis }}" as="a" hint-placeholder-count="3">
-        <div style="font-size: 12px; line-height: 1.45; border-top: 1px solid #EEF1F5; padding-top: 6px">
-          <strong style="display: block; color: #1A2230">{{ a.titre }}</strong>
-          <span style="color: #3E4A5C">{{ a.txt }}</span>
-          <sc-if value="{{ a.levier }}" hint-placeholder-val="{{ false }}"><span style="display: block; color: #1D4E89; font-size: 11px; margin-top: 3px">{{ a.levier }}</span></sc-if>
-          <sc-if value="{{ a.src }}" hint-placeholder-val="{{ true }}"><span style="display: block; color: #15803D; font-size: 11px; margin-top: 2px">Source : {{ a.src }}</span></sc-if>
-        </div>
-      </sc-for>
-      <sc-if value="{{ pistesPlusOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pistesBascule }}" style="align-self: flex-start; border: 1px solid #CDD4DE; background: #FFFFFF; border-radius: 8px; padding: 5px 10px; color: #1A2230; font: inherit; font-size: 12px; cursor: pointer">{{ pistesPlusLab }}</button></sc-if>
-      <button type="button" onClick="{{ allerSimuler }}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; color: #6D28D9; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer">Tester une mesure dans l'onglet Simuler</button>
-    </div>
-    </sc-if>
     <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3E4A5C; border: 1px solid #CDD4DE; border-radius: 10px; padding: 8px 10px">Une superposition signale un <strong>conflit potentiel</strong>, pas un impact mesuré.</p>
     </div>
     </sc-if>
@@ -627,7 +645,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {
-      layers: { prio: false, pna: false, obs: true, gites: false, evol: false, lumiere: true, eoliennes: true, routes: false, tvb: false, tnoire: false, natura: false },
+      layers: { prio: true, pna: false, obs: false, gites: false, evol: false, lumiere: false, eoliennes: true, routes: false, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
       commune: null, epci: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'fenetre', ficheTab: 'diag', plusCouches: false, sim: null, simLum: 'nuit', simEol: null, simBridage: false, simRoute: [], simPlace: null, exportEnCours: false, aideFiche: false
     };
@@ -688,6 +706,10 @@ class Component extends DCLogic {
       const tnoire = await fetch('data/trame_noire.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const gites = await fetch('data/gites.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const bruitV = await fetch('data/bruit_lnight.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      // Données écartées après vérification : le Murin des marais n'a qu'une population en France, dans le nord des Hauts-de-France
+      // (Picardie Nature, PRA Chiroptères) ; la mention isolée en Languedoc-Roussillon est très probablement une confusion avec le Murin de Capaccini ou de Daubenton.
+      const EXCLUES = ['Myotis dasycneme'];
+      if (esp) { const ix = esp.especes.map((e, i) => (EXCLUES.includes(e.sci) ? i : -1)).filter((i) => i >= 0); if (ix.length) Object.keys(esp.communes).forEach((k) => { esp.communes[k] = esp.communes[k].filter((i) => !ix.includes(i)); }); }
       const interco = await fetch('data/intercommunalites.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (interco && interco.noms_manquants) com.features.forEach((f) => { if (!f.properties.nom && interco.noms_manquants[f.properties.c_insee]) f.properties.nom = interco.noms_manquants[f.properties.c_insee]; });
       com.features.forEach((f) => { if (!f.properties.nom) f.properties.nom = 'Commune ' + f.properties.c_insee; });
@@ -1004,7 +1026,7 @@ class Component extends DCLogic {
       const C = { 1: '#9A3412', 2: '#EA580C', 3: '#FDBA74' };
       const lab = { 1: 'Priorité 1 : agir en premier', 2: 'Priorité 2', 3: 'Priorité 3' };
       const tiers = { 1: 'le tiers des communes où cette part est la plus forte', 2: 'le tiers intermédiaire', 3: 'le tiers où cette part est la plus faible' };
-      r = { k: 'p' + rang, rang, c: C[rang], op: 0.85, label: lab[rang], detail: esp + '. ' + arr(cor) + ' % des corridors écologiques de la commune sont éclairés vers 1 h 30 : la commune est dans ' + tiers[rang] + ', parmi les ' + B.n + ' communes du territoire qui ont à la fois des espèces sensibles et des corridors éclairés.' };
+      r = { k: 'p' + rang, rang, c: C[rang], op: 0.85, label: lab[rang], detail: esp + ', et ' + arr(cor) + ' % de ses corridors écologiques sont éclairés vers 1 h 30. La commune est dans ' + tiers[rang] + ' (' + B.n + ' communes comparées).' };
     }
     const fond = { p1: '#FFF7ED', p2: '#FFF7ED', p3: '#FFFBF5', sombre: '#EFF6FF', ncor: '#F7F8FA', nobs: '#F7F8FA' }[r.k];
     const bord = { p1: '#9A3412', p2: '#EA580C', p3: '#FDBA74', sombre: '#93C5FD', ncor: '#CDD4DE', nobs: '#CDD4DE' }[r.k];
@@ -1016,9 +1038,9 @@ class Component extends DCLogic {
   prioLegende() {
     const B = this.prioBornes || { t1: 0, t2: 0 }, f = (x) => String(Math.round(x));
     return [
-      { c: '#9A3412', t: 'Priorité 1, ' + f(B.t2) + ' % de corridors éclairés et plus' },
-      { c: '#EA580C', t: 'Priorité 2, de ' + f(B.t1) + ' à ' + f(B.t2) + ' %' },
-      { c: '#FDBA74', t: 'Priorité 3, moins de ' + f(B.t1) + ' %' },
+      { c: '#9A3412', t: 'Priorité 1 : ' + f(B.t2) + ' % de corridors éclairés et plus' },
+      { c: '#EA580C', t: 'Priorité 2 : de ' + f(B.t1) + ' à ' + f(B.t2) + ' %' },
+      { c: '#FDBA74', t: 'Priorité 3 : moins de ' + f(B.t1) + ' %' },
       { c: '#BFDBFE', t: 'Corridors déjà dans le noir' },
       { c: '#E5E7EB', t: 'Pas de corridor ou pas d\'espèce sensible observée' }
     ];
@@ -1042,9 +1064,9 @@ class Component extends DCLogic {
     const nL = luci.length + ' espèce' + (luci.length > 1 ? 's' : '') + ' qui fuient la lumière';
     // 1. Éclairage public : levier direct du maire
     if (luci.length && r != null && r < 0.5) P.push({ titre: 'Avancer l’heure d’extinction', txt: 'Vers 1 h 30, la commune paraît déjà sombre : elle éteint peut-être déjà en cours de nuit. ' + nL + ' sont observées autour de la commune. Or une extinction en cours de nuit ne profite pas aux espèces qui sortent tôt : avancer l’heure d’extinction ou supprimer les points lumineux inutiles reste utile.', levier: R.police, src: S.azam.court });
-    else if (luci.length) P.push({ titre: 'Éteindre toute la nuit plutôt qu’en cœur de nuit', txt: nL + ' sont observées autour de la commune. Près des lampadaires, l’activité de ces espèces baisse d’environ 90 %. Une extinction seulement en cœur de nuit ne protège pas celles qui sortent tôt.', levier: R.police, src: S.pauwels.court + ' ; ' + S.azam.court });
+    else if (luci.length) P.push({ titre: 'Éteindre toute la nuit plutôt qu’en cœur de nuit', txt: 'Près des lampadaires, l’activité des espèces qui fuient la lumière baisse d’environ 90 %. Une extinction seulement en cœur de nuit ne protège pas celles qui sortent tôt.', levier: R.police, src: S.pauwels.court + ' ; ' + S.azam.court });
     // 2. Corridors éclairés : selon le classement « Où agir en priorité ? »
-    if (q && q.rang) P.push({ titre: 'Rendre les corridors à la nuit' + (q.rang === 1 ? ' (priorité 1)' : ''), txt: Math.round(c.pct_corridors_eclaires) + ' % des corridors écologiques de la commune sont éclairés vers 1 h 30. Commencer par éteindre, ou détourner, l’éclairage le long des haies, des cours d’eau et des lisières que les chauves-souris suivent pour se déplacer.', levier: R.police + ' ' + R.oap, src: S.stone.court });
+    if (q && q.rang) P.push({ titre: 'Rendre les corridors à la nuit' + (q.rang === 1 ? ' (priorité 1)' : ''), txt: 'Commencer par éteindre, ou détourner, l’éclairage le long des haies, des cours d’eau et des lisières, que les chauves-souris suivent pour se déplacer.', levier: R.oap, src: S.stone.court });
     if (c.pct_trame_noire > 0) P.push({ titre: 'Protéger la trame noire existante', txt: 'Une partie des corridors reste dans le noir : l’inscrire dans le PLU pour éviter tout nouvel éclairage.', levier: R.oap, src: 'OFB, Trame verte et bleue' });
     // 3. Éoliennes : la commune donne un avis
     if ((c.parcs_eoliens > 0 || mc.some((m) => m.properties.p_eolien)) && haut.length) P.push({ titre: 'Demander un bridage nocturne des éoliennes', txt: 'Des parcs éoliens sont présents dans la commune ou à moins de 1 km des mailles qui la touchent, et ' + haut.length + ' espèce' + (haut.length > 1 ? 's' : '') + ' de haut vol fréquentent le secteur. Arrêter les pales par vent faible la nuit a réduit la mortalité de 44 à 93 %, pour moins de 1 % de production annuelle perdue.', levier: R.eolien + ' Cet avis peut demander un bridage nocturne.', src: S.arnett.court });
@@ -1715,6 +1737,17 @@ class Component extends DCLogic {
       obsOn: !!L.obs,
       ...this.valeursSim(),
       ...this.valeursEpci(s),
+      ficheComOn: !s.epci && !!s.commune, accueilOn: !s.epci && !s.commune,
+      ...(() => {
+        if (!this.data || !this.prioBornes || s.commune || s.epci) return { accTxt: '' };
+        const D = { '11': 'dans l’Aude', '30': 'dans le Gard', '34': 'dans l’Hérault', '48': 'en Lozère', '66': 'dans les Pyrénées-Orientales' }, n = {};
+        let tot = 0;
+        this.data.com.features.forEach((f) => { if (this.prioDe(f.properties).rang === 1) { const d = f.properties.c_insee.slice(0, 2); n[d] = (n[d] || 0) + 1; tot++; } });
+        const parts = Object.keys(D).filter((d) => n[d]).map((d) => n[d] + ' ' + D[d]);
+        return { accTxt: tot + ' communes sont en priorité 1 : ' + parts.slice(0, -1).join(', ') + (parts.length > 1 ? ' et ' : '') + parts.slice(-1) + '. Elles ont à la fois des espèces qui fuient la lumière et la plus forte part de corridors écologiques éclairés la nuit.' };
+      })(),
+      accPrioOff: !L.prio,
+      afficherPrio: () => this.setState({ layers: Object.assign({}, this.state.layers, { prio: true, lumiere: false, obs: false }) }),
       epciLienOn: !!(s.commune && this.epciDe(s.commune)), epciNomCom: s.commune && this.epciDe(s.commune) ? this.data.interco.epci[this.epciDe(s.commune)].nom : '', ouvrirEpciCom: () => { const c = this.epciDe(this.state.commune); if (c) this.choisirEpci(c); },
       onglets: [['diag', 'Diagnostic'], ['evo', 'Évolution'], ['sim', 'Simuler']].map(([k, lab]) => ({ id: 'ong-' + k, lab, on: s.ficheTab === k ? 'true' : 'false', fond: s.ficheTab === k ? '#1D4E89' : 'transparent', coul: s.ficheTab === k ? '#1D4E89' : '#3A3A3A', ombre: s.ficheTab === k ? '0 1px 3px rgba(15,23,42,.15)' : 'none', choisir: () => this.setState({ ficheTab: k }) })),
       tabDiag: s.ficheTab === 'diag', tabEvo: s.ficheTab === 'evo', tabSim: s.ficheTab === 'sim',
@@ -1773,6 +1806,18 @@ class Component extends DCLogic {
       ticks: [2006, 2010, 2015, 2020, 2025].map((y, i, a) => ({ y, left: ((y - 2006) / 19 * 100) + '%', tx: i === 0 ? '0' : (i === a.length - 1 ? '-100%' : '-50%') })),
       spList: spCom.filter((x) => s.species === 'toutes' || x.g === s.species),
       nEsp: s.commune ? spCom.length + ' esp.' : '', spVide: !!(s.commune && spCom.length === 0), spInvite: !s.commune,
+      ...(() => {
+        const sp = spCom.filter((x) => s.species === 'toutes' || x.g === s.species);
+        const men = sp.filter((x) => ['VU', 'EN', 'CR'].includes(x.lr)).length, lum = sp.filter((x) => x.light).length, eol = sp.filter((x) => x.wind).length;
+        const res = !s.commune || !sp.length ? '' : sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + ' observée' + (sp.length > 1 ? 's' : '') + ' autour de la commune, dont ' + men + ' menacée' + (men > 1 ? 's' : '') + ' en France, ' + lum + ' qui fuient la lumière et ' + eol + ' exposée' + (eol > 1 ? 's' : '') + ' aux éoliennes.';
+        return { spResume: res, spBoutonOn: sp.length > 0, spListeOn: !!s.spTout, spBoutonLab: s.spTout ? 'Masquer la liste des espèces' : 'Voir la liste des espèces', spBascule: () => this.setState({ spTout: !this.state.spTout }) };
+      })(),
+      ...(() => {
+        if (!s.commune || !this.data || s.commune.radiance_moy == null) return { lumRang: '', lumRangOn: false };
+        const v = s.commune.radiance_moy, all = this._radTous || (this._radTous = this.data.com.features.map((f) => f.properties.radiance_moy).filter((x) => x != null));
+        const pc = Math.round(100 * all.filter((x) => x < v).length / all.length);
+        return { lumRang: 'Plus éclairée que ' + pc + ' % des communes du Languedoc-Roussillon.', lumRangOn: true };
+      })(),
       closePopup: () => this.setState({ popup: false }),
       gLum, gCor, gParc, gExp, markX: px(s.year),
       speciesLabel: spLabels[s.species],

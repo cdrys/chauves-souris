@@ -44,7 +44,7 @@ GBIF (observations 2006-2025), NASA Black Marble (lumière 2012-2025), PICTO-Occ
 
 ## Outils
 
-Site conçu avec l'aide d'un outil d'IA (Claude, Anthropic), puis relu et ajusté par les auteures.
+Le développement du site a été assisté par un outil d'intelligence artificielle générative (Claude, Anthropic). Le choix du sujet, des données et des méthodes, la vérification des sources et la validation des contenus relèvent des auteures.
 
 ## Données de la carte (dossier `data`)
 

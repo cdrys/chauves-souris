@@ -189,7 +189,7 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
         <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
           <h3 style="margin: 0; font-size: 15px">Répartition en Languedoc-Roussillon</h3>
           <p style="margin: 0; color: #3E4A5C; line-height: 1.55">{{ cur.repart }}</p>
-          <span style="font-size: 12px; color: #5B6577">Mailles de 10 km avec au moins une observation entre 2006 et 2025, Source : GBIF</span>
+          <span style="font-size: 12px; color: #5B6577">Mailles de 10 km avec au moins une observation entre 2006 et 2025. Source : GBIF</span>
         </div>
       </div>
 
@@ -294,7 +294,8 @@ class Component extends DCLogic {
     const EOL = ['Nyctalus', 'Eptesicus', 'Vespertilio', 'Tadarida', 'Miniopterus', 'Pipistrellus', 'Hypsugo'];
     const BRUIT = ['Plecotus auritus', 'Plecotus austriacus', 'Myotis myotis', 'Myotis blythii'];
     const obs = this.esp && this.esp.especes ? this.esp.especes : null;
-    const noms = obs && obs.length ? obs.map((e) => e.sci) : Object.keys(INFO);
+    const EXCLUES = ['Myotis dasycneme'];   // donnée isolée écartée (voir Données et méthode)
+    const noms = (obs && obs.length ? obs.map((e) => e.sci) : Object.keys(INFO)).filter((x) => !EXCLUES.includes(x));
     const SP = noms.map((sci) => {
       const i = INFO[sci], e = obs ? obs.find((x) => x.sci === sci) : null, genre = sci.split(' ')[0];
       const lr = i ? i[2] : (e && e.lr) || 'NE';

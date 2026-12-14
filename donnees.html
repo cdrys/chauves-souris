@@ -101,23 +101,23 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
     <div style="border-top: 1px solid #BBBBBB; padding: 20px 0 0; display: flex; flex-direction: column; gap: 10px">
       <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 20px">Traitements</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
-        <li>Observations GBIF filtrées (chauves-souris identifiées à l'espèce, présences, hors spécimens de musée, incertitude ≤ 10 km, 2006-2025, Languedoc-Roussillon, doublons retirés), puis regroupées par maille de 10 km</li>
-        <li>Statut de chaque espèce repris de la Liste rouge France (2017) au lieu de la liste mondiale fournie par GBIF</li>
-        <li>Pollution lumineuse : composites annuels Black Marble reprojetés à 500 m ; un pixel est « éclairé » au-delà de 1 nW/cm²/sr</li>
-        <li>Bruit : zones Lnight des cartes de bruit stratégiques (routes et voies ferrées) fusionnées par tranches de 5 dB, en gardant le niveau le plus fort</li>
-        <li>Pressions par maille : éclairée si plus de 5 % de sa surface est éclairée, bruyante si plus de 1 % dépasse 50 dB la nuit, exposée à l'éolien si un parc construit est à moins de 1 km. Cette distance reprend Barré et al. (2018, Biological Conservation 226, 205-214) : en France, à moins de 1 000 m des éoliennes, l'activité baisse de 54 % pour les espèces qui glanent leurs proies et de 20 % pour les espèces de vol rapide</li>
-        <li>Conflit potentiel : maille avec chauves-souris soumise à au moins deux pressions</li>
-        <li>Trame noire : parties des corridors écologiques (et des réservoirs s'ils sont disponibles) situées hors des zones éclairées, selon le même principe de superposition que l'étude régionale</li>
-        <li>Sites Natura 2000 découpés aux limites du Languedoc-Roussillon</li>
-        <li>Fiche commune : espèces des mailles qui touchent la commune ; sensibilités attribuées par genre</li>
-        <li>Intercommunalités : composition des EPCI à fiscalité propre au 1er janvier 2026 (DGCL, via le paquet @etalab/decoupage-administratif) ; les communes fusionnées depuis le découpage des données sont rattachées à l'EPCI de leur commune nouvelle, y compris Mars (30157) et Notre-Dame-de-la-Rouvière (30190), absentes du référentiel et rattachées à la main à Bréau-Mars et Val-d'Aigoual (fusions du 1er janvier 2019)</li>
+        <li>Les observations GBIF sont filtrées (chauves-souris identifiées à l'espèce, présences seulement, hors spécimens de musée, incertitude de localisation inférieure ou égale à 10 km, 2006-2025, doublons retirés), puis regroupées par maille de 10 km.</li>
+        <li>Le statut de chaque espèce vient de la Liste rouge France (2017), et non de la liste mondiale fournie par GBIF.</li>
+        <li>La pollution lumineuse provient des composites annuels NASA Black Marble, reprojetés à 500 m. Un pixel est considéré comme éclairé au-delà de 1 nW/cm²/sr.</li>
+        <li>Le bruit provient des zones Lnight des cartes de bruit stratégiques (routes et voies ferrées), fusionnées par tranches de 5 dB en gardant le niveau le plus fort.</li>
+        <li>Une maille est dite éclairée si plus de 5 % de sa surface est éclairée, bruyante si plus de 1 % de sa surface dépasse 50 dB la nuit, et exposée à l'éolien si un parc construit se trouve à moins de 1 km. Cette distance reprend Barré et al. (2018) : à moins de 1 000 m des éoliennes, l'activité baisse de 54 % pour les espèces qui glanent leurs proies et de 20 % pour les espèces de vol rapide.</li>
+        <li>Une maille est en conflit potentiel quand des chauves-souris y sont observées et qu'au moins deux pressions s'y exercent.</li>
+        <li>La trame noire correspond aux parties des corridors écologiques (et des réservoirs quand ils sont disponibles) situées hors des zones éclairées, selon le même principe de superposition que l'étude régionale.</li>
+        <li>Les sites Natura 2000 sont découpés aux limites du Languedoc-Roussillon.</li>
+        <li>La fiche d'une commune reprend les espèces des mailles qui la touchent ; les sensibilités sont attribuées par genre.</li>
+        <li>Chaque commune est rattachée à son intercommunalité selon la composition au 1er janvier 2026 (DGCL, diffusée par Etalab). Les communes fusionnées depuis le découpage des données sont rattachées via leur commune nouvelle, dont Mars (30157) et Notre-Dame-de-la-Rouvière (30190), rattachées à la main à Bréau-Mars et Val-d'Aigoual (fusions du 1er janvier 2019).</li>
       </ul>
     </div>
     <div style="border-top: 1px solid #BBBBBB; padding: 20px 0 0; display: flex; flex-direction: column; gap: 10px">
       <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 20px">Limites des données</h2>
       <ul style="margin: 0; padding-left: 18px; color: #3E4A5C; line-height: 1.7">
         <li>Le satellite ne distingue pas l'éclairage public de l'éclairage privé (usines, commerces, restaurants) : une commune qui éteint son éclairage public peut rester lumineuse (Cerema)</li>
-        <li>Les observations GBIF proviennent de jeux de données dont le niveau de validation varie : une espèce présente dans une seule maille, comme le Murin des marais, est une donnée isolée à faire confirmer</li>
+        <li>Les observations GBIF proviennent de jeux de données dont le niveau de validation varie. Une mention de Murin des marais, dans une seule maille, a été écartée des fiches : la seule population connue en France métropolitaine se trouve dans le nord des Hauts-de-France (Picardie Nature), et l'espèce se confond avec le Murin de Capaccini et le Murin de Daubenton (INPN). Elle reste comptée dans le nombre d'espèces par maille de la carte.</li>
         <li>Les observations sont agrégées à la maille de 10 km, sans localisation précise</li>
         <li>La lumière est mesurée vers 1 h 30 et n'est disponible qu'à partir de 2012</li>
         <li>Les cartes de bruit ne couvrent que les grands axes : hors zone, le bruit n'est pas cartographié</li>
@@ -166,7 +166,7 @@ a{color:#1D4E89;text-underline-offset:2px}a:hover{color:#0F2F57}
     <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
       <h2 style="margin: 0; font-family: 'Source Sans 3', Arial, sans-serif; font-size: 20px">Télécharger les indicateurs</h2>
       <p style="margin: 0; color: #3E4A5C; line-height: 1.55">Les indicateurs calculés par l'application, agrégés par commune : enjeu du Plan national d'actions, radiance moyenne, part de surface bruyante, part des corridors en zone éclairée, nombre de parcs éoliens et sites Natura 2000. Les couches sources se téléchargent auprès de leurs producteurs (colonne « Accès »).</p>
-      <span style="font-size: 12px; color: #3E4A5C">Licence : indicateurs diffusés sous licence CC BY 4.0, dans le respect des licences de chaque source (colonne « Accès »), À citer : CHADRYS C. et OSTERMANN H. (2026). <em>Atlas des pressions nocturnes : chauves-souris et aménagement du territoire en Languedoc-Roussillon</em>. Projet UE Webmapping, M2 OTG, Université de Strasbourg</span>
+      <span style="font-size: 12px; color: #3E4A5C">Licence : indicateurs diffusés sous licence CC BY 4.0, dans le respect des licences de chaque source (colonne « Accès »). À citer : CHADRYS C. et OSTERMANN H. (2026). <em>Atlas des pressions nocturnes : chauves-souris et aménagement du territoire en Languedoc-Roussillon</em>. Projet UE Webmapping, M2 OTG, Université de Strasbourg</span>
     </div>
     <a href="data/indicateurs_par_commune.csv" download style="padding: 13px 18px; border-radius: 10px; background: #1D4E89; color: #FFFFFF; font-weight: 600; text-decoration: none; flex: none">Indicateurs par commune (CSV)</a>
   </section>
