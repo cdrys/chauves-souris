@@ -155,7 +155,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <span aria-hidden="true" style="position: absolute; left: -7px; top: 26px; border-left: 1.5px solid #1E40AF; border-bottom: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 1 / 4</span>
           <strong style="font-size: 15px">Choisissez les couches</strong>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Trois couches suffisent pour commencer : chauves-souris, lumière et éoliennes. Les autres sont dans « Plus de couches ». Vous pouvez aussi n'afficher qu'un groupe d'espèces.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">Commencez par « Où agir en priorité ? » : il classe les communes pour l'éclairage. Chauves-souris, lumière et éoliennes sont affichées par défaut ; les autres couches sont dans « Plus de couches ». Vous pouvez aussi n'afficher qu'un groupe d'espèces.</p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
             <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
             <div style="display: flex; gap: 6px">
@@ -185,7 +185,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
           <span aria-hidden="true" style="position: absolute; right: -7px; top: 26px; border-right: 1.5px solid #1E40AF; border-top: 1.5px solid #1E40AF; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg)"></span>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #1E40AF; font-weight: 600">Étape 4 / 4</span>
           <strong style="font-size: 15px">Diagnostic, évolution, simulation</strong>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">La fiche a trois onglets : le diagnostic et des pistes d'action, ce qui a changé depuis 2012, et un simulateur pour tester une décision (éclairage, parc éolien, route). Elle s'exporte en PDF.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4A5C">La fiche a trois onglets : le diagnostic (priorité, pistes d'action et leviers), ce qui a changé depuis 2012, et un simulateur pour tester une décision (éclairage, parc éolien, route). Elle s'exporte en note d'aide à la décision (PDF).</p>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px">
             <button type="button" onClick="{{ endTour }}" style="border: 0; background: transparent; color: #5B6577; font: inherit; font-size: 13px; cursor: pointer; padding: 10px 4px">Passer</button>
             <div style="display: flex; gap: 6px">
@@ -201,6 +201,13 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
         <button type="button" onClick="{{ zoomOut }}" aria-label="Dézoomer" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #CDD4DE; background: #FFFFFF; color: #1A2230; font-size: 20px; cursor: pointer">−</button>
       </div>
       <div style="position: absolute; right: 12px; bottom: 12px; width: 220px; display: flex; flex-direction: column; gap: 6px">
+      <sc-if value="{{ prioLegOn }}" hint-placeholder-val="{{ false }}">
+        <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; width: 100%; box-sizing: border-box">
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Où agir en priorité ? · éclairage</span>
+          <sc-for list="{{ prioLeg }}" as="pl" hint-placeholder-count="5"><span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #3E4A5C"><span style="width: 14px; height: 10px; border-radius: 2px; flex: none; background: {{ pl.c }}; border: 1px solid #CDD4DE"></span>{{ pl.t }}</span></sc-for>
+          <a href="donnees.html#priorite" style="font-size: 10.5px; color: #5B6577">Comment ce classement est fait</a>
+        </div>
+      </sc-if>
       <sc-if value="{{ obsOn }}" hint-placeholder-val="{{ true }}">
         <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
           <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Espèces observées par maille de 10 km · {{ obsPeriode }}</span>
@@ -209,7 +216,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       </sc-if>
       <sc-if value="{{ lightOn }}" hint-placeholder-val="{{ true }}">
         <div style="background: rgba(255,255,255,0.95); border: 1px solid #E1E5EB; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box">
-          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Pollution lumineuse · radiance vers 1 h 30 (nW/cm²/sr)</span>
+          <span style="font-size: 11px; color: #3E4A5C; font-weight: 600">Pollution lumineuse · radiance vers 1 h 30 (nW/cm²/sr)</span>
           <span style="display: flex; flex-direction: column; gap: 1px"><span style="display: flex; height: 8px"><sc-for list="{{ lumBar }}" as="c" hint-placeholder-count="5"><span style="flex: 1; {{ c.st }}"></span></sc-for></span><span style="position: relative; height: 13px; font-size: 10px; color: #5B6577"><sc-for list="{{ lumTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; top: 0; white-space: nowrap; {{ t.st }}">{{ t.txt }}</span></sc-for></span></span>
           <sc-if value="{{ noLight }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #92400E">Pas de donnée avant 2012 (début de la mesure).</span></sc-if>
         </div>
@@ -280,6 +287,16 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
     </div>
     <sc-if value="{{ tabDiag }}" hint-placeholder-val="{{ true }}">
     <div role="tabpanel" aria-labelledby="ong-diag" style="display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ prioOn }}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: {{ prio.fond }}; border: 1px solid {{ prio.bord }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h3 style="margin: 0; font-size: 13px; color: #1A2230">Où agir en priorité ? · éclairage</h3>
+        <a href="donnees.html#priorite" style="font-size: 11px; color: #5B6577">Méthode</a>
+      </div>
+      <strong style="font-size: 14px; color: {{ prio.texte }}">{{ prio.label }}</strong>
+      <span style="font-size: 12px; line-height: 1.45; color: #3E4A5C">{{ prio.detail }}</span>
+    </div>
+    </sc-if>
     <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <h3 style="margin: 0; font-size: 13px; color: #5B3FB8; white-space: nowrap">Chauves-souris observées</h3>
@@ -309,7 +326,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Surface éclairée</span><strong style="text-align: right">{{ fc.surfEcl }}</strong></div>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Bruit &gt; 50 dB</span><strong style="text-align: right">{{ fc.bruit }}</strong></div>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="color: #3E4A5C; flex: none">Parcs éoliens</span><strong style="text-align: right">{{ fc.eol }}</strong></div>
-      <p style="margin: 0; font-size: 11px; line-height: 1.4; color: #5B6577">Lumière mesurée vers 1 h 30 : l'éclairage du début de soirée n'est pas visible.</p>
+      <p style="margin: 0; font-size: 11px; line-height: 1.4; color: #5B6577">Lumière mesurée vers 1 h 30 : l'éclairage du début de soirée n'est pas visible.</p>
     </div>
     <div style="background: #F1F3F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 7px">
       <h3 style="margin: 0; font-size: 13px; color: #15803D">Continuités et protection</h3>
@@ -324,6 +341,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
         <div style="font-size: 12px; line-height: 1.45; border-top: 1px solid #EEF1F5; padding-top: 6px">
           <strong style="display: block; color: #1A2230">{{ a.titre }}</strong>
           <span style="color: #3E4A5C">{{ a.txt }}</span>
+          <sc-if value="{{ a.levier }}" hint-placeholder-val="{{ false }}"><span style="display: block; color: #1E40AF; font-size: 11px; margin-top: 3px">{{ a.levier }}</span></sc-if>
           <sc-if value="{{ a.src }}" hint-placeholder-val="{{ true }}"><span style="display: block; color: #15803D; font-size: 11px; margin-top: 2px">Source : {{ a.src }}</span></sc-if>
         </div>
       </sc-for>
@@ -367,7 +385,7 @@ input[type=checkbox]{accent-color:#1E40AF;width:18px;height:18px;margin:0}
             <line x1="{{ markX }}" y1="4" x2="{{ markX }}" y2="80" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></line>
           </svg>
           <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6577"><span>2006</span><span>max. {{ gLum.max }}</span><span>2025</span></div>
-          <span class="ex-note" style="font-size: 11px; color: #5B6577">Radiance moyenne vers 1 h 30 (nW/cm²/sr), mesurée depuis 2012.</span>
+          <span class="ex-note" style="font-size: 11px; color: #5B6577">Radiance moyenne vers 1 h 30 (nW/cm²/sr), mesurée depuis 2012.</span>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
@@ -530,7 +548,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {
-      layers: { pna: false, obs: true, gites: false, evol: false, lumiere: true, eoliennes: true, routes: false, tvb: false, tnoire: false, natura: false },
+      layers: { prio: false, pna: false, obs: true, gites: false, evol: false, lumiere: true, eoliennes: true, routes: false, tvb: false, tnoire: false, natura: false },
       year: 2025, mode: 'coeur', species: 'toutes', conflict: false, scope: 'territoire', popup: true, tour: 0, cvd: false,
       commune: null, dataErr: null, fond: 'osm', qMsg: '', comparant: false, cmp: null, obsMode: 'fenetre', ficheTab: 'diag', plusCouches: false, sim: null, simLum: 'nuit', simEol: null, simBridage: false, simRoute: [], simPlace: null, exportEnCours: false, aideFiche: false
     };
@@ -565,7 +583,7 @@ class Component extends DCLogic {
     map.attributionControl.setPrefix(false);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     // Ordre d'empilement des couches (du bas vers le haut)
-    [['obs', 403], ['evol', 404], ['lumiere', 405], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['sim', 445], ['eol', 450], ['gites', 455]]
+    [['obs', 403], ['evol', 404], ['lumiere', 405], ['prio', 406], ['bruit', 410], ['tvb', 415], ['tnoire', 418], ['natura', 422], ['pna', 425], ['conflit', 430], ['dep', 435], ['sel', 440], ['sim', 445], ['eol', 450], ['gites', 455]]
       .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
     map.getPane('lumiere').style.pointerEvents = 'none';
     map.getPane('bruit').style.pointerEvents = 'none';
@@ -615,6 +633,10 @@ class Component extends DCLogic {
     this.lyr.pna = L.geoJSON(d.com, { pane: 'pna', renderer: cv('pna'), interactive: false, filter: (f) => !!f.properties.enjeu_pna });
     // Centre de chaque maille avec observations (pour les cercles proportionnels)
     this.lyr.obs = L.geoJSON(d.mai, { pane: 'obs', renderer: cv('obs'), interactive: false, filter: (f) => (f.properties.n_especes || 0) > 0 || !!(d.obsAn && d.obsAn.mailles[f.properties.id_maille]) });
+    // « Où agir en priorité ? » : classement de chaque commune pour l'éclairage (règle décrite dans donnees.html#priorite)
+    this.preparerPriorite();
+    this.lyr.prio = L.geoJSON(d.com, { pane: 'prio', renderer: cv('prio'), interactive: false,
+      style: (f) => { const q = this.prioDe(f.properties); return { stroke: true, color: '#FFFFFF', weight: 0.4, opacity: 0.7, fill: true, fillColor: q.c, fillOpacity: q.op }; } });
     this.lyr.tvb = L.geoJSON(d.cor, { pane: 'tvb', renderer: cv('tvb'), interactive: false });
     this.lyr.natura = L.geoJSON(d.nat, { pane: 'natura', renderer: cv('natura'), interactive: false });
     const nbP = (p) => (p.p_lumiere ? 1 : 0) + (p.p_bruit ? 1 : 0) + (p.p_eolien ? 1 : 0);
@@ -720,6 +742,7 @@ class Component extends DCLogic {
       }
     }
     show(this.lyr.evol, L_.evol);
+    show(this.lyr.prio, L_.prio);
     this.dessinerSim();
   }
 
@@ -868,22 +891,85 @@ class Component extends DCLogic {
       simReset: () => this.setState({ sim: null, simEol: null, simRoute: [], simPlace: null })
     };
   }
+  // ---- « Où agir en priorité ? » (éclairage) ----
+  // Règle transparente, sans pondération inventée :
+  // 1) la commune doit compter au moins une espèce qui fuit la lumière (Rhinolophus, Myotis, Plecotus, Barbastella ;
+  //    Stone et al. 2009, Azam et al. 2015, Pauwels et al. 2021) ;
+  // 2) parmi ces communes, on classe celles dont des corridors écologiques (SRCE) sont éclairés vers 1 h 30,
+  //    en trois tiers de taille égale selon la part de corridors éclairés. C'est un classement relatif, pas un seuil écologique.
+  preparerPriorite() {
+    const E = this.data.esp, coms = this.data.com.features.map((f) => f.properties);
+    this.nSensibles = (insee) => (E && E.communes[insee] ? E.communes[insee].filter((i) => E.especes[i].lumiere).length : 0);
+    const v = coms.filter((p) => p.pct_corridors_eclaires > 0 && this.nSensibles(p.c_insee) > 0).map((p) => p.pct_corridors_eclaires).sort((a, b) => a - b);
+    const q = (t) => v.length ? v[Math.min(v.length - 1, Math.floor(t * v.length))] : 0;
+    this.prioBornes = { t1: q(1 / 3), t2: q(2 / 3), n: v.length };
+    this._prio = {};
+  }
+  prioDe(p) {
+    if (!p || !this.prioBornes) return null;
+    if (this._prio[p.c_insee]) return this._prio[p.c_insee];
+    const B = this.prioBornes, cor = p.pct_corridors_eclaires, ns = this.nSensibles(p.c_insee);
+    const arr = (x) => String(Math.round(x)).replace('.', ',');
+    const esp = ns > 1 ? ns + ' espèces qui fuient la lumière ont été observées autour de la commune' : '1 espèce qui fuit la lumière a été observée autour de la commune';
+    let r;
+    if (ns === 0) r = { k: 'nobs', c: '#F3F4F6', op: 0.6, label: 'Pas de priorité établie', detail: 'Aucune espèce sensible à la lumière n\'a été observée dans les mailles qui touchent la commune. L\'absence d\'observation ne prouve pas l\'absence des chauves-souris : un inventaire local reste utile.' };
+    else if (cor == null) r = { k: 'ncor', c: '#E5E7EB', op: 0.6, label: 'Pas de corridor cartographié', detail: esp + ', mais aucun corridor écologique régional (SRCE) ne traverse la commune : ce classement ne peut pas être calculé. Les haies, cours d\'eau et lisières locaux restent à préserver de l\'éclairage.' };
+    else if (cor === 0) r = { k: 'sombre', c: '#BFDBFE', op: 0.8, label: 'Corridors déjà dans le noir', detail: esp + ' et aucun corridor écologique n\'est éclairé vers 1 h 30. Enjeu : conserver cette trame noire (ne pas ajouter d\'éclairage, l\'inscrire au PLU).' };
+    else {
+      const rang = cor >= B.t2 ? 1 : cor >= B.t1 ? 2 : 3;
+      const C = { 1: '#9A3412', 2: '#EA580C', 3: '#FDBA74' };
+      const lab = { 1: 'Priorité 1 · agir en premier', 2: 'Priorité 2', 3: 'Priorité 3' };
+      const tiers = { 1: 'le tiers des communes où cette part est la plus forte', 2: 'le tiers intermédiaire', 3: 'le tiers où cette part est la plus faible' };
+      r = { k: 'p' + rang, rang, c: C[rang], op: 0.85, label: lab[rang], detail: esp + '. ' + arr(cor) + ' % des corridors écologiques de la commune sont éclairés vers 1 h 30 : la commune est dans ' + tiers[rang] + ', parmi les ' + B.n + ' communes du territoire qui ont à la fois des espèces sensibles et des corridors éclairés.' };
+    }
+    const fond = { p1: '#FFF7ED', p2: '#FFF7ED', p3: '#FFFBF5', sombre: '#EFF6FF', ncor: '#F7F8FA', nobs: '#F7F8FA' }[r.k];
+    const bord = { p1: '#9A3412', p2: '#EA580C', p3: '#FDBA74', sombre: '#93C5FD', ncor: '#CDD4DE', nobs: '#CDD4DE' }[r.k];
+    const texte = { p1: '#9A3412', p2: '#C2410C', p3: '#9A3412', sombre: '#1E3A8A', ncor: '#3E4A5C', nobs: '#3E4A5C' }[r.k];
+    Object.assign(r, { fond, bord, texte });
+    this._prio[p.c_insee] = r;
+    return r;
+  }
+  prioLegende() {
+    const B = this.prioBornes || { t1: 0, t2: 0 }, f = (x) => String(Math.round(x));
+    return [
+      { c: '#9A3412', t: 'Priorité 1 · ' + f(B.t2) + ' % de corridors éclairés et plus' },
+      { c: '#EA580C', t: 'Priorité 2 · de ' + f(B.t1) + ' à ' + f(B.t2) + ' %' },
+      { c: '#FDBA74', t: 'Priorité 3 · moins de ' + f(B.t1) + ' %' },
+      { c: '#BFDBFE', t: 'Corridors déjà dans le noir' },
+      { c: '#E5E7EB', t: 'Pas de corridor ou pas d\'espèce sensible observée' }
+    ];
+  }
+  reglementation() {
+    return {
+      police: 'Le maire peut fixer les horaires d’extinction par arrêté municipal (pouvoir de police, CGCT, art. L2212-2), dans le cadre de l’arrêté du 27 décembre 2018 sur les nuisances lumineuses.',
+      oap: 'Le PLU peut inscrire ces continuités dans son OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2).',
+      eolien: 'Le conseil municipal rend un avis pendant la consultation du public sur l’autorisation environnementale (Code de l’environnement, art. R181-38).',
+      natura: 'Le porteur du projet doit fournir une évaluation des incidences Natura 2000 (Code de l’environnement, art. L414-4).',
+      protection: 'Toutes les chauves-souris et leurs gîtes sont protégés (arrêté du 23 avril 2007).'
+    };
+  }
   pistesDe(c) {
     if (!this.data) return [];
-    const S = this.simSources(), sp = this.especesDe(c), mc = this.maillesCommune(c);
+    const S = this.simSources(), R = this.reglementation(), sp = this.especesDe(c), mc = this.maillesCommune(c), q = this.prioDe(c);
     const LUCI = ['Rhinolophus', 'Myotis', 'Plecotus', 'Barbastella'], HAUT = ['Nyctalus', 'Eptesicus', 'Vespertilio', 'Pipistrellus', 'Hypsugo', 'Tadarida', 'Miniopterus'];
     const g = (x) => String(x.sci).split(' ')[0];
     const luci = sp.filter((x) => LUCI.includes(g(x))), haut = sp.filter((x) => HAUT.includes(g(x)));
-    const P = [], r = c.radiance_moy, cor = c.pct_corridors_eclaires;
-    if (r != null && r < 0.5) P.push({ titre: 'Agir sur l’éclairage du début de soirée', txt: 'Vers 1 h 30, la commune paraît déjà sombre : elle éteint peut-être déjà au milieu de la nuit. Les chauves-souris sortent au crépuscule, quand l’éclairage est encore allumé : avancer l’heure d’extinction ou éteindre les points lumineux inutiles reste utile.', src: S.azam.court });
-    else if (luci.length) P.push({ titre: 'Éteindre toute la nuit plutôt qu’en cœur de nuit', txt: luci.length + ' espèce' + (luci.length > 1 ? 's' : '') + ' qui fuient la lumière vivent autour de la commune. En zone éclairée, leur activité chute d’environ 90 %. Une extinction seulement en cœur de nuit ne protège pas les espèces qui sortent tôt.', src: S.pauwels.court + ' ; ' + S.azam.court });
-    if (cor != null && cor >= 20) P.push({ titre: 'Rendre les corridors à la nuit', txt: Math.round(cor) + ' % des corridors écologiques de la commune sont éclairés vers 1 h 30. Priorité : éteindre ou abaisser l’éclairage le long des haies, des cours d’eau et des lisières, que les chauves-souris suivent pour se déplacer.', src: S.stone.court });
-    if (c.pct_trame_noire > 0) P.push({ titre: 'Protéger la trame noire existante', txt: 'Une partie des corridors reste sombre : l’inscrire dans le PLU (orientations d’aménagement) pour éviter tout nouvel éclairage.', src: '' });
-    if ((c.parcs_eoliens > 0 || mc.some((m) => m.properties.p_eolien)) && haut.length) P.push({ titre: 'Demander un bridage nocturne des éoliennes', txt: 'Des parcs sont proches et ' + haut.length + ' espèce' + (haut.length > 1 ? 's' : '') + ' de haut vol fréquentent le secteur. Arrêter les pales par vent faible la nuit réduit la mortalité de 44 à 93 %, pour moins de 1 % de production perdue.', src: S.arnett.court });
-    if (haut.length || luci.length) P.push({ titre: 'Pour un futur parc éolien', txt: 'L’activité des chauves-souris baisse jusqu’à 1 km des éoliennes : éloigner les machines des haies et des lisières, au-delà des 200 m souvent recommandés.', src: S.barre.court });
-    if (c.pct_bruit_Ln50 > 0) P.push({ titre: 'Limiter l’effet des grands axes', txt: 'Un grand axe bruyant traverse la commune ; l’activité des chauves-souris baisse jusqu’à 5 km des grandes routes. Éviter d’y ajouter de l’éclairage et conserver les haies qui les longent.', src: S.claireau.court });
-    if (c.enjeu_pna && /fort/i.test(c.enjeu_pna)) P.push({ titre: 'Commune à enjeu ' + c.enjeu_pna.toLowerCase() + ' du Plan national d’actions', txt: 'Associer le réseau chiroptères local (GCLR) aux projets et tenir compte des gîtes connus dans les documents d’urbanisme.', src: '' });
-    if (c.natura2000) P.push({ titre: 'Site Natura 2000', txt: 'Tout projet susceptible d’affecter le site doit faire l’objet d’une évaluation de ses incidences.', src: '' });
+    const P = [], r = c.radiance_moy;
+    const nL = luci.length + ' espèce' + (luci.length > 1 ? 's' : '') + ' qui fuient la lumière';
+    // 1. Éclairage public : levier direct du maire
+    if (luci.length && r != null && r < 0.5) P.push({ titre: 'Avancer l’heure d’extinction', txt: 'Vers 1 h 30, la commune paraît déjà sombre : elle éteint peut-être déjà en cours de nuit. ' + nL + ' sont observées autour de la commune. Or une extinction en cours de nuit ne profite pas aux espèces qui sortent tôt : avancer l’heure d’extinction ou supprimer les points lumineux inutiles reste utile.', levier: R.police, src: S.azam.court });
+    else if (luci.length) P.push({ titre: 'Éteindre toute la nuit plutôt qu’en cœur de nuit', txt: nL + ' sont observées autour de la commune. Près des lampadaires, l’activité de ces espèces baisse d’environ 90 %. Une extinction seulement en cœur de nuit ne protège pas celles qui sortent tôt.', levier: R.police, src: S.pauwels.court + ' ; ' + S.azam.court });
+    // 2. Corridors éclairés : selon le classement « Où agir en priorité ? »
+    if (q && q.rang) P.push({ titre: 'Rendre les corridors à la nuit' + (q.rang === 1 ? ' (priorité 1)' : ''), txt: Math.round(c.pct_corridors_eclaires) + ' % des corridors écologiques de la commune sont éclairés vers 1 h 30. Commencer par éteindre, ou détourner, l’éclairage le long des haies, des cours d’eau et des lisières que les chauves-souris suivent pour se déplacer.', levier: R.police + ' ' + R.oap, src: S.stone.court });
+    if (c.pct_trame_noire > 0) P.push({ titre: 'Protéger la trame noire existante', txt: 'Une partie des corridors reste dans le noir : l’inscrire dans le PLU pour éviter tout nouvel éclairage.', levier: R.oap, src: 'OFB, Trame verte et bleue' });
+    // 3. Éoliennes : la commune donne un avis
+    if ((c.parcs_eoliens > 0 || mc.some((m) => m.properties.p_eolien)) && haut.length) P.push({ titre: 'Demander un bridage nocturne des éoliennes', txt: 'Des parcs éoliens sont présents dans la commune ou à moins de 1 km des mailles qui la touchent, et ' + haut.length + ' espèce' + (haut.length > 1 ? 's' : '') + ' de haut vol fréquentent le secteur. Arrêter les pales par vent faible la nuit a réduit la mortalité de 44 à 93 %, pour moins de 1 % de production annuelle perdue.', levier: R.eolien + ' Cet avis peut demander un bridage nocturne.', src: S.arnett.court });
+    if (haut.length || luci.length) P.push({ titre: 'Pour un futur parc éolien', txt: 'La recommandation européenne est de placer les éoliennes à 200 m au moins des haies et lisières. Une étude française montre pourtant une activité encore réduite jusqu’à 1 km : -54 % pour les espèces qui chassent près de la végétation (glaneuses), -20 % pour les espèces de vol rapide.', levier: R.eolien, src: S.eurobats.court + ' ; ' + S.barre.court });
+    // 4. Routes
+    if (c.pct_bruit_Ln50 > 0) P.push({ titre: 'Limiter l’effet des grands axes', txt: 'Un grand axe bruyant traverse la commune. Près des grandes routes, l’activité de plusieurs espèces baisse, et l’effet a été mesuré jusqu’à 5 km. Éviter d’y ajouter de l’éclairage et conserver les haies qui les longent.', levier: R.oap, src: S.claireau.court });
+    // 5. Cadre de protection
+    if (c.enjeu_pna && /fort/i.test(c.enjeu_pna)) P.push({ titre: 'Commune à enjeu ' + c.enjeu_pna.toLowerCase() + ' du Plan national d’actions', txt: 'Associer le réseau chiroptères local (GCLR) aux projets et tenir compte des gîtes connus dans les documents d’urbanisme.', levier: R.protection, src: 'PNA Chiroptères, DREAL Occitanie (PICTO)' });
+    if (c.natura2000) P.push({ titre: 'Site Natura 2000', txt: 'Un projet susceptible d’affecter le site de façon notable doit faire l’objet d’une évaluation de ses incidences.', levier: R.natura, src: '' });
     return P;
   }
   kmVersLatLng(x, y) { return [y / 110.57, x / (111.32 * Math.cos(43.5 * Math.PI / 180))]; }
@@ -909,6 +995,7 @@ class Component extends DCLogic {
       pauwels: { court: 'Pauwels et al. 2021', titre: 'Adapting street lighting to limit light pollution’s impacts on bats. Global Ecology and Conservation 28, e01648', url: 'https://doi.org/10.1016/j.gecco.2021.e01648' },
       azam: { court: 'Azam et al. 2015', titre: 'Is part-night lighting an effective measure to limit the impacts of artificial lighting on bats? Global Change Biology 21, 4333-4341', url: 'https://doi.org/10.1111/gcb.13036' },
       stone: { court: 'Stone et al. 2009', titre: 'Street lighting disturbs commuting bats. Current Biology 19, 1123-1127', url: 'https://doi.org/10.1016/j.cub.2009.05.058' },
+      eurobats: { court: 'Rodrigues et al. 2015 (EUROBATS)', titre: 'Guidelines for consideration of bats in wind farm projects, revision 2014. EUROBATS Publication Series n° 6, UNEP/EUROBATS, Bonn', url: 'https://www.cms.int/sites/default/files/publication/pubseries_no6_english.pdf' },
       barre: { court: 'Barré et al. 2018', titre: 'Estimating habitat loss due to wind turbine avoidance by bats: implications for European siting guidance. Biological Conservation 226, 205-214', url: 'https://doi.org/10.1016/j.biocon.2018.07.011' },
       arnett: { court: 'Arnett et al. 2011', titre: 'Altering turbine speed reduces bat mortality at wind-energy facilities. Frontiers in Ecology and the Environment 9, 209-214', url: 'https://doi.org/10.1890/100103' },
       claireau: { court: 'Claireau et al. 2019', titre: 'Major roads have important negative effects on insectivorous bat activity. Biological Conservation 235, 53-62', url: 'https://doi.org/10.1016/j.biocon.2019.04.002' },
@@ -970,8 +1057,8 @@ class Component extends DCLogic {
       const sc = this.surfaceCommune(c), pe = c.pct_eclaire;
       if (sc && pe != null) { surf = sc * pe / 100; surfLab = 'Surface éclairée de la commune rendue sombre' + (s.simLum === 'coeur' ? ' en cœur de nuit' : ''); }
       flag = (p) => Object.assign({}, p, { p_lumiere: false });
-      if (c.pct_corridors_eclaires != null) lignesCom.push({ lab: 'Corridors en zone éclairée (vers 1 h 30)', v: f1(c.pct_corridors_eclaires) + ' % → 0 %', delta: c.pct_corridors_eclaires > 0 ? '-' + f1(c.pct_corridors_eclaires) + ' pt' : '', bg: '#DCF2E3', fg: '#166534' });
-      if (c.radiance_moy != null && c.radiance_moy < 0.5) effets.push({ titre: 'La commune paraît déjà sombre vers 1 h 30', txt: 'La mesure satellite est prise vers 1 h 30 : la commune éteint peut-être déjà en cœur de nuit. L’effet de la mesure se joue alors surtout en début de soirée, que la carte ne montre pas.', sp: '', src: S.azam.court });
+      if (c.pct_corridors_eclaires != null) lignesCom.push({ lab: 'Corridors en zone éclairée (vers 1 h 30)', v: f1(c.pct_corridors_eclaires) + ' % → 0 %', delta: c.pct_corridors_eclaires > 0 ? '-' + f1(c.pct_corridors_eclaires) + ' pt' : '', bg: '#DCF2E3', fg: '#166534' });
+      if (c.radiance_moy != null && c.radiance_moy < 0.5) effets.push({ titre: 'La commune paraît déjà sombre vers 1 h 30', txt: 'La mesure satellite est prise vers 1 h 30 : la commune éteint peut-être déjà en cœur de nuit. L’effet de la mesure se joue alors surtout en début de soirée, que la carte ne montre pas.', sp: '', src: S.azam.court });
       effets.push({ titre: 'Espèces qui fuient la lumière (' + luci.length + ')', txt: 'En zone éclairée, l’activité des espèces de milieu encombré (rhinolophes, murins, oreillards…) chute d’environ 90 %. Éteindre leur rend ces espaces.', sp: noms(luci), src: S.pauwels.court });
       if (s.simLum === 'coeur') effets.push({ titre: 'Extinction en cœur de nuit seulement', txt: 'Avec une extinction en milieu de nuit, l’activité des oreillards, qui sortent tard, était environ 4 fois plus forte qu’avec un éclairage toute la nuit (2,3 contre 0,6 passages par nuit). Les espèces qui sortent tôt, comme la Pipistrelle commune, n’en profitaient pas : elles restent exposées en début de soirée.', sp: '', src: S.azam.court });
       else effets.push({ titre: 'Extinction toute la nuit', txt: 'C’est la mesure la plus efficace : les routes de vol redeviennent sombres dès le crépuscule. Un éclairage le long d’une haie peut à lui seul détourner les petits rhinolophes de leur trajet habituel.', sp: '', src: S.stone.court });
@@ -1161,7 +1248,7 @@ class Component extends DCLogic {
     return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1E40AF;padding-bottom:10px"><div><div style="font-family:\'Space Grotesk\',Inter,sans-serif;font-weight:700;font-size:18px;color:#1E40AF">Nuits fragmentées</div><div style="font-size:12px;color:#5B6577">Chauves-souris et pressions nocturnes en Languedoc-Roussillon</div></div><div style="text-align:right;font-size:12px;color:#5B6577">' + sousTitre + '<br>Édité le ' + d + '</div></div>';
   }
   pdfPied() {
-    return '<div class="pdf-pied">Espèces : observations GBIF (2006-2025) dans les mailles qui touchent la commune ; une absence peut refléter un manque de prospection. Statuts : Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017). Lumière : NASA Black Marble (mesure vers 1 h 30). Bruit, éoliennes, corridors, trame noire, Natura 2000 : voir la page Données et méthode. Une superposition signale un conflit potentiel, pas un impact mesuré.<br>cdrys.github.io/chauves-souris · Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</div>';
+    return '<div class="pdf-pied">Espèces : observations GBIF (2006-2025) dans les mailles qui touchent la commune ; une absence peut refléter un manque de prospection. Statuts : Liste rouge France (UICN France, MNHN, SFEPM et ONCFS, 2017). Lumière : NASA Black Marble (mesure vers 1 h 30). Bruit, éoliennes, corridors, trame noire, Natura 2000 : voir la page Données et méthode. Une superposition signale un conflit potentiel, pas un impact mesuré.<br>cdrys.github.io/chauves-souris · Projet UE Webmapping · M2 OTG, Université de Strasbourg · CHADRYS Camille et OSTERMANN Hélène · 2026</div>';
   }
   exporterFicheCommune() {
     const c = this.state.commune;
@@ -1170,24 +1257,47 @@ class Component extends DCLogic {
     const LRB = { CR: '#D81E05', EN: '#FC7F3F', VU: '#F9E814', NT: '#CCE226', LC: '#60C659', DD: '#D1D1C6', NE: '#FFFFFF' };
     const l = (a, b) => '<div class="pdf-l"><span>' + a + '</span><strong style="text-align:right">' + b + '</strong></div>';
     const tags = (x) => [x.light ? 'lumière' : '', x.wind ? 'éoliennes' : '', x.noise ? 'bruit' : ''].filter(Boolean).join(', ');
-    const max = 14, visibles = sp.slice(0, max);
+    const max = 10, visibles = sp.slice(0, max);
     const spHtml = sp.length
       ? '<div class="pdf-sp">' + visibles.map((x) => '<div><span><strong>' + x.name + '</strong> <span class="pdf-tags">' + (tags(x) ? 'sensible : ' + tags(x) : '') + '</span></span><span class="pdf-lr" style="background:' + (LRB[x.lr] || '#fff') + '" title="' + x.lrLabel + '">' + x.lr + '</span></div>').join('') + '</div>'
         + (sp.length > max ? '<p style="margin:6px 0 0;font-size:11px;color:#5B6577">… et ' + (sp.length - max) + ' autres espèces (liste complète sur le site).</p>' : '')
         + '<p style="margin:8px 0 0;font-size:10.5px;color:#5B6577">Statut Liste rouge France : CR en danger critique · EN en danger · VU vulnérable · NT quasi menacée · LC préoccupation mineure · DD données insuffisantes.</p>'
       : '<p style="margin:0;font-size:12px;color:#5B6577">Aucune observation dans les mailles qui touchent cette commune (ce qui peut refléter un manque de prospection).</p>';
-    const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Fiche commune')
-      + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">Commune</div><h1>' + f.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + f.dep + '</div></div>' + this.contourSVG(c, '#1E40AF', 130) + '</div>'
-      + '<div class="pdf-bloc"><h2 style="color:#5B3FB8">Chauves-souris observées · ' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + '</h2>' + l('Plan national d’actions Chiroptères', f.pna) + '<div style="height:8px"></div>' + spHtml + '</div>'
-      + (evo.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1E40AF">Ce qui a changé, jusqu’en ' + this.state.year + '</h2>' + evo.map((e) => '<div class="pdf-l"><span>' + e.lab + ' <span style="color:#5B6577;font-size:11px">(' + e.per + ')</span></span><span style="display:flex;gap:10px;align-items:center"><strong>' + e.txt + '</strong><span style="font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:' + e.bg + ';color:' + e.fg + '">' + e.delta + '</span></span></div>').join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Orange : la pression augmente. Vert : elle diminue.</p></div>' : '')
+    const q = this.prioDe(c), R = this.reglementation(), S = this.simSources();
+    const enBref = '<div class="pdf-bloc" style="background:' + q.fond + ';border:1px solid ' + q.bord + '"><h2 style="color:#1A2230">En bref</h2>'
+      + '<div style="font-size:15px;font-weight:700;color:' + q.texte + ';margin-bottom:4px">Éclairage : ' + q.label + '</div>'
+      + '<p style="margin:0 0 8px;font-size:12px;line-height:1.45;color:#3E4A5C">' + q.detail + '</p>'
+      + (pistes.length ? '<div style="font-size:12px;font-weight:700;margin-bottom:3px">Ce que la commune peut faire</div><ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.5">' + pistes.slice(0, 4).map((x) => '<li>' + x.titre + '</li>').join('') + '</ol>' : '')
+      + '</div>';
+    const regl = [
+      'Pour l’éclairage public, c’est le maire qui décide : il fixe par arrêté les horaires d’extinction (CGCT, art. L2212-2). Aucune obligation légale n’impose d’éclairer toute la nuit. L’arrêté du 27 décembre 2018 encadre les horaires et les caractéristiques des installations (Code de l’environnement, art. L583-1 et suivants, R583-1 et suivants).',
+      'En urbanisme, le PLU doit comporter une OAP « continuités écologiques » (Code de l’urbanisme, art. L151-6-2, loi Climat et résilience du 22 août 2021), qui peut intégrer une trame noire. L’art. L151-23 permet de protéger haies, alignements et boisements.',
+      'Un parc éolien relève d’une autorisation environnementale délivrée par le préfet, qui demande l’avis du conseil municipal pendant la consultation du public (Code de l’environnement, art. R181-38).',
+      'Toutes les chauves-souris, ainsi que leurs sites de reproduction et de repos, sont protégées (arrêté du 23 avril 2007, Code de l’environnement, art. L411-1).',
+      'Un plan ou projet susceptible d’affecter de manière significative un site Natura 2000 fait l’objet d’une évaluation des incidences (Code de l’environnement, art. L414-4).'
+    ].map((b) => '<div style="font-size:11.5px;line-height:1.45;padding:4px 0;border-bottom:1px solid #E1E5EB">' + b + '</div>').join('');
+    const refs = Object.values(S).map((x) => '<li>' + x.court.replace(/ \(EUROBATS\)$/, '') + '. ' + x.titre + '. ' + x.url.replace('https://', '') + '</li>').join('');
+    const NP = simR && simR.lignes ? 4 : 3;
+    const html = this.pdfStyles() + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision')
+      + '<div style="display:flex;gap:20px;align-items:center"><div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5B6577;font-weight:600">Commune</div><h1>' + f.nom + '</h1><div style="color:#5B6577;margin-top:4px">' + f.dep + '</div></div>' + this.contourSVG(c, '#1E40AF', 110) + '</div>'
+      + enBref
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pdf-bloc"><h2 style="color:#B45309">Pressions nocturnes (2025)</h2>' + l('Lumière moyenne', f.lum) + l('Surface éclairée', f.surfEcl) + l('Bruit &gt; 50 dB', f.bruit) + l('Parcs éoliens', f.eol) + '</div>'
-      + '<div class="pdf-bloc"><h2 style="color:#15803D">Continuités et protection</h2>' + l('Corridors en zone éclairée', f.cor) + l('Trame noire', f.tn) + l('Site Natura 2000', f.natura) + '</div></div>'
-      + '<div class="pdf-pied">Suite : pistes d’action' + (simR && simR.lignes ? ' et simulation' : '') + ' en page 2. Sources et précautions de lecture en page 2.</div></div>'
-      + '<div class="pdf-page">' + this.pdfEntete('Fiche commune · ' + f.nom + ' (suite)')
-      + (pistes.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #15803D"><h2 style="color:#15803D">Pistes d’action</h2>' + pistes.map((x) => '<div style="font-size:11.5px;line-height:1.4;padding:3px 0;border-bottom:1px solid #EEF1F5"><strong>' + x.titre + '.</strong> ' + x.txt + (x.src ? ' <span style="color:#15803D">(' + x.src + ')</span>' : '') + '</div>').join('') + '</div>' : '')
-      + (simR && simR.lignes ? '<div class="pdf-bloc" style="background:#F5F3FF"><h2 style="color:#6D28D9">Simulation : ' + ({ lum: 'extinction de l’éclairage', eol: 'nouveau parc éolien', route: 'nouvelle route' })[this.state.sim] + '</h2>' + simR.lignes.map((x) => l(x.lab, x.v + (x.delta ? ' (' + x.delta + ')' : ''))).join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Estimation à partir d’études publiées (' + simR.sources.map((x) => x.court).join(', ') + ') ; elle ne remplace pas une étude d’impact.</p></div>' : '')
+      + '<div class="pdf-bloc"><h2 style="color:#15803D">Continuités et protection</h2>' + l('Corridors en zone éclairée', f.cor) + l('Trame noire', f.tn) + l('Site Natura 2000', f.natura) + l('Plan national d’actions', f.pna) + '</div></div>'
+      + '<div class="pdf-bloc"><h2 style="color:#5B3FB8">Chauves-souris observées · ' + sp.length + ' espèce' + (sp.length > 1 ? 's' : '') + '</h2>' + spHtml + '</div>'
+      + '<div class="pdf-pied">Page 1 sur ' + NP + '. Page 2 : évolution, pistes d’action et leviers' + (simR && simR.lignes ? ' ; page 3 : simulation' : '') + ' ; page ' + NP + ' : cadre réglementaire, méthode et références.</div></div>'
+      + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision · ' + f.nom + ' (2/' + NP + ')')
+      + (evo.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1E40AF">Ce qui a changé, jusqu’en ' + this.state.year + '</h2>' + evo.map((e) => '<div class="pdf-l"><span>' + e.lab + ' <span style="color:#5B6577;font-size:11px">(' + e.per + ')</span></span><span style="display:flex;gap:10px;align-items:center"><strong>' + e.txt + '</strong><span style="font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:' + e.bg + ';color:' + e.fg + '">' + e.delta + '</span></span></div>').join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Orange : la pression augmente. Vert : elle diminue.</p></div>' : '')
+      + (pistes.length ? '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #15803D"><h2 style="color:#15803D">Pistes d’action et leviers</h2>' + pistes.map((x) => '<div style="font-size:10.8px;line-height:1.35;padding:3px 0;border-bottom:1px solid #EEF1F5"><div style="font-weight:700;color:#1A2230">' + x.titre + '</div>' + x.txt + (x.levier ? '<div style="color:#1E40AF;margin-top:2px">' + x.levier + '</div>' : '') + (x.src ? ' <span style="color:#15803D">(' + x.src + ')</span>' : '') + '</div>').join('') + '</div>' : '')
+      + '<div class="pdf-pied">Page 2 sur ' + NP + '.</div></div>'
+      + (simR && simR.lignes ? '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision · ' + f.nom + ' (3/4)')
+        + ('<div class="pdf-bloc" style="background:#F5F3FF"><h2 style="color:#6D28D9">Simulation : ' + ({ lum: 'extinction de l’éclairage', eol: 'nouveau parc éolien', route: 'nouvelle route' })[this.state.sim] + '</h2>' + simR.lignes.map((x) => l(x.lab, x.v + (x.delta ? ' (' + x.delta + ')' : ''))).join('') + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Estimation à partir d’études publiées (' + simR.sources.map((x) => x.court).join(', ') + ') ; elle ne remplace pas une étude d’impact.</p></div>')
+        + '<div class="pdf-pied">Page 3 sur 4.</div></div>' : '')
+      + '<div class="pdf-page">' + this.pdfEntete('Note d’aide à la décision · ' + f.nom + ' (' + NP + '/' + NP + ')')
+      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1E40AF">Cadre réglementaire</h2>' + regl + '<p style="margin:6px 0 0;font-size:10.5px;color:#5B6577">Références vérifiées en décembre 2026. Ce rappel ne remplace pas l’avis d’un juriste ou des services de l’État (DREAL, DDT).</p></div>'
+      + '<div class="pdf-bloc"><h2 style="color:#1A2230">Comment lire cette note</h2><div style="font-size:11.5px;line-height:1.45;color:#3E4A5C">Le classement « Où agir en priorité ? » retient les communes où au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) a été observée, puis les range en trois tiers égaux selon la part de leurs corridors écologiques éclairés vers 1&nbsp;h&nbsp;30. C’est un classement relatif entre communes du territoire, pas un seuil écologique. Les données décrivent une exposition, pas un impact mesuré sur place : elles servent à cibler un diagnostic local (inventaire, avis du réseau chiroptères), pas à le remplacer.</div></div>'
+      + '<div class="pdf-bloc" style="background:#FFFFFF;border:1px solid #E1E5EB"><h2 style="color:#1A2230">Références scientifiques</h2><ol style="margin:0;padding-left:18px;font-size:10.5px;line-height:1.45">' + refs + '</ol></div>'
       + this.pdfPied() + '</div>';
-    this.genererPDF(html, 'fiche-' + this.slug(f.nom) + '.pdf');
+    this.genererPDF(html, 'note-decision-' + this.slug(f.nom) + '.pdf');
   }
   exporterComparaisonPDF() {
     const A = this.state.commune, B = this.state.cmp;
@@ -1294,7 +1404,7 @@ class Component extends DCLogic {
     this.C = C;
     const man = this.data ? this.data.man : null;
     const defs = [
-      { title: 'L\'essentiel', base: true, items: [['obs', 'Chauves-souris observées', 'GBIF · espèces par maille de 10 km', C.obs], ['lumiere', 'Pollution lumineuse', 'NASA · vers 1 h 30', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO · parcs construits', C.wind]] },
+      { title: 'L\'essentiel', base: true, items: [['prio', 'Où agir en priorité ?', 'éclairage · règle du projet', '#EA580C'], ['obs', 'Chauves-souris observées', 'GBIF · espèces par maille de 10 km', C.obs], ['lumiere', 'Pollution lumineuse', 'NASA · vers 1 h 30', C.light], ['eoliennes', 'Parcs éoliens', 'PICTO · parcs construits', C.wind]] },
       { title: 'Chauves-souris', items: [['pna', 'Plan national d\'actions', 'PICTO · communes à enjeu', C.pna], ['gites', 'Gîtes suivis', 'PRAC · GCLR', C.gites]] },
       { title: 'Pressions nocturnes', items: [['evol', 'Évolution de la lumière', 'depuis 2012 · par commune', '#D6604D'], ['routes', 'Bruit nocturne', 'PICTO · grands axes', C.routes]] },
       { title: 'Continuités', items: [['tvb', 'Corridors écologiques', 'SRCE', C.tvb], ['tnoire', 'Trame noire', 'corridors non éclairés · calcul du projet', C.tnoire]] },
@@ -1432,6 +1542,8 @@ class Component extends DCLogic {
       tabDiag: s.ficheTab === 'diag', tabEvo: s.ficheTab === 'evo', tabSim: s.ficheTab === 'sim',
       simInvite: !s.commune,
       evoIntro: s.commune ? 'Évolution de ' + (s.commune.nom || 'la commune') + ' jusqu\'à l\'année du curseur (' + s.year + ').' : 'Évolution du Languedoc-Roussillon jusqu\'à l\'année du curseur (' + s.year + '). Choisissez une commune pour voir la sienne.',
+      prio: (s.commune && this.data && this.prioDe(s.commune)) || { label: '', detail: '', fond: '#FFF', bord: '#FFF', texte: '#000' }, prioOn: !!(s.commune && this.data && this.prioBornes),
+      prioLeg: this.data && this.prioBornes ? this.prioLegende() : [], prioLegOn: !!(L.prio && this.data && this.prioBornes),
       pistes: s.commune && this.data ? this.pistesDe(s.commune) : [], pistesOn: !!(s.commune && this.data && this.pistesDe(s.commune).length),
       allerSimuler: () => this.setState({ ficheTab: 'sim' }),
       evoRows: s.commune && this.data ? this.evolutionDe(s.commune.c_insee, s.year) : [],
@@ -1455,9 +1567,9 @@ class Component extends DCLogic {
       cvdBg: s.cvd ? '#0B1220' : 'transparent', cvdFg: s.cvd ? '#FFFFFF' : '#1A2230',
       toggleCvd: () => this.setState({ cvd: !this.state.cvd }),
       ficheVide: s.commune ? 'false' : 'true', btnOp: s.commune ? 1 : 0.55, ficheVideAide: !!(s.aideFiche && !s.commune),
-      exportLabel: s.exportEnCours ? 'Préparation du PDF…' : 'Exporter la fiche (PDF)',
+      exportLabel: s.exportEnCours ? 'Préparation du PDF…' : 'Note d’aide à la décision (PDF)',
       exportCmpLabel: s.exportEnCours ? 'Préparation du PDF…' : 'Exporter la comparaison (PDF)',
-      exportTitre: s.commune ? 'Télécharger la fiche de ' + (s.commune.nom || 'la commune') + ' en PDF' : 'Choisissez d’abord une commune',
+      exportTitre: s.commune ? 'Télécharger la note d’aide à la décision de ' + (s.commune.nom || 'la commune') + ' (PDF, 3 pages)' : 'Choisissez d’abord une commune',
       exporterFiche: () => this.exporterFicheCommune(),
       exporterComparaison: () => this.exporterComparaisonPDF(),
       cmpAttente: !!s.comparant, cmpLabel: s.comparant ? 'Annuler la comparaison' : 'Comparer avec une autre commune',

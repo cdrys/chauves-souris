@@ -36,6 +36,12 @@ Auteures : CHADRYS Camille et OSTERMANN Hélène.
 - Palette adaptée au daltonisme (Okabe-Ito) activable en un clic ; chaque couche se distingue aussi par sa forme.
 - Données sensibles (gîtes, observations) diffusées uniquement de façon agrégée (mailles de 10 km, centroïdes).
 
+## Aide à la décision
+
+- La couche « Où agir en priorité ? » classe les communes pour l'éclairage public. Une commune est classée si au moins une espèce qui fuit la lumière (rhinolophes, murins, oreillards, barbastelle) y a été observée et si une partie de ses corridors SRCE est éclairée vers 1 h 30. Les communes classées sont réparties en trois tiers selon cette part (priorité 1 à 3). Règle détaillée sur `donnees.html#priorite`.
+- Chaque piste d'action de la fiche indique le levier juridique de la commune (pouvoir de police du maire, OAP du PLU, avis sur l'autorisation environnementale, évaluation des incidences Natura 2000) et sa source scientifique.
+- Le bouton « Note d'aide à la décision (PDF) » produit une note de 3 pages (4 avec une simulation) : synthèse, diagnostic, évolution, pistes et leviers, cadre réglementaire, méthode et références.
+
 ## Sources des données prévues
 
 GBIF (observations), GCLR (gîtes), PICTO-Occitanie (Plan national d'actions, pollution lumineuse, parcs éoliens, bruit nocturne, trame noire, Natura 2000), SRCE Languedoc-Roussillon (trame verte et bleue), INPN (fiches espèces), IGN Admin Express (limites communales).
